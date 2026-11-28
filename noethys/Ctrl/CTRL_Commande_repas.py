@@ -425,7 +425,7 @@ class CTRL(gridlib.Grid, glr.GridWithLabelRenderersMixin):
         listeDonnees = DB.ResultatReq()
         if len(listeDonnees) > 0:
             nom_modele, IDrestaurateur, parametres, restaurateur_nom, restaurateur_tel, restaurateur_mail = listeDonnees[0]
-            if type(parametres) in (str):
+            if type(parametres) in (str, ):
                 parametres = eval(parametres)
 
             dictDonnees["modele_nom"] = nom_modele
@@ -447,7 +447,7 @@ class CTRL(gridlib.Grid, glr.GridWithLabelRenderersMixin):
         if len(listeDonnees) > 0:
             index = 0
             for IDcolonne, ordre, nom_colonne, largeur, categorie, parametres in listeDonnees:
-                if type(parametres) in (str):
+                if type(parametres) in (str, ):
                     parametres = eval(parametres)
                 dictColonne = {"IDcolonne": IDcolonne, "ordre": ordre, "nom_colonne": nom_colonne, "largeur": largeur, "categorie": categorie, "parametres": parametres}
                 dictDonnees["liste_colonnes"].append(dictColonne)
@@ -749,7 +749,7 @@ class CTRL(gridlib.Grid, glr.GridWithLabelRenderersMixin):
                     self.dictCases[(numLigne, numColonne)] = case
 
                 # Ligne de total
-                if type(date) in (str):
+                if type(date) in (str, ):
 
                     # Création de la case
                     case = Case(self, numLigne=numLigne, numColonne=numColonne, IDcolonne=dictColonne["IDcolonne"], date=date, categorieColonne=dictColonne["categorie"], ouvert=False, valeur=None)

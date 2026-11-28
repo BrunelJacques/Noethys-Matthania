@@ -22,9 +22,8 @@ from Ctrl import CTRL_Vignettes_documents
 import wx.propgrid as wxpg
 import copy
 import GestionDB
-from PIL import Image
+import PIL.Image
 import io
-
 
 LISTE_MODELES = [
     # Arc-en-ciel
@@ -145,8 +144,6 @@ LISTE_MODELES = [
 
 ]
 
-
-
 VALEURS_DEFAUT = {
     # Données
     #"jours_semaine" : [0, 1, 2, 3, 4],
@@ -259,8 +256,6 @@ VALEURS_DEFAUT = {
     "pied_texte_couleur": wx.BLACK,
 
 }
-
-
 
 class CTRL_Parametres(CTRL_Propertygrid.CTRL) :
     def __init__(self, parent, categorie=""):
@@ -921,7 +916,6 @@ class CTRL_Parametres(CTRL_Propertygrid.CTRL) :
             #if propriete:
             #    propriete.SetValue(valeur)
 
-
 # --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 class Track_modele(CTRL_Vignettes_documents.Track):
@@ -933,8 +927,6 @@ class Track_modele(CTRL_Vignettes_documents.Track):
     def GetInfobulle(self):
         texte = _("%s\n%s\n\nDouble-cliquez pour appliquer ce modèle") % (self.label.upper(), self.description)
         return texte
-
-
 
 
 class CTRL_Modeles(CTRL_Vignettes_documents.CTRL):
@@ -963,7 +955,7 @@ class CTRL_Modeles(CTRL_Vignettes_documents.CTRL):
             buf.write(rdbuf)
         f.close()
         buf.seek(0)
-        image = Image.open(buf).convert("RGB")
+        image  =PIL.Image.open(buf).convert("RGB")
         return image, len(buf.getvalue())
 
     def ImportationModeles(self):
@@ -1100,7 +1092,6 @@ class CTRL(wx.Panel):
         self.ctrl_parametres.SetValeurs(dictDonnees)
 
 
-
 # -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 class Dialog(wx.Dialog):
@@ -1205,7 +1196,6 @@ class Dialog(wx.Dialog):
 
         # Ferme la DLG
         #self.EndModal(wx.ID_OK)
-
 
 
 if __name__ == "__main__":

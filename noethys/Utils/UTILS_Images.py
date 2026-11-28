@@ -8,7 +8,8 @@
 # Licence:         Licence GNU GPL
 #------------------------------------------------------------------------
 
-from PIL import Image
+
+import PIL.Image
 import Chemins
 import wx
 import os
@@ -25,7 +26,7 @@ def RecadreImg(img=None, taille_image=None):
             largeur = largeur * tailleMaxi / hauteur
             hauteur = tailleMaxi
     img.Rescale(width=largeur, height=hauteur, quality=wx.IMAGE_QUALITY_HIGH)
-    position = (((taille_image[0] / 2.0) - (largeur / 2.0)), ((taille_image[1] / 2.0) - (hauteur / 2.0)))
+    position = (int((taille_image[0] / 2) - (largeur / 2)), int((taille_image[1] / 2) - (hauteur / 2)))
     img.Resize(taille_image, position, 255, 255, 255)
     return img
 
@@ -33,13 +34,13 @@ def RecadreImg(img=None, taille_image=None):
 
 def ConvertirImagePNG(fichier="") :
     # Chargement de l'image à convertir
-    image = Image.open(fichier)
+    image  =PIL.Image.open(fichier)
     image.load() 
     profile = image.info.get("icc_profile")
     
     if profile != None :
         # Créée une image sans icc_profile
-        nouvelleImage = Image.new("RGBA", image.size)
+        nouvelleImage  =PIL.Image.new("RGBA", image.size)
         nouvelleImage.paste(image) 
         
         # Supprime l'image ancienne

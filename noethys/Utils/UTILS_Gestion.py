@@ -91,11 +91,11 @@ class Gestion():
             # Recherche le format de la donnée
             if type(donnees) == datetime.date:
                 date = donnees
-            elif type(donnees) in (str):
+            elif type(donnees) in (str, ):
                 date = UTILS_Dates.DateEngEnDateDD(donnees)
             elif type(donnees) == dict:
                 date = donnees["date"]
-                if type(date) in (str):
+                if type(date) in (str, ):
                     date = UTILS_Dates.DateEngEnDateDD(date)
 
             # Vérifie que la date n'est pas dans une période de gestion

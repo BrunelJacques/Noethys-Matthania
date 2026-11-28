@@ -241,14 +241,14 @@ class Impression():
         # Enregistrement et ouverture du PDF
         try :
             doc.build(story)
+            if afficherDoc == True:
+                FonctionsPerso.LanceFichierExterne(nomDoc)
         except Exception as err :
-            print("Erreur dans ouverture PDF :", err)
-            if "Permission denied" in err :
-                dlg = wx.MessageDialog(None, _("Noethys ne peut pas créer le PDF.\n\nVeuillez vérifier qu'un autre PDF n'est pas déjà ouvert en arrière-plan..."), _("Erreur d'édition"), wx.OK | wx.ICON_ERROR)
-                dlg.ShowModal()
-                dlg.Destroy()
-                return
-        
-        if afficherDoc == True :
-            FonctionsPerso.LanceFichierExterne(nomDoc)
+            mess = f"Erreur dans ouverture PDF : {err}"
+            print(mess)
+            if "Permission denied" in str(err) :
+                mess = "Noethys ne peut pas créer le PDF.\n\nVeuillez vérifier qu'un autre PDF n'est pas déjà ouvert en arrière-plan..."
+            wx.MessageBox(mess, "Erreur d'édition", wx.OK | wx.ICON_ERROR)
+
+
 

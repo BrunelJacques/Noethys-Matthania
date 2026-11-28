@@ -12,11 +12,11 @@
 from Utils.UTILS_Traduction import _
 import wx
 import wx.html
-from PIL import Image
+import PIL.Image
 import datetime
 import calendar
 import GestionDB
-from Utils import UTILS_Dates
+from Utils.UTILS_Dates import DateEngFr, DateEngEnDateDD
 import io
 
 from numpy import asarray, ones, exp, convolve, linspace
@@ -30,10 +30,6 @@ COULEUR_VERT_POMME = (151, 253, 79)
 COULEUR_BLEU_CIEL = (174, 212, 253)
 LISTE_NOMS_MOIS = (_("Janvier"), _("Février"), _("Mars"), _("Avril"), _("Mai"), _("Juin"), _("Juillet"), _("Août"), _("Septembre"), _("Octobre"), _("Novembre"), _("Décembre"))
 
-
-def DateEngFr(textDate):
-    text = str(textDate[8:10]) + "/" + str(textDate[5:7]) + "/" + str(textDate[:4])
-    return text
 
 def ConvertitCouleur(couleur=(255, 255, 255)):
     """ Convertit une couleur de format (0, 0, 0) au format #000000 """
@@ -161,8 +157,8 @@ def GetInfosActivites(DB=None, listeActivites=[]):
     listeDonnees = DB.ResultatReq()
     listeInfosActivites = []
     for IDactivite, nom, abrege, date_debut, date_fin in listeDonnees :
-        if date_debut != None : date_debut = UTILS_Dates.DateEngEnDateDD(date_debut)
-        if date_fin != None : date_fin = UTILS_Dates.DateEngEnDateDD(date_fin)
+        if date_debut != None : date_debut = DateEngEnDateDD(date_debut)
+        if date_fin != None : date_fin = DateEngEnDateDD(date_fin)
         if date_debut not in (datetime.date(1977, 1, 1), datetime.date(2999, 1, 1), None) and date_fin not in (datetime.date(1977, 1, 1), datetime.date(2999, 1, 1), None) :
             date_milieu = date_debut + ((date_fin - date_debut) / 2)
         else :
@@ -516,7 +512,7 @@ class Graphe(Objet):
         figure.set_size_inches(inchesH, inchesV)
         figure.savefig(imgdata, format='png', dpi=dpi)#, facecolor='r')
         imgdata.seek(0)
-        im = Image.open(imgdata)
+        im = PIL.Image.open(imgdata)
         # Convert to wx.Image Object and then to wx.Bitmap
         if 'phoenix' in wx.PlatformInfo:
             self.wximage = wx.Image(im.size[0], im.size[1])

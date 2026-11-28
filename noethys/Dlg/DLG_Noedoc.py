@@ -65,7 +65,7 @@ from reportlab.graphics.barcode.usps import  POSTNET
 from reportlab.graphics.barcode import createBarcodeDrawing
 
 from Dlg import DLG_Saisie_texte_doc
-from PIL import Image
+import PIL.Image
 from Utils import UTILS_Images
 
 
@@ -4612,9 +4612,9 @@ class Panel_canvas(wx.Panel):
             return
 
         # Charge une image sans icc_profile
-        image = Image.open(nomFichierLong)
+        image = PIL.Image.open(nomFichierLong)
         image.load()
-        nouvelleImage = Image.new("RGBA", image.size)
+        nouvelleImage = PIL.Image.new("RGBA", image.size)
         nouvelleImage.paste(image)
         img = UTILS_Images.PILtoWx(nouvelleImage)
 
@@ -5773,7 +5773,7 @@ class ModeleDoc():
             listeObjetsFond = ImportationObjets(IDmodele=IDfond)
             for objet in listeObjetsFond :
                 valeur = self.GetValeur(objet, dictChamps)
-                if valeur != False :
+                if valeur  :
                     DessineObjetPDF(objet, canvas, valeur=valeur)
 
     def DessineTousObjets(self, canvas, dictChamps={}):
@@ -5801,7 +5801,7 @@ class ModeleDoc():
                 # Traitement d'une formule
                 texte = DLG_Saisie_formule.ResolveurTexte(texte=texte, listeChamps=list(dictChamps.keys()), dictValeurs=dictChamps)
                 # Remplacement des mos-clés par les valeurs
-                if type(nomChamp) in (str) and nomChamp.startswith("{") :
+                if isinstance(nomChamp, str) and nomChamp.startswith("{") :
                     if valeur == None : valeur = ""
                     if type(valeur) == int : valeur = str(valeur)
                     if type(valeur) == float : valeur = u"%.02f %s" % (valeur, SYMBOLE)

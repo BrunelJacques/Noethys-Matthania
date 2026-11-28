@@ -18,7 +18,7 @@ from Ctrl import CTRL_Bandeau
 from Ol import OL_Modes_reglements
 import GestionDB
 import io
-from PIL import Image
+import PIL.Image
 
 
 def Supprime_accent(texte):
@@ -154,7 +154,7 @@ class Dialog(wx.Dialog):
 
         # Sauvegarde de l'image
         buffer = io.BytesIO()
-        img = Image.open(Chemins.GetStaticPath("Images/Special/Prelevement.png"))
+        img = PIL.Image.open(Chemins.GetStaticPath("Images/Special/Prelevement.png"))
         img = img.convert("RGB")
         img.save(buffer, format='JPEG', quality=100)
         buffer.seek(0)

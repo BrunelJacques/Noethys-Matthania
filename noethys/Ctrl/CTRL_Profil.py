@@ -223,7 +223,7 @@ def SetParametres(categorie="", dictParametres={}, IDprofil=None):
     listeModifications = []
     for nom, valeur in dictParametres.items():
         type_donnee = type(valeur)
-        if type_donnee in (str) :
+        if type_donnee in (str, ) :
             type_donnee = "texte"
             valeur = valeur
         else :

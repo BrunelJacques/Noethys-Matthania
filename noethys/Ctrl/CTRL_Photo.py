@@ -14,7 +14,7 @@ from Utils import UTILS_Adaptations
 from Utils.UTILS_Traduction import _
 import wx
 import io
-from PIL import Image
+import PIL.Image
 import os
 import base64
 import GestionDB
@@ -322,7 +322,7 @@ class CTRL_Photo(wx.StaticBitmap):
         """Convert wx.Image to PIL Image."""
         data = image.GetData()
         data = bytes(data)
-        pil = Image.new('RGB', (image.GetWidth(), image.GetHeight()))
+        pil = PIL.Image.new('RGB', (image.GetWidth(), image.GetHeight()))
         pil.frombytes(data)
         return pil
 

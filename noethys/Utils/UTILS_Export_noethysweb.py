@@ -12,7 +12,7 @@ import wx
 import io, os, copy, json, datetime, uuid, base64, re, shutil
 import GestionDB
 from Data.DATA_Tables import DB_DATA as DICT_CHAMPS
-from PIL import Image
+import PIL.Image
 from Utils import UTILS_Fichiers, UTILS_Cryptage_fichier
 
 
@@ -100,7 +100,7 @@ class Table():
                             os.makedirs(rep_images_complet)
 
                         # Ouverture de l'image
-                        image = Image.open(io.BytesIO(valeur))
+                        image = PIL.Image.open(io.BytesIO(valeur))
 
                         # Création du nom du fichier image
                         nom_fichier_image = "%s.%s" % (uuid.uuid4(), image.format.lower())
@@ -657,7 +657,7 @@ class Table_individus(Table):
     def photo(self, data={}):
         IDindividu = data["pk"]
         if IDindividu in self.dictPhotos:
-            image = Image.open(io.BytesIO(self.dictPhotos[IDindividu]))
+            image = PIL.Image.open(io.BytesIO(self.dictPhotos[IDindividu]))
             nom_fichier_image = "%s.%s" % (uuid.uuid4(), image.format.lower())
             image.save(os.path.join(self.rep_images_complet, nom_fichier_image), format=image.format)
             valeur = os.path.join(self.rep_images, nom_fichier_image)
@@ -876,7 +876,7 @@ class Table_documents_modeles(Table):
 
                 # Image
                 if dict_objet["categorie"] == "image" and dict_objet["typeImage"].startswith("fichier"):
-                    image = Image.open(io.BytesIO(dict_objet["image"]))
+                    image = PIL.Image.open(io.BytesIO(dict_objet["image"]))
                     taille_image = image.size
                     buffer = io.BytesIO()
                     image.save(buffer, format=image.format)

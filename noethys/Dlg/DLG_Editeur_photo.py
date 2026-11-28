@@ -14,7 +14,7 @@ from Utils import UTILS_Adaptations
 from Utils.UTILS_Traduction import _
 import wx
 from Ctrl import CTRL_Bouton_image
-from PIL import Image
+import PIL.Image
 import io
 
 
@@ -37,7 +37,7 @@ def load_image(fn):
         buf.write(rdbuf)
     f.close()
     buf.seek(0)
-    image=Image.open(buf).convert("RGB")
+    image= PIL.Image.open(buf).convert("RGB")
     return image
 
 def save_image_buf(image,q=wx.IMAGE_QUALITY_HIGH):
@@ -63,7 +63,7 @@ def wxtopil(image):
     data = image.GetData()
     if 'phoenix' in wx.PlatformInfo:
         data = bytes(data)
-    pil = Image.new('RGB', (image.GetWidth(), image.GetHeight()))
+    pil  =PIL.Image.new('RGB', (image.GetWidth(), image.GetHeight()))
     pil.frombytes(data)
     return pil
 
@@ -120,15 +120,15 @@ class ImgBox(wx.Window):
         # Calcule le zoom en fonction de la taille de la photo
         largeurMax = max(self.tailleCadre) * 1.0 #min(largeurDC, hauteurDC) / 2.0
         margeSupp = 0
-        zoomTmp = (largeurMax+margeSupp) / min(largeurImg, hauteurImg)
+        zoomTmp = int((largeurMax+margeSupp) / min(largeurImg, hauteurImg))
         # Transmet la valeur du zoom au slider
         valeurSliderZoom = round(zoomTmp*1000)
         self.GetParent().slider_zoom.SetValue(int(valeurSliderZoom))
         self.zoom = valeurSliderZoom / 1000.0
         # Calcule la position de la photo au centre du dc
         self.ResizePhoto()
-        self.posxPhoto = (largeurDC / 2.0) 
-        self.posyPhoto = (hauteurDC / 2.0)
+        self.posxPhoto = int(largeurDC / 2)
+        self.posyPhoto =  int(hauteurDC / 2)
 
 
 
