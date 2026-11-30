@@ -523,7 +523,8 @@ class Dialog(wx.Dialog):
         DB.ExecuterReq(req,MsgBox="ExecuterReq")
         listeReglements = DB.ResultatReq()  
         DB.Close() 
-        if len(listeReglements) == 0 : return None
+        if len(listeReglements) == 0 :
+            return None
         
         IDreglement, IDcompte_payeur, IDfamille, date,  IDmode, nomMode, IDemetteur, nomEmetteur, \
         numPiece, montant, IDpayeur, nomPayeur, observations, numQuittancier, \
@@ -877,7 +878,7 @@ class Dialog(wx.Dialog):
 if __name__ == "__main__":
     app = wx.App(0)
     #wx.InitAllImageHandlers()
-    dlg = Dialog(None, IDreglement=38658)
+    dlg = Dialog(None, IDreglement=47085)
     app.SetTopWindow(dlg)
 ##    dlg.ctrl_prestations.SetValue(True)
     dlg.ShowModal()

@@ -1,9 +1,9 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+# -*- coding: utf-8 -*-
 #------------------------------------------------------------------------
-# Application :    Noethys, gestion multi-activitÈs
+# Application :    Noethys, gestion multi-activit√©s
 # Site internet :  www.noethys.com
-# Auteur:           Ivan LUCAS
+# Auteur:          Ivan LUCAS
 # Copyright:       (c) 2010-11 Ivan LUCAS
 # Licence:         Licence GNU GPL
 #------------------------------------------------------------------------
@@ -21,7 +21,7 @@ from Ctrl import CTRL_Bouton_image
 from Dlg import DLG_Noedoc
 
 from Utils import UTILS_Config
-SYMBOLE = UTILS_Config.GetParametre("monnaie_symbole", "§")
+SYMBOLE = UTILS_Config.GetParametre("monnaie_symbole", "‚Ç¨")
 MONNAIE_SINGULIER = UTILS_Config.GetParametre("monnaie_singulier", _("Euro"))
 MONNAIE_DIVISION = UTILS_Config.GetParametre("monnaie_division", _("Centime"))
 
@@ -38,25 +38,21 @@ LARGEUR_PAGE = TAILLE_PAGE[0]
 HAUTEUR_PAGE = TAILLE_PAGE[1]
 TAILLE_CADRE_CONTENU = (5*cm, 5*cm, 14*cm, 17*cm)
 DICT_VALEURS = {}
-
-def DateEngFr(textDate):
-    text = str(textDate[8:10]) + "/" + str(textDate[5:7]) + "/" + str(textDate[:4])
-    return text
+COULEUR_FOND = (0.8, 0.8, 1)
 
 def Template(canvas, doc):
-    """ PremiËre page de l'attestation """
+    """ Premi√®re page de l'attestation """
     doc.modeleDoc.DessineFond(canvas) 
     doc.modeleDoc.DessineFormes(canvas) 
     doc.modeleDoc.DessineImages(canvas, dictChamps=DICT_VALEURS)
     doc.modeleDoc.DessineTextes(canvas, dictChamps=DICT_VALEURS)
-
 
 class MyPageTemplate(PageTemplate):
     def __init__(self, id=-1, pageSize=TAILLE_PAGE, doc=None):
         self.pageWidth = pageSize[0]
         self.pageHeight = pageSize[1]
         
-        # RÈcupËre les coordonnÈes du cadre principal
+        # R√©cup√®re les coordonn√©es du cadre principal
         cadre_principal = doc.modeleDoc.FindObjet("cadre_principal")
         x, y, l, h = doc.modeleDoc.GetCoordsObjet(cadre_principal)
         global CADRE_CONTENU
@@ -82,15 +78,15 @@ class Impression():
         # Initialisation du document
         doc = BaseDocTemplate(nomDoc, pagesize=TAILLE_PAGE, showBoundary=False)
 
-        # MÈmorise le ID du modËle
+        # M√©morise le ID du mod√®le
         modeleDoc = DLG_Noedoc.ModeleDoc(IDmodele=IDmodele)
         doc.modeleDoc = modeleDoc
 
-        # VÈrifie qu'un cadre principal existe bien dans le document
+        # V√©rifie qu'un cadre principal existe bien dans le document
         if doc.modeleDoc.FindObjet("cadre_principal") == None :
             raise Exception("Votre modele de document doit obligatoirement comporter un cadre principal. Retournez dans l'editeur de document et utilisez pour votre modele la commande 'Inserer un objet special > Inserer le cadre principal'.")
 
-        # MÈmorise le ID du modËle
+        # M√©morise le ID du mod√®le
         modeleDoc = DLG_Noedoc.ModeleDoc(IDmodele=IDmodele)
         doc.modeleDoc = modeleDoc
         
@@ -105,7 +101,7 @@ class Impression():
         styleTexte.borderPadding = 9
         styleTexte.leading = 12
         
-##        # DÈfinit le template des pages suivantes
+##        # D√©finit le template des pages suivantes
 ##        story.append(NextPageTemplate("suivante"))
         
         
@@ -114,7 +110,7 @@ class Impression():
         # ------------------- TITRE -----------------
         dataTableau = []
         largeursColonnes = [ TAILLE_CADRE_CONTENU[2], ]
-        dataTableau.append((_("ReÁu de rËglement"),))
+        dataTableau.append((_("Re√ßu de r√®glement"),))
         dataTableau.append((u"",))
         style = TableStyle([
                 ('VALIGN', (0,0), (-1,-1), 'MIDDLE'), 
@@ -145,8 +141,7 @@ class Impression():
             story.append(Paragraph(u"<i>%s</i>" % texteIntro, paraStyleIntro))
             story.append(Spacer(0,20))
             
-            
-        couleurFond = (0.8, 0.8, 1)
+
                 
         # ------------------- TABLEAU CONTENU -----------------
         
@@ -157,14 +152,17 @@ class Impression():
                                   fontName="Helvetica-Bold",
                                   fontSize=9,
                                 )
-        dataTableau.append( (_("CaractÈristiques du rËglement"), "") )
+        dataTableau.append( (_("Caract√©ristiques du r√®glement"), "") )
         montantEnLettres = UTILS_Conversion.trad(DICT_VALEURS["montant"], MONNAIE_SINGULIER, MONNAIE_DIVISION).strip() 
-        dataTableau.append( (_("Montant du rËglement :"), Paragraph(montantEnLettres.capitalize(), paraStyle) ) )
-        dataTableau.append( (_("Mode de rËglement :"), Paragraph(DICT_VALEURS["nomMode"], paraStyle) ) )
+        dataTableau.append( (_("Montant du r√®glement :"), Paragraph(montantEnLettres.capitalize(), paraStyle) ) )
+        dataTableau.append( (_("Mode de r√®glement :"), Paragraph(DICT_VALEURS["nomMode"], paraStyle) ) )
         dataTableau.append( (_("Nom du payeur :"), Paragraph(DICT_VALEURS["nomPayeur"], paraStyle) ) )
-        if DICT_VALEURS["nomEmetteur"] != None : dataTableau.append( (_("Nom de l'Èmetteur :"), Paragraph(DICT_VALEURS["nomEmetteur"], paraStyle) ) )
-        if DICT_VALEURS["numPiece"] not in ("", None) : dataTableau.append( (_("NumÈro de piËce :"), Paragraph(DICT_VALEURS["numPiece"], paraStyle) ) )
-        if DICT_VALEURS["date_differe"] not in ("", None): dataTableau.append((_("Encaissement diffÈrÈ :"), Paragraph(_("A partir du %s") % DICT_VALEURS["{DATE_DIFFERE}"], paraStyle)))
+        if DICT_VALEURS["nomEmetteur"] != None :
+            dataTableau.append( (_("Nom de l'√©metteur :"), Paragraph(DICT_VALEURS["nomEmetteur"], paraStyle) ) )
+        if DICT_VALEURS["numPiece"] not in ("", None) :
+            dataTableau.append( (_("Num√©ro de pi√®ce :"), Paragraph(DICT_VALEURS["numPiece"], paraStyle) ) )
+        if DICT_VALEURS["date_differe"] not in ("", None):
+            dataTableau.append((_("Encaissement diff√©r√© :"), Paragraph(_("A partir du %s") % DICT_VALEURS["{DATE_DIFFERE}"], paraStyle)))
         
         style = TableStyle([
                 ('VALIGN', (0, 0), (-1, -1), 'MIDDLE'), 
@@ -176,7 +174,7 @@ class Impression():
                 
                 ('FONT', (0, 0), (0, 0), "Helvetica", 7), 
                 ('SPAN', (0, 0), (-1, 0)), 
-                ('BACKGROUND', (0, 0), (-1, 0), couleurFond),
+                ('BACKGROUND', (0, 0), (-1, 0), COULEUR_FOND),
                 
                 ])
         tableau = Table(dataTableau, largeursColonnes)
@@ -192,7 +190,7 @@ class Impression():
             story.append(Paragraph(u"<i>%s</i>" % textePrestations, paraStyleIntro))
             story.append(Spacer(0,20))
 
-            dataTableau = [(_("Date"), _("ActivitÈ"), _("Individu"), _("IntitulÈ"), _("Part utilisÈe")),]
+            dataTableau = [(_("Date"), _("Activit√©"), _("Individu"), _("Intitul√©"), _("Part utilis√©e")),]
             largeursColonnes = [50, 95, 70, 135, 50]
 
             paraStyle = ParagraphStyle(name="detail",
@@ -229,7 +227,7 @@ class Impression():
         
                     # Ligne Entetes
                     ('FONT', (0, 0), (-1, 0), "Helvetica", 7), 
-                    ('BACKGROUND', (0, 0), (-1, 0), couleurFond),
+                    ('BACKGROUND', (0, 0), (-1, 0), COULEUR_FOND),
                     ('ALIGN', (0, 0), (-1, 0), 'CENTER'),
                     
                     ])
@@ -247,8 +245,8 @@ class Impression():
             mess = f"Erreur dans ouverture PDF : {err}"
             print(mess)
             if "Permission denied" in str(err) :
-                mess = "Noethys ne peut pas crÈer le PDF.\n\nVeuillez vÈrifier qu'un autre PDF n'est pas dÈj‡ ouvert en arriËre-plan..."
-            wx.MessageBox(mess, "Erreur d'Èdition", wx.OK | wx.ICON_ERROR)
+                mess = "Noethys ne peut pas cr√©er le PDF.\n\nVeuillez v√©rifier qu'un autre PDF n'est pas d√©j√† ouvert en arri√®re-plan..."
+            wx.MessageBox(mess, "Erreur d'√©dition", wx.OK | wx.ICON_ERROR)
 
 
 
