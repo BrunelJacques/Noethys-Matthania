@@ -189,7 +189,7 @@ class ListView(FastObjectListView):
         # fin du balayage des reglements
         if track:
             finReglement(track,lstNumeros)
-        db.Close()
+
         return listeListeView
             
     def InitObjectListView(self):            

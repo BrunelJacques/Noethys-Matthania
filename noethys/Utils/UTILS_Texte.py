@@ -37,7 +37,6 @@ def Parser_voie(texte=""):
     dict_resultats["type"] = dict_resultats.get("type", "").strip().replace(" des", "").replace(" de la", "").replace(" du", "").replace(" de", "").capitalize()
     return dict_resultats
 
-
 def Supprime_accent(texte):
     liste = [ (u"é", "e"), (u"è", "e"), (u"ê", "e"), (u"ë", "e"), (u"à", "a"), (u"û", "u"), (u"ô", "o"), (u"ç", "c"), (u"î", "i"), (u"ï", "i"),]
     for a, b in liste :

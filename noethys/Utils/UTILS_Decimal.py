@@ -36,6 +36,19 @@ def Decimal(montant=0.0, decimales=2, plusProche=True):
     x = decimal.Decimal(fmt.format(montant))
     return x
 
+def StrToInt(montant, decimales=0):
+    if not isinstance(montant,str):
+        montant = str(montant)
+    txt =montant
+    permis="0123456789"
+    new = ""
+    for a in txt:
+        if a in permis:
+            new += a
+    if not new:
+        return 0
+    return int(new)
+
 
 if __name__ == "__main__":
     print(FloatToDecimal(3.554, plusProche=True))

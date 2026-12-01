@@ -128,7 +128,7 @@ class Dialog(wx.Dialog):
         for champ in self.listeChamps:
             self.dictDonnees[champ] = self.dictDonneesOrigine[champ]
             tip = type(self.dictDonneesOrigine[champ])
-            if tip in ( str):
+            if tip in (str,):
                 valeur = self.dictDonneesOrigine[champ]
             elif tip in (int, float):
                 valeur = str(self.dictDonneesOrigine[champ])
