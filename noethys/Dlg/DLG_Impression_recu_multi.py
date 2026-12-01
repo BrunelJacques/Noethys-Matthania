@@ -32,8 +32,8 @@ from Utils import UTILS_Infos_individus
 from Utils import UTILS_Parametres
 from Ctrl import CTRL_Editeur_email
 
-from Utils.UTILS_Decimal import FloatToDecimal as FloatToDecimal
-from Utils.UTILS_Dates import DateEngEnDateDD, DateEngFr, DateFrEng, DateComplete
+from Utils.UTILS_Decimal import FloatToDecimal, StrToInt
+from Utils.UTILS_Dates import DateEngEnDateDD, DateEngFr, DateFrEng, DateComplete,DateDDEnFr
 
 
 
@@ -310,13 +310,7 @@ class Dialog(wx.Dialog):
         if not self.ldReglements:
             mess = "Pas de reglement trouvé avec l'ID %d" %IDreglement
             wx.MessageBox(mess, "Error", wx.OK|wx.ICON_ERROR)
-        elif len(self.ldReglements) > 1:
-            mess = "Etendre aux autres règlements ?\n\n"
-            mess += f"Il existe {len(self.ldReglements)} règlements saisis ensemble avec ou sans différé,\n"
-            mess += "Répondez oui pour étendre le reçu à tous les règlements saisis ce jour là"
-            ret = wx.MessageBox(mess, "Choix nécessaire", style=wx.YES_NO|wx.ICON_INFORMATION)
-            if ret == wx.YES:
-                self.multi = True
+
         # Bandeau
         intro = _("Vous pouvez ici éditer un reçu de règlement au format PDF. Pour un reçu standard, cliquez tout simplement sur 'Aperçu' ou sur 'Envoyer Par Email'.")
         titre = _("Edition multi d'un reçu de règlement")
@@ -403,7 +397,7 @@ class Dialog(wx.Dialog):
         if parent and parent.Name:
             nomParent = parent.Name
         else: nomParent = "Test"
-        self.SetTitle(f"{nomParent}-DLG_Impression_recu")
+        self.SetTitle(f"{nomParent}-{self.Name}")
         self.ctrl_donnees.SetToolTip(wx.ToolTip(_("Vous pouvez modifier ici les données de base")))
         self.ctrl_email.SetToolTip(wx.ToolTip(_("Selectionnez un modèle de texte mail")))
         self.ctrl_modele.SetToolTip(wx.ToolTip(_("Selectionnez un modèle de documents")))
@@ -535,9 +529,8 @@ class Dialog(wx.Dialog):
         reglements.IDemetteur, emetteurs.nom, 
         reglements.numero_piece, reglements.montant, 
         payeurs.IDpayeur, payeurs.nom, 
-        reglements.observations, numero_quittancier, IDprestation_frais, reglements.IDcompte, date_differe, 
-        encaissement_attente, 
-        date_saisie, IDutilisateur
+        reglements.observations, numero_quittancier, reglements.IDcompte, 
+        date_differe, date_saisie, IDutilisateur
         FROM ((reglements
         LEFT JOIN modes_reglements ON reglements.IDmode=modes_reglements.IDmode)
         LEFT JOIN emetteurs ON reglements.IDemetteur=emetteurs.IDemetteur)
@@ -550,36 +543,53 @@ class Dialog(wx.Dialog):
         if len(listeReglements) == 0 :
             return None
 
+        if len(listeReglements) > 1:
+            mess = "Etendre aux autres règlements ?\n\n"
+            mess += f"Il existe {len(listeReglements)} règlements saisis au {DateEngFr(date)} avec ou sans différé,\n"
+            mess += "Répondez oui pour étendre le reçu à tous les règlements saisis à cette date"
+            ret = wx.MessageBox(mess, "Choix nécessaire", style=wx.YES_NO|wx.ICON_INFORMATION)
+            if ret == wx.YES:
+                self.multi = True
+
         ldReglements = []
         for IDreglement, IDcompte_payeur, date,  IDmode, nomMode, IDemetteur, nomEmetteur, \
         numPiece, montant, IDpayeur, nomPayeur, observations, numQuittancier, \
-        IDprestation_frais, IDcompteDepot, dateDiffere, encaissement_attente, \
-        date_saisie, IDutilisateur in listeReglements:
+        IDcompteDepot,dateDiffere,date_saisie, IDutilisateur in listeReglements:
+            if self.IDreglement != IDreglement and not self.multi:
+                continue
+
+            dateStr = dateDiffere
+            attente = "*"
+            if not dateStr:
+                dateStr = date
+                attente = ""
+            dateStr = DateDDEnFr(dateStr)
+
+            montantStr = "%.2f %s" % (montant, SYMBOLE)
 
             self.IDfamille = IDcompte_payeur
             dReglement = {}
             dReglement["IDreglement"] = IDreglement
             dReglement["IDcompte_payeur"] = IDcompte_payeur
             dReglement["IDfamille"] = IDcompte_payeur
-            dReglement["dateReglement"] = date
+            dReglement["dateReglement"] = dateStr
+            dReglement["attente"] = attente
             dReglement["IDmode"] = IDmode
             dReglement["nomMode"] = nomMode
             dReglement["IDemetteur"] = IDemetteur
             dReglement["nomEmetteur"] = nomEmetteur
-            dReglement["numPiece"] = numPiece
+            dReglement["numPiece"] = StrToInt(numPiece)
             dReglement["montant"] = montant
+            dReglement["montantStr"] = montantStr
             dReglement["IDpayeur"] = IDpayeur
             dReglement["nomPayeur"] = nomPayeur
             dReglement["observations"] = observations
             dReglement["numQuittancier"] = numQuittancier
-            dReglement["IDprestation_frais"] = IDprestation_frais
             dReglement["IDcompteDepot"] = IDcompteDepot
             dReglement["dateDiffere"] = dateDiffere
-            dReglement["encaissement_attente"] = encaissement_attente
             dReglement["date_saisie"] = date_saisie
             dReglement["IDutilisateur"] = IDutilisateur
             ldReglements.append(dReglement)
-        
         return ldReglements
 
     def OnBoutonAnnuler(self, event):
@@ -737,7 +747,6 @@ class Dialog(wx.Dialog):
         dictValeurs["{NUM_QUITTANCIER}"] = str(dictValeurs["numQuittancier"])
         dictValeurs["{DATE_SAISIE}"] = DateEngFr(dictValeurs["date_saisie"])
         dictValeurs["{OBSERVATIONS}"] = "%s" % dictValeurs["observations"]
-
         if dictValeurs["dateDiffere"] != None:
             dictValeurs["{DATE_DIFFERE}"] = DateEngFr(dictValeurs["dateDiffere"])
         else:
@@ -786,14 +795,10 @@ class Dialog(wx.Dialog):
         dictChampsFusion["{DATE_DIFFERE}"] = dictValeurs["{DATE_DIFFERE}"]
 
         # Fabrication du PDF
-        if self.multi:
-            from Utils import UTILS_Impression_recu_multi
-            UTILS_Impression_recu_multi.Impression(dictValeurs, IDmodele=IDmodele, nomDoc=nomDoc,
-                                             afficherDoc=afficherDoc)
-        else:
-            from Utils import UTILS_Impression_recu
-            UTILS_Impression_recu.Impression(dictValeurs, IDmodele=IDmodele, nomDoc=nomDoc,
-                                             afficherDoc=afficherDoc)
+        from Utils import UTILS_Impression_recu_multi
+        UTILS_Impression_recu_multi.Impression(dictValeurs, IDmodele=IDmodele, nomDoc=nomDoc,
+                                         afficherDoc=afficherDoc)
+
 
         return ({self.IDfamille: dictChampsFusion}, {0: nomDoc})
 

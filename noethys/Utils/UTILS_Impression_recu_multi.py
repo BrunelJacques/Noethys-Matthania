@@ -165,6 +165,7 @@ def construire_reglement_unique(dictReglement, styles):
 
     montant = dictReglement.get("montant", 0.0)
     montantEnLettres = UTILS_Conversion.trad(montant, MONNAIE_SINGULIER, MONNAIE_DIVISION).strip()
+    montantEnLettres += f" ({montant})"
     dataTableau.append(("Montant du règlement :", Paragraph(montantEnLettres.capitalize(), paraStyle)))
 
     mode = dictReglement.get("mode")
@@ -181,11 +182,11 @@ def construire_reglement_unique(dictReglement, styles):
 
     numPiece = dictReglement.get("numPiece")
     if numPiece not in ("", None):
-        dataTableau.append(("Numéro de pièce :", Paragraph(str(numPiece), paraStyle)))
+        dataTableau.append(("Numéro :", Paragraph(str(numPiece), paraStyle)))
 
     date_reg = dictReglement.get("date")
     if date_reg not in ("", None):
-        dataTableau.append(("Date du règlement :", Paragraph(str(DateDDEnFr(date_reg)), paraStyle)))
+        dataTableau.append(("Date du règlement :", Paragraph(str(date_reg), paraStyle)))
 
     style = TableStyle([
         ('VALIGN', (0, 0), (-1, -1), 'MIDDLE'),
@@ -269,25 +270,20 @@ def construire_section_reglements(listeReglements, styles):
     if len(listeReglements) == 1:
         return construire_reglement_unique(listeReglements[0], styles)
 
-    entetes = ("Date","Mode","Payeur","N° pièce","Émetteur","Montant")
-    largeursColonnes = [50, 65, 80, 50, 90, 55]
+    entetes = ("Date","Différé","Mode","N°","Payeur","Émetteur","Montant")
+    largeursColonnes = [50, 25, 80, 40, 80, 90, 45]
     alignements = ["CENTER", "LEFT", "LEFT", "LEFT", "LEFT", "RIGHT"]
 
     lignes = []
     for reg in listeReglements:
-        dateStr = reg["dateDiffere"]
-        if not dateStr:
-            dateStr = reg["dateReglement"]
-        dateStr = DateDDEnFr(dateStr)
-        montantVal = reg.get("montant", 0.0)
-        montantStr = "%.2f %s" % (montantVal, SYMBOLE)
         lignes.append((
-            dateStr,
+            reg.get("dateReglement"),
+            reg.get("attente", ""),
             reg.get("nomMode", ""),
-            reg.get("nomPayeur", ""),
             reg.get("numPiece", ""),
+            reg.get("nomPayeur", ""),
             reg.get("nomEmetteur", ""),
-            montantStr,
+            reg.get("montantStr", ""),
         ))
 
     return construire_table_grille(

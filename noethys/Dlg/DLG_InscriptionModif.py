@@ -1,11 +1,11 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+# -*- coding: utf-8 -*-
 #------------------------------------------------------------------------
 # Application :    Noethys, Matthania
-# Auteur:          Ivan LUCAS, JB, Jacques Brunel
+# Auteur:          Ivan LUCAS, Jacques Brunel
 # Licence:         Licence GNU GPL
 # Gestion de la piece en modification
-# Adapté à partir de DLG_ChoixTypePiece
+# AdaptÃ© Ã  partir de DLG_ChoixTypePiece
 #------------------------------------------------------------------------
 
 from Utils.UTILS_Traduction import _
@@ -44,8 +44,8 @@ class Dialog(wx.Dialog):
         self.dictFamillesRattachees = dictFamillesRattachees
         self.module = "DLG_InscriptionModif.Dialog"
         self.parent = parent
-        self.titre = ("Gestion de la modification de la pièce")
-        intro = ("Les pièces transférées en compta ne sont pas modifiables")
+        self.titre = ("Gestion de la modification de la piÃ¨ce")
+        intro = ("Les piÃ¨ces transfÃ©rÃ©es en compta ne sont pas modifiables")
         self.SetTitle(self.module)
         self.rw = True
         if dictPiece["nature"] in ("FAC","AVO"): self.rw = False
@@ -63,15 +63,15 @@ class Dialog(wx.Dialog):
         self.ctrl_nom_payeur = wx.TextCtrl(self.stbTiers, -1, "",size=(50, 20))
 
         self.stbCampG = wx.StaticBox(self, -1, _("Activite"))
-        self.label_activite = wx.StaticText(self.stbCampG, -1, _("Activité (hors cotisation et transport):"))
+        self.label_activite = wx.StaticText(self.stbCampG, -1, _("ActivitÃ© (hors cotisation et transport):"))
         self.ctrl_nom_activite = wx.TextCtrl(self.stbCampG, -1, "",size=(50, 20))
         self.bouton_activite = wx.Button(self, -1, "...", size=(20, 20))
         self.label_groupe = wx.StaticText(self.stbCampG, -1,  _("Groupe :"))
         self.ctrl_nom_groupe = wx.TextCtrl(self.stbCampG, -1, "",size=(50, 20))
-        self.label_tarif = wx.StaticText(self.stbCampG, -1, _("Catégorie Tarif:"))
+        self.label_tarif = wx.StaticText(self.stbCampG, -1, _("CatÃ©gorie Tarif:"))
         self.ctrl_nom_tarif = wx.TextCtrl(self.stbCampG, -1, "",size=(50, 20))
 
-        self.stbPrix = wx.StaticBox(self, -1,_("Prix de l'activité"))
+        self.stbPrix = wx.StaticBox(self, -1,_("Prix de l'activitÃ©"))
         self.label_prix1 = wx.StaticText(self.stbPrix, -1, _("Actuel :"))
         self.ctrl_prix1 = CTRL_Saisie_euros.CTRL(self.stbPrix)
         self.bouton_prix1 = wx.Button(self.stbPrix, -1, "...", size=(20, 20))
@@ -79,17 +79,17 @@ class Dialog(wx.Dialog):
         self.ctrl_prix2 = CTRL_Saisie_euros.CTRL(self.stbPrix)
         self.bouton_prix2 = wx.Button(self.stbPrix, -1, "...", size=(20, 20))
 
-        self.stbPieceGauche = wx.StaticBox(self, -1, _("Pièce"))
+        self.stbPieceGauche = wx.StaticBox(self, -1, _("PiÃ¨ce"))
         self.label_nature = wx.StaticText(self.stbPieceGauche, -1, _("Nature :"))
         self.ctrl_nom_nature = wx.TextCtrl(self.stbPieceGauche, -1, "",size=(150, 20))
         self.bouton_piece = wx.Button(self, -1, "...", size=(20, 20))
-        self.label_etat = wx.StaticText(self.stbPieceGauche, -1,  _("Etat pièce :"))
+        self.label_etat = wx.StaticText(self.stbPieceGauche, -1,  _("Etat piÃ¨ce :"))
         self.ctrl_nom_etat = wx.TextCtrl(self.stbPieceGauche, -1, "",size=(150, 20))
 
         self.stbContenu = wx.StaticBox(self, -1, _("Contenu"))
         self.label_commentaire = wx.StaticText(self.stbContenu, -1, _("Notes\nmodifiables :"))
         self.txt_commentaire = wx.TextCtrl(self.stbContenu, -1, "", style=wx.TE_MULTILINE,size = (150,60))
-        self.label_infos = wx.StaticText(self.stbContenu, -1, _("Infos pièce :"))
+        self.label_infos = wx.StaticText(self.stbContenu, -1, _("Infos piÃ¨ce :"))
         self.choice_infos = wx.Choice(self.stbContenu, -1, choices=[],size = (150,20))
         
         self.stbBoutons = wx.StaticBox(self, -1, )
@@ -146,7 +146,7 @@ class Dialog(wx.Dialog):
             self.choice_infos.Append(text)
         self.choice_infos.Select(16)
 
-        # transposition de la nature et de l'état de la pièce
+        # transposition de la nature et de l'Ã©tat de la piÃ¨ce
         self.liste_naturesPieces = copy.deepcopy(GestionArticle.LISTEnaturesPieces)
         self.liste_codesNaturePiece = []
         for a,b,c in self.liste_naturesPieces: self.liste_codesNaturePiece.append(a)
@@ -166,7 +166,7 @@ class Dialog(wx.Dialog):
             else: prix += dictLigne["montant"]
         self.ctrl_prix1.SetValue(str("{:10.2f}".format((prix))))
         self.AffichePrix2()
-        #Autre elements gérés, appel des données
+        #Autre elements gÃ©rÃ©s, appel des donnÃ©es
         self.txt_commentaire.SetValue(Decod(self.dictDonneesOrigine["commentaire"]))
         self.ctrl_nom_individu.SetValue(Cchaine(self.dictDonneesOrigine["nom_individu"]))
         self.ctrl_nom_famille.SetValue(Cchaine(self.dictDonneesOrigine["nom_famille"]))
@@ -174,7 +174,7 @@ class Dialog(wx.Dialog):
         self.ctrl_nom_activite.SetValue(Cchaine(self.dictDonneesOrigine["nom_activite"]))
         self.ctrl_nom_groupe.SetValue(Cchaine(self.dictDonneesOrigine["nom_groupe"]))
         self.ctrl_nom_tarif.SetValue(Cchaine(self.dictDonneesOrigine["nom_categorie_tarif"]))
-        # éléments pour modif
+        # Ã©lÃ©ments pour modif
         self.IDindividu = self.dictDonneesOrigine["IDindividu"]
         self.IDfamille = self.dictDonneesOrigine["IDfamille"]
         self.IDpayeur = self.dictDonneesOrigine["IDcompte_payeur"]
@@ -183,26 +183,26 @@ class Dialog(wx.Dialog):
 
     def __set_properties(self):
         self.SetMinSize((500, 600))
-        self.bouton_famille.SetToolTip(_("Cliquez pour modifier les éléments tiers"))
-        self.bouton_activite.SetToolTip(_("Cliquez pour modifier les éléments acitivité"))
+        self.bouton_famille.SetToolTip(_("Cliquez pour modifier les Ã©lÃ©ments tiers"))
+        self.bouton_activite.SetToolTip(_("Cliquez pour modifier les Ã©lÃ©ments acitivitÃ©"))
         self.bouton_prix1.SetToolTip(_("Cliquez pour consulter la composition du prix"))
         self.bouton_prix2.SetToolTip(_("Cliquez pour modifier la tarification actuelle"))
-        self.bouton_piece.SetToolTip(_("Cliquez pour modifier la nature de la pièce, l'état en découle"))
-        self.choice_infos.SetToolTip(_("Pour info seulement, contenu du fichier pièce"))
-        self.txt_commentaire.SetToolTip(_("Ces infos sont générées automatiquement lors de la création mais vous pouvez les modifier"))
+        self.bouton_piece.SetToolTip(_("Cliquez pour modifier la nature de la piÃ¨ce, l'Ã©tat en dÃ©coule"))
+        self.choice_infos.SetToolTip(_("Pour info seulement, contenu du fichier piÃ¨ce"))
+        self.txt_commentaire.SetToolTip(_("Ces infos sont gÃ©nÃ©rÃ©es automatiquement lors de la crÃ©ation mais vous pouvez les modifier"))
         self.bouton_avoir.SetToolTip(_("L'avoir compense une facture sans la supprimer"))
         self.bouton_ok.SetToolTip(_("Cliquez ici pour valider passer par transports avant famille"))
         self.bouton_ok_direct.SetToolTip(_("Cliquez ici pour valider et aller vers le niveau famille"))
-        self.bouton_compl.SetToolTip(_("Cliquez ici pour ajouter une nouvelle pièce à l'activité"))
+        self.bouton_compl.SetToolTip(_("Cliquez ici pour ajouter une nouvelle piÃ¨ce Ã  l'activitÃ©"))
         self.bouton_annuler.SetToolTip(_("Cliquez ici pour annuler et fermer"))
-        self.ctrl_nom_famille.SetToolTip(_("Cliquez sur le bouton pour modifier les éléments tiers"))
+        self.ctrl_nom_famille.SetToolTip(_("Cliquez sur le bouton pour modifier les Ã©lÃ©ments tiers"))
         self.ctrl_nom_payeur.SetToolTip(_("Le payeur est celui de la famille"))
-        self.ctrl_nom_activite.SetToolTip(_("Cliquez sur le bouton pour modifier les éléments acitivité"))
-        self.ctrl_nom_groupe.SetToolTip(_("Cliquez sur le bouton pour modifier les éléments acitivité"))
-        self.ctrl_nom_tarif.SetToolTip(_("Cliquez sur le bouton pour modifier les éléments acitivité"))
+        self.ctrl_nom_activite.SetToolTip(_("Cliquez sur le bouton pour modifier les Ã©lÃ©ments acitivitÃ©"))
+        self.ctrl_nom_groupe.SetToolTip(_("Cliquez sur le bouton pour modifier les Ã©lÃ©ments acitivitÃ©"))
+        self.ctrl_nom_tarif.SetToolTip(_("Cliquez sur le bouton pour modifier les Ã©lÃ©ments acitivitÃ©"))
         self.ctrl_prix1.SetToolTip(_("Ne modifiez pas ce prix !"))
         self.ctrl_prix2.SetToolTip(_("Cliquez sur le bouton pour modifier la tarification actuelle"))
-        self.ctrl_nom_nature.SetToolTip(_("Cliquez sur le bouton pour changer la nature de la pièce, l'état en découle"))
+        self.ctrl_nom_nature.SetToolTip(_("Cliquez sur le bouton pour changer la nature de la piÃ¨ce, l'Ã©tat en dÃ©coule"))
 
         self.Bind(wx.EVT_BUTTON, self.On_famille, self.bouton_famille)
         self.ctrl_nom_famille.Bind(wx.EVT_SET_FOCUS, self.On_ctrl_famille)
@@ -387,24 +387,24 @@ class Dialog(wx.Dialog):
     def On_ctrl_famille(self, event):
             self.ctrl_nom_famille.Enable(False)
             msg = GestionDB.Messages()
-            msg.Box(message = "Pour modifier les éléments de la famille il faut passer par le bouton plus à droite !")
+            msg.Box(message = "Pour modifier les Ã©lÃ©ments de la famille il faut passer par le bouton plus Ã  droite !")
 
     def On_ctrl_nom_nature(self, event):
             self.ctrl_nom_nature.Enable(False)
             msg = GestionDB.Messages()
-            msg.Box(message = "Pour modifier l'état de la pièce il faut passer par le bouton plus à droite !")
+            msg.Box(message = "Pour modifier l'Ã©tat de la piÃ¨ce il faut passer par le bouton plus Ã  droite !")
 
     def On_ctrl_activite(self, event):
             self.ctrl_nom_activite.Enable(False)
             self.ctrl_nom_groupe.Enable(False)
             self.ctrl_nom_tarif.Enable(False)
             msg = GestionDB.Messages()
-            msg.Box(message = "Pour modifier les éléments de l'activité il faut passer par le bouton plus à droite !")
+            msg.Box(message = "Pour modifier les Ã©lÃ©ments de l'activitÃ© il faut passer par le bouton plus Ã  droite !")
 
     def On_ctrl_prix2(self, event):
             self.ctrl_prix2.Enable(False)
             msg = GestionDB.Messages()
-            msg.Box(message = "Pour modifier les éléments de prix il faut passer par le bouton plus à droite !")
+            msg.Box(message = "Pour modifier les Ã©lÃ©ments de prix il faut passer par le bouton plus Ã  droite !")
 
     def On_famille(self, event):
         self.ctrl_nom_famille.Enable(True)
@@ -415,7 +415,7 @@ class Dialog(wx.Dialog):
         appel = fGest.GetFamille(self)
         if not appel:
             msg = GestionDB.Messages()
-            msg.Box(message = "Pour ajouter des familles associées à un individu il faut entrer dans la famille manquante et créer des rattachements !")
+            msg.Box(message = "Pour ajouter des familles associÃ©es Ã  un individu il faut entrer dans la famille manquante et crÃ©er des rattachements !")
             msg.Destroy()
             return
         self.IDcompte_payeur = fGest.GetPayeurFamille(self,self.IDfamille)
@@ -443,7 +443,7 @@ class Dialog(wx.Dialog):
         self.ctrl_nom_activite.Enable(True)
         self.ctrl_nom_groupe.Enable(True)
         self.ctrl_nom_tarif.Enable(True)
-        # Ouverture de la fenêtre d'inscription choix de l'activité, groupe, catTarif
+        # Ouverture de la fenÃªtre d'inscription choix de l'activitÃ©, groupe, catTarif
         dlg = DLG_Inscription.Dialog(self,IDindividu=self.IDindividu)
         dlg.SetFamille(self.listeNoms, self.listeFamille, self.IDfamille, False)
         choixInscription = dlg.ShowModal()
@@ -453,7 +453,7 @@ class Dialog(wx.Dialog):
         IDgroupe =  dlg.GetIDgroupe()
         IDcategorie_tarif = dlg.GetIDcategorie()
         if IDgroupe == None or IDcategorie_tarif == None :
-            GestionDB.MessageBox(self,"Pour une inscription il faut préciser une activité, un groupe et une catégorie de tarif!\nIl y a aussi la possibilité de facturer sans inscription")
+            GestionDB.MessageBox(self,"Pour une inscription il faut prÃ©ciser une activitÃ©, un groupe et une catÃ©gorie de tarif!\nIl y a aussi la possibilitÃ© de facturer sans inscription")
             dlg.Destroy()
             return
         nom_activite = dlg.GetNomActivite()
@@ -467,7 +467,7 @@ class Dialog(wx.Dialog):
         self.IDcompte_payeur = fGest.GetPayeurFamille(self,self.IDfamille)
         if self.dictDonneesOrigine["IDcategorie_tarif"] != IDcategorie_tarif or self.dictDonneesOrigine["IDgroupe"] != IDgroupe :
             commentaire = Decod(self.dictDonnees["commentaire"])
-            commentaire = str(datetime.date.today()) + " Modifié: " + nom_activite + "-" + nom_groupe + "\n" + commentaire
+            commentaire = str(datetime.date.today()) + " ModifiÃ©: " + nom_activite + "-" + nom_groupe + "\n" + commentaire
             self.listeDonnees = [
                 ("IDactivite", self.IDactivite),
                 ("nom_activite", nom_activite),
@@ -499,18 +499,18 @@ class Dialog(wx.Dialog):
         self.dictDonneesOrigine["origine"]= origine
 
     def On_prix2(self, event):
-        # récupération des lignes de l'inscription génération de la piece
+        # rÃ©cupÃ©ration des lignes de l'inscription gÃ©nÃ©ration de la piece
         fTar = DLG_PrixActivite.DlgTarification(self,self.dictDonnees)
         tarification = fTar.ShowModal()
         if not(tarification == wx.ID_OK): return
         etatPiece = self.dictDonneesOrigine["etat"]
         listeLignesPiece = fTar.listeLignesPiece
-        #la nature de pièce a changé
+        #la nature de piÃ¨ce a changÃ©
         if (self.naturePiece != fTar.codeNature) and (fTar.codeNature != None):
             self.naturePiece = fTar.codeNature
             self.dictDonnees["nature"] = self.naturePiece
             i = self.liste_codesNaturePiece.index(self.naturePiece)
-            # Mise à "1" du caractère en la position correspondant à la nature de la pièce (ex: FAC = 4eme)
+            # Mise Ã  "1" du caractÃ¨re en la position correspondant Ã  la nature de la piÃ¨ce (ex: FAC = 4eme)
             etatPiece = etatPiece[:i]+"1"+ etatPiece[i+1:]
             self.dictDonnees["etat"] = etatPiece
             nature, etat = self.GetNomsNatureEtat(self.dictDonnees)
@@ -520,15 +520,15 @@ class Dialog(wx.Dialog):
             commentaire = str(datetime.date.today()) + " Nature: " + nature + "\n" + commentaire
             self.dictDonnees["commentaire"] = commentaire
             self.txt_commentaire.SetValue(commentaire)
-        #si le montant a changé
+        #si le montant a changÃ©
         if self.dictDonnees["lignes_piece"] != listeLignesPiece:
             self.dictDonnees["lignes_piece"] = listeLignesPiece
             self.AffichePrix2()
             commentaire = Decod(self.dictDonnees["commentaire"])
-            commentaire = "%s Montant modifié " % str((datetime.date.today()))+ "\n" + commentaire
+            commentaire = "%s Montant modifiÃ© " % str((datetime.date.today()))+ "\n" + commentaire
             self.dictDonnees["commentaire"] = commentaire
             self.txt_commentaire.SetValue(commentaire)
-        # récup parrainage
+        # rÃ©cup parrainage
         self.dictDonnees["IDparrain"] = fTar.IDparrain
         self.dictDonnees["parrainAbandon"] = fTar.parrainAbandon
         self.modifPrestations = True
@@ -547,7 +547,7 @@ class Dialog(wx.Dialog):
             return
         etatPiece = self.dictDonnees["etat"]
         i = self.liste_codesNaturePiece.index(self.codeNature)
-        # Mise à "1" du caractère en la position correspondant à la nature de la pièce (ex: FAC = 4eme)
+        # Mise Ã  "1" du caractÃ¨re en la position correspondant Ã  la nature de la piÃ¨ce (ex: FAC = 4eme)
         etatPiece = etatPiece[:i]+"1"+ etatPiece[i+1:]
         self.dictDonnees["etat"] = etatPiece
         commentaire = Decod(self.dictDonnees["commentaire"])
@@ -582,7 +582,7 @@ class Dialog(wx.Dialog):
     def OnBoutonAvoir(self,event):
         if not UTILS_Utilisateurs.VerificationDroitsUtilisateurActuel("familles_factures", "creer")  :
             return
-        # generation de l'avoir dans les tables factures et pièces
+        # generation de l'avoir dans les tables factures et piÃ¨ces
         pGest = GestionPieces.Forfaits(self)
         ret = pGest.GenereAvoir(self.dictDonnees)
         if ret == wx.ID_ABORT:
@@ -598,13 +598,13 @@ class Dialog(wx.Dialog):
         #fin OnBoutonAvoir
 
     def OnBoutonCompl(self, event):
-        # par le retour ID_APPLY le traitement  d'un complément sera lancé par DLG_InscriptionMenu
+        # par le retour ID_APPLY le traitement  d'un complÃ©ment sera lancÃ© par DLG_InscriptionMenu
         self.EndModal(wx.ID_APPLY)
 
     def OnBoutonOkDirect(self, event):
         fGest = GestionInscription.Forfaits(self)
         if not self.rw:
-            # Enregistre dans Pieces pour les commentaires modifiés seulement
+            # Enregistre dans Pieces pour les commentaires modifiÃ©s seulement
             fGest.ModifiePiece(self, self.dictDonnees)
             return
         fGest.DB.Close()
@@ -617,7 +617,7 @@ class Dialog(wx.Dialog):
             fTransp = DLG_InscriptionComplements.DlgTransports(self.dictDonnees,modeVirtuel = True)
             transports = fTransp.ShowModal()
         else:
-            # Gestion des compléments de facturation
+            # Gestion des complÃ©ments de facturation
             fTransp = DLG_InscriptionComplements.DlgTransports(self.dictDonnees)
             transports = fTransp.ShowModal()
             self.dictDonnees = fTransp.CompleteDictDonnees(self.dictDonnees)
@@ -638,9 +638,9 @@ class Dialog(wx.Dialog):
             self.Sortie(wx.ID_CANCEL)
             return
         fGest = GestionInscription.Forfaits(self)
-        # Enregistrement de la pièce modifiée
+        # Enregistrement de la piÃ¨ce modifiÃ©e
         fGest.ChangeNaturePiece(self, self.dictDonnees, self.dictDonnees["nature"])
-        # Enregistre l'inscription façon noethys
+        # Enregistre l'inscription faÃ§on noethys
         if self.modifInscriptions == True:
             fGest.ModifieInscription(self,self.dictDonnees)
 
@@ -661,7 +661,7 @@ class Dialog(wx.Dialog):
                 self.EndModal(wx.ID_OK)
                 fGest.DB.Close()
                 return
-        # arret du traitement si seulement réservation
+        # arret du traitement si seulement rÃ©servation
         if self.naturePiece not in ("COM","FAC","AVO"):
             fGest.DelPrestations(self)
             fGest.DB.Close()

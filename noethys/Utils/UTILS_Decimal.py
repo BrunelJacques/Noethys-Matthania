@@ -36,7 +36,7 @@ def Decimal(montant=0.0, decimales=2, plusProche=True):
     x = decimal.Decimal(fmt.format(montant))
     return x
 
-def StrToInt(montant, decimales=0):
+def StrToInt(montant):
     if not isinstance(montant,str):
         montant = str(montant)
     txt =montant
@@ -46,7 +46,7 @@ def StrToInt(montant, decimales=0):
         if a in permis:
             new += a
     if not new:
-        return 0
+        return montant
     return int(new)
 
 
