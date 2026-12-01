@@ -28,7 +28,6 @@ from Utils.UTILS_Decimal import FloatToDecimal as FloatToDecimal
 from Utils.UTILS_Dates import DateEngEnDateDD, DateEngFr, DateComplete
 
 
-
 class Track(object):
     def __init__(self, donnees):
         self.IDreglement = donnees[0]

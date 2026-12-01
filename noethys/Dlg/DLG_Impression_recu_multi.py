@@ -297,7 +297,7 @@ class CTRL_Donnees(gridlib.Grid):
 
 class Dialog(wx.Dialog):
     def __init__(self, parent, IDreglement=None):
-        wx.Dialog.__init__(self, parent, -1, name="DLG_Impression_recu", style=wx.DEFAULT_DIALOG_STYLE|wx.RESIZE_BORDER|wx.MAXIMIZE_BOX|wx.MINIMIZE_BOX)
+        wx.Dialog.__init__(self, parent, -1, name="DLG_Impression_recu_multi", style=wx.DEFAULT_DIALOG_STYLE|wx.RESIZE_BORDER|wx.MAXIMIZE_BOX|wx.MINIMIZE_BOX)
         self.parent = parent
         self.IDreglement = IDreglement
         self.dictSave = {}
@@ -553,7 +553,7 @@ class Dialog(wx.Dialog):
         ldReglements = []
         for IDreglement, IDcompte_payeur, date,  IDmode, nomMode, IDemetteur, nomEmetteur, \
         numPiece, montant, IDpayeur, nomPayeur, observations, numQuittancier, \
-        IDprestation_frais, IDcompteDepot, date_differe, encaissement_attente, \
+        IDprestation_frais, IDcompteDepot, dateDiffere, encaissement_attente, \
         date_saisie, IDutilisateur in listeReglements:
 
             self.IDfamille = IDcompte_payeur
@@ -574,7 +574,7 @@ class Dialog(wx.Dialog):
             dReglement["numQuittancier"] = numQuittancier
             dReglement["IDprestation_frais"] = IDprestation_frais
             dReglement["IDcompteDepot"] = IDcompteDepot
-            dReglement["date_differe"] = date_differe
+            dReglement["dateDiffere"] = dateDiffere
             dReglement["encaissement_attente"] = encaissement_attente
             dReglement["date_saisie"] = date_saisie
             dReglement["IDutilisateur"] = IDutilisateur
@@ -738,8 +738,8 @@ class Dialog(wx.Dialog):
         dictValeurs["{DATE_SAISIE}"] = DateEngFr(dictValeurs["date_saisie"])
         dictValeurs["{OBSERVATIONS}"] = "%s" % dictValeurs["observations"]
 
-        if dictValeurs["date_differe"] != None:
-            dictValeurs["{DATE_DIFFERE}"] = DateEngFr(dictValeurs["date_differe"])
+        if dictValeurs["dateDiffere"] != None:
+            dictValeurs["{DATE_DIFFERE}"] = DateEngFr(dictValeurs["dateDiffere"])
         else:
             dictValeurs["{DATE_DIFFERE}"] = ""
 

@@ -55,8 +55,6 @@ class MyPageTemplate(PageTemplate):
         # Récupère les coordonnées du cadre principal
         cadre_principal = doc.modeleDoc.FindObjet("cadre_principal")
         x, y, l, h = doc.modeleDoc.GetCoordsObjet(cadre_principal)
-        global CADRE_CONTENU
-        CADRE_CONTENU = (x, y, l, h)
         frame1 = Frame(x, y, l, h, id='F1', leftPadding=0, topPadding=0, rightPadding=0, bottomPadding=0)
         PageTemplate.__init__(self, id, [frame1], Template) 
 

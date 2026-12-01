@@ -13,7 +13,7 @@ from Utils.UTILS_Traduction import _
 import os
 import FonctionsPerso
 from Utils import UTILS_Conversion
-from Utils import UTILS_Dates
+from Utils.UTILS_Dates import DateDDEnFr
 import wx
 from Ctrl import CTRL_Bouton_image
 
@@ -21,8 +21,8 @@ from Dlg import DLG_Noedoc
 
 from Utils import UTILS_Config
 SYMBOLE = UTILS_Config.GetParametre("monnaie_symbole", "€")
-MONNAIE_SINGULIER = UTILS_Config.GetParametre("monnaie_singulier", _("Euro"))
-MONNAIE_DIVISION = UTILS_Config.GetParametre("monnaie_division", _("Centime"))
+MONNAIE_SINGULIER = UTILS_Config.GetParametre("monnaie_singulier", "Euro")
+MONNAIE_DIVISION = UTILS_Config.GetParametre("monnaie_division", "Centime")
 
 from reportlab.platypus.doctemplate import PageTemplate, BaseDocTemplate, NextPageTemplate
 from reportlab.platypus import Paragraph, Spacer, Table, TableStyle, PageBreak
@@ -129,7 +129,7 @@ def initialiser_document(IDmodele=None, nomDoc=None):
 
 def construire_titre(styles, titre=None):
     """ Construit le bloc titre du document. """
-    titre_texte = titre if titre is not None else _("Reçu de règlement")
+    titre_texte = titre if titre is not None else "Reçu de règlement"
     dataTableau = [
         (titre_texte,),
         (u"",),
@@ -159,33 +159,33 @@ def construire_intro(texte_intro, styles, espace_apres=20):
 
 def construire_reglement_unique(dictReglement, styles):
     """ Construit le tableau vertical détaillé pour un seul règlement. """
-    dataTableau = [(_("Caractéristiques du règlement"), "")]
+    dataTableau = [("Caractéristiques du règlement"), ""]
     largeursColonnes = [120, 280]
     paraStyle = styles["detail_bold"]
 
     montant = dictReglement.get("montant", 0.0)
     montantEnLettres = UTILS_Conversion.trad(montant, MONNAIE_SINGULIER, MONNAIE_DIVISION).strip()
-    dataTableau.append((_("Montant du règlement :"), Paragraph(montantEnLettres.capitalize(), paraStyle)))
+    dataTableau.append(("Montant du règlement :", Paragraph(montantEnLettres.capitalize(), paraStyle)))
 
     mode = dictReglement.get("mode")
     if mode not in ("", None):
-        dataTableau.append((_("Mode de règlement :"), Paragraph(str(mode), paraStyle)))
+        dataTableau.append(("Mode de règlement :", Paragraph(str(mode), paraStyle)))
 
     payeur = dictReglement.get("payeur")
     if payeur not in ("", None):
-        dataTableau.append((_("Nom du payeur :"), Paragraph(str(payeur), paraStyle)))
+        dataTableau.append(("Nom du payeur :", Paragraph(str(payeur), paraStyle)))
 
     emetteur = dictReglement.get("emetteur")
     if emetteur not in ("", None):
-        dataTableau.append((_("Nom de l'émetteur :"), Paragraph(str(emetteur), paraStyle)))
+        dataTableau.append(("Nom de l'émetteur :", Paragraph(str(emetteur), paraStyle)))
 
     numPiece = dictReglement.get("numPiece")
     if numPiece not in ("", None):
-        dataTableau.append((_("Numéro de pièce :"), Paragraph(str(numPiece), paraStyle)))
+        dataTableau.append(("Numéro de pièce :", Paragraph(str(numPiece), paraStyle)))
 
     date_reg = dictReglement.get("date")
     if date_reg not in ("", None):
-        dataTableau.append((_("Date du règlement :"), Paragraph(str(UTILS_Dates.DateDDEnFr(date_reg)), paraStyle)))
+        dataTableau.append(("Date du règlement :", Paragraph(str(DateDDEnFr(date_reg)), paraStyle)))
 
     style = TableStyle([
         ('VALIGN', (0, 0), (-1, -1), 'MIDDLE'),
@@ -269,29 +269,25 @@ def construire_section_reglements(listeReglements, styles):
     if len(listeReglements) == 1:
         return construire_reglement_unique(listeReglements[0], styles)
 
-    entetes = (
-        _("Date"),
-        _("Mode"),
-        _("Payeur"),
-        _("N° pièce"),
-        _("Émetteur"),
-        _("Montant"),
-    )
-    largeursColonnes = [50, 75, 80, 60, 80, 55]
+    entetes = ("Date","Mode","Payeur","N° pièce","Émetteur","Montant")
+    largeursColonnes = [50, 65, 80, 50, 90, 55]
     alignements = ["CENTER", "LEFT", "LEFT", "LEFT", "LEFT", "RIGHT"]
 
     lignes = []
     for reg in listeReglements:
-        date_str = UTILS_Dates.DateDDEnFr(reg["date"]) if reg.get("date") not in ("", None) else ""
-        montant_val = reg.get("montant", 0.0)
-        montant_str = "%.2f %s" % (montant_val, SYMBOLE)
+        dateStr = reg["dateDiffere"]
+        if not dateStr:
+            dateStr = reg["dateReglement"]
+        dateStr = DateDDEnFr(dateStr)
+        montantVal = reg.get("montant", 0.0)
+        montantStr = "%.2f %s" % (montantVal, SYMBOLE)
         lignes.append((
-            date_str,
-            reg.get("mode", ""),
-            reg.get("payeur", ""),
+            dateStr,
+            reg.get("nomMode", ""),
+            reg.get("nomPayeur", ""),
             reg.get("numPiece", ""),
-            reg.get("emetteur", ""),
-            montant_str,
+            reg.get("nomEmetteur", ""),
+            montantStr,
         ))
 
     return construire_table_grille(
@@ -300,7 +296,7 @@ def construire_section_reglements(listeReglements, styles):
         largeursColonnes=largeursColonnes,
         alignements=alignements,
         styles=styles,
-        titre_intro=_("Détail des règlements :"),
+        titre_intro="Détail des règlements :",
         espace_avant=20,
     )
 
@@ -310,13 +306,13 @@ def construire_section_prestations(listePrestations, styles):
     if not listePrestations:
         return []
 
-    entetes = (_("Date"), _("Activité"), _("Individu"), _("Intitulé"), _("Part utilisée"))
+    entetes = ("Date", "Activité", "Individu", "Intitulé", "Part utilisée")
     largeursColonnes = [50, 95, 70, 135, 50]
     alignements = ["CENTER", "LEFT", "LEFT", "LEFT", "RIGHT"]
 
     lignes = []
     for dictPrestation in listePrestations:
-        date_str = UTILS_Dates.DateDDEnFr(dictPrestation["date"])
+        date_str = DateDDEnFr(dictPrestation["date"])
         ventilation_str = "%.2f %s" % (dictPrestation["ventilation"], SYMBOLE)
         lignes.append((
             date_str,
@@ -332,7 +328,7 @@ def construire_section_prestations(listePrestations, styles):
         largeursColonnes=largeursColonnes,
         alignements=alignements,
         styles=styles,
-        titre_intro=_("En paiement des prestations suivantes :"),
+        titre_intro="En paiement des prestations suivantes :",
         espace_avant=20,
     )
 
