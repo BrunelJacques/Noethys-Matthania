@@ -1,0 +1,77 @@
+from pathlib import Path
+import re
+
+
+EXTENSIONS = {".py", ".txt", ".md", ".csv", ".json", ".ini", ".cfg"}
+IGNORED_DIRS = {".git", ".venv", "venv", "__pycache__", "node_modules", ".idea", ".vscode"}
+CODING_LINE_RE = re.compile(r"^\s*#.*coding[:=]\s*[-\w.]+\s*$", re.IGNORECASE)
+
+
+def detect_and_decode(raw: bytes) -> tuple[str, str] | None:
+    for enc in ("utf-8-sig", "utf-8", "iso-8859-15", "cp1252"):
+        try:
+            return raw.decode(enc), enc
+        except UnicodeDecodeError:
+            continue
+    return None
+
+
+def process_tree(root: Path, dry_run: bool = True, remove_coding_lines: bool = False) -> None:
+    converted = 0
+    nbAlready_utf8 = 0
+    lstAlready: list[Path] = []
+    unresolved: list[Path] = []
+
+    for path in root.rglob("*"):
+        if not path.is_file():
+            continue
+        if any(part in IGNORED_DIRS for part in path.parts):
+            continue
+        if path.suffix.lower() not in EXTENSIONS:
+            continue
+
+        raw = path.read_bytes()
+        decoded = detect_and_decode(raw)
+        if decoded is None:
+            unresolved.append(path)
+            continue
+
+        text, source_enc = decoded
+        new_text = text
+
+        if remove_coding_lines:
+            lines = new_text.splitlines(keepends=True)
+            filtered = [line for line in lines if not CODING_LINE_RE.match(line)]
+            new_text = "".join(filtered)
+
+        new_bytes = new_text.encode("utf-8")
+        needs_write = (source_enc not in ("utf-8", "utf-8-sig")) or (new_bytes != raw)
+
+        if needs_write:
+            converted += 1
+            print(f"[{'DRY-RUN' if dry_run else 'OK'}] {path} ({source_enc} -> utf-8)")
+            if not dry_run:
+                path.write_bytes(new_bytes)
+        else:
+            nbAlready_utf8 += 1
+            lstAlready.append(path)
+
+    print(f"\nRésumé : {converted} à convertir/mettre à jour, {nbAlready_utf8} déjà en UTF-8.")
+
+
+    if unresolved:
+        print("Fichiers non décodés automatiquement (à vérifier manuellement) :")
+        for p in unresolved:
+            print(f" - {p}")
+
+    if lstAlready:
+        print("Fichiers déjà en utf-8  :")
+        for p in lstAlready:
+            print(f" - {p}")
+
+
+if __name__ == "__main__":
+    # 1. Lancer d'abord en dry_run=True pour inspecter les fichiers détectés
+    # 2. Passer dry_run=False une fois validé (et après sauvegarde / commit Git)
+    ROOT_DIR = Path("..")
+    process_tree(ROOT_DIR, dry_run=True, remove_coding_lines=False)
