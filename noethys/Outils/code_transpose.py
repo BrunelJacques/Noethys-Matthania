@@ -1,11 +1,18 @@
+#------------------------------------------------------------------------
+# Application :    Outil de transposiion d'encodage des modules en utf-8
+# Permet de réencoder les fichiers du sous-répertoire du path désigné
+# Auteur:           Gemini
+# Demandeur:       J Brunel 2026-12
+#------------------------------------------------------------------------
+
+
 from pathlib import Path
 import re
 
-
 EXTENSIONS = {".py", ".txt", ".md", ".csv", ".json", ".ini", ".cfg"}
 IGNORED_DIRS = {".git", ".venv", "venv", "__pycache__", "node_modules", ".idea", ".vscode"}
-CODING_LINE_RE = re.compile(r"^\s*#.*coding[:=]\s*[-\w.]+\s*$", re.IGNORECASE)
-print(CODING_LINE_RE)
+CODING_LINE_RE = re.compile(r"^\s*#.*coding[:=]\s*[-\w.]+\s*", re.IGNORECASE)
+
 
 
 def detect_and_decode(raw: bytes) -> tuple[str, str] | None:
@@ -69,9 +76,27 @@ def process_tree(root: Path, dry_run: bool = True, remove_coding_lines: bool = F
 
     print(f"\nRésumé : {converted} à convertir/mettre à jour, {nbAlready_utf8} déjà en UTF-8.")
 
+def testLineMatch():
+    raw = ROOT_DIR.read_bytes()
+    decoded = detect_and_decode(raw)
+
+    text, source_enc = decoded
+    new_text = text
+    lines = new_text.splitlines(keepends=True)
+
+    filtered = [line[:-2] for line in lines if CODING_LINE_RE.match(line)]
+
+    return filtered
+
 
 if __name__ == "__main__":
+    # Permet de réencoder les fichiers du sous-répertoire du path désigné
     # 1. Lancer d'abord en dry_run=True pour inspecter les fichiers détectés
     # 2. Passer dry_run=False une fois validé (et après sauvegarde / commit Git)
-    ROOT_DIR = Path("..")
-    process_tree(ROOT_DIR, dry_run=False, remove_coding_lines=False)
+
+    ROOT_DIR = Path(".\\testPanel.py") # pour tester un échantillon: par exemple "..\Utils"
+    print("Trouvé lignes coding: ", testLineMatch())
+
+    # Lanceur de la transposiion sur tous les fichiers
+    #ROOT_DIR = Path("..") # pour tester un folder: par exemple "..\Utils"
+    #process_tree(ROOT_DIR, dry_run=True, remove_coding_lines=True)
