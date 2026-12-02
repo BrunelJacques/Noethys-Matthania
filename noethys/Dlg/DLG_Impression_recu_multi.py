@@ -304,6 +304,8 @@ class Dialog(wx.Dialog):
         self.listeAdresses = []
         self.IDfamille = None
         self.multi = False
+        self.montantTotal = 0.0
+        self.lstIDreglements = []
 
         # Importation des données
         self.ldReglements = self.Importation()
@@ -558,6 +560,7 @@ class Dialog(wx.Dialog):
             if self.IDreglement != IDreglement and not self.multi:
                 continue
 
+            self.lstIDreglements.append(IDreglement)
             dateStr = dateDiffere
             attente = "*"
             if not dateStr:
@@ -566,7 +569,7 @@ class Dialog(wx.Dialog):
             dateStr = DateDDEnFr(dateStr)
 
             montantStr = "%.2f %s" % (montant, SYMBOLE)
-
+            self.montantTotal += montant
             self.IDfamille = IDcompte_payeur
             dReglement = {}
             dReglement["IDreglement"] = IDreglement
@@ -808,8 +811,8 @@ class Dialog(wx.Dialog):
         # Recherche de la ventilation
         req = """SELECT IDprestation, SUM(ventilation.montant) AS total_ventilation
         FROM ventilation
-        WHERE ventilation.IDreglement=%d
-        GROUP BY IDprestation;""" % self.IDreglement
+        WHERE ventilation.IDreglement IN ( %s )
+        GROUP BY IDprestation;""" % str(self.lstIDreglements)[1:-1]
         DB.ExecuterReq(req,MsgBox="ExecuterReq")
         listeDonnees = DB.ResultatReq()
         liste_prestations = []
@@ -879,7 +882,7 @@ class Dialog(wx.Dialog):
         textIntro = textIntro.replace("{FONCTION}", fonctionSignataire)
         textIntro = textIntro.replace("{FAMILLE}", dictDonnees["nom"])
         textIntro = textIntro.replace("{MONTANT}", "<b>%.2f %s</b>" % (
-            self.dictReglement["montant"], SYMBOLE))
+            self.montantTotal, SYMBOLE))
 
         return textIntro
 
@@ -919,7 +922,7 @@ class Dialog(wx.Dialog):
 if __name__ == "__main__":
     app = wx.App(0)
     #wx.InitAllImageHandlers()
-    dlg = Dialog(None, IDreglement=47085)
+    dlg = Dialog(None, IDreglement=47239)
     app.SetTopWindow(dlg)
 ##    dlg.ctrl_prestations.SetValue(True)
     dlg.ShowModal()

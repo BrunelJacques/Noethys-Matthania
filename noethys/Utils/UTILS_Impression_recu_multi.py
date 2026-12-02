@@ -159,24 +159,26 @@ def construire_intro(texte_intro, styles, espace_apres=20):
 
 def construire_reglement_unique(dictReglement, styles):
     """ Construit le tableau vertical détaillé pour un seul règlement. """
-    dataTableau = [("Caractéristiques du règlement"), ""]
+
+    dataTableau = []
     largeursColonnes = [120, 280]
+    dataTableau.append(("Caractéristiques du règlement", ""))
     paraStyle = styles["detail_bold"]
 
-    montant = dictReglement.get("montant", 0.0)
+    montant = dictReglement.get("montant", 0)
     montantEnLettres = UTILS_Conversion.trad(montant, MONNAIE_SINGULIER, MONNAIE_DIVISION).strip()
-    montantEnLettres += f" ({montant})"
+    montantEnLettres += f" ({dictReglement.get("montantStr", "")})"
     dataTableau.append(("Montant du règlement :", Paragraph(montantEnLettres.capitalize(), paraStyle)))
 
-    mode = dictReglement.get("mode")
+    mode = dictReglement.get("nomMode")
     if mode not in ("", None):
         dataTableau.append(("Mode de règlement :", Paragraph(str(mode), paraStyle)))
 
-    payeur = dictReglement.get("payeur")
+    payeur = dictReglement.get("nomPayeur")
     if payeur not in ("", None):
         dataTableau.append(("Nom du payeur :", Paragraph(str(payeur), paraStyle)))
 
-    emetteur = dictReglement.get("emetteur")
+    emetteur = dictReglement.get("nomEmetteur")
     if emetteur not in ("", None):
         dataTableau.append(("Nom de l'émetteur :", Paragraph(str(emetteur), paraStyle)))
 
@@ -184,9 +186,14 @@ def construire_reglement_unique(dictReglement, styles):
     if numPiece not in ("", None):
         dataTableau.append(("Numéro :", Paragraph(str(numPiece), paraStyle)))
 
-    date_reg = dictReglement.get("date")
-    if date_reg not in ("", None):
-        dataTableau.append(("Date du règlement :", Paragraph(str(date_reg), paraStyle)))
+    date_reg = dictReglement.get("dateReglement")
+    if date_reg:
+        if DICT_VALEURS["dateDiffere"]:
+            dataTableau.append(("Encaissement différé :", Paragraph(
+                "A partir du %s" % DICT_VALEURS["{DATE_DIFFERE}"], paraStyle)))
+        else:
+            dataTableau.append(("Date du règlement :", Paragraph(
+                str(date_reg), paraStyle)))
 
     style = TableStyle([
         ('VALIGN', (0, 0), (-1, -1), 'MIDDLE'),
@@ -302,7 +309,7 @@ def construire_section_prestations(listePrestations, styles):
     if not listePrestations:
         return []
 
-    entetes = ("Date", "Activité", "Individu", "Intitulé", "Part utilisée")
+    entetes = ("Date", "Activité", "Inscrit", "Intitulé", "Part utilisée")
     largeursColonnes = [50, 95, 70, 135, 50]
     alignements = ["CENTER", "LEFT", "LEFT", "LEFT", "RIGHT"]
 
