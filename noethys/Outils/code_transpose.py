@@ -73,5 +73,5 @@ def process_tree(root: Path, dry_run: bool = True, remove_coding_lines: bool = F
 if __name__ == "__main__":
     # 1. Lancer d'abord en dry_run=True pour inspecter les fichiers détectés
     # 2. Passer dry_run=False une fois validé (et après sauvegarde / commit Git)
-    ROOT_DIR = Path("..")
+    ROOT_DIR = Path("..\Dlg")
     process_tree(ROOT_DIR, dry_run=True, remove_coding_lines=False)

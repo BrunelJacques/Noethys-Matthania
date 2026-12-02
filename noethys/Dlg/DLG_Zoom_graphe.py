@@ -1,5 +1,4 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
 #------------------------------------------------------------------------
 # Application :    Noethys, gestion multi-activités
 # Site internet :  www.noethys.com
@@ -20,7 +19,7 @@ from Utils import UTILS_Fichiers
 
 import matplotlib
 matplotlib.interactive(False)
-##matplotlib.use('wxagg')
+
 from matplotlib.figure import Figure
 from matplotlib.backends.backend_wxagg import FigureCanvasWxAgg as Canvas
 
