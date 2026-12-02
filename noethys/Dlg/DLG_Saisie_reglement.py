@@ -872,8 +872,11 @@ class Dialog(wx.Dialog):
         wx.CallLater(0, self.Layout) # Contre pb d'affichage du wx.Choice
     
     def VerrouillageDepot(self):
-        parent = self.GetParent().GetName()
-        origineDepot = parent == "OL_Reglements_depots"
+        parent = self.GetParent()
+        origineDepot = False
+        if parent:
+            nomParent = parent.GetName()
+            origineDepot = nomParent == "OL_Reglements_depots"
         if origineDepot and self.compta == None:
             return
 

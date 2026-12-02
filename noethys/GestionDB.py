@@ -136,7 +136,7 @@ class DB():
         self.erreur = "NomFichier DB: %s"%self.nomFichier
         if self.nomFichier != "":
             # Mémorisation de l'ouverture de la connexion et des requêtes
-            if IDconnexion == None :
+            if not IDconnexion:
                 IX_CONNEXION["ix"] += 1
                 id = IX_CONNEXION["ix"]
                 self.IDconnexion = id
@@ -146,7 +146,8 @@ class DB():
 
             #if self.IDconnexion == 27: # 'debug connexions ouvertes' etape ON
             #    print("debug open")
-            DICT_CONNEXIONS[self.IDconnexion] = []
+            if isinstance(self.IDconnexion,int):
+                DICT_CONNEXIONS[self.IDconnexion] = []
 
             # On ajoute le préfixe de type de fichier et l'extension du fichier
             if MODE_TEAMWORKS == True and suffixe not in ("", None):

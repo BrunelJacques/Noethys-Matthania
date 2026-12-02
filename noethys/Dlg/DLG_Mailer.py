@@ -44,35 +44,35 @@ class Dialog(wx.Dialog):
         self.ctrl_bandeau = CTRL_Bandeau.Bandeau(self, titre=titre, texte=intro, hauteurHtml=30, nomImage="Images/32x32/Editeur_email.png")
         
         # Destinataires
-        self.box_destinataires_staticbox = wx.StaticBox(self, -1, _("Destinataires"))
-        self.ctrl_destinataires = OL_Destinataires_emails.ListView(self, id=-1,
+        self.stbDest = wx.StaticBox(self, -1, _("Destinataires"))
+        self.ctrl_destinataires = OL_Destinataires_emails.ListView(self.stbDest, id=-1,
                                                                    style=wx.LC_REPORT|wx.SUNKEN_BORDER|wx.LC_SINGLE_SEL|wx.LC_HRULES|wx.LC_VRULES)
         self.ctrl_destinataires.MAJ() 
-        self.bouton_modifier_dest = wx.BitmapButton(self, -1, wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Email_destinataires.png"), wx.BITMAP_TYPE_ANY))
-        self.bouton_ajouter_piece_spec = wx.BitmapButton(self, -1, wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Ajouter.png"), wx.BITMAP_TYPE_ANY))
-        self.bouton_retirer_piece_spec = wx.BitmapButton(self, -1, wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Supprimer.png"), wx.BITMAP_TYPE_ANY))
+        self.bouton_modifier_dest = wx.BitmapButton(self.stbDest, -1, wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Email_destinataires.png"), wx.BITMAP_TYPE_ANY))
+        self.bouton_ajouter_piece_spec = wx.BitmapButton(self.stbDest, -1, wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Ajouter.png"), wx.BITMAP_TYPE_ANY))
+        self.bouton_retirer_piece_spec = wx.BitmapButton(self.stbDest, -1, wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Supprimer.png"), wx.BITMAP_TYPE_ANY))
         
         # Paramètres
-        self.box_param_staticbox = wx.StaticBox(self, -1, _("Paramètres"))
-        self.label_exp = wx.StaticText(self, -1, _("Exp. :"))
-        self.ctrl_exp = CTRL_Editeur_email.Panel_Expediteur(self)
+        self.stbParam = wx.StaticBox(self, -1, _("Paramètres"))
+        self.label_exp = wx.StaticText(self.stbParam, -1, _("Exp. :"))
+        self.ctrl_exp = CTRL_Editeur_email.Panel_Expediteur(self.stbParam)
 
         # Pièces jointes
-        self.box_pieces_staticbox = wx.StaticBox(self, -1, _("Pièces jointes communes"))
-        self.ctrl_pieces = OL_Pieces_jointes_emails.ListView(self, id=-1, style=wx.LC_NO_HEADER|wx.LC_REPORT|wx.SUNKEN_BORDER|wx.LC_SINGLE_SEL|wx.LC_HRULES|wx.LC_VRULES)
+        self.stbPieces = wx.StaticBox(self, -1, _("Pièces jointes communes"))
+        self.ctrl_pieces = OL_Pieces_jointes_emails.ListView(self.stbPieces, id=-1, style=wx.LC_NO_HEADER|wx.LC_REPORT|wx.SUNKEN_BORDER|wx.LC_SINGLE_SEL|wx.LC_HRULES|wx.LC_VRULES)
         self.ctrl_pieces.SetMinSize((100, 40))
         self.ctrl_pieces.MAJ() 
         
-        self.bouton_ajouter_piece = wx.BitmapButton(self, -1, wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Ajouter.png"), wx.BITMAP_TYPE_ANY))
-        self.bouton_suppr_piece = wx.BitmapButton(self, -1, wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Supprimer.png"), wx.BITMAP_TYPE_ANY))
+        self.bouton_ajouter_piece = wx.BitmapButton(self.stbPieces, -1, wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Ajouter.png"), wx.BITMAP_TYPE_ANY))
+        self.bouton_suppr_piece = wx.BitmapButton(self.stbPieces, -1, wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Supprimer.png"), wx.BITMAP_TYPE_ANY))
 
         # Texte
-        self.box_texte_staticbox = wx.StaticBox(self, -1, _("Message"))
-        self.label_objet = wx.StaticText(self, -1, _("Objet :"))
-        self.ctrl_objet = wx.TextCtrl(self, -1, "")
+        self.stbTexte = wx.StaticBox(self, -1, _("Message"))
+        self.label_objet = wx.StaticText(self.stbTexte, -1, _("Objet :"))
+        self.ctrl_objet = wx.TextCtrl(self.stbTexte, -1, "")
         self.ctrl_objet.SetMinSize((100, -1))
 
-        self.ctrl_editeur = CTRL_Editeur_email.CTRL(self)
+        self.ctrl_editeur = CTRL_Editeur_email.CTRL(self.stbTexte)
         
         # Commandes
         self.bouton_aide = CTRL_Bouton_image.CTRL(self, texte=_("Aide"), cheminImage="Images/32x32/Aide.png")
@@ -117,7 +117,7 @@ class Dialog(wx.Dialog):
         grid_sizer_haut_droit = wx.FlexGridSizer(rows=2, cols=1, vgap=10, hgap=10)
         
         # Destinataires
-        box_destinataires = wx.StaticBoxSizer(self.box_destinataires_staticbox, wx.VERTICAL)
+        box_destinataires = wx.StaticBoxSizer(self.stbDest, wx.VERTICAL)
         grid_sizer_destinataires = wx.FlexGridSizer(rows=1, cols=2, vgap=5, hgap=5)
         grid_sizer_boutons_dest = wx.FlexGridSizer(rows=4, cols=1, vgap=5, hgap=5)
         grid_sizer_base.Add(self.ctrl_bandeau, 0, wx.EXPAND, 0)
@@ -134,7 +134,7 @@ class Dialog(wx.Dialog):
         grid_sizer_haut.Add(box_destinataires, 1, wx.EXPAND, 0)
         
         # Paramètres
-        box_param = wx.StaticBoxSizer(self.box_param_staticbox, wx.VERTICAL)
+        box_param = wx.StaticBoxSizer(self.stbParam, wx.VERTICAL)
         grid_sizer_param = wx.FlexGridSizer(rows=2, cols=2, vgap=5, hgap=5)
         grid_sizer_param.Add(self.label_exp, 0, wx.ALIGN_RIGHT|wx.ALIGN_CENTER_VERTICAL, 0)
         grid_sizer_param.Add(self.ctrl_exp, 1, wx.EXPAND, 0)
@@ -143,7 +143,7 @@ class Dialog(wx.Dialog):
         grid_sizer_haut_droit.Add(box_param, 1, wx.EXPAND, 0)        
         
         # Pièces jointes
-        box_pieces = wx.StaticBoxSizer(self.box_pieces_staticbox, wx.VERTICAL)
+        box_pieces = wx.StaticBoxSizer(self.stbPieces, wx.VERTICAL)
         grid_sizer_pieces = wx.FlexGridSizer(rows=1, cols=2, vgap=5, hgap=5)
         grid_sizer_boutons_pieces = wx.FlexGridSizer(rows=3, cols=1, vgap=5, hgap=5)
         grid_sizer_pieces.Add(self.ctrl_pieces, 0, wx.EXPAND, 0)
@@ -165,7 +165,7 @@ class Dialog(wx.Dialog):
         grid_sizer_base.Add(grid_sizer_haut, 1, wx.LEFT|wx.RIGHT|wx.EXPAND, 10)
         
         # Texte
-        box_texte = wx.StaticBoxSizer(self.box_texte_staticbox, wx.VERTICAL)
+        box_texte = wx.StaticBoxSizer(self.stbTexte, wx.VERTICAL)
 
         grid_sizer_objet = wx.FlexGridSizer(rows=1, cols=2, vgap=5, hgap=5)
         grid_sizer_objet.Add(self.label_objet, 0, wx.ALIGN_RIGHT|wx.ALIGN_CENTER_VERTICAL, 0)
