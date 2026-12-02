@@ -32,8 +32,8 @@ from Utils import UTILS_Infos_individus
 from Utils import UTILS_Parametres
 from Ctrl import CTRL_Editeur_email
 
-from Utils.UTILS_Decimal import FloatToDecimal as FloatToDecimal
-from Utils.UTILS_Dates import DateEngEnDateDD, DateEngFr, DateFrEng, DateComplete
+from Utils.UTILS_Decimal import FloatToDecimal, StrToInt
+from Utils.UTILS_Dates import DateEngEnDateDD, DateEngFr, DateFrEng, DateComplete,DateDDEnFr
 
 
 
@@ -297,85 +297,93 @@ class CTRL_Donnees(gridlib.Grid):
 
 class Dialog(wx.Dialog):
     def __init__(self, parent, IDreglement=None):
-        wx.Dialog.__init__(self, parent, -1, name="DLG_Impression_recu", style=wx.DEFAULT_DIALOG_STYLE|wx.RESIZE_BORDER|wx.MAXIMIZE_BOX|wx.MINIMIZE_BOX)
+        wx.Dialog.__init__(self, parent, -1, name="DLG_Impression_recu_multi", style=wx.DEFAULT_DIALOG_STYLE|wx.RESIZE_BORDER|wx.MAXIMIZE_BOX|wx.MINIMIZE_BOX)
         self.parent = parent
         self.IDreglement = IDreglement
         self.dictSave = {}
         self.listeAdresses = []
-        
+        self.IDfamille = None
+        self.multi = False
+        self.montantTotal = 0.0
+        self.lstIDreglements = []
+
         # Importation des données
-        self.dictReglement = self.Importation()
-        self.IDfamille = self.dictReglement["IDfamille"]
-                
+        self.ldReglements = self.Importation()
+        if not self.ldReglements:
+            mess = "Pas de reglement trouvé avec l'ID %d" %IDreglement
+            wx.MessageBox(mess, "Error", wx.OK|wx.ICON_ERROR)
+
         # Bandeau
         intro = _("Vous pouvez ici éditer un reçu de règlement au format PDF. Pour un reçu standard, cliquez tout simplement sur 'Aperçu' ou sur 'Envoyer Par Email'.")
-        titre = _("Edition d'un reçu de règlement")
+        titre = _("Edition multi d'un reçu de règlement")
         self.ctrl_bandeau = CTRL_Bandeau.Bandeau(self, titre=titre, texte=intro, hauteurHtml=30, nomImage="Images/32x32/Imprimante.png")
         
         # Données
-        self.stbDonnees = wx.StaticBox(self, -1, _("Données"))
-        self.ctrl_donnees = CTRL_Donnees(self.stbDonnees)
+        if self.ldReglements:
+            self.dictReglement = self.ldReglements[0]
+            self.stbDonnees = wx.StaticBox(self, -1, _("Données"))
+            self.ctrl_donnees = CTRL_Donnees(self.stbDonnees)
 
-        # Options
-        self.stbOptions = wx.StaticBox(self, -1, _("Options"))
+            # Options
+            self.stbOptions = wx.StaticBox(self, -1, _("Options"))
 
-        self.label_email = wx.StaticText(self.stbOptions, -1, _("Modèle email:"))
-        self.ctrl_email = CTRL_Choix_modele.CTRL_Choice(self.stbOptions,
-                                                        categorie="recu_reglement",
-                                                        table="modeles_emails")
-        self.bouton_email_modeles = wx.BitmapButton(self.stbOptions, -1, wx.Bitmap(Chemins.GetStaticPath(u"Images/16x16/Mecanisme.png"), wx.BITMAP_TYPE_ANY))
+            self.label_email = wx.StaticText(self.stbOptions, -1, _("Modèle email:"))
+            self.ctrl_email = CTRL_Choix_modele.CTRL_Choice(self.stbOptions,
+                                                            categorie="recu_reglement",
+                                                            table="modeles_emails")
+            self.bouton_email_modeles = wx.BitmapButton(self.stbOptions, -1, wx.Bitmap(Chemins.GetStaticPath(u"Images/16x16/Mecanisme.png"), wx.BITMAP_TYPE_ANY))
 
-        self.label_modele = wx.StaticText(self.stbOptions, -1, _("Modèle pdf:"))
-        self.ctrl_modele = CTRL_Choix_modele.CTRL_Choice(self.stbOptions, categorie="reglement")
-        self.bouton_gestion_modeles = wx.BitmapButton(self.stbOptions, -1, wx.Bitmap(Chemins.GetStaticPath(u"Images/16x16/Mecanisme.png"), wx.BITMAP_TYPE_ANY))
+            self.label_modele = wx.StaticText(self.stbOptions, -1, _("Modèle pdf:"))
+            self.ctrl_modele = CTRL_Choix_modele.CTRL_Choice(self.stbOptions, categorie="reglement")
+            self.bouton_gestion_modeles = wx.BitmapButton(self.stbOptions, -1, wx.Bitmap(Chemins.GetStaticPath(u"Images/16x16/Mecanisme.png"), wx.BITMAP_TYPE_ANY))
 
-        self.label_signataire = wx.StaticText(self.stbOptions, -1, _("Signataire :"))
-        self.ctrl_signataire = CTRL_Signataires(self.stbOptions)
-        
-        self.label_intro = wx.StaticText(self.stbOptions, -1, _("Intro pdf:"))
-        self.ctrl_intro = wx.CheckBox(self.stbOptions, -1, "")
-        self.ctrl_intro.SetValue(True)
-        self.ctrl_texte_intro = wx.TextCtrl(self.stbOptions, -1, TEXTE_INTRO)
-        self.label_prestations = wx.StaticText(self.stbOptions, -1, _("Prestations :"))
-        self.ctrl_prestations = wx.CheckBox(self.stbOptions, -1, _("Afficher la liste des prestations payées avec ce règlement"))
+            self.label_signataire = wx.StaticText(self.stbOptions, -1, _("Signataire :"))
+            self.ctrl_signataire = CTRL_Signataires(self.stbOptions)
 
-        # Boutons
-        self.bouton_aide = CTRL_Bouton_image.CTRL(self, texte=_("Aide"), cheminImage="Images/32x32/Aide.png")
-        self.bouton_email = CTRL_Bouton_image.CTRL(self, texte=_("Envoyer par Email"), cheminImage="Images/32x32/Emails_exp.png")
-        self.bouton_ok = CTRL_Bouton_image.CTRL(self, texte=_("Aperçu"), cheminImage="Images/32x32/Apercu.png")
-        self.bouton_annuler = CTRL_Bouton_image.CTRL(self, texte=_("Fermer"), cheminImage="Images/32x32/Fermer.png")
+            self.label_intro = wx.StaticText(self.stbOptions, -1, _("Intro pdf:"))
+            self.ctrl_intro = wx.CheckBox(self.stbOptions, -1, "")
+            self.ctrl_intro.SetValue(True)
+            self.ctrl_texte_intro = wx.TextCtrl(self.stbOptions, -1, TEXTE_INTRO)
+            self.label_prestations = wx.StaticText(self.stbOptions, -1, _("Prestations :"))
+            self.ctrl_prestations = wx.CheckBox(self.stbOptions, -1, _("Afficher la liste des prestations payées avec ce règlement"))
 
-        self.__set_properties(parent)
-        self.__do_layout()
+            # Boutons
+            self.bouton_aide = CTRL_Bouton_image.CTRL(self, texte=_("Aide"), cheminImage="Images/32x32/Aide.png")
+            self.bouton_email = CTRL_Bouton_image.CTRL(self, texte=_("Envoyer par Email"), cheminImage="Images/32x32/Emails_exp.png")
+            self.bouton_ok = CTRL_Bouton_image.CTRL(self, texte=_("Aperçu"), cheminImage="Images/32x32/Apercu.png")
+            self.bouton_annuler = CTRL_Bouton_image.CTRL(self, texte=_("Fermer"), cheminImage="Images/32x32/Fermer.png")
 
-        self.Bind(wx.EVT_BUTTON, self.OnBoutonModeles, self.bouton_gestion_modeles)
-        self.Bind(wx.EVT_BUTTON, self.OnBoutonEmailModeles, self.bouton_email_modeles)
-        self.Bind(wx.EVT_CHECKBOX, self.OnCheckIntro, self.ctrl_intro)
-        self.Bind(wx.EVT_BUTTON, self.OnBoutonAide, self.bouton_aide)
-        self.Bind(wx.EVT_BUTTON, self.OnBoutonEmail, self.bouton_email)
-        self.Bind(wx.EVT_BUTTON, self.OnBoutonOk, self.bouton_ok)
-        self.Bind(wx.EVT_BUTTON, self.OnBoutonAnnuler, self.bouton_annuler)
-        self.Bind(wx.EVT_CLOSE, self.OnBoutonAnnuler)
+            self.__set_properties(parent)
+            self.__do_layout()
 
-        # Importation des paramètres perso
+            self.Bind(wx.EVT_BUTTON, self.OnBoutonModeles, self.bouton_gestion_modeles)
+            self.Bind(wx.EVT_BUTTON, self.OnBoutonEmailModeles, self.bouton_email_modeles)
+            self.Bind(wx.EVT_CHECKBOX, self.OnCheckIntro, self.ctrl_intro)
+            self.Bind(wx.EVT_BUTTON, self.OnBoutonAide, self.bouton_aide)
+            self.Bind(wx.EVT_BUTTON, self.OnBoutonEmail, self.bouton_email)
+            self.Bind(wx.EVT_BUTTON, self.OnBoutonOk, self.bouton_ok)
+            self.Bind(wx.EVT_BUTTON, self.OnBoutonAnnuler, self.bouton_annuler)
+            self.Bind(wx.EVT_CLOSE, self.OnBoutonAnnuler)
 
-        dictValeursDefaut = {
-            "intro_activer" : True,
-            "intro_texte" : TEXTE_INTRO,
-            "prestations_afficher" : False,
-            "signataire": 0
-            }
-        dictParametres = UTILS_Parametres.ParametresCategorie(mode="get",
-                                                              categorie="impression_recu",
-                                                              dictParametres=dictValeursDefaut)
-        
-        # Init contrôles
-        self.ctrl_intro.SetValue(dictParametres["intro_activer"])
-        if dictParametres["intro_texte"] != None :
-            self.ctrl_texte_intro.SetValue(dictParametres["intro_texte"])
-        self.ctrl_prestations.SetValue(dictParametres["prestations_afficher"])
-        self.ctrl_signataire.SetID(dictParametres["signataire"])
-        self.OnCheckIntro(None) 
+            # Importation des paramètres perso
+
+            dictValeursDefaut = {
+                "intro_activer" : True,
+                "intro_texte" : TEXTE_INTRO,
+                "prestations_afficher" : False,
+                "signataire": 0
+                }
+            dictParametres = UTILS_Parametres.ParametresCategorie(mode="get",
+                                                                  categorie="impression_recu",
+                                                                  dictParametres=dictValeursDefaut)
+
+            # Init contrôles
+            self.ctrl_intro.SetValue(dictParametres["intro_activer"])
+            if dictParametres["intro_texte"] != None :
+                self.ctrl_texte_intro.SetValue(dictParametres["intro_texte"])
+            self.ctrl_prestations.SetValue(dictParametres["prestations_afficher"])
+            self.ctrl_signataire.SetID(dictParametres["signataire"])
+            self.OnCheckIntro(None)
     
     def MemorisationParametres(self):
         dictValeurs = {
@@ -391,7 +399,7 @@ class Dialog(wx.Dialog):
         if parent and parent.Name:
             nomParent = parent.Name
         else: nomParent = "Test"
-        self.SetTitle(f"{nomParent}-DLG_Impression_recu")
+        self.SetTitle(f"{nomParent}-{self.Name}")
         self.ctrl_donnees.SetToolTip(wx.ToolTip(_("Vous pouvez modifier ici les données de base")))
         self.ctrl_email.SetToolTip(wx.ToolTip(_("Selectionnez un modèle de texte mail")))
         self.ctrl_modele.SetToolTip(wx.ToolTip(_("Selectionnez un modèle de documents")))
@@ -502,58 +510,90 @@ class Dialog(wx.Dialog):
     def Importation(self):
         # Récupération des informations sur le règlement
         DB = GestionDB.DB()
+        req = """SELECT
+        IDreglement, IDcompte_payeur,date
+        FROM reglements
+        WHERE IDreglement=%d;
+        """ % self.IDreglement
+        DB.ExecuterReq(req,MsgBox="ExecuterReq")
+        reglement = DB.ResultatReq()
+        if len(reglement) == 0 :
+            DB.Close()
+            return None
+
+        IDreglement, IDpayeur, date = reglement[0]
+
         req = """SELECT 
         reglements.IDreglement, 
-        reglements.IDcompte_payeur, comptes_payeurs.IDfamille,
+        reglements.IDcompte_payeur,
         reglements.date, 
         reglements.IDmode, modes_reglements.label, 
         reglements.IDemetteur, emetteurs.nom, 
         reglements.numero_piece, reglements.montant, 
         payeurs.IDpayeur, payeurs.nom, 
-        reglements.observations, numero_quittancier, IDprestation_frais, reglements.IDcompte, date_differe, 
-        encaissement_attente, 
-        date_saisie, IDutilisateur
-        FROM reglements
-        LEFT JOIN comptes_payeurs ON comptes_payeurs.IDcompte_payeur = reglements.IDcompte_payeur
-        LEFT JOIN modes_reglements ON reglements.IDmode=modes_reglements.IDmode
-        LEFT JOIN emetteurs ON reglements.IDemetteur=emetteurs.IDemetteur
+        reglements.observations, numero_quittancier, reglements.IDcompte, 
+        date_differe, date_saisie, IDutilisateur
+        FROM ((reglements
+        LEFT JOIN modes_reglements ON reglements.IDmode=modes_reglements.IDmode)
+        LEFT JOIN emetteurs ON reglements.IDemetteur=emetteurs.IDemetteur)
         LEFT JOIN payeurs ON reglements.IDpayeur=payeurs.IDpayeur
-        WHERE IDreglement=%d
-        """ % self.IDreglement
+        WHERE reglements.IDcompte_payeur=%d AND reglements.date = '%s';
+        """ %(IDpayeur, date)
         DB.ExecuterReq(req,MsgBox="ExecuterReq")
         listeReglements = DB.ResultatReq()  
         DB.Close() 
         if len(listeReglements) == 0 :
             return None
-        
-        IDreglement, IDcompte_payeur, IDfamille, date,  IDmode, nomMode, IDemetteur, nomEmetteur, \
+
+        if len(listeReglements) > 1:
+            mess = "Etendre aux autres règlements ?\n\n"
+            mess += f"Il existe {len(listeReglements)} règlements saisis au {DateEngFr(date)} avec ou sans différé,\n"
+            mess += "Répondez oui pour étendre le reçu à tous les règlements saisis à cette date"
+            ret = wx.MessageBox(mess, "Choix nécessaire", style=wx.YES_NO|wx.ICON_INFORMATION)
+            if ret == wx.YES:
+                self.multi = True
+
+        ldReglements = []
+        for IDreglement, IDcompte_payeur, date,  IDmode, nomMode, IDemetteur, nomEmetteur, \
         numPiece, montant, IDpayeur, nomPayeur, observations, numQuittancier, \
-        IDprestation_frais, IDcompteDepot, date_differe, encaissement_attente, \
-        date_saisie, IDutilisateur = listeReglements[0]
-        
-        dictReglements = {}
-        dictReglements["IDreglement"] = IDreglement
-        dictReglements["IDcompte_payeur"] = IDcompte_payeur
-        dictReglements["IDfamille"] = IDfamille
-        dictReglements["dateReglement"] = date
-        dictReglements["IDmode"] = IDmode
-        dictReglements["nomMode"] = nomMode
-        dictReglements["IDemetteur"] = IDemetteur
-        dictReglements["nomEmetteur"] = nomEmetteur
-        dictReglements["numPiece"] = numPiece
-        dictReglements["montant"] = montant
-        dictReglements["IDpayeur"] = IDpayeur
-        dictReglements["nomPayeur"] = nomPayeur
-        dictReglements["observations"] = observations
-        dictReglements["numQuittancier"] = numQuittancier
-        dictReglements["IDprestation_frais"] = IDprestation_frais
-        dictReglements["IDcompteDepot"] = IDcompteDepot
-        dictReglements["date_differe"] = date_differe
-        dictReglements["encaissement_attente"] = encaissement_attente
-        dictReglements["date_saisie"] = date_saisie
-        dictReglements["IDutilisateur"] = IDutilisateur
-        
-        return dictReglements
+        IDcompteDepot,dateDiffere,date_saisie, IDutilisateur in listeReglements:
+            if self.IDreglement != IDreglement and not self.multi:
+                continue
+
+            self.lstIDreglements.append(IDreglement)
+            dateStr = dateDiffere
+            attente = "*"
+            if not dateStr:
+                dateStr = date
+                attente = ""
+            dateStr = DateDDEnFr(dateStr)
+
+            montantStr = "%.2f %s" % (montant, SYMBOLE)
+            self.montantTotal += montant
+            self.IDfamille = IDcompte_payeur
+            dReglement = {}
+            dReglement["IDreglement"] = IDreglement
+            dReglement["IDcompte_payeur"] = IDcompte_payeur
+            dReglement["IDfamille"] = IDcompte_payeur
+            dReglement["dateReglement"] = dateStr
+            dReglement["attente"] = attente
+            dReglement["IDmode"] = IDmode
+            dReglement["nomMode"] = nomMode
+            dReglement["IDemetteur"] = IDemetteur
+            dReglement["nomEmetteur"] = nomEmetteur
+            dReglement["numPiece"] = StrToInt(numPiece)
+            dReglement["montant"] = montant
+            dReglement["montantStr"] = montantStr
+            dReglement["IDpayeur"] = IDpayeur
+            dReglement["nomPayeur"] = nomPayeur
+            dReglement["observations"] = observations
+            dReglement["numQuittancier"] = numQuittancier
+            dReglement["IDcompteDepot"] = IDcompteDepot
+            dReglement["dateDiffere"] = dateDiffere
+            dReglement["date_saisie"] = date_saisie
+            dReglement["IDutilisateur"] = IDutilisateur
+            ldReglements.append(dReglement)
+        return ldReglements
 
     def OnBoutonAnnuler(self, event):
         # Mémoriser le reçu
@@ -710,11 +750,13 @@ class Dialog(wx.Dialog):
         dictValeurs["{NUM_QUITTANCIER}"] = str(dictValeurs["numQuittancier"])
         dictValeurs["{DATE_SAISIE}"] = DateEngFr(dictValeurs["date_saisie"])
         dictValeurs["{OBSERVATIONS}"] = "%s" % dictValeurs["observations"]
-
-        if dictValeurs["date_differe"] != None:
-            dictValeurs["{DATE_DIFFERE}"] = DateEngFr(dictValeurs["date_differe"])
+        if dictValeurs["dateDiffere"] != None:
+            dictValeurs["{DATE_DIFFERE}"] = DateEngFr(dictValeurs["dateDiffere"])
         else:
             dictValeurs["{DATE_DIFFERE}"] = ""
+
+        # Récupération des règlements en liste de dict si plusieurs
+        dictValeurs["reglements"] = self.ldReglements
 
         # Récupération liste des prestations
         if self.ctrl_prestations.GetValue() == True:
@@ -759,6 +801,8 @@ class Dialog(wx.Dialog):
         from Utils import UTILS_Impression_recu
         UTILS_Impression_recu.Impression(dictValeurs, IDmodele=IDmodele, nomDoc=nomDoc,
                                          afficherDoc=afficherDoc)
+
+
         return ({self.IDfamille: dictChampsFusion}, {0: nomDoc})
 
     def GetPrestations(self):
@@ -767,8 +811,8 @@ class Dialog(wx.Dialog):
         # Recherche de la ventilation
         req = """SELECT IDprestation, SUM(ventilation.montant) AS total_ventilation
         FROM ventilation
-        WHERE ventilation.IDreglement=%d
-        GROUP BY IDprestation;""" % self.IDreglement
+        WHERE ventilation.IDreglement IN ( %s )
+        GROUP BY IDprestation;""" % str(self.lstIDreglements)[1:-1]
         DB.ExecuterReq(req,MsgBox="ExecuterReq")
         listeDonnees = DB.ResultatReq()
         liste_prestations = []
@@ -838,7 +882,7 @@ class Dialog(wx.Dialog):
         textIntro = textIntro.replace("{FONCTION}", fonctionSignataire)
         textIntro = textIntro.replace("{FAMILLE}", dictDonnees["nom"])
         textIntro = textIntro.replace("{MONTANT}", "<b>%.2f %s</b>" % (
-            self.dictReglement["montant"], SYMBOLE))
+            self.montantTotal, SYMBOLE))
 
         return textIntro
 
@@ -878,7 +922,7 @@ class Dialog(wx.Dialog):
 if __name__ == "__main__":
     app = wx.App(0)
     #wx.InitAllImageHandlers()
-    dlg = Dialog(None, IDreglement=47085)
+    dlg = Dialog(None, IDreglement=47239)
     app.SetTopWindow(dlg)
 ##    dlg.ctrl_prestations.SetValue(True)
     dlg.ShowModal()
