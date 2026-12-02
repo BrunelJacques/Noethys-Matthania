@@ -1,7 +1,7 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
-# Application :    Noethys, Matthania, modif des colonnes et de l'affichage des activités et gestion des catégories supprimées
+# Application :    Noethys, Matthania, modif des colonnes et de l'affichage des activitÃ©s et gestion des catÃ©gories supprimÃ©es
 # Site internet :  www.noethys.com, Matthania
 # Auteur:           Ivan LUCAS, JB
 # Copyright:       (c) 2010-11 Ivan LUCAS, JB
@@ -24,7 +24,7 @@ from Utils.UTILS_Dates import DateEngFr
 
 
 DICT_CIVILITES = Civilites.GetDictCivilites()
-SYMBOLE = UTILS_Config.GetParametre("monnaie_symbole", "¤")
+SYMBOLE = UTILS_Config.GetParametre("monnaie_symbole", "â‚¬")
 
 
 def Nz(valeur):
@@ -57,7 +57,7 @@ class Track(object):
             else:
                 setattr(self, code, None)
                 if champ == None:
-                    print("La colonne %s n'est pas composée dans GetTracks !"% (code))
+                    print("La colonne %s n'est pas composÃ©e dans GetTracks !"% (code))
 
 class ListView(GroupListView):
     def __init__(self, *args, **kwds):
@@ -93,13 +93,13 @@ class ListView(GroupListView):
         elif len(self.listeGroupes) == 1 : conditionGroupes = "(%d)" % self.listeGroupes[0]
         else : conditionGroupes = str(tuple(self.listeGroupes))
 
-        # Condition Catégories
+        # Condition CatÃ©gories
         if len(self.listeCategories) == 0 : conditionCategories = " "
         elif len(self.listeCategories) == 1 : conditionCategories = "(%d)" % self.listeCategories[0]
         else : conditionCategories =  str(tuple(self.listeCategories))
 
         #-----------------------------------------------------
-        # Composition des données composées à partir des valeurs simples, absentes dans les select
+        # Composition des donnÃ©es composÃ©es Ã  partir des valeurs simples, absentes dans les select
         #-----------------------------------------------------
         def ComposeExtend(dictTemp, donnees, champs):
             if len(champs) != len(donnees):
@@ -152,7 +152,7 @@ class ListView(GroupListView):
             dictTemp["anneemois"] = date
 
         def civilite(dictTemp):
-            # Infos sur la civilité
+            # Infos sur la civilitÃ©
             IDcivilite = dictTemp["individus.IDcivilite"]
             if IDcivilite == None:
                 IDcivilite = 1
@@ -163,7 +163,7 @@ class ListView(GroupListView):
             dictTemp["nomImage"] = DICT_CIVILITES[IDcivilite]["nomImage"]
 
         def getTelFamille(IDfamille):
-            # elargissement de la recherche aux représentants de la famille
+            # elargissement de la recherche aux reprÃ©sentants de la famille
             lstSelectTel = "individus.tel_mobile,individus.tel_domicile, individus.travail_tel, individus.tel_fax "
             req = """
                     SELECT %s 
@@ -207,7 +207,7 @@ class ListView(GroupListView):
                 dictTemp["telephones"] = getTelFamille(dictTemp["inscriptions.IDfamille"])
 
         def getMailFamille(IDfamille):
-            # elargissement de la recherche aux représentants de la famille
+            # elargissement de la recherche aux reprÃ©sentants de la famille
             lstSelectMail = "individus.mail, individus.travail_mail "
             req = """
                     SELECT %s 
@@ -281,7 +281,7 @@ class ListView(GroupListView):
                 dictTemp["ville_F"] = Compacte(dictTemp["individus_F.ville_resid"])
 
         def civilite_F(dictTemp):
-            # Infos sur la civilité
+            # Infos sur la civilitÃ©
             IDcivilite = dictTemp["individus_F.IDcivilite"]
             if IDcivilite == None:
                 IDcivilite = 1
@@ -321,8 +321,8 @@ class ListView(GroupListView):
                 dictTemp["mails_F"] = getMailFamille(dictTemp["inscriptions.IDfamille"])
 
         #-----------------------------------------------------
-        # Composition de la première requête recherche Base de l'info commune
-        # la même structure sera reprise pour les options
+        # Composition de la premiÃ¨re requÃªte recherche Base de l'info commune
+        # la mÃªme structure sera reprise pour les options
         #-----------------------------------------------------
         dictDonnees={}
         reqSelect = "SELECT "
@@ -349,7 +349,7 @@ class ListView(GroupListView):
         listeCompose = compose.split(",")
         reqSelect = reqSelect[:-1]
         reqGroupBy = reqGroupBy[:-1]
-        # Lancement de la requête
+        # Lancement de la requÃªte
         req = """
         %s
         %s
@@ -372,9 +372,9 @@ class ListView(GroupListView):
                     dictTemp[code] = valeurs[index]
                     if code == "IDinscription": conditionInscriptions.append(valeurs[index])
 
-            # ajout des valeurs simples à composer dans dictTemp
+            # ajout des valeurs simples Ã  composer dans dictTemp
             ComposeExtend(dictTemp, valeurs, listeSelect)
-            # ajout des valeurs composées
+            # ajout des valeurs composÃ©es
             for champ in listeCompose:
                 try:
                     eval(champ + '(dictTemp)')
@@ -384,7 +384,7 @@ class ListView(GroupListView):
             dictDonnees[dictTemp["IDinscription"]] = dictTemp
 
         #-----------------------------------------------------------------
-        # Deuxième passage pour composerde la requête des options choisies
+        # DeuxiÃ¨me passage pour composerde la requÃªte des options choisies
         #-----------------------------------------------------------------
         lstColonnes3 = []
         if len(self.listeOptions) >1 :
@@ -416,7 +416,7 @@ class ListView(GroupListView):
                 listeCompose = compose.split(",")
                 reqSelect = reqSelect[:-1]
                 reqGroupBy = reqGroupBy[:-1]
-                # Lancement de la requête
+                # Lancement de la requÃªte
                 req = """
                 %s
                 %s
@@ -443,7 +443,7 @@ class ListView(GroupListView):
                     # Infos directe du recordset dans les champs OLV
                     for (code, champ) in lstColonnes2:
                         if champ != None:
-                            # les champs prestations ne peuvent être pris qu'une fois par ID prestation
+                            # les champs prestations ne peuvent Ãªtre pris qu'une fois par ID prestation
                             if champ.split('.')[0] == champDoublon.split('.')[0] and  not goDoublon:
                                 continue
                             index = listeSelect.index(champ)
@@ -460,9 +460,9 @@ class ListView(GroupListView):
                     if ixDoublon and not valeurs[ixDoublon] in lstDoublons:
                         lstDoublons.append(valeurs[ixDoublon])
 
-                    #ajout des valeurs simples à composer dans dictTemp
+                    #ajout des valeurs simples Ã  composer dans dictTemp
                     ComposeExtend(dictTemp,valeurs,listeSelect)
-                    # ajout des valeurs composées
+                    # ajout des valeurs composÃ©es
                     for champ in listeCompose:
                         try:
                             eval(champ + '(dictTemp)')
@@ -482,7 +482,7 @@ class ListView(GroupListView):
         return listeListeView
 
     def InitObjectListView(self):
-        # Création du imageList
+        # CrÃ©ation du imageList
         for categorie, civilites in Civilites.LISTE_CIVILITES :
             for IDcivilite, CiviliteLong, Civilite, nomImage, genre in civilites :
                 indexImg = self.AddNamedImages(nomImage, wx.Bitmap(Chemins.GetStaticPath("Images/16x16/%s") % nomImage, wx.BITMAP_TYPE_PNG))
@@ -535,7 +535,7 @@ class ListView(GroupListView):
         # Filtre des colonnes
         #self.SetChampsAffiches(self.listeColonnes)
 
-        # Création des colonnes
+        # CrÃ©ation des colonnes
         listeColonnes = []
 
         for dictChamp in LISTE_CHAMPS :
@@ -555,7 +555,7 @@ class ListView(GroupListView):
                 else : imageGetter = None
             else:
                 imageGetter = None
-            # Création de la colonne
+            # CrÃ©ation de la colonne
             colonne = ColumnDefn(dictChamp["label"], dictChamp["align"], dictChamp["largeur"], dictChamp["code"], typeDonnee=dictChamp["typeDonnee"], stringConverter=stringConverter, imageGetter=imageGetter)
             listeColonnes.append(colonne)
         self.SetColumns(listeColonnes)
@@ -574,7 +574,7 @@ class ListView(GroupListView):
         self.SetShowItemCounts(True)
         if len(self.columns) > 0 :
             self.SetSortColumn(self.columns[0])
-        self.SetEmptyListMsg(_("La liste se remplira après validation de la sélection"))
+        self.SetEmptyListMsg(_("La liste se remplira aprÃ¨s validation de la sÃ©lection"))
         self.SetEmptyListMsgFont(wx.FFont(11, wx.DEFAULT, faceName="Tekton"))
         self.SetObjects(self.donnees)
 
@@ -608,12 +608,12 @@ class ListView(GroupListView):
         else:
             self.selectionID = None
             self.selectionTrack = None
-        attente = wx.BusyInfo(_("Recherche des données..."), self)
+        attente = wx.BusyInfo(_("Recherche des donnÃ©es..."), self)
         self.donnees = self.GetTracks()
 
         self.InitObjectListView()
         del attente
-        # Sélection d'un item
+        # SÃ©lection d'un item
         if self.selectionTrack != None :
             self.SelectObject(self.selectionTrack, deselectOthers=True, ensureVisible=True)
         self.selectionID = None
@@ -635,7 +635,7 @@ class ListView(GroupListView):
 
     def OnContextMenu(self, event):
         """Ouverture du menu contextuel """        
-        # Création du menu contextuel
+        # CrÃ©ation du menu contextuel
         menuPop = wx.Menu()
 
         # Item Ouverture fiche famille
@@ -648,7 +648,7 @@ class ListView(GroupListView):
         menuPop.AppendSeparator()
         
         # Item Apercu avant impression
-        item = wx.MenuItem(menuPop, 40, _("Aperçu avant impression"))
+        item = wx.MenuItem(menuPop, 40, _("AperÃ§u avant impression"))
         bmp = wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Apercu.png"), wx.BITMAP_TYPE_PNG)
         item.SetBitmap(bmp)
         menuPop.Append(item)
@@ -683,7 +683,7 @@ class ListView(GroupListView):
     def OuvrirFicheFamille(self, event):
         if UTILS_Utilisateurs.VerificationDroitsUtilisateurActuel("familles_fiche", "consulter") == False : return
         if len(self.Selection()) == 0 :
-            dlg = wx.MessageDialog(self, _("Vous n'avez sélectionné aucune fiche famille à ouvrir !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Vous n'avez sÃ©lectionnÃ© aucune fiche famille Ã  ouvrir !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return

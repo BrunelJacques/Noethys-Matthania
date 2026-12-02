@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
 # Application :    Noethys 2022, Matthania
 # Site internet :  www.noethys.com
@@ -36,11 +36,11 @@ from Outils import mail
 
 def EnvoiEmailFamilles(parent=None, IDfamille=None, nomDoc="", categorie="", listeAdresses=[],
                        visible=True, log=None, CreationPDF=None, IDmodel=None):
-    # Création du PDF
+    # CrÃ©ation du PDF
     if CreationPDF == None and hasattr(parent,"CreationPDF"):
         CreationPDF = parent.CreationPDF
     if not CreationPDF:
-        mess = "Lancement CreationPDF non trouvé, pb logique"
+        mess = "Lancement CreationPDF non trouvÃ©, pb logique"
         raise Exception(mess)
 
     resultat = CreationPDF(nomDoc=nomDoc, afficherDoc=False,repertoireTemp=True)
@@ -53,17 +53,17 @@ def EnvoiEmailFamilles(parent=None, IDfamille=None, nomDoc="", categorie="", lis
     """
     Sources (cf UTILS_Facturation.Impression)
     dictChamps[IDfamille][champFusion]
-    les champs sont les clés '{UNCHAMP}': majuscule->valeur en str ou 'unchamp' valeurs num.
-    la clé 'pieces': liste des liens fichier PDF pour des fichiers éclatés par famille, 
-        dans ce cas les liens ne sont pas présents dans dictPieces 
-    Noter que 'pieces' est vide si une seule famille était dans le lot, liens dans dictPieces
-    les pieces seront alors envoyées par SetPieces associés à tous les mails pour la famille
+    les champs sont les clÃ©s '{UNCHAMP}': majuscule->valeur en str ou 'unchamp' valeurs num.
+    la clÃ© 'pieces': liste des liens fichier PDF pour des fichiers Ã©clatÃ©s par famille, 
+        dans ce cas les liens ne sont pas prÃ©sents dans dictPieces 
+    Noter que 'pieces' est vide si une seule famille Ã©tait dans le lot, liens dans dictPieces
+    les pieces seront alors envoyÃ©es par SetPieces associÃ©s Ã  tous les mails pour la famille
     
-    dictPieces[IDpiece]: valeur est le chemin du fichier PDF de la pièce
+    dictPieces[IDpiece]: valeur est le chemin du fichier PDF de la piÃ¨ce
     il s'agit des IDfournis dans le cas d'une seule famille, vide si plusieurs
     
     Destination
-    structure de ldDonnees envoyées dans DLG_Mailer.SetDonnees
+    structure de ldDonnees envoyÃ©es dans DLG_Mailer.SetDonnees
     [{'adresse':"mail@net",'pieces:[],'champs'}:{},]
     """
 
@@ -81,7 +81,7 @@ def EnvoiEmailFamilles(parent=None, IDfamille=None, nomDoc="", categorie="", lis
 
     # Recherche adresses familles
     if len(listeAdresses) == 0 :
-        # si une seule famille toutes les pièces sont adressées à tous les mails
+        # si une seule famille toutes les piÃ¨ces sont adressÃ©es Ã  tous les mails
         if not multiFamille:
             listeAdresses = GetAdresseFamille(liste_familles[0])
             dictAdresses = {liste_familles[0]:listeAdresses}
@@ -113,7 +113,7 @@ def EnvoiEmailFamilles(parent=None, IDfamille=None, nomDoc="", categorie="", lis
     # envoi des adresses pouvant contenir des pieces dans 'champs'
     dlg.SetDonnees(ldDonnees, modificationAutorisee=True)
 
-    # envoi des pièces jointes communes à toutes les adresses
+    # envoi des piÃ¨ces jointes communes Ã  toutes les adresses
     dlg.SetPiecesJointes(liste_pieces)
     if IDmodel == None :
         dlg.ChargerModeleDefaut()
@@ -121,18 +121,18 @@ def EnvoiEmailFamilles(parent=None, IDfamille=None, nomDoc="", categorie="", lis
         dlg.ChargerModele(IDmodel)
 
     if visible == True :
-        # Fenêtre visible
+        # FenÃªtre visible
         dlg.ShowModal()
     else :
-        # Fenêtre cachée
+        # FenÃªtre cachÃ©e
         dlg.OnBoutonEnvoyer(None)
 
     if len(dlg.listeSucces) > 0 :
         resultat = True
-        if log : log.EcritLog("L'Email a été envoyé avec succès.")
+        if log : log.EcritLog("L'Email a Ã©tÃ© envoyÃ© avec succÃ¨s.")
     else :
         resultat = False
-        if log : log.EcritLog("L'email n'a pas été envoyé.")
+        if log : log.EcritLog("L'email n'a pas Ã©tÃ© envoyÃ©.")
 
     dlg.Destroy()
 
@@ -154,16 +154,16 @@ def ValidationEmail(email):
 # -------------------------------------------------------------------------------------------------------
 
 def GetAdresseExpDefaut():
-    """ Retourne les paramètres de l'adresse d'expéditeur par défaut """
+    """ Retourne les paramÃ¨tres de l'adresse d'expÃ©diteur par dÃ©faut """
     return GetAdresseExp(IDadresse=None)
 
 def GetAdresseExp(IDadresse=None):
-    """ Si IDadresse = None, retourne l'adresse défaut de l'établissement"""
+    """ Si IDadresse = None, retourne l'adresse dÃ©faut de l'Ã©tablissement"""
     if IDadresse == None :
         condition = "defaut=1"
     else :
         condition = "IDadresse=%d" % IDadresse
-    # Récupération des données
+    # RÃ©cupÃ©ration des donnÃ©es
     DB = GestionDB.DB()        
     req = """SELECT IDadresse, moteur, adresse, nom_adresse, motdepasse, smtp, port, defaut, connexionAuthentifiee, startTLS, utilisateur, parametres
     FROM adresses_mail WHERE %s ORDER BY adresse;""" % condition
@@ -182,7 +182,7 @@ def SelectAdress(listeAdresses,choixMultiple,nomGroupe):
     listeMails = []
     for label, adresse in listeAdresses:
         listeLabels.append(label)
-    mess = "%d adresses internet sont disponibles pour %s.\nSélectionnez celles que vous souhaitez utiliser puis cliquez sur le bouton 'Ok' :" %(
+    mess = "%d adresses internet sont disponibles pour %s.\nSÃ©lectionnez celles que vous souhaitez utiliser puis cliquez sur le bouton 'Ok' :" %(
             len(listeAdresses), nomGroupe)
     if choixMultiple == True:
         dlg = wx.MultiChoiceDialog(None,
@@ -201,7 +201,7 @@ def SelectAdress(listeAdresses,choixMultiple,nomGroupe):
             selections = [dlg.GetSelection(), ]
         dlg.Destroy()
         if len(selections) == 0:
-            dlg = wx.MessageDialog(None, "Vous n'avez sélectionné aucune adresse mail !",
+            dlg = wx.MessageDialog(None, "Vous n'avez sÃ©lectionnÃ© aucune adresse mail !",
                                    "Erreur", wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
@@ -214,14 +214,14 @@ def SelectAdress(listeAdresses,choixMultiple,nomGroupe):
         return []
 
 def GetAdresseFamille(IDfamille=None, choixMultiple=True, muet=False, nomTitulaires=None):
-    # Récupère emails de la famille, le nomTitulaires ne sert que les messages !!
+    # RÃ©cupÃ¨re emails de la famille, le nomTitulaires ne sert que les messages !!
     if nomTitulaires == None :
         dictTitulaires = UTILS_Titulaires.GetTitulaires([IDfamille,])
         if IDfamille in dictTitulaires:
             nomTitulaires = dictTitulaires[IDfamille]["titulairesSansCivilite"]
         else :
             nomTitulaires = "Famille inconnue"
-    # Récupération des adresses mails de chaque membre de la famille
+    # RÃ©cupÃ©ration des adresses mails de chaque membre de la famille
     DB = GestionDB.DB()
     req = """
     SELECT rattachements.IDindividu, IDcategorie,
@@ -261,14 +261,14 @@ def GetAdressesFamilles(liste_IDfamille=[], choixMultiple = False, choixOption=F
     # retourne un dict {IDfamille:[strAdress1,...],...} pour les familles de la liste
     code_action = "one_first"
     if choixOption:
-        # Sélection des adresses mail pour un choix des adresses
+        # SÃ©lection des adresses mail pour un choix des adresses
         liste_actions = [
             ("all", "Toutes les adresses de la famille"),
-            ("one_first", "Une seule adresse par famille (correspondant en priorité)"),
+            ("one_first", "Une seule adresse par famille (correspondant en prioritÃ©)"),
             ("all_titulaires", "Toutes les adresses des titulaires de la famille"),
-            ("selection", "Je veux sélectionner les adresses pour chaque famille"),
+            ("selection", "Je veux sÃ©lectionner les adresses pour chaque famille"),
             ]
-        dlg = wx.SingleChoiceDialog(None, u"Quelles adresses internet souhaitez-vous utiliser ?", u"Sélection des adresses", [label for code, label in liste_actions], wx.CHOICEDLG_STYLE)
+        dlg = wx.SingleChoiceDialog(None, u"Quelles adresses internet souhaitez-vous utiliser ?", u"SÃ©lection des adresses", [label for code, label in liste_actions], wx.CHOICEDLG_STYLE)
         dlg.SetSize((350, 240))
         dlg.CenterOnScreen()
         if dlg.ShowModal() == wx.ID_OK:
@@ -301,7 +301,7 @@ def GetAdressesFamilles(liste_IDfamille=[], choixMultiple = False, choixOption=F
     liste_adresses = DB.ResultatReq()
     DB.Close()
 
-    # Création d'un dic par famille listant les individus categorie 1:représentant
+    # CrÃ©ation d'un dic par famille listant les individus categorie 1:reprÃ©sentant
     dldIndividus = {}
     dNomFamilles = {}
     for (IDfamille, IDindividu, nom, prenom, mail_perso, mail_pro,
@@ -320,13 +320,13 @@ def GetAdressesFamilles(liste_IDfamille=[], choixMultiple = False, choixOption=F
         listIndividus.sort(key=lambda dic : (int(dic["isCorr"]) * 10) + int(dic["isTitulaire"]),
                            reverse=True)
 
-    # Création du dict de résultats
+    # CrÃ©ation du dict de rÃ©sultats
     dict_adresses = {}
     listeFamillesAvecAdresses = []
     liste_anomalies = []
 
     def Ajouter_adresse(IDfamille, adresse):
-        # ajoute cette adresse à la liste d'adresses pour la famille
+        # ajoute cette adresse Ã  la liste d'adresses pour la famille
         if adresse not in (None, ""):
             if IDfamille not in dict_adresses:
                 dict_adresses[IDfamille] = []
@@ -359,7 +359,7 @@ def GetAdressesFamilles(liste_IDfamille=[], choixMultiple = False, choixOption=F
             if len(liste_temp) > 0:
                 Ajouter_adresse(IDfamille, liste_temp[0][1])
 
-    # Je veux sélectionner les adresses
+    # Je veux sÃ©lectionner les adresses
     if code_action == "selection":
         for IDfamille, liste_individus in dldIndividus.items():
             # label, adresse in listeAdresses
@@ -375,7 +375,7 @@ def GetAdressesFamilles(liste_IDfamille=[], choixMultiple = False, choixOption=F
             for adresse in adresses:
                 Ajouter_adresse(IDfamille, adresse)
 
-    # Annonce les anomalies trouvées
+    # Annonce les anomalies trouvÃ©es
     for IDfamille in liste_IDfamille:
         if IDfamille not in listeFamillesAvecAdresses:
             if IDfamille in dNomFamilles:
@@ -385,8 +385,8 @@ def GetAdressesFamilles(liste_IDfamille=[], choixMultiple = False, choixOption=F
             liste_anomalies.append(nom_prenom)
 
     if len(liste_anomalies) > 0 and len(liste_anomalies) != len(liste_IDfamille):
-        intro = "%d des familles sélectionnées n'ont pas d'adresse Email :" % len(liste_anomalies)
-        conclusion = "Souhaitez-vous quand même continuer avec les autres destinataires ?"
+        intro = "%d des familles sÃ©lectionnÃ©es n'ont pas d'adresse Email :" % len(liste_anomalies)
+        conclusion = "Souhaitez-vous quand mÃªme continuer avec les autres destinataires ?"
         detail = u"\n".join([nom for nom in liste_anomalies])
         dlgErreur = DLG_Messagebox.Dialog(None, titre="Avertissement", introduction=intro, detail=detail, conclusion=conclusion, icone=wx.ICON_EXCLAMATION, boutons=["Oui", "Non", "Annuler"])
         reponse = dlgErreur.ShowModal()
@@ -394,7 +394,7 @@ def GetAdressesFamilles(liste_IDfamille=[], choixMultiple = False, choixOption=F
         if reponse != 0:
             return False
 
-    # Dernière vérification avant transfert
+    # DerniÃ¨re vÃ©rification avant transfert
     if len(dict_adresses) == 0 :
         dlg = wx.MessageDialog(None, "Il ne reste finalement aucune adresse internet !", "Erreur", wx.OK | wx.ICON_EXCLAMATION)
         dlg.ShowModal()
@@ -415,7 +415,7 @@ class Message():
         self.texte_html = texte_html
         self.champs = champs
 
-        # Corrige le pb des images embarquées
+        # Corrige le pb des images embarquÃ©es
         index = 0
         for img in images:
             img = img.replace(u"\\", u"/")
@@ -512,13 +512,13 @@ class Base_messagerie():
         if timeout not in ("", None,"None"):
             self.timeout = int(timeout)
 
-        # Préparation de l'adresse d'expédition
+        # PrÃ©paration de l'adresse d'expÃ©dition
         if self.nom_exp not in ("", None):
             self.from_email = u"%s <%s>" % (self.nom_exp, self.email_exp)
         else :
             self.from_email = self.email_exp
 
-        # Formatage des paramètres
+        # Formatage des paramÃ¨tres
         self.dict_parametres = {}
         if parametres not in ("", None):
             liste_parametres = parametres.split("##")
@@ -536,7 +536,7 @@ class Base_messagerie():
         pass
 
 class SmtpV1(Base_messagerie):
-    # avec tls forcé, déclaration smtp_obsolete
+    # avec tls forcÃ©, dÃ©claration smtp_obsolete
     def __init__(self, **kwds):
         Base_messagerie.__init__(self, **kwds)
 
@@ -546,7 +546,7 @@ class SmtpV1(Base_messagerie):
                 # Envoi standard
                 self.connection = smtplib.SMTP(self.hote, timeout=self.timeout)
             else:
-                # Si identification SSL nécessaire :
+                # Si identification SSL nÃ©cessaire :
                 self.connection = smtplib.SMTP(self.hote, self.port, timeout=self.timeout)
                 self.connection.ehlo()
                 self.connection.starttls()
@@ -557,7 +557,7 @@ class SmtpV1(Base_messagerie):
                 raise
 
     def Envoyer(self, message=None):
-        # Création du message
+        # CrÃ©ation du message
         email = MIMEMultipart('alternative')
         # msg['Message-ID'] = make_msgid()
 
@@ -571,7 +571,7 @@ class SmtpV1(Base_messagerie):
         email = MIMEMultipart('mixed')
         email.attach(tmpmsg)
 
-        # Ajout des headers Ã  ce Multipart
+        # Ajout des headers ÃƒÂ  ce Multipart
         if self.nom_exp in ("", None):
             email['From'] = self.email_exp
         else:
@@ -612,7 +612,7 @@ class SmtpV1(Base_messagerie):
                     labelAdresse = adresse
                 label = "Envoi %d/%d : %s..." % (index, len(messages), labelAdresse)
 
-                # Si la dlg_progress a été fermée, on la réouvre
+                # Si la dlg_progress a Ã©tÃ© fermÃ©e, on la rÃ©ouvre
                 if dlg_progress == None:
                     dlg_progress = wx.ProgressDialog("Envoi des mails", "", maximum=len(messages) + 1, parent=None)
                     dlg_progress.SetSize((450, 140))
@@ -653,15 +653,15 @@ class SmtpV1(Base_messagerie):
                         dlg_progress = None
 
                         # Affichage de l'erreur
-                        intro = "L'erreur suivante a été détectée :"
+                        intro = "L'erreur suivante a Ã©tÃ© dÃ©tectÃ©e :"
                         detail = err
                         if index <= len(messages) - 1:
-                            conclusion = "Souhaitez-vous quand même continuer l'envoi des autres emails ?"
-                            boutons = ["Réessayer", "Continuer",
-                                       "Continuer et ne plus signaler les erreurs", "Arrêter"]
+                            conclusion = "Souhaitez-vous quand mÃªme continuer l'envoi des autres emails ?"
+                            boutons = ["RÃ©essayer", "Continuer",
+                                       "Continuer et ne plus signaler les erreurs", "ArrÃªter"]
                         else:
                             conclusion = None
-                            boutons = ["Réessayer", "Arrêter", ]
+                            boutons = ["RÃ©essayer", "ArrÃªter", ]
                         dlgErreur = DLG_Messagebox.Dialog(None, titre="Erreur", introduction=intro, detail=detail,
                                                           conclusion=conclusion, icone=wx.ICON_ERROR, boutons=boutons)
                         reponse = dlgErreur.ShowModal()
@@ -683,12 +683,12 @@ class SmtpV1(Base_messagerie):
             dlg_progress.Update(index, "Fin de l'envoi.")
             dlg_progress.Destroy()
 
-        # Si tous les Emails envoyés avec succès
+        # Si tous les Emails envoyÃ©s avec succÃ¨s
         if len(listeAnomalies) == 0 and afficher_confirmation_envoi == True:
             if len(listeSucces) == 1:
-                message = "L'Email a été envoyé avec succès !"
+                message = "L'Email a Ã©tÃ© envoyÃ© avec succÃ¨s !"
             else:
-                message = "Les %d Emails ont été envoyés avec succès !" % len(listeSucces)
+                message = "Les %d Emails ont Ã©tÃ© envoyÃ©s avec succÃ¨s !" % len(listeSucces)
             dlg = wx.MessageDialog(None, message, "Fin de l'envoi", wx.OK | wx.ICON_INFORMATION)
             dlg.ShowModal()
             dlg.Destroy()
@@ -696,10 +696,10 @@ class SmtpV1(Base_messagerie):
         # Si Anomalies
         if len(listeAnomalies) > 0 and len(messages) > 1:
             if len(listeSucces) > 0:
-                intro = "%d Email(s) ont été envoyés avec succès mais les %d envois suivants ont échoué :" % (
+                intro = "%d Email(s) ont Ã©tÃ© envoyÃ©s avec succÃ¨s mais les %d envois suivants ont Ã©chouÃ© :" % (
                 len(listeSucces), len(listeAnomalies))
             else:
-                intro = "Tous les envois ont lamentablement échoué :"
+                intro = "Tous les envois ont lamentablement Ã©chouÃ© :"
             lignes = []
             for message, erreur in listeAnomalies:
                 adresse = message.GetLabelDestinataires()
@@ -731,7 +731,7 @@ class SmtpV2(Base_messagerie):
     def Envoyer(self, message=None):
         headers = {}
 
-        # Accusé de réception
+        # AccusÃ© de rÃ©ception
         notification = self.dict_parametres.get("notification", 0)
         if notification == "1":
             headers["Return-Receipt-To"] = self.from_email
@@ -773,7 +773,7 @@ class SmtpV2(Base_messagerie):
                     labelAdresse = adresse
                 label = "Envoi %d/%d : %s..." % (index, len(messages), labelAdresse)
 
-                # Si la dlg_progress a été fermée, on la réouvre
+                # Si la dlg_progress a Ã©tÃ© fermÃ©e, on la rÃ©ouvre
                 if dlg_progress == None:
                     dlg_progress = wx.ProgressDialog("Envoi des mails", "", maximum=len(messages) + 1, parent=None)
                     dlg_progress.SetSize((450, 140))
@@ -814,16 +814,16 @@ class SmtpV2(Base_messagerie):
                         dlg_progress = None
 
                         # Affichage de l'erreur
-                        intro = "L'erreur suivante a été détectée :"
+                        intro = "L'erreur suivante a Ã©tÃ© dÃ©tectÃ©e :"
                         detail = err
                         if index <= len(messages) - 1:
-                            conclusion = "Souhaitez-vous quand même continuer l'envoi des autres emails ?"
-                            boutons = ["Réessayer", "Continuer",
+                            conclusion = "Souhaitez-vous quand mÃªme continuer l'envoi des autres emails ?"
+                            boutons = ["RÃ©essayer", "Continuer",
                                        "Continuer et ne plus signaler les erreurs",
-                                       "Arrêter"]
+                                       "ArrÃªter"]
                         else:
                             conclusion = None
-                            boutons = ["Réessayer", "Arrêter", ]
+                            boutons = ["RÃ©essayer", "ArrÃªter", ]
                         dlgErreur = DLG_Messagebox.Dialog(None, titre="Erreur", introduction=intro, detail=detail,
                                                           conclusion=conclusion, icone=wx.ICON_ERROR, boutons=boutons)
                         reponse = dlgErreur.ShowModal()
@@ -845,12 +845,12 @@ class SmtpV2(Base_messagerie):
             dlg_progress.Update(index, "Fin de l'envoi.")
             dlg_progress.Destroy()
 
-        # Si tous les Emails envoyés avec succès
+        # Si tous les Emails envoyÃ©s avec succÃ¨s
         if len(listeAnomalies) == 0 and afficher_confirmation_envoi == True:
             if len(listeSucces) == 1:
-                message = "L'Email a été envoyé avec succès !"
+                message = "L'Email a Ã©tÃ© envoyÃ© avec succÃ¨s !"
             else:
-                message = "Les %d Emails ont été envoyés avec succès !"% len(listeSucces)
+                message = "Les %d Emails ont Ã©tÃ© envoyÃ©s avec succÃ¨s !"% len(listeSucces)
             dlg = wx.MessageDialog(None, message, "Fin de l'envoi", wx.OK | wx.ICON_INFORMATION)
             dlg.ShowModal()
             dlg.Destroy()
@@ -858,10 +858,10 @@ class SmtpV2(Base_messagerie):
         # Si Anomalies
         if len(listeAnomalies) > 0 and len(messages) > 1:
             if len(listeSucces) > 0:
-                intro = "%d Email(s) ont été envoyés avec succès mais les %d envois suivants ont échoué :" % (
+                intro = "%d Email(s) ont Ã©tÃ© envoyÃ©s avec succÃ¨s mais les %d envois suivants ont Ã©chouÃ© :" % (
                 len(listeSucces), len(listeAnomalies))
             else:
-                intro = "Tous les envois ont lamentablement échoué :"
+                intro = "Tous les envois ont lamentablement Ã©chouÃ© :"
             lignes = []
             for message, erreur in listeAnomalies:
                 adresse = message.GetLabelDestinataires()
@@ -881,13 +881,13 @@ class Mailjet(Base_messagerie):
         Base_messagerie.__init__(self, **kwds)
 
     def Connecter(self):
-        # Récupération des clés Mailjet
+        # RÃ©cupÃ©ration des clÃ©s Mailjet
         api_key = self.dict_parametres.get("api_key", None)
         api_secret = self.dict_parametres.get("api_secret", None)
         if api_key == None or api_secret == None:
             raise ValueError(u"Les codes MAILJET ne sont pas valides.")
 
-        # Connexion à Mailjet à réactiver si 'mailjet_rest' existe
+        # Connexion Ã  Mailjet Ã  rÃ©activer si 'mailjet_rest' existe
         """
         try:
             from mailjet_rest import Client
@@ -897,7 +897,7 @@ class Mailjet(Base_messagerie):
         """
 
     def Envoyer(self, message=None):
-        # Préparation du message
+        # PrÃ©paration du message
         dict_message = {
             "From": {"Email": self.email_exp, "Name": self.nom_exp},
             "To": [{"Email": destinataire} for destinataire in message.destinataires],
@@ -908,7 +908,7 @@ class Mailjet(Base_messagerie):
             "InlinedAttachments": [],
         }
 
-        # Intégration des images incluses
+        # IntÃ©gration des images incluses
         index = 0
         for fichier in message.images:
             ctype, encoding = mimetypes.guess_type(fichier)
@@ -925,7 +925,7 @@ class Mailjet(Base_messagerie):
             dict_message["InlinedAttachments"].append(dict_fichier)
             index += 1
 
-        # Intégration des pièces jointes
+        # IntÃ©gration des piÃ¨ces jointes
         for fichier in message.fichiers:
             ctype, encoding = mimetypes.guess_type(fichier)
             with open(fichier, "rb") as file:
@@ -939,10 +939,10 @@ class Mailjet(Base_messagerie):
             }
             dict_message["Attachments"].append(dict_fichier)
 
-        # Envoi de la requête à Mailjet
+        # Envoi de la requÃªte Ã  Mailjet
         resultats = self.connection.send.create(data={"Messages": [dict_message,]})
 
-        # Analyse du résultat
+        # Analyse du rÃ©sultat
         try:
             resultat = resultats.json()["Messages"][0][u'Status']
         except Exception as err:
@@ -975,7 +975,7 @@ class Mailjet(Base_messagerie):
                     labelAdresse = adresse
                 label = "Envoi %d/%d : %s..." % (index, len(messages), labelAdresse)
 
-                # Si la dlg_progress a été fermée, on la réouvre
+                # Si la dlg_progress a Ã©tÃ© fermÃ©e, on la rÃ©ouvre
                 if dlg_progress == None:
                     dlg_progress = wx.ProgressDialog("Envoi des mails", "", maximum=len(messages) + 1, parent=None)
                     dlg_progress.SetSize((450, 140))
@@ -999,15 +999,15 @@ class Mailjet(Base_messagerie):
                         dlg_progress = None
 
                         # Affichage de l'erreur
-                        intro = "L'erreur suivante a été détectée :"
+                        intro = "L'erreur suivante a Ã©tÃ© dÃ©tectÃ©e :"
                         detail = err
                         if index <= len(messages) - 1:
-                            conclusion = "Souhaitez-vous quand même continuer l'envoi des autres emails ?"
-                            boutons = ["Réessayer", "Continuer",
-                                       "Continuer et ne plus signaler les erreurs", "Arrêter"]
+                            conclusion = "Souhaitez-vous quand mÃªme continuer l'envoi des autres emails ?"
+                            boutons = ["RÃ©essayer", "Continuer",
+                                       "Continuer et ne plus signaler les erreurs", "ArrÃªter"]
                         else:
                             conclusion = None
-                            boutons = ["Réessayer", "Arrêter", ]
+                            boutons = ["RÃ©essayer", "ArrÃªter", ]
                         dlgErreur = DLG_Messagebox.Dialog(None, titre="Erreur", introduction=intro, detail=detail,
                                                           conclusion=conclusion, icone=wx.ICON_ERROR, boutons=boutons)
                         reponse = dlgErreur.ShowModal()
@@ -1029,12 +1029,12 @@ class Mailjet(Base_messagerie):
             dlg_progress.Update(index, "Fin de l'envoi.")
             dlg_progress.Destroy()
 
-        # Si tous les Emails envoyés avec succès
+        # Si tous les Emails envoyÃ©s avec succÃ¨s
         if len(listeAnomalies) == 0 and afficher_confirmation_envoi == True:
             if len(listeSucces) == 1:
-                message = "L'Email a été envoyé avec succès !"
+                message = "L'Email a Ã©tÃ© envoyÃ© avec succÃ¨s !"
             else:
-                message = "Les %d Emails ont été envoyés avec succès !" % len(listeSucces)
+                message = "Les %d Emails ont Ã©tÃ© envoyÃ©s avec succÃ¨s !" % len(listeSucces)
             dlg = wx.MessageDialog(None, message, "Fin de l'envoi", wx.OK | wx.ICON_INFORMATION)
             dlg.ShowModal()
             dlg.Destroy()
@@ -1042,9 +1042,9 @@ class Mailjet(Base_messagerie):
         # Si Anomalies
         if len(listeAnomalies) > 0 and len(messages) > 1:
             if len(listeSucces) > 0:
-                intro = "%d Email(s) ont été envoyés avec succès mais les %d envois suivants ont échoué :" % ( len(listeSucces), len(listeAnomalies))
+                intro = "%d Email(s) ont Ã©tÃ© envoyÃ©s avec succÃ¨s mais les %d envois suivants ont Ã©chouÃ© :" % ( len(listeSucces), len(listeAnomalies))
             else:
-                intro = "Tous les envois ont lamentablement échoué :"
+                intro = "Tous les envois ont lamentablement Ã©chouÃ© :"
             lignes = []
             for message, erreur in listeAnomalies:
                 adresse = message.GetLabelDestinataires()
@@ -1061,7 +1061,7 @@ class Mailjet(Base_messagerie):
     def Fermer(self):
         pass
 
-# Envoie un mail test à l'adresse de la famille 709
+# Envoie un mail test Ã  l'adresse de la famille 709
 if __name__ == u"__main__":
     raise "SECURITE EN TEST: envoie le mail test sans sommation, masquer la ligne pour tester un envoi voulu"
     dictDest = UTILS_Titulaires.GetCorrespondant(IDfamille=709)
@@ -1081,7 +1081,7 @@ if __name__ == u"__main__":
         "parametres" : "notification==0",
         "fail_silently" : False
         }
-    # Préparation du message
+    # PrÃ©paration du message
     message = Message(destinataires=lstDest, sujet=u"Sujet du mail",
                       texte_html="<p>Ceci est le <b>texte</b> html</p>", 
                       fichiers=[],

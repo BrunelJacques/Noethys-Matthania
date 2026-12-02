@@ -1,7 +1,7 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
-# Application :    Noethys, gestion multi-activités
+# Application :    Noethys, gestion multi-activitÃ©s
 # Site internet :  www.noethys.com
 # Auteur:           Ivan LUCAS
 # Copyright:       (c) 2010-11 Ivan LUCAS
@@ -10,10 +10,10 @@
 
 import wx
 
-DICT_UTILISATEUR = {} # utilIsé comme variable globale
+DICT_UTILISATEUR = {} # utilIsÃ© comme variable globale
 
 def GetIDutilisateur(facultatif=False):
-    """ Récupère le IDutilisateur actif dans la fenêtre principale """
+    """ RÃ©cupÃ¨re le IDutilisateur actif dans la fenÃªtre principale """
     IDutilisateur = None
     dictUtilisateur = None
     topWindow = wx.GetApp().GetTopWindow()
@@ -32,12 +32,12 @@ def GetIDutilisateur(facultatif=False):
 def GetDictUtilisateur():
     global DICT_UTILISATEUR
     dictUtilisateur = {}
-    # Recherche les identifications précédentes encore actives
+    # Recherche les identifications prÃ©cÃ©dentes encore actives
     if DICT_UTILISATEUR:
-        # teste une recherche précédente par ce module
+        # teste une recherche prÃ©cÃ©dente par ce module
         dictUtilisateur = DICT_UTILISATEUR
     elif wx.GetApp().GetTopWindow():
-        # teste le dictUtilisateur actif dans la fenêtre Noethys
+        # teste le dictUtilisateur actif dans la fenÃªtre Noethys
         topWindow = wx.GetApp().GetTopWindow()
         nomWindow = topWindow.GetName()
         if nomWindow == "general" :
@@ -52,7 +52,7 @@ def GetDictUtilisateur():
     return DICT_UTILISATEUR
 
 def GetAutreDictUtilisateur(IDutilisateur=None):
-    """ Récupère un dictUtilisateur autre que l'utilisateur actif """
+    """ RÃ©cupÃ¨re un dictUtilisateur autre que l'utilisateur actif """
     dictUtilisateur = None
     topWindow = wx.GetApp().GetTopWindow()
     nomWindow = topWindow.GetName()
@@ -64,7 +64,7 @@ def GetAutreDictUtilisateur(IDutilisateur=None):
     return dictUtilisateur
 
 def GetDictUtilSqueleton():
-    # schéma des items fournis par: UTILS_Utilisateurs.GetListeUtilisateurs()
+    # schÃ©ma des items fournis par: UTILS_Utilisateurs.GetListeUtilisateurs()
     return { "IDutilisateur":0, "nom":"nom", "prenom":"prenom", "sexe":"H",
              "mdp": "", "mdpcrypt": "", "profil": "", "actif": 1,
              "image":"", "droits":{} }

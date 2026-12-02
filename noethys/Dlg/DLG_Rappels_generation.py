@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
 # Application :    Noethys, Matthania pour des relances globales et non par prestations
 # Site internet :  www.noethys.com
@@ -25,8 +25,8 @@ class Dialog(wx.Dialog):
         wx.Dialog.__init__(self, parent, -1, name="DLG_Rappels_generation", style=wx.DEFAULT_DIALOG_STYLE|wx.RESIZE_BORDER|wx.MAXIMIZE_BOX|wx.MINIMIZE_BOX)
         self.parent = parent
         self.IDfamille = IDfamille
-        intro = _("Génération des lettres de rappel. Page 1 : Filtrez les rappels ciblés. / Page 2 : Choix du document, génération. / Page 3 Action d'édition")
-        titre = _("DLG_Rappels_generation : Génération de lettres de rappel")
+        intro = _("GÃ©nÃ©ration des lettres de rappel. Page 1 : Filtrez les rappels ciblÃ©s. / Page 2 : Choix du document, gÃ©nÃ©ration. / Page 3 Action d'Ã©dition")
+        titre = _("DLG_Rappels_generation : GÃ©nÃ©ration de lettres de rappel")
         self.SetTitle(titre)
         self.ctrl_bandeau = CTRL_Bandeau.Bandeau(self, titre=titre, texte=intro, hauteurHtml=20, nomImage="Images/22x22/Smiley_nul.png")
         
@@ -52,7 +52,7 @@ class Dialog(wx.Dialog):
         self.pageVisible = 1
         if self.IDfamille != None : self.pageVisible = 2
                         
-        # Création des pages
+        # CrÃ©ation des pages
         self.Creation_Pages()
 
     def Creation_Pages(self):
@@ -69,8 +69,8 @@ class Dialog(wx.Dialog):
 
     def __set_properties(self):
         self.bouton_aide.SetToolTip(_("Cliquez ici pour obtenir de l'aide"))
-        self.bouton_retour.SetToolTip(_("Cliquez ici pour revenir à la page précédente"))
-        self.bouton_suite.SetToolTip(_("Cliquez ici pour passer à l'étape suivante"))
+        self.bouton_retour.SetToolTip(_("Cliquez ici pour revenir Ã  la page prÃ©cÃ©dente"))
+        self.bouton_suite.SetToolTip(_("Cliquez ici pour passer Ã  l'Ã©tape suivante"))
         self.bouton_annuler.SetToolTip(_("Cliquez pour annuler"))
         self.SetMinSize((1000, 700))
 
@@ -108,60 +108,60 @@ class Dialog(wx.Dialog):
         UTILS_Aide.Aide("Gnration1")
 
     def Onbouton_retour(self, event):
-        # rend invisible la page affichée
+        # rend invisible la page affichÃ©e
         pageCible = eval("self.page"+str(self.pageVisible))
         pageCible.Show(False)
-        # Fait apparaître nouvelle page
+        # Fait apparaÃ®tre nouvelle page
         self.pageVisible -= 1
         pageCible = eval("self.page"+str(self.pageVisible))
         pageCible.Show(True)
         self.sizer_pages.Layout()
-        # Si on quitte l'avant-dernière page, on active le bouton Suivant
+        # Si on quitte l'avant-derniÃ¨re page, on active le bouton Suivant
         if self.pageVisible == self.nbrePages :
             self.bouton_suite.Enable(True)
             self.bouton_suite.SetImage(Chemins.GetStaticPath("Images/32x32/Fermer.png"))
         else:
             self.bouton_suite.Enable(True)
             self.bouton_suite.SetImage(Chemins.GetStaticPath("Images/32x32/Fleche_droite.png"))
-        # Si on revient à la première page, on désactive le bouton Retour
+        # Si on revient Ã  la premiÃ¨re page, on dÃ©sactive le bouton Retour
         if self.pageVisible == 1 :
             self.bouton_retour.Enable(False)
         # On active le bouton annuler
         self.bouton_annuler.Enable(True)
 
     def Onbouton_suite(self, event):
-        # Vérifie que les données de la page en cours sont valides
+        # VÃ©rifie que les donnÃ©es de la page en cours sont valides
         validation = self.ValidationPages()
         if validation == False : return
-        # Si on est déjà sur la dernière page : on termine
+        # Si on est dÃ©jÃ  sur la derniÃ¨re page : on termine
         if self.pageVisible == self.nbrePages :
             self.Terminer()
             return
 
-        # Rend invisible la page affichée
+        # Rend invisible la page affichÃ©e
         pageCible = eval("self.page"+str(self.pageVisible))
         pageCible.Show(False)
-        # Fait apparaître nouvelle page
+        # Fait apparaÃ®tre nouvelle page
         self.pageVisible += 1
         pageCible = eval("self.page"+str(self.pageVisible))
         pageCible.MAJ() 
         pageCible.Show(True)
         self.sizer_pages.Layout()
-        # Si on arrive à la dernière page, on désactive le bouton Suivant
+        # Si on arrive Ã  la derniÃ¨re page, on dÃ©sactive le bouton Suivant
         if self.pageVisible == self.nbrePages :
             self.bouton_suite.SetImage(Chemins.GetStaticPath("Images/32x32/Fermer.png"))
             self.bouton_suite.SetTexte(_("Fermer"))
             self.bouton_annuler.Enable(False)
-        # Si on quitte la première page, on active le bouton Retour
+        # Si on quitte la premiÃ¨re page, on active le bouton Retour
         if self.pageVisible > 1 :
             self.bouton_retour.Enable(True)
         
-        # Désactivation du bouton Retour si dernière page > SPECIAL FACTURATION !!!
+        # DÃ©sactivation du bouton Retour si derniÃ¨re page > SPECIAL FACTURATION !!!
         if self.pageVisible == self.nbrePages :            
             self.bouton_retour.Enable(False)
 
     def ValidationPages(self) :
-        """ Validation des données avant changement de pages """
+        """ Validation des donnÃ©es avant changement de pages """
         validation = getattr(self, "page%d" % self.pageVisible).Validation()
         return validation
 

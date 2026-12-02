@@ -1,7 +1,7 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
-# Application :    Noethys, gestion multi-activités
+# Application :    Noethys, gestion multi-activitÃ©s
 # Site internet :  www.noethys.com
 # Auteur:          Ivan LUCAS
 # Copyright:       (c) 2010-20 Ivan LUCAS
@@ -19,7 +19,7 @@ import datetime
 import locale
 from Utils import UTILS_Titulaires
 from Utils import UTILS_Config
-SYMBOLE = UTILS_Config.GetParametre("monnaie_symbole", "¤")
+SYMBOLE = UTILS_Config.GetParametre("monnaie_symbole", "â‚¬")
 from Utils import UTILS_Interface
 from Ctrl.CTRL_ObjectListView import FastObjectListView, ColumnDefn, Filter, CTRL_Outils, PanelAvecFooter
 from Utils import UTILS_Utilisateurs
@@ -94,7 +94,7 @@ class ListView(FastObjectListView):
 
 
     def GetTracks(self):
-        # Récupération des données
+        # RÃ©cupÃ©ration des donnÃ©es
         listeID = None
         listeDonnees = self.GetListeDevis()
     
@@ -138,19 +138,19 @@ class ListView(FastObjectListView):
         self.oddRowsBackColor = UTILS_Interface.GetValeur("couleur_tres_claire", wx.Colour(240, 251, 237))
         self.evenRowsBackColor = "#FFFFFF" # Vert
 
-        # Paramètres ListView
+        # ParamÃ¨tres ListView
         self.useExpansionColumn = True
         
-        # Version pour liste factures générale
+        # Version pour liste factures gÃ©nÃ©rale
         self.SetColumns([
             ColumnDefn(u"", "left", 0, "IDfacture", typeDonnee="entier"),
             ColumnDefn(_("Date"), "left", 70, "date_edition", typeDonnee="date", stringConverter=FormateDate),
-            ColumnDefn(_("Numéro"), "centre", 60, "numero", typeDonnee="entier", stringConverter=FormateNumero),
+            ColumnDefn(_("NumÃ©ro"), "centre", 60, "numero", typeDonnee="entier", stringConverter=FormateNumero),
             ColumnDefn(_("Famille"), "left", 180, "nomsTitulaires", typeDonnee="texte"),
-            ColumnDefn(_("Date début"), "centre", 75, "date_debut", typeDonnee="date", stringConverter=FormateDate),
+            ColumnDefn(_("Date dÃ©but"), "centre", 75, "date_debut", typeDonnee="date", stringConverter=FormateDate),
             ColumnDefn(_("Date fin"), "centre", 75, "date_fin", typeDonnee="date", stringConverter=FormateDate),
             ColumnDefn(_("Total"), "right", 65, "total", typeDonnee="montant", stringConverter=FormateMontant),
-            ColumnDefn(_("Réglé"), "right", 65, "regle", typeDonnee="montant", stringConverter=FormateMontant),
+            ColumnDefn(_("RÃ©glÃ©"), "right", 65, "regle", typeDonnee="montant", stringConverter=FormateMontant),
             ColumnDefn(_("Solde"), "right", 65, "solde", typeDonnee="montant", stringConverter=FormateMontant),
         ])
         self.SetSortColumn(self.columns[1])
@@ -167,7 +167,7 @@ class ListView(FastObjectListView):
             self.selectionTrack = None
         self.InitModel()
         self.InitObjectListView()
-        # Sélection d'un item
+        # SÃ©lection d'un item
         if self.selectionTrack != None :
             self.SelectObject(self.selectionTrack, deselectOthers=True, ensureVisible=True)
         self.selectionID = None
@@ -189,7 +189,7 @@ class ListView(FastObjectListView):
         if len(self.Selection()) > 0 :
             ID = self.Selection()[0].IDdevis
         
-        # Création du menu contextuel
+        # CrÃ©ation du menu contextuel
         menuPop = UTILS_Adaptations.Menu()
 
         # Item Supprimer
@@ -202,7 +202,7 @@ class ListView(FastObjectListView):
         
         menuPop.AppendSeparator()
 
-        # Génération automatique des fonctions standards
+        # GÃ©nÃ©ration automatique des fonctions standards
         self.GenerationContextMenu(menuPop, titre=_("Liste des devis"))
 
         self.PopupMenu(menuPop)
@@ -211,7 +211,7 @@ class ListView(FastObjectListView):
     def Supprimer(self, event):
         if UTILS_Utilisateurs.VerificationDroitsUtilisateurActuel("facturation_devis", "supprimer") == False : return
         if len(self.Selection()) == 0 :
-            dlg = wx.MessageDialog(self, _("Vous n'avez sélectionné aucun devis à supprimer dans la liste !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Vous n'avez sÃ©lectionnÃ© aucun devis Ã  supprimer dans la liste !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return
@@ -219,7 +219,7 @@ class ListView(FastObjectListView):
         numero = self.Selection()[0].numero
                 
         # Demande la confirmation de suppression
-        dlg = wx.MessageDialog(self, _("Souhaitez-vous vraiment supprimer le devis n°%d ?") % numero, _("Suppression"), wx.YES_NO|wx.NO_DEFAULT|wx.CANCEL|wx.ICON_INFORMATION)
+        dlg = wx.MessageDialog(self, _("Souhaitez-vous vraiment supprimer le devis nÂ°%d ?") % numero, _("Suppression"), wx.YES_NO|wx.NO_DEFAULT|wx.CANCEL|wx.ICON_INFORMATION)
         reponse = dlg.ShowModal() 
         dlg.Destroy()
         if reponse != wx.ID_YES :
@@ -234,14 +234,14 @@ class ListView(FastObjectListView):
         self.MAJ() 
         
         # Confirmation de suppression
-        dlg = wx.MessageDialog(self, _("Devis supprimé !"), _("Suppression"), wx.OK | wx.ICON_INFORMATION)
+        dlg = wx.MessageDialog(self, _("Devis supprimÃ© !"), _("Suppression"), wx.OK | wx.ICON_INFORMATION)
         dlg.ShowModal()
         dlg.Destroy()
 
     def OuvrirFicheFamille(self, event):
         if UTILS_Utilisateurs.VerificationDroitsUtilisateurActuel("familles_fiche", "consulter") == False : return
         if len(self.Selection()) == 0 :
-            dlg = wx.MessageDialog(self, _("Vous n'avez sélectionné aucune fiche famille à ouvrir !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Vous n'avez sÃ©lectionnÃ© aucune fiche famille Ã  ouvrir !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return

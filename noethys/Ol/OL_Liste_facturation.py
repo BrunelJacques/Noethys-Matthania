@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-# -*- coding: utf8 -*-
+
 #------------------------------------------------------------------------
 # Application :    Noethys, dérive de OL_Prestations pour suivi facturation
 # Site internet :  www.noethys.com

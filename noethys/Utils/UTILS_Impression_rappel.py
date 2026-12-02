@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
 # Application :    Noethys branche Matthania
 # Site internet :  www.noethys.com
@@ -20,7 +20,7 @@ from Dlg import DLG_Noedoc
 
 from Utils import UTILS_Config
 
-SYMBOLE = UTILS_Config.GetParametre("monnaie_symbole", "§")
+SYMBOLE = UTILS_Config.GetParametre("monnaie_symbole", "‚Ç¨")
 
 from reportlab.platypus.doctemplate import PageTemplate, BaseDocTemplate, NextPageTemplate
 from reportlab.platypus import Paragraph, Spacer, Table, TableStyle, PageBreak
@@ -50,12 +50,12 @@ def DateEngFr(textDate):
     return text
 
 def PeriodeComplete(mois, annee):
-    listeMois = (_("Janvier"), _("FÈvrier"), _("Mars"), _("Avril"), _("Mai"), _("Juin"), _("Juillet"), _("Ao˚t"), _("Septembre"), _("Octobre"), _("Novembre"), _("DÈcembre"))
+    listeMois = (_("Janvier"), _("F√©vrier"), _("Mars"), _("Avril"), _("Mai"), _("Juin"), _("Juillet"), _("Ao√ªt"), _("Septembre"), _("Octobre"), _("Novembre"), _("D√©cembre"))
     periodeComplete = "%s %d" % (listeMois[mois-1], annee)
     return periodeComplete
 
 def Template(canvas, doc):
-    """ PremiËre page de l'attestation """
+    """ Premi√®re page de l'attestation """
     doc.modeleDoc.DessineFond(canvas) 
     doc.modeleDoc.DessineFormes(canvas) 
 
@@ -64,7 +64,7 @@ class MyPageTemplate(PageTemplate):
         self.pageWidth = pageSize[0]
         self.pageHeight = pageSize[1]
         
-        # RÈcupËre les coordonnÈes du cadre principal
+        # R√©cup√®re les coordonn√©es du cadre principal
         cadre_principal = doc.modeleDoc.FindObjet("cadre_principal")
         x, y, l, h = doc.modeleDoc.GetCoordsObjet(cadre_principal)
         global CADRE_CONTENU
@@ -77,7 +77,7 @@ class MyPageTemplate(PageTemplate):
         IDcompte_payeur = doc._nameSpace["IDcompte_payeur"]
         dictCompte = DICT_COMPTES[IDcompte_payeur]
         
-        # Dessin du coupon-rÈponse vertical
+        # Dessin du coupon-r√©ponse vertical
         coupon_vertical = doc.modeleDoc.FindObjet("coupon_vertical")
         if DICT_OPTIONS["coupon"] == True and coupon_vertical != None :
             x, y, largeur, hauteur = doc.modeleDoc.GetCoordsObjet(coupon_vertical)
@@ -92,7 +92,7 @@ class MyPageTemplate(PageTemplate):
             # Textes
             canvas.rotate(90)
             canvas.setFont("Helvetica", 8)
-            canvas.drawString(y+2*mm, -x-4*mm, _("Merci de joindre ce coupon ‡ votre rËglement"))
+            canvas.drawString(y+2*mm, -x-4*mm, _("Merci de joindre ce coupon √† votre r√®glement"))
             canvas.setFont("Helvetica", 7)
             solde = dictCompte["solde_num"]#dictCompte["total"] - dictCompte["ventilation"]
             numero = dictCompte["numero"]
@@ -105,7 +105,7 @@ class MyPageTemplate(PageTemplate):
                 barcode.drawOn(canvas, y+36*mm, -x-13*mm)
             canvas.restoreState()
 
-        # Dessin du coupon-rÈponse horizontal
+        # Dessin du coupon-r√©ponse horizontal
         coupon_horizontal = doc.modeleDoc.FindObjet("coupon_horizontal")
         if DICT_OPTIONS["coupon"] == True and coupon_horizontal != None :
             x, y, largeur, hauteur = doc.modeleDoc.GetCoordsObjet(coupon_horizontal)
@@ -117,7 +117,7 @@ class MyPageTemplate(PageTemplate):
             canvas.rect(x, y, largeur, hauteur, fill=0)
             # Textes
             canvas.setFont("Helvetica", 8)
-            canvas.drawString(x+2*mm, y+hauteur-4*mm, _("Merci de joindre ce coupon ‡ votre rËglement"))
+            canvas.drawString(x+2*mm, y+hauteur-4*mm, _("Merci de joindre ce coupon √† votre r√®glement"))
             canvas.setFont("Helvetica", 7)
             solde = dictCompte["solde_num"]#dictCompte["total"] - dictCompte["ventilation"]
             numero = dictCompte["numero"]
@@ -147,7 +147,7 @@ class MyPageTemplate(PageTemplate):
 
         
 def Template_PagesSuivantes(canvas, doc):
-    """ PremiËre page de l'attestation """
+    """ Premi√®re page de l'attestation """
     canvas.saveState()
 
     canvas.setFont('Times-Roman', 12)
@@ -189,15 +189,15 @@ class Impression():
         nomDoc = UTILS_Fichiers.GetRepTemp(nomFichier)
         doc = BaseDocTemplate(nomDoc, pagesize=TAILLE_PAGE, showBoundary=False)
         
-        # MÈmorise le ID du modËle
+        # M√©morise le ID du mod√®le
         modeleDoc = DLG_Noedoc.ModeleDoc(IDmodele=IDmodele)
         doc.modeleDoc = modeleDoc
 
-        # VÈrifie qu'un cadre principal existe bien dans le document
+        # V√©rifie qu'un cadre principal existe bien dans le document
         if doc.modeleDoc.FindObjet("cadre_principal") == None :
-            raise Exception("Votre modËle de document doit obligatoirement comporter un cadre principal. Retournez dans l'Èditeur de document et utilisez pour votre modËle la commande 'InsÈrer un objet spÈcial > InsÈrer le cadre principal'.")
+            raise Exception("Votre mod√®le de document doit obligatoirement comporter un cadre principal. Retournez dans l'√©diteur de document et utilisez pour votre mod√®le la commande 'Ins√©rer un objet sp√©cial > Ins√©rer le cadre principal'.")
 
-        # Importe le template de la premiËre page
+        # Importe le template de la premi√®re page
         doc.addPageTemplates(MyPageTemplate(pageSize=TAILLE_PAGE, doc=doc))
         
         story = []
@@ -209,7 +209,7 @@ class Impression():
         styleTexte.borderPadding = 9
         styleTexte.leading = 12
         
-##        # DÈfinit le template des pages suivantes
+##        # D√©finit le template des pages suivantes
 ##        story.append(NextPageTemplate("suivante"))
         
         

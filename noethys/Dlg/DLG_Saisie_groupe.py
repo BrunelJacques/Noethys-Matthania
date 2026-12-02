@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
 # Application :    Noethys, Matthania ajout de champs sur les groupes conditions age, campeur etc...
 # Site internet :  www.noethys.com
@@ -27,12 +27,12 @@ class Saisie(wx.Dialog):
         if nom != None:
             self.ctrl_nom.SetValue(nom)
 
-        self.label_abrege = wx.StaticText(self, -1, _("Abrégé :"))
+        self.label_abrege = wx.StaticText(self, -1, _("AbrÃ©gÃ© :"))
         self.ctrl_abrege = wx.TextCtrl(self, -1, "")
         if abrege != None:
             self.ctrl_abrege.SetValue(abrege)
 
-        self.label_campeur = wx.StaticText(self, -1, _("Catégorie tarif :"))
+        self.label_campeur = wx.StaticText(self, -1, _("CatÃ©gorie tarif :"))
         self.ctrl_campeur = wx.RadioBox(self, -1,
                                         choices=["Animateurs", "Campeurs",
                                                  "Staff & Autres"],
@@ -79,18 +79,18 @@ class Saisie(wx.Dialog):
         self.SetMinSize((500, -1))
 
         self.ctrl_nom.SetToolTip(
-            _("Saisissez ici l'intitulé du groupe (Ex : '3-6 ans', 'Grands'...)"))
+            _("Saisissez ici l'intitulÃ© du groupe (Ex : '3-6 ans', 'Grands'...)"))
         self.ctrl_abrege.SetToolTip(
-            _("Saisissez ici le nom abrégé du groupe (Ex : '3-6', 'GRANDS'..."))
-        mess = "Type non prioritaire, c'est la catégorie du tarif qui détermine le type d'effectif. "
+            _("Saisissez ici le nom abrÃ©gÃ© du groupe (Ex : '3-6', 'GRANDS'..."))
+        mess = "Type non prioritaire, c'est la catÃ©gorie du tarif qui dÃ©termine le type d'effectif. "
         mess += "Le choix ici filtrera les tarifs de ce type d'effectif. Le type d'effectif sert pour les tableaux de suivi du remplissage par groupe"
         self.ctrl_campeur.SetToolTip(mess)
         self.ctrl_nbre_inscrits_max.SetToolTip(
             _("Saisissez le nombre maximum d'inscription pour ce groupe"))
         self.ctrl_ageMini.SetToolTip(
-            _("Saisissez l'âge minimum pour la participation à ce groupe"))
+            _("Saisissez l'Ã¢ge minimum pour la participation Ã  ce groupe"))
         self.ctrl_ageMaxi.SetToolTip(
-            _("Saisissez l'âge maximum pour la participation à ce groupe"))
+            _("Saisissez l'Ã¢ge maximum pour la participation Ã  ce groupe"))
         self.ctrl_observation.SetToolTip(_("Saisissez une observation libre"))
 
         grid_sizer_base = wx.FlexGridSizer(rows=3, cols=1, vgap=10, hgap=10)
@@ -170,7 +170,7 @@ class Saisie(wx.Dialog):
             return
         if abrege == "":
             dlg = wx.MessageDialog(self,
-                                   _("Etes-vous sûr de ne pas vouloir saisir de nom abrégé pour ce groupe ?"),
+                                   _("Etes-vous sÃ»r de ne pas vouloir saisir de nom abrÃ©gÃ© pour ce groupe ?"),
                                    _("Confirmation"),
                                    wx.YES_NO | wx.NO_DEFAULT | wx.CANCEL | wx.ICON_INFORMATION)
             reponse = dlg.ShowModal()

@@ -1,7 +1,7 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
-# Application :    Noethys, gestion multi-activités
+# Application :    Noethys, gestion multi-activitÃ©s
 # Site internet :  www.noethys.com
 # Auteur:           Ivan LUCAS
 # Copyright:       (c) 2010-11 Ivan LUCAS
@@ -25,7 +25,7 @@ from Ctrl.CTRL_ObjectListView import FastObjectListView, ColumnDefn, Filter, CTR
 from Utils import UTILS_Config
 from Utils.UTILS_Dates import DateEngEnDateDD, DateEngFr
 
-SYMBOLE = UTILS_Config.GetParametre("monnaie_symbole", "¤")
+SYMBOLE = UTILS_Config.GetParametre("monnaie_symbole", "â‚¬")
 
 DICT_TITULAIRES = {}
 
@@ -58,7 +58,7 @@ class Track(object):
     
 class ListView(FastObjectListView):
     def __init__(self, *args, **kwds):
-        # Récupération des paramètres perso
+        # RÃ©cupÃ©ration des paramÃ¨tres perso
         self.selectionID = None
         self.selectionTrack = None
         self.criteres = ""
@@ -90,7 +90,7 @@ class ListView(FastObjectListView):
         self.donnees = self.GetTracks()
 
     def GetTracks(self):
-        """ Récupération des données """
+        """ RÃ©cupÃ©ration des donnÃ©es """
         if self.dict_parametres["date_reference"] == None : return []
         if self.dict_parametres["IDtype_quotient"] == None : return []
         
@@ -105,7 +105,7 @@ class ListView(FastObjectListView):
 
         DB = GestionDB.DB()
 
-        # Récupération des présents
+        # RÃ©cupÃ©ration des prÃ©sents
         listePresents = []
         if self.dict_parametres["presents"] != None :
             req = """SELECT IDfamille, inscriptions.IDinscription
@@ -119,7 +119,7 @@ class ListView(FastObjectListView):
             for IDfamille, IDinscription in listeIndividusPresents :
                 listePresents.append(IDfamille)
 
-        # Récupération des familles
+        # RÃ©cupÃ©ration des familles
         req = """
         SELECT inscriptions.IDfamille, familles.autorisation_cafpro
         FROM inscriptions 
@@ -135,7 +135,7 @@ class ListView(FastObjectListView):
         DB.ExecuterReq(req,MsgBox="ExecuterReq")
         listeFamilles = DB.ResultatReq()
         
-        # Récupération des quotients valides à la date de référence
+        # RÃ©cupÃ©ration des quotients valides Ã  la date de rÃ©fÃ©rence
         req = """SELECT IDquotient, IDfamille, date_debut, date_fin, quotient, observations, revenu, IDtype_quotient
         FROM quotients
         WHERE date_debut<='%s' AND date_fin>='%s' AND IDtype_quotient=%d
@@ -184,7 +184,7 @@ class ListView(FastObjectListView):
         liste_Colonnes = [
             ColumnDefn(_("ID"), "left", 0, "IDfamille", typeDonnee="entier"),
             ColumnDefn(_("Famille"), 'left', 280, "nomTitulaires", typeDonnee="texte"),
-            ColumnDefn(_("Accès CAFPRO"), "center", 100, "autorisation_cafpro_str", typeDonnee="texte"),
+            ColumnDefn(_("AccÃ¨s CAFPRO"), "center", 100, "autorisation_cafpro_str", typeDonnee="texte"),
             ColumnDefn(_("QF"), "center", 80, "quotient", typeDonnee="entier"),
             ColumnDefn(_("Revenu"), 'center', 80, "revenu", typeDonnee="montant", stringConverter=FormateMontant),
             ColumnDefn(u"Du", "left", 80, "date_debut", typeDonnee="date", stringConverter=FormateDate),
@@ -202,12 +202,12 @@ class ListView(FastObjectListView):
         self.dict_parametres[nom] = valeur
 
     def MAJ(self, IDfamille=None):
-        attente = wx.BusyInfo(_("Recherche des données..."), self)
+        attente = wx.BusyInfo(_("Recherche des donnÃ©es..."), self)
         self.InitModel()
         self.InitObjectListView()
         del attente
 
-        # Sélection
+        # SÃ©lection
         for track in self.donnees:
             if track.IDfamille == IDfamille :
                 self.SelectObject(track, ensureVisible=True)
@@ -218,7 +218,7 @@ class ListView(FastObjectListView):
 
     def OnContextMenu(self, event):
         """Ouverture du menu contextuel """        
-        # Création du menu contextuel
+        # CrÃ©ation du menu contextuel
         menuPop = UTILS_Adaptations.Menu()
 
         # Item Ouverture fiche famille
@@ -230,7 +230,7 @@ class ListView(FastObjectListView):
         
         menuPop.AppendSeparator()
         
-        # Génération automatique des fonctions standards
+        # GÃ©nÃ©ration automatique des fonctions standards
         self.GenerationContextMenu(menuPop, dictParametres=self.GetParametresImpression())
 
         self.PopupMenu(menuPop)
@@ -248,7 +248,7 @@ class ListView(FastObjectListView):
     def OuvrirFicheFamille(self, event=None):
         if UTILS_Utilisateurs.VerificationDroitsUtilisateurActuel("familles_fiche", "consulter") == False : return
         if len(self.Selection()) == 0 :
-            dlg = wx.MessageDialog(self, _("Vous n'avez sélectionné aucune fiche famille à ouvrir !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Vous n'avez sÃ©lectionnÃ© aucune fiche famille Ã  ouvrir !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return

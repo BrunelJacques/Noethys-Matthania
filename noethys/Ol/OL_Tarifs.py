@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
 # Application :    Noethys, Matthania ajout de champs sur les groupes conditions age, analytique etc...
 # Site internet :  www.noethys.com
@@ -33,7 +33,7 @@ def FormateBool(nombre):
 # -------------------------------------------------------------------------------------------------------------------------------------------
 
 class OlvTarifsNoms(FastObjectListView):
-    # cadre olv dans l'écran du choix d'un tarif (saisie)
+    # cadre olv dans l'Ã©cran du choix d'un tarif (saisie)
     def __init__(self, parent, *args, **kwds):
         self.parent = parent.Parent
         # Initialisation du listCtrl
@@ -66,7 +66,7 @@ class OlvTarifsNoms(FastObjectListView):
 
     def MAJ(self, ID=None):
         self.InitModel()
-        # Sélection d'un item
+        # SÃ©lection d'un item
         if ID != None:
             obj = self.parent.tracksTarifsNoms[ID]
             self.SelectObject(obj, deselectOthers=True, ensureVisible=True)
@@ -82,7 +82,7 @@ class OlvTarifsNoms(FastObjectListView):
         self.parent.ctrl_prix.SetFocus()
 
 class Saisie(wx.Dialog):
-    # écran du choix d'un tarif à appliquer
+    # Ã©cran du choix d'un tarif Ã  appliquer
     def __init__(self, parent, codeTarif="", prix=None, cumul=None):
         wx.Dialog.__init__(self, parent, -1,
                            size=(450, 700),
@@ -96,7 +96,7 @@ class Saisie(wx.Dialog):
         if codeTarif:
             IDselect = self.lstCodesNoms.index(codeTarif)
 
-        info = "Le choix ci-dessous s'appliquera aux lignes précédemment sélectionnées\n(les choix multiples étaient possibles)"
+        info = "Le choix ci-dessous s'appliquera aux lignes prÃ©cÃ©demment sÃ©lectionnÃ©es\n(les choix multiples Ã©taient possibles)"
         self.text_info = wx.TextCtrl(self, -1, "",
                                      style=wx.TE_MULTILINE | wx.TE_READONLY | wx.TE_CENTER,
                                      size=(500, 50))
@@ -115,7 +115,7 @@ class Saisie(wx.Dialog):
 
         if prix != None:
             self.ctrl_prix.SetValue(str(prix))
-        self.ctrl_cumul = wx.CheckBox(self, -1, "Sans réduction cumul et ministère")
+        self.ctrl_cumul = wx.CheckBox(self, -1, "Sans rÃ©duction cumul et ministÃ¨re")
         if cumul == 1:
             self.ctrl_cumul.SetValue(True)
 
@@ -128,13 +128,13 @@ class Saisie(wx.Dialog):
         self.SetTitle(_("Affectation d'un tarif"))
         self.SetMinSize((300, 400))
 
-        self.olvTarifsNoms.SetToolTip(_("Choisissez le tarif à affecter"))
+        self.olvTarifsNoms.SetToolTip(_("Choisissez le tarif Ã  affecter"))
         infoPrix = _(
-            "Ce prix de base >0 se substituera au 'prixParam1' des articles de typeLigne 'Séjour'")
+            "Ce prix de base >0 se substituera au 'prixParam1' des articles de typeLigne 'SÃ©jour'")
         self.label_prix.SetToolTip(infoPrix)
         self.ctrl_prix.SetToolTip(infoPrix)
-        mess = "Cette case excluera les inscriptions à ce tarif de la réduction cumul\n"
-        mess += " et la réduction ministère ne sera pas proposée"
+        mess = "Cette case excluera les inscriptions Ã  ce tarif de la rÃ©duction cumul\n"
+        mess += " et la rÃ©duction ministÃ¨re ne sera pas proposÃ©e"
         self.ctrl_cumul.SetToolTip(mess)
 
         grid_sizer_base = wx.FlexGridSizer(rows=3, cols=1, vgap=10, hgap=10)
@@ -176,7 +176,7 @@ class Saisie(wx.Dialog):
         return False
 
     def GetTarifsNoms(self):
-        # Récupération des noms de tous les Tarifs
+        # RÃ©cupÃ©ration des noms de tous les Tarifs
         DB = GestionDB.DB()
         req = """
             SELECT matTarifsNoms.trnCodeTarif, matTarifsNoms.trnLibelle, Max(activites.date_fin), 
@@ -190,7 +190,7 @@ class Saisie(wx.Dialog):
             ;"""
         DB.ExecuterReq(req, MsgBox="OL_Tarifs.GetTarifsNoms")
         lstTarifs = DB.ResultatReq()
-        # regroupements sur des clés 'codeTarif"
+        # regroupements sur des clÃ©s 'codeTarif"
         ddTarifsNoms = {}
         for codeTarif, nomTarif, date, prix in lstTarifs:
             try:
@@ -214,7 +214,7 @@ class Saisie(wx.Dialog):
 
     def OnBoutonOk(self, event):
         if not self.olvTarifsNoms.GetSelectedObject():
-            mess = "Vous n'avez pas choisi un tarif à appliquer"
+            mess = "Vous n'avez pas choisi un tarif Ã  appliquer"
             wx.MessageBox(mess, "Validation impossible", wx.OK | wx.ICON_ERROR)
             return
         try:
@@ -240,12 +240,12 @@ class Track(object):
         self.donnees = [x for x in donnees]
 
 class ListView(FastObjectListView):
-    # olv dans l'activité onglet tarifs en bas
+    # olv dans l'activitÃ© onglet tarifs en bas
     def __init__(self, parent,*args, **kwds):
         self.donnees = []
         self.select = []
         self.parent = parent.Parent
-        # Récupération des paramètres perso
+        # RÃ©cupÃ©ration des paramÃ¨tres perso
         self.champs = ["IDactivite","IDgroupe","IDcateg","nomCateg","nomGroupe","codeTarif","nomTarif","prix","cumul"]
         self.IDactivite = kwds.pop("IDactivite", None)
         self.listeFiltres = []
@@ -256,7 +256,7 @@ class ListView(FastObjectListView):
         self.Bind(wx.EVT_CONTEXT_MENU, self.OnContextMenu)
         
     def OnItemActivated(self,event):
-        # étend la sélection par un double clic à tous les tarifs de même catégorie
+        # Ã©tend la sÃ©lection par un double clic Ã  tous les tarifs de mÃªme catÃ©gorie
         self.EtendreCategorie(event)
                 
     def InitModel(self):
@@ -268,7 +268,7 @@ class ListView(FastObjectListView):
         dictTarifs = {}
         ltCateg = [(x.IDcategorie_tarif,x.nom,x.campeur) for x in self.tracksCateg]
 
-        # Récupération des groupes
+        # RÃ©cupÃ©ration des groupes
         db = GestionDB.DB()
         req = """SELECT groupes.IDgroupe, groupes.abrege, groupes.campeur
                 FROM groupes
@@ -280,7 +280,7 @@ class ListView(FastObjectListView):
         for IDgroupe, nomGroupe, campeur in listeDonnees :
             dictGroupes[IDgroupe] = {'nom':nomGroupe,'campeur':campeur}
 
-        # Récupération des matTarifs et prix article
+        # RÃ©cupÃ©ration des matTarifs et prix article
         req = """
                 SELECT matTarifs.trfIDactivite, matTarifs.trfIDgroupe, 
                     matTarifs.trfIDcategorie_tarif, matTarifs.trfCodeTarif, 
@@ -302,7 +302,7 @@ class ListView(FastObjectListView):
                 prix = pxArt
             dictTarifs[(IDactivite,IDgroupe,IDcateg)] = (codeTarif,prix,cumul,nomTarif)
 
-        # composition du produit cartésien des tarifs potentiels
+        # composition du produit cartÃ©sien des tarifs potentiels
         for IDcateg,nomCateg,campeurCateg in ltCateg:
             for IDgroupe,dictGroupe in dictGroupes.items():
                 if (self.IDactivite,IDgroupe,IDcateg) in list(dictTarifs.keys()):
@@ -314,7 +314,7 @@ class ListView(FastObjectListView):
 
                 # filtrage de corresponndance entre les types campeur des groupes et categories_tarifs
                 if dictGroupe['campeur'] != campeurCateg and campeurCateg != 0:
-                    continue # un animateur '0' peut être mis dans un groupe campeurs '1'
+                    continue # un animateur '0' peut Ãªtre mis dans un groupe campeurs '1'
                 track = Track(donnees,self.champs)
                 tracksOLV.append(track)
         db.Close()
@@ -329,7 +329,7 @@ class ListView(FastObjectListView):
             ColumnDefn(_("IDactivite"), "left", 0, "IDactivite",isSearchable=False),
             ColumnDefn(_("IDgroupe"), "left", 0, "IDgroupe",isSearchable=False),
             ColumnDefn(_("IDcategorie_tarif"), "left", 0, "IDcateg",isSearchable=False),
-            ColumnDefn(_("Catégorie"), 'left', 200, "nomCateg", typeDonnee="texte", isSpaceFilling=True),
+            ColumnDefn(_("CatÃ©gorie"), 'left', 200, "nomCateg", typeDonnee="texte", isSpaceFilling=True),
             ColumnDefn(_("Groupe"), 'left', 200, "nomGroupe", typeDonnee="texte",isSpaceFilling=True),
             ColumnDefn(_("Code"), 'left', 80, "codeTarif",typeDonnee="texte",),
             ColumnDefn(_("Nom Tarif"), 'left', 200, "nomTarif",typeDonnee="texte", isSpaceFilling=True),
@@ -346,7 +346,7 @@ class ListView(FastObjectListView):
     def MAJ(self, ID=None):
         self.InitModel()
         self.InitObjectListView()
-        # Sélection d'un item
+        # SÃ©lection d'un item
         if ID != None :
             self.SelectObject(self.innerList[min(ID,len(self.innerList))], deselectOthers=True, ensureVisible=True)
         self._ResizeSpaceFillingColumns()
@@ -362,7 +362,7 @@ class ListView(FastObjectListView):
             noSelection = False
             ID = self.Selection()[0].IDgroupe
                 
-        # Création du menu contextuel
+        # CrÃ©ation du menu contextuel
         menuPop = wx.Menu()
 
         # Item Modifier
@@ -385,7 +385,7 @@ class ListView(FastObjectListView):
         menuPop.AppendSeparator()
 
         # Item Apercu avant impression
-        item = wx.MenuItem(menuPop, 40, _("Aperçu avant impression"))
+        item = wx.MenuItem(menuPop, 40, _("AperÃ§u avant impression"))
         bmp = wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Apercu.png"), wx.BITMAP_TYPE_PNG)
         item.SetBitmap(bmp)
         menuPop.Append(item)
@@ -412,7 +412,7 @@ class ListView(FastObjectListView):
         prt.Print()
 
     def Ajouter(self, event):
-        # Recherche numéro d'ordre à appliquer
+        # Recherche numÃ©ro d'ordre Ã  appliquer
         listeTemp = []
         for track in self.tracksOLV :
             listeTemp.append(track.ordre)
@@ -434,7 +434,7 @@ class ListView(FastObjectListView):
         #fin Ajouter
 
     def EtendreCategorie(self,event):
-        # étend la sélection à toute la catégorie
+        # Ã©tend la sÃ©lection Ã  toute la catÃ©gorie
         categorie = self.Selection()[0].IDcateg
         select = []
         for track in self.innerList:
@@ -444,7 +444,7 @@ class ListView(FastObjectListView):
     def Modifier(self, event):
         self.select = self.Selection()
         if len(self.Selection()) == 0 :
-            dlg = wx.MessageDialog(self, _("Vous n'avez sélectionné aucun groupe à modifier dans la liste"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Vous n'avez sÃ©lectionnÃ© aucun groupe Ã  modifier dans la liste"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return
@@ -485,15 +485,15 @@ class ListView(FastObjectListView):
             # pas de changement, on passe
             if (oldCodeTarif, oldPrix, oldCumul) == (codeTarif, prix, cumul):
                 continue
-            # nouveau tarif associé on insère ou modifie
+            # nouveau tarif associÃ© on insÃ¨re ou modifie
             if track.codeTarif and len(track.codeTarif) > 0:
                 ret = DB.ReqInsert("matTarifs", listeCles + listeDonnees)
                 if ret != "ok":
                     ret = DB.ReqMAJcles("matTarifs", listeDonnees, listeCles, MsgBox="OL_Tarifs.Modifier-Insert")
-            # il n'y a plus de tarif associé on supprime
+            # il n'y a plus de tarif associÃ© on supprime
             else:
                 if oldCodeTarif and len(oldCodeTarif) > 0:
-                    # pas de tarif associé, on supprime les enregistrements précédents
+                    # pas de tarif associÃ©, on supprime les enregistrements prÃ©cÃ©dents
                     ret = DB.ReqDELcles("matTarifs", listeCles=listeCles, MsgBox="OL_Tarifs.Modifier-delete")
             # stockage interne pour prochaines
             if not prix:
@@ -502,7 +502,7 @@ class ListView(FastObjectListView):
             track.donnees[self.champs.index("nomTarif")] = nomTarif
             track.donnees[self.champs.index("prix")] = prix
             track.donnees[self.champs.index("cumul")] = cumul
-            track.prix = prix # nécessaire pour forcer le refresh sur lui seulement!!
+            track.prix = prix # nÃ©cessaire pour forcer le refresh sur lui seulement!!
         req = "FLUSH TABLES matTarifs;"
         DB.ExecuterReq(req,MsgBox="OL_Tarifs FLUSH matTarifs;")
         DB.Close()
@@ -513,7 +513,7 @@ class ListView(FastObjectListView):
 
     def Supprimer(self, event):
         if len(self.Selection()) == 0 :
-            dlg = wx.MessageDialog(self, _("Vous n'avez sélectionné aucune ligne dans la liste pour supprimer son tarif "),
+            dlg = wx.MessageDialog(self, _("Vous n'avez sÃ©lectionnÃ© aucune ligne dans la liste pour supprimer son tarif "),
                                    _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()

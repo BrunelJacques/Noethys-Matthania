@@ -1,7 +1,7 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
-# Application :    Noethys, gestion multi-activités
+# Application :    Noethys, gestion multi-activitÃ©s
 # Site internet :  www.noethys.com
 # Auteur:           Ivan LUCAS
 # Copyright:       (c) 2010-13 Ivan LUCAS
@@ -26,7 +26,7 @@ class Dialog(wx.Dialog):
         self.parent = parent
         
         # Bandeau
-        intro = _("Cochez les factures à envoyer par Email puis cliquez sur le bouton 'Transférer vers l'éditeur d'Emails'.")
+        intro = _("Cochez les factures Ã  envoyer par Email puis cliquez sur le bouton 'TransfÃ©rer vers l'Ã©diteur d'Emails'.")
         titre = _("Envoi de factures par Email")
         self.SetTitle(titre)
         self.ctrl_bandeau = CTRL_Bandeau.Bandeau(self, titre=titre, texte=intro, hauteurHtml=30, nomImage="Images/32x32/Emails_piece.png")
@@ -41,8 +41,8 @@ class Dialog(wx.Dialog):
         
         # Boutons
         self.bouton_aide = CTRL_Bouton_image.CTRL(self, texte=_("Aide"), cheminImage="Images/32x32/Aide.png")
-        self.bouton_recap = CTRL_Bouton_image.CTRL(self, texte=_("Récapitulatif"), cheminImage="Images/32x32/Imprimante.png")
-        self.bouton_ok = CTRL_Bouton_image.CTRL(self, texte=_("Transférer vers l'éditeur d'Emails"), cheminImage="Images/32x32/Emails_piece.png")
+        self.bouton_recap = CTRL_Bouton_image.CTRL(self, texte=_("RÃ©capitulatif"), cheminImage="Images/32x32/Imprimante.png")
+        self.bouton_ok = CTRL_Bouton_image.CTRL(self, texte=_("TransfÃ©rer vers l'Ã©diteur d'Emails"), cheminImage="Images/32x32/Emails_piece.png")
         self.bouton_annuler = CTRL_Bouton_image.CTRL(self, texte=_("Fermer"), cheminImage="Images/32x32/Fermer.png")
 
         self.__set_properties()
@@ -54,13 +54,13 @@ class Dialog(wx.Dialog):
         self.Bind(wx.EVT_BUTTON, self.OnBoutonOk, self.bouton_ok)
         self.Bind(wx.EVT_BUTTON, self.OnBoutonAnnuler, self.bouton_annuler)
         
-        # Init Contrôles
+        # Init ContrÃ´les
         self.ctrl_liste_factures.MAJ()
 
     def __set_properties(self):
         self.bouton_aide.SetToolTip(wx.ToolTip(_("Cliquez ici pour obtenir de l'aide")))
-        self.bouton_recap.SetToolTip(wx.ToolTip(_("Cliquez ici pour imprimer un récapitulatif des factures cochées dans la liste")))
-        self.bouton_ok.SetToolTip(wx.ToolTip(_("Cliquez ici pour transférer les factures vers l'éditeur d'Emails")))
+        self.bouton_recap.SetToolTip(wx.ToolTip(_("Cliquez ici pour imprimer un rÃ©capitulatif des factures cochÃ©es dans la liste")))
+        self.bouton_ok.SetToolTip(wx.ToolTip(_("Cliquez ici pour transfÃ©rer les factures vers l'Ã©diteur d'Emails")))
         self.bouton_annuler.SetToolTip(wx.ToolTip(_("Cliquez ici pour annuler")))
         self.SetMinSize((850, 700))
 
@@ -104,7 +104,7 @@ class Dialog(wx.Dialog):
         self.EndModal(wx.ID_CANCEL)
 
     def OnBoutonRecap(self, event): 
-        """ Aperçu PDF du récapitulatif des factures """
+        """ AperÃ§u PDF du rÃ©capitulatif des factures """
         tracks = self.ctrl_liste_factures.GetTracksCoches() 
         if len(tracks) == 0 : 
             dlg = wx.MessageDialog(self, _("Vous devez cocher au moins une facture dans la liste !"), _("Erreur"), wx.OK | wx.ICON_EXCLAMATION)
@@ -118,16 +118,16 @@ class Dialog(wx.Dialog):
         dlg.Destroy()
 
     def OnBoutonOk(self, event): 
-        """ Aperçu PDF des factures """
-        # Validation des données saisies
+        """ AperÃ§u PDF des factures """
+        # Validation des donnÃ©es saisies
         tracks = self.ctrl_liste_factures.GetTracksCoches() 
         if len(tracks) == 0 : 
-            dlg = wx.MessageDialog(self, _("Vous n'avez sélectionné aucune facture à envoyer par Email !"), _("Erreur"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Vous n'avez sÃ©lectionnÃ© aucune facture Ã  envoyer par Email !"), _("Erreur"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return
 
-        # Création des factures sélectionnées
+        # CrÃ©ation des factures sÃ©lectionnÃ©es
         listeIDfacture = []
         for track in tracks :
             # Ajout
@@ -153,7 +153,7 @@ class Dialog(wx.Dialog):
                 except :
                     pass
 
-        # Récupération des données adresse + champs + pièces
+        # RÃ©cupÃ©ration des donnÃ©es adresse + champs + piÃ¨ces
         listeDonnees = []
         listeAnomalies = []
         listeEnvoiNonDemande = []
@@ -163,7 +163,7 @@ class Dialog(wx.Dialog):
             track.titulairesSansCivilite = track.nom_famille
             liste_adresses.append(dictAdresse)
 
-            # Mémorisation des données
+            # MÃ©morisation des donnÃ©es
             for adresse in liste_adresses :
                 if adresse['mail']:
                     if track.numero in dictPieces :
@@ -174,10 +174,10 @@ class Dialog(wx.Dialog):
                     listeAnomalies.append(track.nom_famille)
 
 
-        # Annonce les anomalies trouvées
+        # Annonce les anomalies trouvÃ©es
         if len(listeAnomalies) > 0 :
-            texte = _("%d des familles sélectionnées n'ont pas d'adresse Email.\n\n") % len(listeAnomalies)
-            texte += _("Souhaitez-vous quand même continuer avec les %d autres familles ?") % len(listeDonnees)
+            texte = _("%d des familles sÃ©lectionnÃ©es n'ont pas d'adresse Email.\n\n") % len(listeAnomalies)
+            texte += _("Souhaitez-vous quand mÃªme continuer avec les %d autres familles ?") % len(listeDonnees)
             dlg = wx.MessageDialog(self, texte, _("Avertissement"), wx.YES_NO|wx.NO_DEFAULT|wx.CANCEL|wx.ICON_EXCLAMATION)
             reponse = dlg.ShowModal() 
             dlg.Destroy()
@@ -185,10 +185,10 @@ class Dialog(wx.Dialog):
                 SupprimerFichiersTemp()
                 return        
 
-        # Annonce les envois non demandés
+        # Annonce les envois non demandÃ©s
         if len(listeEnvoiNonDemande) > 0 :
-            texte = _("%d des familles sélectionnées n'ont pas demandé d'envoi par Email de leur facture :\n\n") % len(listeEnvoiNonDemande)
-            texte += _("Souhaitez-vous quand même leur envoyer une facture ?")
+            texte = _("%d des familles sÃ©lectionnÃ©es n'ont pas demandÃ© d'envoi par Email de leur facture :\n\n") % len(listeEnvoiNonDemande)
+            texte += _("Souhaitez-vous quand mÃªme leur envoyer une facture ?")
             dlg = wx.MessageDialog(self, texte, _("Avertissement"), wx.YES_NO|wx.NO_DEFAULT|wx.CANCEL|wx.ICON_EXCLAMATION)
             reponse = dlg.ShowModal() 
             dlg.Destroy()
@@ -196,15 +196,15 @@ class Dialog(wx.Dialog):
                 SupprimerFichiersTemp()
                 return        
         
-        # Dernière vérification avant transfert
+        # DerniÃ¨re vÃ©rification avant transfert
         if len(listeDonnees) == 0 : 
-            dlg = wx.MessageDialog(self, _("Il ne reste finalement aucune facture à envoyer par Email !"), _("Erreur"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Il ne reste finalement aucune facture Ã  envoyer par Email !"), _("Erreur"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             SupprimerFichiersTemp()
             return
 
-        # Transfert des données vers DLG Mailer
+        # Transfert des donnÃ©es vers DLG Mailer
         from Dlg import DLG_Mailer
         dlg = DLG_Mailer.Dialog(self, categorie="facture")
         dlg.SetDonnees(listeDonnees, modificationAutorisee=False)

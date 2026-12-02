@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
 # Application :    Noethys branche Matthania
 # Site internet :  www.noethys.com
@@ -27,7 +27,7 @@ from Data import DATA_Civilites as Civilites
 DICT_CIVILITES = Civilites.GetDictCivilites()
 
 def GetTypeChamp(codeChamp=""):
-    """ Renvoie le type de donnée d'un champ """
+    """ Renvoie le type de donnÃ©e d'un champ """
     codeChamp = codeChamp.replace("{", "").replace("}", "")
     dictTypes = {
         "INDIVIDU_AGE_INT" : "entier",
@@ -43,41 +43,41 @@ def GetNomsChampsPossibles(mode="individu+famille"):
     # Individu
     listeChampsIndividu = [
             (_("ID de l'individu"), "253", "{IDINDIVIDU}"), 
-            (_("Civilité courte de l'individu"), _("M."), "{INDIVIDU_CIVILITE_COURT}"), 
-            (_("Civilité longue de l'individu"), _("Monsieur"), "{INDIVIDU_CIVILITE_LONG}"), 
+            (_("CivilitÃ© courte de l'individu"), _("M."), "{INDIVIDU_CIVILITE_COURT}"), 
+            (_("CivilitÃ© longue de l'individu"), _("Monsieur"), "{INDIVIDU_CIVILITE_LONG}"), 
             (_("Sexe de l'individu"), "H", "{INDIVIDU_SEXE}"), 
             (_("Nom complet de l'individu"), _("DUPOND Philippe"), "{INDIVIDU_NOM_COMPLET}"), 
             (_("Nom de famille de l'individu"), _("DUPOND"), "{INDIVIDU_NOM}"), 
-            (_("Prénom de l'individu"), _("Philippe"), "{INDIVIDU_PRENOM}"), 
-            (_("Numéro de sécu de l'individu"), "2 39 336...", "{INDIVIDU_NUM_SECU}"), 
+            (_("PrÃ©nom de l'individu"), _("Philippe"), "{INDIVIDU_PRENOM}"), 
+            (_("NumÃ©ro de sÃ©cu de l'individu"), "2 39 336...", "{INDIVIDU_NUM_SECU}"), 
             (_("Date de naissance de l'individu"), "23/01/2010", "{INDIVIDU_DATE_NAISS}"), 
             (_("Age de l'individu"), _("9 ans"), "{INDIVIDU_AGE}"), 
             (_("Code postal de la ville de naissance de l'individu"), "29200", "{INDIVIDU_CP_NAISS}"), 
             (_("Ville de naissance de l'individu"), _("BREST"), "{INDIVIDU_VILLE_NAISS}"), 
-            (_("Année de décès de l'individu"), "2012", "{INDIVIDU_ANNEE_DECES}"),
+            (_("AnnÃ©e de dÃ©cÃ¨s de l'individu"), "2012", "{INDIVIDU_ANNEE_DECES}"),
             (_("Rue de l'adresse de l'individu"), _("10 rue des oiseaux"), "{INDIVIDU_RUE}"), 
             (_("Code postal de l'adresse de l'individu"), "29870", "{INDIVIDU_CP}"), 
             (_("Ville de l'adresse de l'individu"), _("LANNILIS"), "{INDIVIDU_VILLE}"), 
             (_("Secteur de l'adresse de l'individu"), _("Quartier sud"), "{INDIVIDU_SECTEUR}"), 
-            (_("Catégorie socio-professionnelle de l'individu"), _("Ouvrier"), "{INDIVIDU_CATEGORIE_TRAVAIL}"), 
+            (_("CatÃ©gorie socio-professionnelle de l'individu"), _("Ouvrier"), "{INDIVIDU_CATEGORIE_TRAVAIL}"), 
             (_("Profession de l'individu"), _("Peintre"), "{INDIVIDU_PROFESSION}"), 
             (_("Employeur de l'individu"), _("Pinceaux et Cie"), "{INDIVIDU_EMPLOYEUR}"),
-            (_("Numéro de téléphone pro de l'individu"), "01.02.03.04.05", "{INDIVIDU_TEL_PRO}"), 
-            (_("Numéro de fax pro de l'individu"), "01.02.03.04.05", "{INDIVIDU_FAX_PRO}"), 
+            (_("NumÃ©ro de tÃ©lÃ©phone pro de l'individu"), "01.02.03.04.05", "{INDIVIDU_TEL_PRO}"), 
+            (_("NumÃ©ro de fax pro de l'individu"), "01.02.03.04.05", "{INDIVIDU_FAX_PRO}"), 
             (_("Mail pro de l'individu"), "monadresse@pro.fr", "{INDIVIDU_MAIL_PRO}"), 
-            (_("Numéro de téléphone domicile de l'individu"), "01.02.03.04.05", "{INDIVIDU_TEL_DOMICILE}"),
-            (_("Numéro de téléphone portable de l'individu"), "06.02.03.04.05", "{INDIVIDU_TEL_MOBILE}"), 
-            (_("Numéro de fax domicile de l'individu"), "01.02.03.04.05", "{INDIVIDU_FAX}"), 
+            (_("NumÃ©ro de tÃ©lÃ©phone domicile de l'individu"), "01.02.03.04.05", "{INDIVIDU_TEL_DOMICILE}"),
+            (_("NumÃ©ro de tÃ©lÃ©phone portable de l'individu"), "06.02.03.04.05", "{INDIVIDU_TEL_MOBILE}"), 
+            (_("NumÃ©ro de fax domicile de l'individu"), "01.02.03.04.05", "{INDIVIDU_FAX}"), 
             (_("Adresse Email de l'individu"), "monadresse@perso.fr", "{INDIVIDU_MAIL}"), 
-            (_("Nom de famille du médecin traitant"), _("BERGOT"), "{MEDECIN_NOM}"), 
-            (_("Prénom du médecin traitant"), _("Albert"), "{MEDECIN_PRENOM}"), 
-            (_("Rue de l'adresse du médecin"), _("3 rue des allergies"), "{MEDECIN_RUE}"), 
-            (_("Code postal de l'adresse du médecin traitant"), "29870", "{MEDECIN_CP}"), 
-            (_("Ville de l'adresse du médecin traitant"), _("LANNILIS"), "{MEDECIN_VILLE}"), 
-            (_("Numéro de téléphone du cabinet du médecin"), "01.02.03.04.05", "{MEDECIN_TEL_CABINET}"), 
-            (_("Numéro de portable du médecin"), "06.02.03.04.05", "{MEDECIN_TEL_MOBILE}"), 
-            (_("Mémo de l'individu"), _("informations diverses..."), "{INDIVIDU_MEMO}"), 
-            (_("Date de création de la fiche individuelle"), "15/07/2014", "{INDIVIDU_DATE_CREATION}"), 
+            (_("Nom de famille du mÃ©decin traitant"), _("BERGOT"), "{MEDECIN_NOM}"), 
+            (_("PrÃ©nom du mÃ©decin traitant"), _("Albert"), "{MEDECIN_PRENOM}"), 
+            (_("Rue de l'adresse du mÃ©decin"), _("3 rue des allergies"), "{MEDECIN_RUE}"), 
+            (_("Code postal de l'adresse du mÃ©decin traitant"), "29870", "{MEDECIN_CP}"), 
+            (_("Ville de l'adresse du mÃ©decin traitant"), _("LANNILIS"), "{MEDECIN_VILLE}"), 
+            (_("NumÃ©ro de tÃ©lÃ©phone du cabinet du mÃ©decin"), "01.02.03.04.05", "{MEDECIN_TEL_CABINET}"), 
+            (_("NumÃ©ro de portable du mÃ©decin"), "06.02.03.04.05", "{MEDECIN_TEL_MOBILE}"), 
+            (_("MÃ©mo de l'individu"), _("informations diverses..."), "{INDIVIDU_MEMO}"), 
+            (_("Date de crÃ©ation de la fiche individuelle"), "15/07/2014", "{INDIVIDU_DATE_CREATION}"), 
             ]
     
     if "individu" in mode :
@@ -85,38 +85,38 @@ def GetNomsChampsPossibles(mode="individu+famille"):
     
     # Inscriptions
     listeChampsInscription = [
-            (_("Activité de l'inscription n°x"), _("Accueil de Loisirs"), "{INSCRIPTION_x_ACTIVITE}"),
-            (_("Groupe de l'inscription n°x"), _("3-6 ans"), "{INSCRIPTION_x_GROUPE}"),
-            (_("Catégorie de tarif de l'inscription n°x"), _("Hors commune"), "{INSCRIPTION_x_CATEGORIE_TARIF}"),
-            (_("Famille rattachée à l'inscription n°x"), _("DUPOND Philippe et Marie"), "{INSCRIPTION_x_NOM_TITULAIRES}"),
-            (_("Parti de l'inscription n°x"), _("Oui"), "{INSCRIPTION_x_PARTI}"),
-            (_("Date de l'inscription n°x"), "15/07/2014", "{INSCRIPTION_x_DATE_INSCRIPTION}"),
+            (_("ActivitÃ© de l'inscription nÂ°x"), _("Accueil de Loisirs"), "{INSCRIPTION_x_ACTIVITE}"),
+            (_("Groupe de l'inscription nÂ°x"), _("3-6 ans"), "{INSCRIPTION_x_GROUPE}"),
+            (_("CatÃ©gorie de tarif de l'inscription nÂ°x"), _("Hors commune"), "{INSCRIPTION_x_CATEGORIE_TARIF}"),
+            (_("Famille rattachÃ©e Ã  l'inscription nÂ°x"), _("DUPOND Philippe et Marie"), "{INSCRIPTION_x_NOM_TITULAIRES}"),
+            (_("Parti de l'inscription nÂ°x"), _("Oui"), "{INSCRIPTION_x_PARTI}"),
+            (_("Date de l'inscription nÂ°x"), "15/07/2014", "{INSCRIPTION_x_DATE_INSCRIPTION}"),
             ]
 
     if "individu" in mode :
         listeChamps.extend(listeChampsInscription)
 
-    # Infos médicales
+    # Infos mÃ©dicales
     listeChampsInfosMedicales = [
-            (_("Intitulé de l'information médicale n°x"), _("Allergie aux acariens"), "{MEDICAL_x_INTITULE}"),
-            (_("Description de l'information médicale n°x"), _("Fait des boutons"), "{MEDICAL_x_DESCRIPTION}"),
-            (_("Traitement médical de l'information médicale n°x"), _("Amoxicilline"), "{MEDICAL_x_TRAITEMENT_MEDICAL}"),
-            (_("Description du traitement de l'information médicale n°x"), _("Prendre tous les midis"), "{MEDICAL_x_DESCRIPTION_TRAITEMENT}"),
-            (_("Date de début de traitement de l'information médicale n°x"), "01/07/2014", "{MEDICAL_x_DATE_DEBUT_TRAITEMENT}"),
-            (_("Date de fin de traitement de l'information médicale n°x"), "31/07/2014", "{MEDICAL_x_DATE_FIN_TRAITEMENT}"),
+            (_("IntitulÃ© de l'information mÃ©dicale nÂ°x"), _("Allergie aux acariens"), "{MEDICAL_x_INTITULE}"),
+            (_("Description de l'information mÃ©dicale nÂ°x"), _("Fait des boutons"), "{MEDICAL_x_DESCRIPTION}"),
+            (_("Traitement mÃ©dical de l'information mÃ©dicale nÂ°x"), _("Amoxicilline"), "{MEDICAL_x_TRAITEMENT_MEDICAL}"),
+            (_("Description du traitement de l'information mÃ©dicale nÂ°x"), _("Prendre tous les midis"), "{MEDICAL_x_DESCRIPTION_TRAITEMENT}"),
+            (_("Date de dÃ©but de traitement de l'information mÃ©dicale nÂ°x"), "01/07/2014", "{MEDICAL_x_DATE_DEBUT_TRAITEMENT}"),
+            (_("Date de fin de traitement de l'information mÃ©dicale nÂ°x"), "31/07/2014", "{MEDICAL_x_DATE_FIN_TRAITEMENT}"),
             ]
 
     if "individu" in mode :
         listeChamps.extend(listeChampsInfosMedicales)
 
-    # Infos scolarité
+    # Infos scolaritÃ©
     listeChampsScolarite = [
-            (_("Date de début de l'étape de scolarité"), "01/09/2014", "{SCOLARITE_DATE_DEBUT}"),
-            (_("Date de fin de l'étape de scolarité"), "30/06/2014", "{SCOLARITE_DATE_FIN}"),
-            (_("Nom de l'école"), _("Ecole Jules Ferry"), "{SCOLARITE_NOM_ECOLE}"),
+            (_("Date de dÃ©but de l'Ã©tape de scolaritÃ©"), "01/09/2014", "{SCOLARITE_DATE_DEBUT}"),
+            (_("Date de fin de l'Ã©tape de scolaritÃ©"), "30/06/2014", "{SCOLARITE_DATE_FIN}"),
+            (_("Nom de l'Ã©cole"), _("Ecole Jules Ferry"), "{SCOLARITE_NOM_ECOLE}"),
             (_("Nom de la classe"), _("CP/CE1 de Mme Machin"), "{SCOLARITE_NOM_CLASSE}"),
-            (_("Nom du niveau scolaire"), _("Cours élémentaire 1"), "{SCOLARITE_NOM_NIVEAU}"),
-            (_("Nom abrégé du niveau scolaire"), _("CE1"), "{SCOLARITE_ABREGE_NIVEAU}"),
+            (_("Nom du niveau scolaire"), _("Cours Ã©lÃ©mentaire 1"), "{SCOLARITE_NOM_NIVEAU}"),
+            (_("Nom abrÃ©gÃ© du niveau scolaire"), _("CE1"), "{SCOLARITE_ABREGE_NIVEAU}"),
             ]
 
     if "individu" in mode :
@@ -130,14 +130,14 @@ def GetNomsChampsPossibles(mode="individu+famille"):
             (_("Ville de l'adresse de la famille"), _("LANNILIS"), "{FAMILLE_VILLE}"),
             (_("Secteur de l'adresse de la famille"), _("Quartier sud"), "{FAMILLE_SECTEUR}"),
             (_("Nom de la caisse d'allocations"), _("CAF"), "{FAMILLE_NOM_CAISSE}"),
-            (_("Nom du régime social"), _("Régime général"), "{FAMILLE_NOM_REGIME}"),
-            (_("Numéro allocataire"), _("1234567X"), "{FAMILLE_NUM_ALLOCATAIRE}"),
+            (_("Nom du rÃ©gime social"), _("RÃ©gime gÃ©nÃ©ral"), "{FAMILLE_NOM_REGIME}"),
+            (_("NumÃ©ro allocataire"), _("1234567X"), "{FAMILLE_NUM_ALLOCATAIRE}"),
             (_("Nom de l'allocataire titulaire"), _("DUPOND Philippe"), "{FAMILLE_NOM_ALLOCATAIRE}"),
-            (_("Mémo de la famille"), _("Informations diverses..."), "{FAMILLE_MEMO}"),
-            (_("Date de création de la fiche familiale"), "15/07/2014", "{FAMILLE_DATE_CREATION}"),
+            (_("MÃ©mo de la famille"), _("Informations diverses..."), "{FAMILLE_MEMO}"),
+            (_("Date de crÃ©ation de la fiche familiale"), "15/07/2014", "{FAMILLE_DATE_CREATION}"),
             (_("Quotient familial actuel de la famille"), "340", "{FAMILLE_QF_ACTUEL}"),
             (_("Liste des cotisations manquantes"), _("Cotisation familiale"), "{COTISATIONS_MANQUANTES}"),
-            (_("Liste des pièces manquantes"), _("Certificat médical"), "{PIECES_MANQUANTES}"),
+            (_("Liste des piÃ¨ces manquantes"), _("Certificat mÃ©dical"), "{PIECES_MANQUANTES}"),
             ]
             
     if "famille" in mode :
@@ -145,11 +145,11 @@ def GetNomsChampsPossibles(mode="individu+famille"):
 
     # Messages
     listeChampsMessages = [
-            (_("Date de saisie du message n°x"), "18/07/2014", "{MESSAGE_x_DATE_SAISIE}"),
-            (_("Date de parution du message n°x"), "18/07/2014", "{MESSAGE_x_DATE_PARUTION}"),
-            (_("Texte du message n°x"), _("Envoyer une facture à la famille"), "{MESSAGE_x_TEXTE}"),
-            (_("Nom de l'individu ou de la famille rattachée au message n°x"), _("DUPOND Philippe et Marie"), "{MESSAGE_x_NOM}"),
-            (_("Catégorie du message n°x"), _("Courrier"), "{MESSAGE_x_CATEGORIE}"),
+            (_("Date de saisie du message nÂ°x"), "18/07/2014", "{MESSAGE_x_DATE_SAISIE}"),
+            (_("Date de parution du message nÂ°x"), "18/07/2014", "{MESSAGE_x_DATE_PARUTION}"),
+            (_("Texte du message nÂ°x"), _("Envoyer une facture Ã  la famille"), "{MESSAGE_x_TEXTE}"),
+            (_("Nom de l'individu ou de la famille rattachÃ©e au message nÂ°x"), _("DUPOND Philippe et Marie"), "{MESSAGE_x_NOM}"),
+            (_("CatÃ©gorie du message nÂ°x"), _("Courrier"), "{MESSAGE_x_CATEGORIE}"),
             ]
 
     if "individu" in mode or "famille" in mode :
@@ -157,14 +157,14 @@ def GetNomsChampsPossibles(mode="individu+famille"):
 
     # Rattachements
     listeRattachements = [
-            ("REPRESENTANT_RATTACHE_x", _("le représentant rattaché n°x")),
-            ("ENFANT_RATTACHE_x", _("l'enfant rattaché n°x")),
-            ("CONTACT_RATTACHE_x", _("le contact rattaché n°x")),
+            ("REPRESENTANT_RATTACHE_x", _("le reprÃ©sentant rattachÃ© nÂ°x")),
+            ("ENFANT_RATTACHE_x", _("l'enfant rattachÃ© nÂ°x")),
+            ("CONTACT_RATTACHE_x", _("le contact rattachÃ© nÂ°x")),
             ]
     listeChampsRattachements = [
-            (_("Nombre de représentants rattachés à la famille"), "2", "{NBRE_REPRESENTANTS_RATTACHES}"),
-            (_("Nombre d'enfants rattachés à la famille"), "1", "{NBRE_ENFANTS_RATTACHES}"),
-            (_("Nombre de contacts rattachés à la famille"), "3", "{NBRE_CONTACTS_RATTACHES}"),
+            (_("Nombre de reprÃ©sentants rattachÃ©s Ã  la famille"), "2", "{NBRE_REPRESENTANTS_RATTACHES}"),
+            (_("Nombre d'enfants rattachÃ©s Ã  la famille"), "1", "{NBRE_ENFANTS_RATTACHES}"),
+            (_("Nombre de contacts rattachÃ©s Ã  la famille"), "3", "{NBRE_CONTACTS_RATTACHES}"),
             ]
     for champRattachement, labelRattachement in listeRattachements :
         for label, exemple, champ in listeChampsIndividu :
@@ -180,11 +180,11 @@ def GetNomsChampsPossibles(mode="individu+famille"):
     
     # Liens
     listeLiensPossibles = [
-            ("PERE", _("le père")),
-            ("MERE", _("la mère")),
+            ("PERE", _("le pÃ¨re")),
+            ("MERE", _("la mÃ¨re")),
             ("CONJOINT", _("le ou la conjointe")),
-            ("ENFANT", _("l'enfant n°x")),
-            ("AUTRE_LIEN", _("l'autre lien n°x")),
+            ("ENFANT", _("l'enfant nÂ°x")),
+            ("AUTRE_LIEN", _("l'autre lien nÂ°x")),
             ]
     listeLiens = [
             (_("Nombre d'enfants de l'individu"), "2", "{NBRE_ENFANTS}"),
@@ -196,7 +196,7 @@ def GetNomsChampsPossibles(mode="individu+famille"):
                 label = label.replace(_("l'individu"), labelLien)
                 champ = champ.replace(_("INDIVIDU"), champLien)
                 listeLiens.append((label, exemple, champ))
-        listeLiens.append((_("Autorisation pour %s") % labelLien, _("Responsable légal"), "{%s_AUTORISATION}" % champLien))
+        listeLiens.append((_("Autorisation pour %s") % labelLien, _("Responsable lÃ©gal"), "{%s_AUTORISATION}" % champLien))
         listeLiens.append((_("Nom du lien pour %s") % labelLien, _("Enfant"), "{%s_NOM_LIEN}" % champLien))
     
     if "individu" in mode :
@@ -245,21 +245,21 @@ class Informations() :
 
 
     def Run(self):
-        """ Procédure de recherche et de calcul des résultats """
+        """ ProcÃ©dure de recherche et de calcul des rÃ©sultats """
 
         
-        # Lecture des données de base
+        # Lecture des donnÃ©es de base
         self.dictIndividus = self.GetDictIndividus() 
         self.dictFamilles = self.GetDictFamilles() 
         self.dictLiens = self.GetLiens() 
         self.dictRattachements = self.GetRattachements() 
 
-        # Lecture des autres types de données
+        # Lecture des autres types de donnÃ©es
         if self.qf : self.RechercheQF() 
         if self.inscriptions : self.RechercheInscriptions() 
         if self.messages : self.RechercheMessages()
         if self.infosMedicales : self.RechercheInfosMedicales()
-        # abandon de ces détails pour un usage matthania
+        # abandon de ces dÃ©tails pour un usage matthania
         if len(self.conditionFamille) == 0:
             if self.cotisationsManquantes : self.RechercheCotisationsManquantes()
             if self.piecesManquantes : self.RecherchePiecesManquantes()
@@ -273,7 +273,7 @@ class Informations() :
         return listeDonnees
 
     def GetIndividus(self):
-        """ Récupération des individus des seules familles """
+        """ RÃ©cupÃ©ration des individus des seules familles """
         req = """
         SELECT IDindividu
         FROM rattachements
@@ -305,7 +305,7 @@ class Informations() :
                 ]
 
     def GetDictIndividus(self):
-        """ Récupère toutes les infos de base sur les individus """
+        """ RÃ©cupÃ¨re toutes les infos de base sur les individus """
         listeNomsCodes, listeNomsChamps = self.GetNomsChampsReq(self.GetListeChampsIndividus())
         req = """SELECT %s
         FROM individus
@@ -343,7 +343,7 @@ class Informations() :
         dictIndividus = {}
         for IDindividu, dictIndividu in dictTemp.items() :
             
-            # Civilité
+            # CivilitÃ©
             IDcivilite = dictIndividu["individu_IDcivilite"]
             if (IDcivilite in DICT_CIVILITES) == False : 
                 IDcivilite = 1
@@ -381,13 +381,13 @@ class Informations() :
             dictIndividu["SCOLARITE_NOM_NIVEAU"] = ""
             dictIndividu["SCOLARITE_ABREGE_NIVEAU"] = ""
 
-            # Mémorisation
+            # MÃ©morisation
             dictIndividus[IDindividu] = dictIndividu
         
         return dictIndividus
     
     def GetRattachements(self):
-        """ Récupération des rattachements """
+        """ RÃ©cupÃ©ration des rattachements """
         req = """SELECT IDrattachement, IDindividu, IDfamille, IDcategorie, titulaire
         FROM rattachements
         %s
@@ -405,7 +405,7 @@ class Informations() :
             dictRattachementsIndividus[IDindividu].append(valeurs)
         dictRattachements = {"familles" : dictRattachementsFamilles, "individus" : dictRattachementsIndividus}
         
-        # Insertion des liens rattachés dans le dictFamilles
+        # Insertion des liens rattachÃ©s dans le dictFamilles
         for IDfamille, listeRattachements in dictRattachementsFamilles.items() :
             if IDfamille in self.dictFamilles :
                 for dictValeurs in listeRattachements :
@@ -427,13 +427,13 @@ class Informations() :
                     index = self.dictFamilles[IDfamille][dictCibles[IDcategorie]["key"]]
                     codeCible = dictCibles[IDcategorie]["code"] + "_%d" % index
                     
-                    # Récupération des infos sur l'individu pour transfert vers dictFamilles
+                    # RÃ©cupÃ©ration des infos sur l'individu pour transfert vers dictFamilles
                     for code, valeur in self.dictIndividus[IDindividu].items() :
                         if code.startswith("INDIVIDU") :
                             self.dictFamilles[IDfamille][code.replace("INDIVIDU", codeCible)] = valeur
                     self.dictFamilles[IDfamille][codeCible + "_TITULAIRE"] = titulaireStr
                     
-                    # Récupération du lien de l'individu rattaché dans les liens
+                    # RÃ©cupÃ©ration du lien de l'individu rattachÃ© dans les liens
                     listeLiens = []
                     nom_sujet = self.dictIndividus[IDindividu]["INDIVIDU_PRENOM"]
                     for dictLien in self.dictFamilles[IDfamille]["liens"] :
@@ -452,7 +452,7 @@ class Informations() :
         return dictRattachements
 
     def GetLiens(self):
-        """ Récupération des liens """
+        """ RÃ©cupÃ©ration des liens """
         req = """SELECT IDlien, IDfamille, IDindividu_sujet, IDtype_lien, IDindividu_objet, IDautorisation
         FROM liens
         %s
@@ -462,7 +462,7 @@ class Informations() :
         for IDlien, IDfamille, IDindividu_sujet, IDtype_lien, IDindividu_objet, IDautorisation in listeDonnees :
             if IDfamille in self.dictFamilles and IDindividu_objet in self.dictIndividus and IDindividu_sujet in self.dictIndividus :
                 
-                # Recherche les détails du lien
+                # Recherche les dÃ©tails du lien
                 if IDtype_lien != None :
                     sexe = self.dictIndividus[IDindividu_sujet]["INDIVIDU_SEXE"]
                     if sexe in ("M", "F") :
@@ -480,11 +480,11 @@ class Informations() :
                     else :
                         autorisation = ""
                     
-                    # Mémorisation de la liste 
+                    # MÃ©morisation de la liste 
                     self.dictIndividus[IDindividu_objet]["liens"].append({"IDindividu" : IDindividu_sujet, "lien" : nomLien, "type" : typeLien, "texte" : texteLien, "autorisation" : autorisation})
                     self.dictFamilles[IDfamille]["liens"].append({"IDindividu_sujet" : IDindividu_sujet, "IDindividu_objet" : IDindividu_objet, "lien" : nomLien, "type" : typeLien, "texte" : texteLien, "autorisation" : autorisation})
                     
-                    # Mémorisation des informations sur le père et la mère de l'individu uniquement au format texte
+                    # MÃ©morisation des informations sur le pÃ¨re et la mÃ¨re de l'individu uniquement au format texte
                     if IDtype_lien == 1 :
                         if sexe == "M" : 
                             codeCible = "PERE"
@@ -492,14 +492,14 @@ class Informations() :
                             codeCible = "MERE"
                         for code, valeur in self.dictIndividus[IDindividu_sujet].items() :
                             if code.startswith("INDIVIDU") :
-                                # Mémorisation dans dictIndividus
+                                # MÃ©morisation dans dictIndividus
                                 self.dictIndividus[IDindividu_objet][code.replace("INDIVIDU", codeCible)] = valeur
-                                # Mémorisation dans dictFamilles
+                                # MÃ©morisation dans dictFamilles
                                 self.dictFamilles[IDfamille][code.replace("INDIVIDU", codeCible)] = valeur
                         self.dictIndividus[IDindividu_objet][codeCible + "_AUTORISATION"] = autorisation
                         self.dictIndividus[IDindividu_objet][codeCible + "_NOM_LIEN"] = nomLien
 
-                    # Mémorisation des informations sur le conjoint de l'individu uniquement au format texte
+                    # MÃ©morisation des informations sur le conjoint de l'individu uniquement au format texte
                     elif IDtype_lien in (10, 11) :
                         for code, valeur in self.dictIndividus[IDindividu_sujet].items() :
                             if code.startswith("INDIVIDU") :
@@ -507,28 +507,28 @@ class Informations() :
                         self.dictIndividus[IDindividu_objet]["CONJOINT_AUTORISATION"] = autorisation
                         self.dictIndividus[IDindividu_objet]["CONJOINT_NOM_LIEN"] = nomLien
 
-                    # Mémorisation des informations sur les enfants de l'individu uniquement au format texte
+                    # MÃ©morisation des informations sur les enfants de l'individu uniquement au format texte
                     elif IDtype_lien == 2 :
                         self.dictIndividus[IDindividu_objet]["NBRE_ENFANTS"] += 1
                         codeCible = "ENFANT_%d" % self.dictIndividus[IDindividu_objet]["NBRE_ENFANTS"]
                         for code, valeur in self.dictIndividus[IDindividu_sujet].items() :
                             if code.startswith("INDIVIDU") :
-                                # Mémorisation dans dictIndividus
+                                # MÃ©morisation dans dictIndividus
                                 self.dictIndividus[IDindividu_objet][code.replace("INDIVIDU", codeCible)] = valeur
-                                # Mémorisation dans dictFamilles
+                                # MÃ©morisation dans dictFamilles
                                 self.dictFamilles[IDfamille][code.replace("INDIVIDU", codeCible)] = valeur
                         self.dictIndividus[IDindividu_objet][codeCible + "_AUTORISATION"] = autorisation
                         self.dictIndividus[IDindividu_objet][codeCible + "_NOM_LIEN"] = nomLien
 
-                    # Mémorisation des informations sur les autres types de liens uniquement au format texte
+                    # MÃ©morisation des informations sur les autres types de liens uniquement au format texte
                     else :
                         self.dictIndividus[IDindividu_objet]["NBRE_AUTRES_LIENS"] += 1
                         codeCible = "AUTRE_LIEN_%d" % self.dictIndividus[IDindividu_objet]["NBRE_AUTRES_LIENS"]
                         for code, valeur in self.dictIndividus[IDindividu_sujet].items() :
                             if code.startswith("INDIVIDU") :
-                                # Mémorisation dans dictIndividus
+                                # MÃ©morisation dans dictIndividus
                                 self.dictIndividus[IDindividu_objet][code.replace("INDIVIDU", codeCible)] = valeur
-                                # Mémorisation dans dictFamilles
+                                # MÃ©morisation dans dictFamilles
                                 self.dictFamilles[IDfamille][code.replace("INDIVIDU", codeCible)] = valeur
                         self.dictIndividus[IDindividu_objet][codeCible + "_AUTORISATION"] = autorisation
                         self.dictIndividus[IDindividu_objet][codeCible + "_NOM_LIEN"] = nomLien
@@ -536,7 +536,7 @@ class Informations() :
         return dictLiens
 
     def GetDictFamilles(self):
-        """ Récupération des infos de base sur les familles """
+        """ RÃ©cupÃ©ration des infos de base sur les familles """
         req = """SELECT IDfamille, date_creation, IDcompte_payeur, 
         caisses.nom, regimes.nom, num_allocataire, allocataire, memo
         FROM familles
@@ -559,7 +559,7 @@ class Informations() :
             else :
                 nomsTitulaires = "?"
                 dictAdresse = {"rue":"", "cp":"", "ville":"", "IDsecteur":None, "nomSecteur":""}
-            # Mémorisation
+            # MÃ©morisation
             dictFamilles[IDfamille] = {
                 "FAMILLE_DATE_CREATION" : date_creation, "IDcompte_payeur" : IDcompte_payeur, "FAMILLE_NOM_CAISSE" : caisse_nom, "FAMILLE_NOM_REGIME" : regime_nom, 
                 "FAMILLE_NUM_ALLOCATAIRE" : num_allocataire, "IDallocataire" : IDallocataire, "FAMILLE_NOM_ALLOCATAIRE" : allocataire_nom, "FAMILLE_MEMO" : memo, 
@@ -585,18 +585,18 @@ class Informations() :
             date_fin = UTILS_Dates.DateEngEnDateDD(date_fin)
             
             if IDfamille in self.dictFamilles :
-                # Mémorisation du QF actuel au format texte
+                # MÃ©morisation du QF actuel au format texte
                 if date_debut <= self.date_reference and date_fin >= self.date_reference :
                     self.dictFamilles[IDfamille]["FAMILLE_QF_ACTUEL"] = str(quotient)
                     self.dictFamilles[IDfamille]["FAMILLE_QF_ACTUEL_INT"] = quotient
-                # Mémorisation sous forme de liste
+                # MÃ©morisation sous forme de liste
                 if ("qf" in self.dictFamilles[IDfamille]) == False :
                     self.dictFamilles[IDfamille]["qf"] = []
                 self.dictFamilles[IDfamille]["qf"].append({"IDquotient" : IDquotient, "date_debut" : UTILS_Dates.DateDDEnFr(date_debut), "date_fin" : UTILS_Dates.DateDDEnFr(date_fin), "quotient" : quotient, "observations" : observations})
         
         
     def RechercheInscriptions(self):
-        """ Récupération des inscriptions à des activités """
+        """ RÃ©cupÃ©ration des inscriptions Ã  des activitÃ©s """
         req = """SELECT IDinscription, IDindividu, IDfamille, activites.nom, groupes.nom, categories_tarifs.nom,
         IDcompte_payeur, date_inscription, parti
         FROM inscriptions
@@ -620,12 +620,12 @@ class Informations() :
                 
             if IDindividu in self.dictIndividus :
                 
-                # Mémorise le nombre d'inscriptions
+                # MÃ©morise le nombre d'inscriptions
                 if ("inscriptions" in self.dictIndividus[IDindividu]) == False :
                     self.dictIndividus[IDindividu]["inscriptions"] = {"nombre" : 0, "liste" : []}
                 self.dictIndividus[IDindividu]["inscriptions"]["nombre"] += 1
                 
-                # Mémorise l'inscription au format texte
+                # MÃ©morise l'inscription au format texte
                 index = self.dictIndividus[IDindividu]["inscriptions"]["nombre"]
                 code = "INSCRIPTION_%d_" % index
                 self.dictIndividus[IDindividu][code + "ACTIVITE"] = activite
@@ -635,11 +635,11 @@ class Informations() :
                 self.dictIndividus[IDindividu][code + "PARTI"] = parti
                 self.dictIndividus[IDindividu][code + "DATE_INSCRIPTION"] = date_inscription
                 
-                # Mémorise l'inscription au format liste
+                # MÃ©morise l'inscription au format liste
                 self.dictIndividus[IDindividu]["inscriptions"]["liste"].append({"index" : index, "activite" : activite, "groupe" : groupe, "categorie_tarif" : categorie_tarif, "nomTitulaires" : nomTitulaires, "parti" : parti, "date_inscription" : date_inscription})
         
     def RechercheInfosMedicales(self):
-        """ Récupération des informations médicales des individus """
+        """ RÃ©cupÃ©ration des informations mÃ©dicales des individus """
         req = """SELECT IDprobleme, IDindividu, IDtype, intitule, description, traitement_medical, description_traitement, date_debut_traitement, date_fin_traitement
         FROM problemes_sante
         %s
@@ -651,12 +651,12 @@ class Informations() :
             
             if IDindividu in self.dictIndividus :
                 
-                # Mémorise le nombre d'informations médicales
+                # MÃ©morise le nombre d'informations mÃ©dicales
                 if ("medical" in self.dictIndividus[IDindividu]) == False :
                     self.dictIndividus[IDindividu]["medical"] = {"nombre" : 0, "liste" : []}
                 self.dictIndividus[IDindividu]["medical"]["nombre"] += 1
                 
-                # Mémorise l'information médicale au format texte
+                # MÃ©morise l'information mÃ©dicale au format texte
                 index = self.dictIndividus[IDindividu]["medical"]["nombre"]
                 code = "MEDICAL_%d_" % index
                 self.dictIndividus[IDindividu][code + "INTITULE"] = intitule
@@ -666,7 +666,7 @@ class Informations() :
                 self.dictIndividus[IDindividu][code + "DATE_DEBUT_TRAITEMENT"] = date_debut_traitement
                 self.dictIndividus[IDindividu][code + "DATE_FIN_TRAITEMENT"] = date_fin_traitement
                 
-                # Mémorise l'information médicale au format liste
+                # MÃ©morise l'information mÃ©dicale au format liste
                 self.dictIndividus[IDindividu]["medical"]["liste"].append({
                     "IDtype":IDtype, "intitule":intitule, "description":description, "traitement_medical":traitement_medical, 
                     "description_traitement":description_traitement, "date_debut_traitement":date_debut_traitement, 
@@ -695,7 +695,7 @@ class Informations() :
                             dictCible[ID]["messages"] = {"nombre" : 0, "liste" : []}
                         dictCible[ID]["messages"]["nombre"] += 1
                     
-                        # Mémorise l'information médicale au format texte
+                        # MÃ©morise l'information mÃ©dicale au format texte
                         index = dictCible[ID]["messages"]["nombre"]
                         code = "MESSAGE_%d_" % index
                         dictCible[ID][code + "DATE_SAISIE"] = date_saisie
@@ -704,7 +704,7 @@ class Informations() :
                         dictCible[ID][code + "NOM"] = nom
                         dictCible[ID][code + "CATEGORIE"] = categorie_nom
                         
-                        # Mémorise l'information médicale au format liste
+                        # MÃ©morise l'information mÃ©dicale au format liste
                         dictCible[ID]["messages"]["liste"].append({
                             "IDmessage":IDmessage, "type":typeTemp, "IDcategorie":IDcategorie, "date_saisie":date_saisie, 
                             "IDutilisateur":IDutilisateur, "date_parution":date_parution, "priorite":priorite, 
@@ -712,21 +712,21 @@ class Informations() :
                             })
     
     def RechercheCotisationsManquantes(self):
-        """ Récupération de la liste des cotisations manquantes """
+        """ RÃ©cupÃ©ration de la liste des cotisations manquantes """
         dictCotisations = UTILS_Cotisations_manquantes.GetListeCotisationsManquantes(dateReference=self.date_reference)
         for IDfamille, dictValeurs in dictCotisations.items() :
             if IDfamille in self.dictFamilles :
                 self.dictFamilles[IDfamille]["COTISATIONS_MANQUANTES"] = dictValeurs["cotisations"]
 
     def RecherchePiecesManquantes(self):
-        """ Recherche des pièces manquantes """
+        """ Recherche des piÃ¨ces manquantes """
         dictPieces = UTILS_Pieces_manquantes.GetListePiecesManquantes(dateReference=self.date_reference)
         for IDfamille, dictValeurs in dictPieces.items() :
             if IDfamille in self.dictFamilles :
                 self.dictFamilles[IDfamille]["PIECES_MANQUANTES"] = dictValeurs["pieces"]
     
     def RechercheQuestionnaires(self):
-        """ Récupération des questionnaires familiaux et individuels """
+        """ RÃ©cupÃ©ration des questionnaires familiaux et individuels """
         for public, dictPublic in [("famille", self.dictFamilles), ("individu", self.dictIndividus)] :
             q = UTILS_Questionnaires.ChampsEtReponses(type=public) 
             for ID in list(dictPublic.keys()) :
@@ -735,14 +735,14 @@ class Informations() :
                         dictPublic[ID]["questionnaires"] = []
                     listeDonnees = q.GetDonnees(ID, formatStr=False) 
                     for donnee in listeDonnees :
-                        # Mémorisation de la liste
+                        # MÃ©morisation de la liste
                         dictPublic[ID]["questionnaires"].append(donnee)
-                        # Mémorisation au format texte
+                        # MÃ©morisation au format texte
                         code = donnee["champ"].replace("{", "").replace("}", "")
                         dictPublic[ID][code] = donnee["reponse"]
 
     def RechercheScolarite(self):
-        """ Recherche les étapes de scolarité des individus """
+        """ Recherche les Ã©tapes de scolaritÃ© des individus """
         req = """SELECT scolarite.IDscolarite, IDindividu, scolarite.date_debut, scolarite.date_fin, ecoles.nom, classes.nom, niveaux_scolaires.nom, niveaux_scolaires.abrege
         FROM scolarite
         LEFT JOIN ecoles ON ecoles.IDecole = scolarite.IDecole
@@ -767,7 +767,7 @@ class Informations() :
 # ---------------------------------------------------------------------------------------------------------------------------------
         
     def GetNomsChampsPresents(self, mode="individu+famille", listeID=None):
-        """ Renvoie les noms des champs disponibles après calcul des données. """
+        """ Renvoie les noms des champs disponibles aprÃ¨s calcul des donnÃ©es. """
         """ mode='individu' ou 'famille' ou 'individu+famille' """
         """ listeID = [liste IDindividu ou IDfamille] ou None pour tous """
         listeNomsChamps = []
@@ -815,7 +815,7 @@ class Informations() :
                 return dictTemp
     
     def SetAsAttributs(self, parent=None, mode="individu", ID=None):
-        """ Attribue les valeurs en tant que attribut à un module. Sert pour les tracks des objectlistview """
+        """ Attribue les valeurs en tant que attribut Ã  un module. Sert pour les tracks des objectlistview """
         dictDonnees = self.GetDictValeurs(mode=mode, ID=ID, formatChamp=False)
         for code, valeur in dictDonnees.items() :
             setattr(parent, code, valeur)
@@ -831,14 +831,14 @@ class Informations() :
         # Suppression de la table si elle existe
         DB.ExecuterReq("DROP TABLE IF EXISTS %s" % nomTable)
         
-        # Création de la table de données
+        # CrÃ©ation de la table de donnÃ©es
         req = "CREATE TABLE IF NOT EXISTS %s (ID INTEGER PRIMARY KEY AUTOINCREMENT, " % nomTable
         for nom in listeNomsChamps :
             req += "%s %s, " % (nom, "VARCHAR(500)")
         req = req[:-2] + ")"
         DB.ExecuterReq(req,MsgBox="ExecuterReq")
         
-        # Insertion des données
+        # Insertion des donnÃ©es
         dictValeurs = self.GetDictValeurs(mode=mode, formatChamp=False)
         listeDonnees = []
         for ID, dictTemp in dictValeurs.items() :
@@ -889,9 +889,9 @@ class Informations() :
         dictTables = {
 
             "individus":[               ("IDindividu", "INTEGER PRIMARY KEY AUTOINCREMENT", _("ID de la personne")),
-                                            ("IDcivilite", "INTEGER", _("Civilité de la personne")),
+                                            ("IDcivilite", "INTEGER", _("CivilitÃ© de la personne")),
                                             ("nom", "VARCHAR(100)", _("Nom de famille de la personne")),
-                                            ("prenom", "VARCHAR(100)", _("Prénom de la personne")),
+                                            ("prenom", "VARCHAR(100)", _("PrÃ©nom de la personne")),
                                             ("photo", "BLOB", _("Photo de la personne")),
                                             ],
 
@@ -914,7 +914,7 @@ class Informations() :
             dbdest.cursor.executemany(req, listeDonnees)
 
 
-        # Insertion des données du dictIndividus
+        # Insertion des donnÃ©es du dictIndividus
         dictValeurs = self.GetDictValeurs(mode="individu", formatChamp=False)
         listeDonnees = []
         for ID, dictTemp in dictValeurs.items() :
@@ -924,7 +924,7 @@ class Informations() :
         
         Enregistre(nomTable="informations", listeChamps=["IDindividu", "champ", "valeur"], listeDonnees=listeDonnees)
         
-        # Insertion des données individus
+        # Insertion des donnÃ©es individus
         db = GestionDB.DB(suffixe="PHOTOS")
         req = """SELECT IDindividu, photo FROM photos;"""
         db.ExecuterReq(req,MsgBox="ExecuterReq")
@@ -959,7 +959,7 @@ class Informations() :
     
     def Tests(self):
         """ Pour les tests """
-        # Récupération des noms des champs
+        # RÃ©cupÃ©ration des noms des champs
         #print len(self.GetNomsChampsPresents(mode="individu", listeID=None))
 ##        print len(GetNomsChampsPossibles(mode="individu"))
         #for x in self.GetNomsChampsPresents(mode="individu", listeID=None) :

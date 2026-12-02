@@ -1,7 +1,7 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #-----------------------------------------------------------
-# Application :    Noethys, gestion multi-activités
+# Application :    Noethys, gestion multi-activitÃ©s
 # Site internet :  www.noethys.com
 # Auteur:           Ivan LUCAS
 # Copyright:       (c) 2010-11 Ivan LUCAS
@@ -29,7 +29,7 @@ COULEUR_FOND_REGROUPEMENT = (200, 200, 200)
 COULEUR_TEXTE_REGROUPEMENT = (140, 140, 140)
 
 def PeriodeComplete(mois, annee):
-    listeMois = (_("Janvier"), _("Février"), _("Mars"), _("Avril"), _("Mai"), _("Juin"), _("Juillet"), _("Août"), _("Septembre"), _("Octobre"), _("Novembre"), _("Décembre"))
+    listeMois = (_("Janvier"), _("FÃ©vrier"), _("Mars"), _("Avril"), _("Mai"), _("Juin"), _("Juillet"), _("AoÃ»t"), _("Septembre"), _("Octobre"), _("Novembre"), _("DÃ©cembre"))
     periodeComplete = "%s %d" % (listeMois[mois-1], annee)
     return periodeComplete
 
@@ -51,11 +51,11 @@ class CTRL(HTL.HyperTreeList):
         self.listeActivites = []
         self.listeImpression = []
                 
-        # Création des colonnes
+        # CrÃ©ation des colonnes
         listeColonnes = [
             ( _("Date/Groupe/Individu"), 250, wx.ALIGN_LEFT),
-            ( _("Consommations réservées"), 240, wx.ALIGN_LEFT),
-            ( _("Date de la réservation"), 200, wx.ALIGN_LEFT),
+            ( _("Consommations rÃ©servÃ©es"), 240, wx.ALIGN_LEFT),
+            ( _("Date de la rÃ©servation"), 200, wx.ALIGN_LEFT),
             ]
         numColonne = 0
         for label, largeur, alignement in listeColonnes :
@@ -64,7 +64,7 @@ class CTRL(HTL.HyperTreeList):
             self.SetColumnAlignment(numColonne, alignement)
             numColonne += 1
         
-        # Création de l'ImageList
+        # CrÃ©ation de l'ImageList
         il = wx.ImageList(16, 16)
         self.img_ok = il.Add(wx.Bitmap(Chemins.GetStaticPath('Images/16x16/Ok.png'), wx.BITMAP_TYPE_PNG))
         self.img_pasok = il.Add(wx.Bitmap(Chemins.GetStaticPath('Images/16x16/Interdit.png'), wx.BITMAP_TYPE_PNG))
@@ -99,9 +99,9 @@ class CTRL(HTL.HyperTreeList):
         return texteSQL
 
     def Importation(self):
-        # Conditions Périodes
+        # Conditions PÃ©riodes
         conditionsDates = self.GetSQLdates(self.listePeriodes)
-        # Conditions Activités
+        # Conditions ActivitÃ©s
         if len(self.listeActivites) == 0 : conditionActivites = "()"
         elif len(self.listeActivites) == 1 : conditionActivites = "(%d)" % self.listeActivites[0]
         else : conditionActivites = str(tuple(self.listeActivites))
@@ -137,7 +137,7 @@ class CTRL(HTL.HyperTreeList):
             # Date
             if (date in dictConso) == False :
                 dictConso[date] = {}
-            # Activité
+            # ActivitÃ©
             if (IDactivite in dictConso[date]) == False :
                 dictConso[date][IDactivite] = {}
             # Groupe
@@ -165,10 +165,10 @@ class CTRL(HTL.HyperTreeList):
         return dictConso, dictActivites, dictGroupes, dictIndividus
     
     def MAJ(self):
-        """ Met à jour (redessine) tout le contrôle """
+        """ Met Ã  jour (redessine) tout le contrÃ´le """
 ##        self.Freeze()
         self.DeleteAllItems()
-        # Création de la racine
+        # CrÃ©ation de la racine
         self.root = self.AddRoot(_("Racine"))
         self.Remplissage()
 ##        self.Thaw() 
@@ -178,7 +178,7 @@ class CTRL(HTL.HyperTreeList):
 
         dictPlacesRestantes = {}
 
-        # Mémorisation pour impression
+        # MÃ©morisation pour impression
         self.listeImpression = []
         
         # Branches DATE
@@ -191,7 +191,7 @@ class CTRL(HTL.HyperTreeList):
             self.SetItemBold(niveauDate, True)
             self.SetItemBackgroundColour(niveauDate, wx.Colour(*COULEUR_FOND_REGROUPEMENT))
             
-            # Branches Activités
+            # Branches ActivitÃ©s
             listeActivites = list(dictConso[date].keys())
             listeActivites.sort() 
             
@@ -234,7 +234,7 @@ class CTRL(HTL.HyperTreeList):
                         niveauIndividu = self.AppendItem(niveauGroupe, texteIndividu)
                         self.SetPyData(niveauIndividu, {"type" : "individu", "nomIndividu" : nomIndividu, "IDindividu" : IDindividu, "IDfamille" : IDfamille})
                         
-                        # Détail pour l'individu
+                        # DÃ©tail pour l'individu
                         texteUnites = ""
                         dateSaisie = None
                         placeDispo = True
@@ -286,15 +286,15 @@ class CTRL(HTL.HyperTreeList):
                             img = self.img_pasok
                         self.SetItemImage(niveauIndividu, img, which=wx.TreeItemIcon_Normal)
                         
-                        # Mémorisation pour impression
+                        # MÃ©morisation pour impression
                         listeImpressionIndividus.append({"placeDispo" : placeDispo, "texteIndividu" : texteIndividu, "texteUnites" : texteUnites, "texteDateSaisie" : texteDateSaisie} )
                         
                         num += 1
                     
-                    # Mémorisation pour impression
+                    # MÃ©morisation pour impression
                     listeImpressionGroupes.append( (nomGroupe, listeImpressionIndividus) )
 
-            # Mémorisation pour impression
+            # MÃ©morisation pour impression
             self.listeImpression.append( (DateComplete(date), listeImpressionGroupes) )
         
         self.ExpandAllChildren(self.root)
@@ -324,7 +324,7 @@ class CTRL(HTL.HyperTreeList):
         if type != "individu" : return
         nomIndividu = dictItem["nomIndividu"]
         
-        # Création du menu contextuel
+        # CrÃ©ation du menu contextuel
         menuPop = UTILS_Adaptations.Menu()
 
         # Item Ouvrir fiche famille
@@ -342,13 +342,13 @@ class CTRL(HTL.HyperTreeList):
         if UTILS_Utilisateurs.VerificationDroitsUtilisateurActuel("familles_fiche", "consulter") == False : return
         dictItem = self.GetMainWindow().GetItemPyData(self.GetSelection())
         if dictItem == None :
-            dlg = wx.MessageDialog(self, _("Vous n'avez sélectionné aucun individu dans la liste !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Vous n'avez sÃ©lectionnÃ© aucun individu dans la liste !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return
         type = dictItem["type"]
         if type != "individu" : 
-            dlg = wx.MessageDialog(self, _("Vous n'avez sélectionné aucun individu dans la liste !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Vous n'avez sÃ©lectionnÃ© aucun individu dans la liste !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return
@@ -363,18 +363,18 @@ class CTRL(HTL.HyperTreeList):
         
         if self.GetGrandParent().GetName() == "panel_remplissage" :
             panel_remplissage = self.GetGrandParent()
-            # Mise à jour des chiffres du remplissage
+            # Mise Ã  jour des chiffres du remplissage
             panel_remplissage.MAJ() 
-            # Récupération des nouveau chiffres
+            # RÃ©cupÃ©ration des nouveau chiffres
             self.dictEtatPlaces = panel_remplissage.ctrl_remplissage.GetEtatPlaces() # copy.deepcopy(panel_remplissage.ctrl_remplissage.GetEtatPlaces())
-            # MAJ du contrôle liste d'attente
+            # MAJ du contrÃ´le liste d'attente
             self.MAJ() 
             
         
         
     
     def Imprimer(self, event):
-        # Création du PDF
+        # CrÃ©ation du PDF
         from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle, PageBreak
         from reportlab.platypus.flowables import ParagraphAndImage, Image
         from reportlab.rl_config import defaultPageSize
@@ -395,12 +395,12 @@ class CTRL(HTL.HyperTreeList):
         
         largeurContenu = 520
         
-        # Création du titre du document
+        # CrÃ©ation du titre du document
         def Header():
             dataTableau = []
             largeursColonnes = ( (420, 100) )
             dateDuJour = DateEngFr(str(datetime.date.today()))
-            dataTableau.append( (_("Liste des places refusées"), _("%s\nEdité le %s") % (UTILS_Organisateur.GetNom(), dateDuJour)) )
+            dataTableau.append( (_("Liste des places refusÃ©es"), _("%s\nEditÃ© le %s") % (UTILS_Organisateur.GetNom(), dateDuJour)) )
             style = TableStyle([
                     ('BOX', (0,0), (-1,-1), 0.25, colors.black), 
                     ('VALIGN', (0,0), (-1,-1), 'TOP'), 
@@ -414,7 +414,7 @@ class CTRL(HTL.HyperTreeList):
             story.append(tableau)
             story.append(Spacer(0,20))       
         
-        # Insère un header
+        # InsÃ¨re un header
         Header() 
                                 
         # Un tableau par date
@@ -449,10 +449,10 @@ class CTRL(HTL.HyperTreeList):
                     ('VALIGN', (0,0), (-1,-1), 'MIDDLE'), # Centre verticalement toutes les cases
                     
                     ('FONT',(0,0),(-1,-1), "Helvetica", 7), # Donne la police de caract. + taille de police 
-                    ('GRID', (0,0), (-1,-1), 0.25, colors.black), # Crée la bordure noire pour tout le tableau
+                    ('GRID', (0,0), (-1,-1), 0.25, colors.black), # CrÃ©e la bordure noire pour tout le tableau
                     ('ALIGN', (0,1), (-1,-1), 'CENTRE'), # Centre les cases
                     
-                    ('ALIGN', (0,1), (-1,1), 'CENTRE'), # Ligne de labels colonne alignée au centre
+                    ('ALIGN', (0,1), (-1,1), 'CENTRE'), # Ligne de labels colonne alignÃ©e au centre
                     ('FONT',(0,1),(-1,1), "Helvetica", 6), # Donne la police de caract. + taille de police des labels
                     
                     ('SPAN',(0,0),(-1,0)), # Fusionne les lignes du haut pour faire le titre du groupe
@@ -461,13 +461,13 @@ class CTRL(HTL.HyperTreeList):
                     
                     ]
             
-            # Formatage des lignes "Activités"
+            # Formatage des lignes "ActivitÃ©s"
             for indexGroupe in listeIndexGroupes :
                 listeStyles.append( ('SPAN', (0, indexGroupe), (-1, indexGroupe)) )
                 listeStyles.append( ('FONT', (0, indexGroupe), (-1, indexGroupe), "Helvetica-Bold", 7) )
                 listeStyles.append( ('ALIGN', (0, indexGroupe), (-1, indexGroupe), 'LEFT') ) 
                 
-            # Création du tableau
+            # CrÃ©ation du tableau
             tableau = Table(dataTableau, largeursColonnes)
             tableau.setStyle(TableStyle(listeStyles))
             story.append(tableau)

@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
 # Application :    Noethys branche Matthania
 # Site internet :  www.noethys.com
@@ -17,13 +17,13 @@ from Ol import OL_Arrets
 import GestionDB
 
 DICT_CATEGORIES = {
-    "bus" : {"singulier":_("arrêt de bus"), "pluriel":_("arrêts de bus"), "image":"Bus"},
-    "car" : {"singulier":_("arrêt de cars"), "pluriel":_("arrêts de cars"), "image":"Car"},
-    "navette" : {"singulier":_("arrêt de navettes"), "pluriel":_("arrêts de navettes"), "image":"Bus"},
-    "bateau" : {"singulier":_("arrêt maritime"), "pluriel":_("arrêts maritimes"), "image":"Bateau"},
-    "train" : {"singulier":_("arrêt de train"), "pluriel":_("arrêts de trains"), "image":"Train"},
+    "bus" : {"singulier":_("arrÃªt de bus"), "pluriel":_("arrÃªts de bus"), "image":"Bus"},
+    "car" : {"singulier":_("arrÃªt de cars"), "pluriel":_("arrÃªts de cars"), "image":"Car"},
+    "navette" : {"singulier":_("arrÃªt de navettes"), "pluriel":_("arrÃªts de navettes"), "image":"Bus"},
+    "bateau" : {"singulier":_("arrÃªt maritime"), "pluriel":_("arrÃªts maritimes"), "image":"Bateau"},
+    "train" : {"singulier":_("arrÃªt de train"), "pluriel":_("arrÃªts de trains"), "image":"Train"},
     "intercamp" : {"singulier":_("lieu d'intercamp"), "pluriel":_("lieux d'intercamps"), "image":"Horloge3"},
-    "pedibus" : {"singulier":_("arrêt de pédibus"), "pluriel":_("arrêts de pédibus"), "image":"Pedibus"},
+    "pedibus" : {"singulier":_("arrÃªt de pÃ©dibus"), "pluriel":_("arrÃªts de pÃ©dibus"), "image":"Pedibus"},
     }
 
 
@@ -81,7 +81,7 @@ class Dialog(wx.Dialog):
         self.categorie = categorie
         self.ligne = ligne
 
-        # Recherche les caractéristiques de la catégorie
+        # Recherche les caractÃ©ristiques de la catÃ©gorie
         self.categorieSingulier = DICT_CATEGORIES[self.categorie]["singulier"]
         self.categoriePluriel = DICT_CATEGORIES[self.categorie]["pluriel"]
         self.nomImage = DICT_CATEGORIES[self.categorie]["image"]
@@ -100,8 +100,8 @@ class Dialog(wx.Dialog):
         if self.ligne:
             self.ctrl_ligne.SetID(self.ligne)
 
-        # Arrêts
-        self.stbArrets = wx.StaticBox(self, -1, _("Arrêts"))
+        # ArrÃªts
+        self.stbArrets = wx.StaticBox(self, -1, _("ArrÃªts"))
         self.ctrl_arrets = OL_Arrets.ListView(self.stbArrets, id=-1, categorie=self.categorie, IDligne=0, categorieSingulier=self.categorieSingulier, categoriePluriel=self.categoriePluriel, style=wx.LC_REPORT|wx.SUNKEN_BORDER|wx.LC_SINGLE_SEL|wx.LC_HRULES|wx.LC_VRULES)
         
         self.bouton_ajouter = wx.BitmapButton(self.stbArrets, -1, wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Ajouter.png"), wx.BITMAP_TYPE_ANY))
@@ -127,26 +127,26 @@ class Dialog(wx.Dialog):
         self.Bind(wx.EVT_BUTTON, self.OnBoutonFermer, self.bouton_fermer)
         self.Bind(wx.EVT_BUTTON, self.OnBoutonGestion, self.bouton_gestion)
         
-        # Init contrôle
+        # Init contrÃ´le
         self.OnChoixLigne(None)
 
     def __set_properties(self):
-        self.ctrl_ligne.SetToolTip(_("Sélectionnez ici une ligne"))
-        self.bouton_ajouter.SetToolTip(_("Cliquez ici pour créer un nouvel arrêt"))
-        self.bouton_modifier.SetToolTip(_("Cliquez ici pour modifier l'arrêt sélectionné dans la liste"))
-        self.bouton_supprimer.SetToolTip(_("Cliquez ici pour supprimer l'arrêt sélectionné dans la liste"))
-        self.bouton_monter.SetToolTip(_("Cliquez ici pour monter l'arrêt sélectionné dans la liste"))
-        self.bouton_descendre.SetToolTip(_("Cliquez ici pour descendre l'arrêt sélectionné dans la liste"))
+        self.ctrl_ligne.SetToolTip(_("SÃ©lectionnez ici une ligne"))
+        self.bouton_ajouter.SetToolTip(_("Cliquez ici pour crÃ©er un nouvel arrÃªt"))
+        self.bouton_modifier.SetToolTip(_("Cliquez ici pour modifier l'arrÃªt sÃ©lectionnÃ© dans la liste"))
+        self.bouton_supprimer.SetToolTip(_("Cliquez ici pour supprimer l'arrÃªt sÃ©lectionnÃ© dans la liste"))
+        self.bouton_monter.SetToolTip(_("Cliquez ici pour monter l'arrÃªt sÃ©lectionnÃ© dans la liste"))
+        self.bouton_descendre.SetToolTip(_("Cliquez ici pour descendre l'arrÃªt sÃ©lectionnÃ© dans la liste"))
         self.bouton_aide.SetToolTip(_("Cliquez ici pour obtenir de l'aide"))
         self.bouton_fermer.SetToolTip(_("Cliquez ici pour fermer"))
-        self.bouton_gestion.SetToolTip(_("Cliquez ici pour accéder à la gestion des lignes"))
+        self.bouton_gestion.SetToolTip(_("Cliquez ici pour accÃ©der Ã  la gestion des lignes"))
         self.SetMinSize((650, 700))
 
     def __do_layout(self):
         grid_sizer_base = wx.FlexGridSizer(rows=4, cols=1, vgap=10, hgap=10)
         grid_sizer_base.Add(self.ctrl_bandeau, 0, wx.EXPAND, 0)
         
-        # Catégorie
+        # CatÃ©gorie
         staticbox_ligne = wx.StaticBoxSizer(self.stbLigne, wx.VERTICAL)
         grid_sizer_ligne = wx.FlexGridSizer(rows=1, cols=3, vgap=5, hgap=5)
         grid_sizer_ligne.Add(self.label_ligne, 0, wx.ALIGN_RIGHT|wx.ALIGN_CENTER_VERTICAL, 0)
@@ -156,7 +156,7 @@ class Dialog(wx.Dialog):
         staticbox_ligne.Add(grid_sizer_ligne, 1, wx.ALL|wx.EXPAND, 10)
         grid_sizer_base.Add(staticbox_ligne, 1, wx.LEFT|wx.RIGHT|wx.EXPAND, 10)
         
-        # Modèles
+        # ModÃ¨les
         staticbox_arrets = wx.StaticBoxSizer(self.stbArrets, wx.VERTICAL)
         grid_sizer_arrets = wx.FlexGridSizer(rows=1, cols=2, vgap=5, hgap=5)
         grid_sizer_arrets.Add(self.ctrl_arrets, 1, wx.EXPAND, 0)

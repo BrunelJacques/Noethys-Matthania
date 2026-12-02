@@ -1,7 +1,7 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #-----------------------------------------------------------
-# Application :    Noethys, gestion multi-activités
+# Application :    Noethys, gestion multi-activitÃ©s
 # Site internet :  www.noethys.com
 # Auteur:           Ivan LUCAS
 # Copyright:       (c) 2010-11 Ivan LUCAS
@@ -29,10 +29,10 @@ class CTRL(HTL.HyperTreeList):
         self.SetAGWWindowStyleFlag( HTL.TR_NO_HEADER | wx.TR_HIDE_ROOT | wx.TR_HAS_BUTTONS | wx.TR_HAS_VARIABLE_ROW_HEIGHT | wx.TR_FULL_ROW_HIGHLIGHT | HTL.TR_AUTO_CHECK_CHILD | HTL.TR_AUTO_CHECK_PARENT)
         self.EnableSelectionVista(True)
         
-        self.SetToolTip(wx.ToolTip(_("Cochez les dépôts à afficher")))
+        self.SetToolTip(wx.ToolTip(_("Cochez les dÃ©pÃ´ts Ã  afficher")))
         
-        # Création des colonnes
-        self.AddColumn(_("Dépôts"))
+        # CrÃ©ation des colonnes
+        self.AddColumn(_("DÃ©pÃ´ts"))
         self.SetColumnWidth(0, 400)
 
         # Binds
@@ -56,9 +56,9 @@ class CTRL(HTL.HyperTreeList):
         parent = self.root
         for index in range(0, self.GetChildrenCount(self.root)):
             parent = self.GetNext(parent) 
-            # Recherche des activités cochées
+            # Recherche des activitÃ©s cochÃ©es
             annee = self.GetPyData(parent)["ID"]
-            # Recherche des dépôts cochés
+            # Recherche des dÃ©pÃ´ts cochÃ©s
             listeDepots = []
             item, cookie = self.GetFirstChild(parent)
             for index in range(0, self.GetChildrenCount(parent)):
@@ -79,17 +79,17 @@ class CTRL(HTL.HyperTreeList):
         return listeDepots
     
     def MAJ(self):
-        """ Met à jour (redessine) tout le contrôle """
+        """ Met Ã  jour (redessine) tout le contrÃ´le """
         self.listeDepots = self.Importation()
         self.MAJenCours = True
         self.DeleteAllItems()
-        # Création de la racine
+        # CrÃ©ation de la racine
         self.root = self.AddRoot(_("Racine"))
         self.Remplissage()
         self.MAJenCours = False
 
     def Remplissage(self):
-        # Tri des dépôts par année
+        # Tri des dÃ©pÃ´ts par annÃ©e
         dictDepots = {} 
         for dictDepot in self.listeDepots :
             date = dictDepot["date"]
@@ -107,16 +107,16 @@ class CTRL(HTL.HyperTreeList):
         # Remplissage
         for annee in listeAnnees :
             
-            # Niveau Année
+            # Niveau AnnÃ©e
             if annee == None :
-                label = _("Sans date de dépôt")
+                label = _("Sans date de dÃ©pÃ´t")
             else :
                 label = str(annee)
             niveauAnnee = self.AppendItem(self.root, label, ct_type=1)
             self.SetPyData(niveauAnnee, {"type" : "annee", "ID" : annee, "label" : label})
             self.SetItemBold(niveauAnnee, True)
             
-            # Niveau Dépôts
+            # Niveau DÃ©pÃ´ts
             for dictDepot in dictDepots[annee] :
                 if dictDepot["date"] == None :
                     dateStr = ""

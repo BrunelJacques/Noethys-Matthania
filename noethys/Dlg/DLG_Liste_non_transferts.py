@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
 # Application :    Noethys, Matthania liste des transferts en compta
 # Site internet :  www.noethys.com
@@ -22,8 +22,8 @@ class Dialog(wx.Dialog):
         wx.Dialog.__init__(self, parent, -1, style=wx.DEFAULT_DIALOG_STYLE|wx.RESIZE_BORDER|wx.MAXIMIZE_BOX|wx.MINIMIZE_BOX)
         self.parent = parent
         self.dateFin = dateFin
-        intro = _("Vous pouvez consulter ici le détail par nature des écritures non transférées en compta.")
-        titre = _("Récapitulatif non transféré en compta")
+        intro = _("Vous pouvez consulter ici le dÃ©tail par nature des Ã©critures non transfÃ©rÃ©es en compta.")
+        titre = _("RÃ©capitulatif non transfÃ©rÃ© en compta")
         self.SetTitle("DLG_Liste_non_transferts")
         self.ctrl_bandeau = CTRL_Bandeau.Bandeau(self, titre=titre, texte=intro, hauteurHtml=30, nomImage="Images/22x22/Smiley_nul.png")
         
@@ -49,11 +49,11 @@ class Dialog(wx.Dialog):
         self.Bind(wx.EVT_BUTTON, self.ctrl_comptes.ExportTexte, self.bouton_texte)
         self.Bind(wx.EVT_BUTTON, self.ctrl_comptes.ExportExcel, self.bouton_excel)
 
-        # Init contrôles
+        # Init contrÃ´les
         self.ctrl_comptes.MAJ() 
 
     def __set_properties(self):
-        self.bouton_apercu.SetToolTip(_("Cliquez ici pour créer un aperçu de la liste"))
+        self.bouton_apercu.SetToolTip(_("Cliquez ici pour crÃ©er un aperÃ§u de la liste"))
         self.bouton_imprimer.SetToolTip(_("Cliquez ici pour imprimer la liste"))
         self.bouton_texte.SetToolTip(_("Cliquez ici pour exporter la liste au format Texte"))
         self.bouton_excel.SetToolTip(_("Cliquez ici pour exporter la liste au format Excel"))

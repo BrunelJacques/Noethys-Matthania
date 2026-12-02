@@ -1,7 +1,7 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
-# Application :    Noethys branche Matthania, Matthania pour gérer les None sur les dates
+# Application :    Noethys branche Matthania, Matthania pour gÃ©rer les None sur les dates
 # Site internet :  www.noethys.com
 # Auteur:           Ivan LUCAS, JB, Jacques Brunel
 # Copyright:       (c) 2010-11 Ivan LUCAS, JB
@@ -103,7 +103,7 @@ class Track(object):
         #ligne
         self.ligne = donnees[22]
 
-        # Représentant
+        # ReprÃ©sentant
         self.correspondant_nom = ""
         self.telephones = ""
         self.mails = ""
@@ -111,7 +111,7 @@ class Track(object):
         if donnees[-2]: IDfamille = donnees[-2]
         if donnees[-1]: IDfamille = donnees[-1]
 
-        # la famille n'a pas été détectée, on cherche le correspondant à l'unité sur l'individu
+        # la famille n'a pas Ã©tÃ© dÃ©tectÃ©e, on cherche le correspondant Ã  l'unitÃ© sur l'individu
         if not IDfamille or ( not IDfamille in list(dictCorrespondants.keys())):
             dictCorrespondant = UTILS_Titulaires.GetCorrespondant(IDindividu=self.IDindividu)
         # la famille est dans le dictionnaire des correspondants
@@ -125,7 +125,7 @@ class Track(object):
 
 class ListView(FastObjectListView):
     def __init__(self, *args, **kwds):
-        # Récupération des paramètres perso
+        # RÃ©cupÃ©ration des paramÃ¨tres perso
         self.IDindividu = kwds.pop("IDindividu", None)
         self.selectionID = None
         self.selectionTrack = None
@@ -150,7 +150,7 @@ class ListView(FastObjectListView):
         self.MAJ(futur = futur)
         
     def GetTracks(self):
-        """ Récupération des données """
+        """ RÃ©cupÃ©ration des donnÃ©es """
         modLocalisation = UTILS_Transports.AnalyseLocalisation() 
         
         if self.IDindividu != None :
@@ -189,7 +189,7 @@ class ListView(FastObjectListView):
         listeDonnees = DB.ResultatReq()
         DB.Close()
 
-        # constitution d'un dictionnaire des représentants des familles concernées
+        # constitution d'un dictionnaire des reprÃ©sentants des familles concernÃ©es
         lstIDfamilles = []
         for item in listeDonnees:
             if item[-2]: 
@@ -256,22 +256,22 @@ class ListView(FastObjectListView):
         liste_Colonnes = [
             ColumnDefn("ID", "left", 40, "IDtransport", typeDonnee="entier"),
             ColumnDefn(_("Transport"), "left", 120, "categorie", typeDonnee="texte", stringConverter=FormateCategorie,  imageGetter=GetImageCategorie),
-            ColumnDefn(_("Départ"), 'left', 80, "depart_date", typeDonnee="date", stringConverter=FormateDate),
+            ColumnDefn(_("DÃ©part"), 'left', 80, "depart_date", typeDonnee="date", stringConverter=FormateDate),
             ColumnDefn(_("Origine"), 'left', 140, "depart_nom", typeDonnee="texte"),
-            ColumnDefn(_("Arrivée"), 'left', 80, "arrivee_date", typeDonnee="date", stringConverter=FormateDate),
+            ColumnDefn(_("ArrivÃ©e"), 'left', 80, "arrivee_date", typeDonnee="date", stringConverter=FormateDate),
             ColumnDefn(_("Destination"), 'left', 140, "arrivee_nom", typeDonnee="texte"),
             ColumnDefn(_("Prix"), 'right', 40, "prix_transport", typeDonnee="montant"),
-            ColumnDefn(_("Activité"), 'right', 160, "activite", typeDonnee="entier"),
+            ColumnDefn(_("ActivitÃ©"), 'right', 160, "activite", typeDonnee="entier"),
             ColumnDefn(_("Convoi"), 'right', 60, "analytique_convoi", typeDonnee="entier"),
             ColumnDefn(_("Ligne"), 'left', 160, "ligne", typeDonnee="entier"),
             ColumnDefn(_("Correspondant"), "left", 140, "correspondant_nom", typeDonnee="texte"),
-            ColumnDefn(_("Téléphones"), "left", 100, "telephones", typeDonnee="texte"),
+            ColumnDefn(_("TÃ©lÃ©phones"), "left", 100, "telephones", typeDonnee="texte"),
             ColumnDefn(_("Mails"), "left", 100, "mails", typeDonnee="texte")
             ]
         
         if self.IDindividu == None :
             liste_Colonnes.insert(1, ColumnDefn(_("Individu"), "left", 150, "individu_nom_complet", typeDonnee="texte") )
-            liste_Colonnes.insert(2, ColumnDefn(_("Âge"), "left", 40, "individu_age", typeDonnee="entier") )
+            liste_Colonnes.insert(2, ColumnDefn(_("Ã‚ge"), "left", 40, "individu_age", typeDonnee="entier") )
 
         self.SetColumns(liste_Colonnes)
         self.CreateCheckStateColumn(1)
@@ -293,7 +293,7 @@ class ListView(FastObjectListView):
         self.futur = futur
         self.InitModel()
         self.InitObjectListView()
-        # Sélection d'un item
+        # SÃ©lection d'un item
         if self.selectionTrack != None :
             self.SelectObject(self.selectionTrack, deselectOthers=True, ensureVisible=True)
         self.selectionID = None
@@ -313,7 +313,7 @@ class ListView(FastObjectListView):
             noSelection = False
             ID = self.Selection()[0].IDtransport
                 
-        # Création du menu contextuel
+        # CrÃ©ation du menu contextuel
         menuPop = wx.Menu()
 
         if self.IDindividu != None :
@@ -363,8 +363,8 @@ class ListView(FastObjectListView):
         menuPop.Append(item)
         self.Bind(wx.EVT_MENU, self.CocheTout, id=70)
 
-        # Item Tout décocher
-        item = wx.MenuItem(menuPop, 80, _("Tout décocher"))
+        # Item Tout dÃ©cocher
+        item = wx.MenuItem(menuPop, 80, _("Tout dÃ©cocher"))
         bmp = wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Decocher.png"), wx.BITMAP_TYPE_PNG)
         item.SetBitmap(bmp)
         menuPop.Append(item)
@@ -373,7 +373,7 @@ class ListView(FastObjectListView):
         menuPop.AppendSeparator()
 
         # Item Apercu avant impression
-        item = wx.MenuItem(menuPop, 40, _("Aperçu avant impression"))
+        item = wx.MenuItem(menuPop, 40, _("AperÃ§u avant impression"))
         bmp = wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Apercu.png"), wx.BITMAP_TYPE_PNG)
         item.SetBitmap(bmp)
         menuPop.Append(item)
@@ -407,7 +407,7 @@ class ListView(FastObjectListView):
 
     def Impression(self, mode="preview"):
         if self.donnees == None or len(self.donnees) == 0 :
-            dlg = wx.MessageDialog(self, _("Il n'y a aucune donnée à imprimer !"), _("Erreur"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Il n'y a aucune donnÃ©e Ã  imprimer !"), _("Erreur"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return
@@ -450,7 +450,7 @@ class ListView(FastObjectListView):
     def Modifier(self, event):
         if UTILS_Utilisateurs.VerificationDroitsUtilisateurActuel("individus_transports", "modifier") == False : return
         if len(self.Selection()) == 0 :
-            dlg = wx.MessageDialog(self, _("Vous n'avez sélectionné aucun transport à modifier dans la liste !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Vous n'avez sÃ©lectionnÃ© aucun transport Ã  modifier dans la liste !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return
@@ -464,7 +464,7 @@ class ListView(FastObjectListView):
     def Supprimer(self, event):
         if UTILS_Utilisateurs.VerificationDroitsUtilisateurActuel("individus_transports", "supprimer") == False : return
         if len(self.Selection()) == 0 and len(self.GetTracksCoches()) == 0 :
-            dlg = wx.MessageDialog(self, _("Vous n'avez sélectionné aucun transport à supprimer dans la liste !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Vous n'avez sÃ©lectionnÃ© aucun transport Ã  supprimer dans la liste !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return
@@ -472,7 +472,7 @@ class ListView(FastObjectListView):
         if len(self.GetTracksCoches()) > 0 :
             # Suppression multiple
             listeSelections = self.GetTracksCoches()
-            dlg = wx.MessageDialog(self, _("Souhaitez-vous vraiment supprimer les %d transports cochés ?") % len(listeSelections), _("Suppression"), wx.YES_NO|wx.NO_DEFAULT|wx.CANCEL|wx.ICON_INFORMATION)
+            dlg = wx.MessageDialog(self, _("Souhaitez-vous vraiment supprimer les %d transports cochÃ©s ?") % len(listeSelections), _("Suppression"), wx.YES_NO|wx.NO_DEFAULT|wx.CANCEL|wx.ICON_INFORMATION)
             reponse = dlg.ShowModal() 
             dlg.Destroy()
             if reponse != wx.ID_YES :
@@ -481,7 +481,7 @@ class ListView(FastObjectListView):
         else :
             # Suppression unique
             listeSelections = self.Selection()        
-            dlg = wx.MessageDialog(self, _("Souhaitez-vous vraiment supprimer le transport n°%d ?") % listeSelections[0].IDtransport, _("Suppression"), wx.YES_NO|wx.NO_DEFAULT|wx.CANCEL|wx.ICON_INFORMATION)
+            dlg = wx.MessageDialog(self, _("Souhaitez-vous vraiment supprimer le transport nÂ°%d ?") % listeSelections[0].IDtransport, _("Suppression"), wx.YES_NO|wx.NO_DEFAULT|wx.CANCEL|wx.ICON_INFORMATION)
             reponse = dlg.ShowModal() 
             dlg.Destroy()
             if reponse != wx.ID_YES :
@@ -496,7 +496,7 @@ class ListView(FastObjectListView):
         self.MAJ()
 
         # Confirmation de suppression
-        dlg = wx.MessageDialog(self, _("%d transport(s) ont été supprimé(s) avec succès.") % len(listeSuppressions), _("Suppression"), wx.OK | wx.ICON_INFORMATION)
+        dlg = wx.MessageDialog(self, _("%d transport(s) ont Ã©tÃ© supprimÃ©(s) avec succÃ¨s.") % len(listeSuppressions), _("Suppression"), wx.OK | wx.ICON_INFORMATION)
         dlg.ShowModal()
         dlg.Destroy()
 

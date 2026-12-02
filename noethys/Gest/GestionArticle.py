@@ -1,5 +1,4 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
 #---------------------------------------------------------------
 # Application :    Matthania
 # Auteur:          Jacques BRUNEL
@@ -37,71 +36,71 @@ def AvecCalcul(obj):
 
 LISTEnaturesPieces = [
         ("DEV", "Devis", "Le devis n'enregistre pas de consommation, seulement l'inscription", ),
-        ("RES", "Reservation", "La réservation enregistre l'inscription, la consommation pas la prestation", ),
-        ("COM", "Commande", "La commande enregistre la prestation qui est due selon l'engagement reçu", ),
+        ("RES", "Reservation", "La rÃ©servation enregistre l'inscription, la consommation pas la prestation", ),
+        ("COM", "Commande", "La commande enregistre la prestation qui est due selon l'engagement reÃ§u", ),
         ]
 
 LISTEnaturesPiecesFac = [
-        ("FAC", "Facture", "La Facture se transfère en compta, n'est plus modifiable, s'annule par un avoir", ),
-        ("AVO", "Facture&AvoirGlobal", "Facture annulée par un Avoir Global par suppression d'une inscription facturée ou Faire Avoir", )
+        ("FAC", "Facture", "La Facture se transfÃ¨re en compta, n'est plus modifiable, s'annule par un avoir", ),
+        ("AVO", "Facture&AvoirGlobal", "Facture annulÃ©e par un Avoir Global par suppression d'une inscription facturÃ©e ou Faire Avoir", )
         ]
 
-# les états sont déclinés sur 5 positions correspondant à chacune des natures successives possibles
+# les Ã©tats sont dÃ©clinÃ©s sur 5 positions correspondant Ã  chacune des natures successives possibles
 LISTEetatsPieces = [
-        ("0", "Non Fait", "Problème : Pas d'état pour cette nature de pièce", ),
-        ("1", "Juste Créé", "nouvellement dans cette nature", ),
-        ("2", "Imprimé", "dans cette nature", ),
-        ("4", "|Transféré", "modif impossible", ),
+        ("0", "Non Fait", "ProblÃ¨me : Pas d'Ã©tat pour cette nature de piÃ¨ce", ),
+        ("1", "Juste CrÃ©Ã©", "nouvellement dans cette nature", ),
+        ("2", "ImprimÃ©", "dans cette nature", ),
+        ("4", "|TransfÃ©rÃ©", "modif impossible", ),
         ]
 
-# réductions en ¤ selon le nombre d'inscriptions
+# rÃ©ductions en â‚¬ selon le nombre d'inscriptions
 LISTEredCumul = [0,40,50,60,70]
 
 LISTEconditions = [
-        ("Sans", "Pas de condition particulière\nsans condition = toujours réalisée", None, ),
-        ("ZZZ", "Article obsolète, n'est plus proposé\nzzz condition jamais réalisée", False, ),
-        ("AG0-2", "Enfant jusqu'à 3 ans\nAge >=0 et <3", "CondAg0_2", ),
-        ("AG3-5", "Enfant de 3 à 5 ans\nAge >=3 et <6", "CondAg3_5", ),
-        ("AG6-11", "Enfant de 6  à 11 ans\nAge >=6 et <12", "CondAg6_11", ),
-        ("Annuelle", "N'apparaît qu'une fois dans l'année académique \nCf mode de calcul",  "CondAnnuelle",),
-        ("Civile", "N'apparaît qu'une fois dans l'année civile pour individu\nCf mode de calcul",  "CondCivile",),
-        ("Cumul", "Famille à partir de deux inscriptions,\ncompte sur année civile: non NOCUMUL, age>6ans, nuits >= 6", "CondCumul", ),
-        ("Parrain", "Parrain d'une inscription\nTeste les commandes et facture où un membre de la famille est parrain", "CondParrain", ),
-        ("Ministere", "Présence d'un radical PASTEUR ou MISSION dans un nom de liste de diffusion\nTeste l'appartenance à une de ces listes de diffusion, d'un titulaire de la famille", "CondMinistere", ),
-        ("NOCUMUL", "Avantage manuel qui exclura l'inscription des autres réductions,\ncalcul fait sur le séjour, pas au niveau familles", None, ),
+        ("Sans", "Pas de condition particuliÃ¨re\nsans condition = toujours rÃ©alisÃ©e", None, ),
+        ("ZZZ", "Article obsolÃ¨te, n'est plus proposÃ©\nzzz condition jamais rÃ©alisÃ©e", False, ),
+        ("AG0-2", "Enfant jusqu'Ã  3 ans\nAge >=0 et <3", "CondAg0_2", ),
+        ("AG3-5", "Enfant de 3 Ã  5 ans\nAge >=3 et <6", "CondAg3_5", ),
+        ("AG6-11", "Enfant de 6  Ã  11 ans\nAge >=6 et <12", "CondAg6_11", ),
+        ("Annuelle", "N'apparaÃ®t qu'une fois dans l'annÃ©e acadÃ©mique \nCf mode de calcul",  "CondAnnuelle",),
+        ("Civile", "N'apparaÃ®t qu'une fois dans l'annÃ©e civile pour individu\nCf mode de calcul",  "CondCivile",),
+        ("Cumul", "Famille Ã  partir de deux inscriptions,\ncompte sur annÃ©e civile: non NOCUMUL, age>6ans, nuits >= 6", "CondCumul", ),
+        ("Parrain", "Parrain d'une inscription\nTeste les commandes et facture oÃ¹ un membre de la famille est parrain", "CondParrain", ),
+        ("Ministere", "PrÃ©sence d'un radical PASTEUR ou MISSION dans un nom de liste de diffusion\nTeste l'appartenance Ã  une de ces listes de diffusion, d'un titulaire de la famille", "CondMinistere", ),
+        ("NOCUMUL", "Avantage manuel qui exclura l'inscription des autres rÃ©ductions,\ncalcul fait sur le sÃ©jour, pas au niveau familles", None, ),
         ]
         #le prefixe 'Multi' dans le code de la condition lance le traitement 'ArticleMulti'
-        #caractères non alpha possibles dans le code article des lignes mais pas dans la fonction condition
+        #caractÃ¨res non alpha possibles dans le code article des lignes mais pas dans la fonction condition
 
-# caractères non alpha possibles dans le code mais pas dans la fonction calcul
+# caractÃ¨res non alpha possibles dans le code mais pas dans la fonction calcul
 LISTEmodeCalcul = [
         ("Sans", "Pas de prix, article de type message", None,),
-        ("Simple", "Param1 est le prix appliqué, sans autre calcul", "CalSimple",),
+        ("Simple", "Param1 est le prix appliquÃ©, sans autre calcul", "CalSimple",),
         ("4J-8J", "Param2 si plus de 5 jours d'ouvertures, Param 1 autres cas", "Cal4j8j", ),
-        ("JOURS", "Prix = Param1 * nombre de jours de l'activité",  "CalJours",),
-        ("NUITS", "Prix = Param1 * nombre de nuits de l'activité",  "CalNuits",),
-        ("Parrain", "Réduction suite à parrainage d'inscription\nParam1 est le montant en ¤ du parrainage", "CalParrain",),
-        ("Reduction", "Déduction du produit : prix unitaire par quantité saisie\nParam1 est le montant en ¤", "CalReduction",),
-        ("RedSejour", "La réduction est faite en % du prix du séjour,\nParam1 est la réduction en %", "CalRedSejour",),
-        ("RedCumul", "La réduction en ¤ selon le nombre d'inscriptions\nNiveau famille ou niveau activité mais pas les deux", "CalRedCumul",),
-        ("Annuelle", "Force 0 si déja présent dans l'année académique et par individu dans une inscription\npas de param nécessaire", "CalAnnuelle",),
+        ("JOURS", "Prix = Param1 * nombre de jours de l'activitÃ©",  "CalJours",),
+        ("NUITS", "Prix = Param1 * nombre de nuits de l'activitÃ©",  "CalNuits",),
+        ("Parrain", "RÃ©duction suite Ã  parrainage d'inscription\nParam1 est le montant en â‚¬ du parrainage", "CalParrain",),
+        ("Reduction", "DÃ©duction du produit : prix unitaire par quantitÃ© saisie\nParam1 est le montant en â‚¬", "CalReduction",),
+        ("RedSejour", "La rÃ©duction est faite en % du prix du sÃ©jour,\nParam1 est la rÃ©duction en %", "CalRedSejour",),
+        ("RedCumul", "La rÃ©duction en â‚¬ selon le nombre d'inscriptions\nNiveau famille ou niveau activitÃ© mais pas les deux", "CalRedCumul",),
+        ("Annuelle", "Force 0 si dÃ©ja prÃ©sent dans l'annÃ©e acadÃ©mique et par individu dans une inscription\npas de param nÃ©cessaire", "CalAnnuelle",),
         ]
 
-# code, libelllé, ordre sur la pièce
+# code, libelllÃ©, ordre sur la piÃ¨ce
 LISTEtypeLigne = [
         (" ", "Sans",50 ),
-        ("Sejour", "Ligne obligatoire pour un séjour, le prix1 est substitué par celui de l'activité s'il est > 0",10 ),
-        ("MajoSejour", "Complément regroupé du prix séjour en plus du prix de base", 15),
-        ("OptionDetail", "Complément de prix correspondant aux options détaillées, faisant l'objet de lignes distinctes sur la facture", 20),
-        ("Reductions", "Remises ou réductions apparaissant à la suite de l'activité", 25),
-        ("MessageSejour", "Message sans montant, bas de l'activité ", 30 ),
-        ("ComplFamille","Premières lignes du niveau famille",50),
-        ("ReducFamille", "Remises ou réductions au niveau famille", 55),
+        ("Sejour", "Ligne obligatoire pour un sÃ©jour, le prix1 est substituÃ© par celui de l'activitÃ© s'il est > 0",10 ),
+        ("MajoSejour", "ComplÃ©ment regroupÃ© du prix sÃ©jour en plus du prix de base", 15),
+        ("OptionDetail", "ComplÃ©ment de prix correspondant aux options dÃ©taillÃ©es, faisant l'objet de lignes distinctes sur la facture", 20),
+        ("Reductions", "Remises ou rÃ©ductions apparaissant Ã  la suite de l'activitÃ©", 25),
+        ("MessageSejour", "Message sans montant, bas de l'activitÃ© ", 30 ),
+        ("ComplFamille","PremiÃ¨res lignes du niveau famille",50),
+        ("ReducFamille", "Remises ou rÃ©ductions au niveau famille", 55),
         ("Parrainage", "Au niveau de la famille ", 60),
         ("MessageBas", "Message en bas de facture ", 90),
         ]
 
-# Fonctions paramétrables
+# Fonctions paramÃ©trables
 
 def DebutOuvertures(DB,IDactivite, IDgroupe = None):
     date = None
@@ -119,13 +118,13 @@ def DebutOuvertures(DB,IDactivite, IDgroupe = None):
         recordset = DB.ResultatReq()
         if len(recordset) > 0 :
             date = DateEngEnDateDD(recordset[0][0])
-            # contrôle date ouverture sur début activité
+            # contrÃ´le date ouverture sur dÃ©but activitÃ©
             if recordset[0][1] != None:
                 debActivite = DateEngEnDateDD(recordset[0][1])
                 if date == None : date = debActivite
         else:
             if IDgroupe == None:
-                GestionDB.MessageBox(None," Aucune date d'ouverture pendant la période de l'activité '%s' !\n Des dysfonctionnements frapperont les calculs de durée, d'âge et de présence.\n" % IDactivite,titre="Correction nécessaire")
+                GestionDB.MessageBox(None," Aucune date d'ouverture pendant la pÃ©riode de l'activitÃ© '%s' !\n Des dysfonctionnements frapperont les calculs de durÃ©e, d'Ã¢ge et de prÃ©sence.\n" % IDactivite,titre="Correction nÃ©cessaire")
             else:
                 req = """SELECT activites.nom, groupes.nom
                         FROM activites
@@ -135,7 +134,7 @@ def DebutOuvertures(DB,IDactivite, IDgroupe = None):
                         ; """ % (IDactivite, IDgroupe)
                 DB.ExecuterReq(req,MsgBox="DebutOuvertures2")
                 recordset = DB.ResultatReq()
-                GestionDB.MessageBox(None," Aucune date d'ouverture dans l'activité '%s' pour le groupe '%s' !\n Des dysfonctionnements frapperont les calculs de durée, d'âge et de présence.\n" % (recordset[0][0],recordset[0][1]),titre="Correction nécessaire")
+                GestionDB.MessageBox(None," Aucune date d'ouverture dans l'activitÃ© '%s' pour le groupe '%s' !\n Des dysfonctionnements frapperont les calculs de durÃ©e, d'Ã¢ge et de prÃ©sence.\n" % (recordset[0][0],recordset[0][1]),titre="Correction nÃ©cessaire")
 
     if date == None:
         date = datetime.date(2000,1,1)
@@ -163,7 +162,7 @@ def FinOuvertures(DB,IDactivite, IDgroupe = None):
     return date
 
 def DebutFin_Activite(DB,IDactivite):
-    #recherche des bornes de date de l'activité
+    #recherche des bornes de date de l'activitÃ©
     req = """SELECT date_debut, date_fin
             FROM activites
             WHERE IDactivite = '%s' ; """ % IDactivite
@@ -173,14 +172,14 @@ def DebutFin_Activite(DB,IDactivite):
     if len(recordset) > 0 :
         (dateDeb, dateFin) = recordset[0]
         if dateDeb == None or dateFin == None :
-            GestionDB.MessageBox(None," Il faut saisir des dates début et fin dans l'activité !\n Des dysfonctionnements suivront\n Activité: %s" % IDactivite,titre="Correction nécessaire")
+            GestionDB.MessageBox(None," Il faut saisir des dates dÃ©but et fin dans l'activitÃ© !\n Des dysfonctionnements suivront\n ActivitÃ©: %s" % IDactivite,titre="Correction nÃ©cessaire")
             (dateDeb, dateFin) = (datetime.date(1900,1,1),datetime.date(2900,1,1))
         dateDatDeb = DateEngEnDateDD(dateDeb[:10])
         dateDatFin = DateEngEnDateDD(dateFin[:10])
     return (dateDatDeb,dateDatFin)
 
 def DebutFin_Consos(DB,IDactivite,IDindividu):
-    #recherche mini et maxi des consos de date de l'activité
+    #recherche mini et maxi des consos de date de l'activitÃ©
     req = """SELECT MIN(date),MAX(date)
         FROM consommations
         WHERE IDactivite = %d AND IDindividu = %d
@@ -196,12 +195,12 @@ def DebutFin_Consos(DB,IDactivite,IDindividu):
 
 def NbreJoursActivite(DB,IDactivite, IDgroupe, IDinscription=None, IDindividu=None):
     # recherche des nbre de jours de participation
-    # priorité : Consommations,Inscriptions.Jours,Ouvertures,activites.
-    #Pour consommations et ouvertures, récup du premier IDunite au cas où il y en aurait plusieurs (suppose qu'ils aient les memes nbre de jours...)
-    # dictDonnee["nbreJours"] est testé avant cette fonction
+    # prioritÃ© : Consommations,Inscriptions.Jours,Ouvertures,activites.
+    #Pour consommations et ouvertures, rÃ©cup du premier IDunite au cas oÃ¹ il y en aurait plusieurs (suppose qu'ils aient les memes nbre de jours...)
+    # dictDonnee["nbreJours"] est testÃ© avant cette fonction
     nbreJours = 0
 
-    # Première approche par les consos
+    # PremiÃ¨re approche par les consos
     if IDinscription != None:
         req = """SELECT Count(date), IDunite, IDactivite, IDgroupe
             FROM consommations 
@@ -226,7 +225,7 @@ def NbreJoursActivite(DB,IDactivite, IDgroupe, IDinscription=None, IDindividu=No
         if recordset != []:
             nbreJours = recordset[0][0]
 
-    # Deuxième approche par les ouvertures de l'activité
+    # DeuxiÃ¨me approche par les ouvertures de l'activitÃ©
     if nbreJours == 0.0:
         if IDactivite != None :
             if IDgroupe != None:
@@ -249,12 +248,12 @@ def NbreJoursActivite(DB,IDactivite, IDgroupe, IDinscription=None, IDindividu=No
                     nbreJours = recordset[0][0]
         else:
             if IDinscription == None:
-                GestionDB.MessageBox(None,"Problème de logique, IDactivité et IDinscription = None dans GestionArticle.NbreJoursActivite")
+                GestionDB.MessageBox(None,"ProblÃ¨me de logique, IDactivitÃ© et IDinscription = None dans GestionArticle.NbreJoursActivite")
     return float(nbreJours)
     #fin NbreJoursActivite
 
 def GroupeActivite(DB,IDactivite):
-    # Il s'agit du code compta analytique de l'activité qui à l'origine était dans le groupe d'activité
+    # Il s'agit du code compta analytique de l'activitÃ© qui Ã  l'origine Ã©tait dans le groupe d'activitÃ©
     req = """SELECT activites.code_comptable, activites.code_transport, activites.nom
         FROM activites
         WHERE IDactivite = %d ;""" % (IDactivite)
@@ -295,7 +294,7 @@ def AgeIndividu(DB,IDindividu,IDactivite,IDgroupe=None,mute=True):
     if IDindividu != None:
         naissance = Naissance(DB,IDindividu)
         if naissance.year == 1900 and not mute:
-            GestionDB.MessageBox(None,"Date Naissance inconnue => âge indéterminé pour %s" %DB.GetNomIndividu(IDindividu,first = "prenom"),titre="Remarque")
+            GestionDB.MessageBox(None,"Date Naissance inconnue => Ã¢ge indÃ©terminÃ© pour %s" %DB.GetNomIndividu(IDindividu,first = "prenom"),titre="Remarque")
         if date != None and naissance != None:
             age = (date.year - naissance.year) - int((date.month, date.day) < (naissance.month, naissance.day))
     return age
@@ -306,7 +305,7 @@ def DeltaDate(debut,fin):
     return nbj.days
 
 def PersonnePhysique(DB,IDfamille):
-    # recherche la civilié du payeur de la famille, pour ne retenir que les 1- 5
+    # recherche la civiliÃ© du payeur de la famille, pour ne retenir que les 1- 5
     req = """SELECT Max(individus.IDcivilite)
             FROM individus INNER JOIN rattachements ON individus.IDindividu = rattachements.IDindividu
             WHERE (((rattachements.IDfamille)=%d)); """ % IDfamille
@@ -325,7 +324,7 @@ def PersonnePhysique(DB,IDfamille):
     #fin PersonnePhysique
 
 def GetListePiecesFam(DB,exercice,IDfamille):
-    #récup des champs de matPiece et ajout des dates
+    #rÃ©cup des champs de matPiece et ajout des dates
     dicoDB = DATA_Tables.DB_DATA
     listeChamps = []
     for descr in dicoDB["matPieces"]:
@@ -338,7 +337,7 @@ def GetListePiecesFam(DB,exercice,IDfamille):
             """ % condition
     DB.ExecuterReq(req,MsgBox = "GestionArticle.GetListePieces")
     retour = DB.ResultatReq()
-    #composition du début de l'info listePieces
+    #composition du dÃ©but de l'info listePieces
     listeDictPieces = GestionInscription.RecordsToListeDict(listeChamps,retour)
     return listeDictPieces
 
@@ -377,7 +376,7 @@ def PrixJournee(DB,saison,annee):
     texte = "PrixJour%s%s" % (saison[:3],str(annee))
     prixJour = DB.GetParam(param=texte,type="float",user="Any")
     if prixJour == None:
-        dlg = CTRL_SaisieSimple.Dialog(None,nomParam="Prix de journée %s %s" % (saison,str(annee)))
+        dlg = CTRL_SaisieSimple.Dialog(None,nomParam="Prix de journÃ©e %s %s" % (saison,str(annee)))
         dlg.ShowModal()
         prixJour = dlg.saisie
         dlg.Destroy()
@@ -413,7 +412,7 @@ def Age(dictDonnees):
             age = AgeIndividu(DB,IDindividu,IDactivite,IDgroupe)
     return age
 
-# Enfant condition sur l'âge en début d'activité
+# Enfant condition sur l'Ã¢ge en dÃ©but d'activitÃ©
 def CondAg0_2(dictDonnees,codeArticle) :
     age = Age(dictDonnees)
     if age > 0 and age <3:
@@ -438,32 +437,32 @@ def GetAnAcad(date):
         annee +=1
     return annee
 
-# annnée académique = exercice comptable
+# annnÃ©e acadÃ©mique = exercice comptable
 def GetDebFinAnnAcad(date):
     annee = GetAnAcad(date)
     debut = datetime.date(annee-1,10,1)
     fin = datetime.date(annee,9,30)
     return debut,fin
 
-# détermine l'année fin de l'année académique de la ligne pièce /dateFinActivité ou année
+# dÃ©termine l'annÃ©e fin de l'annÃ©e acadÃ©mique de la ligne piÃ¨ce /dateFinActivitÃ© ou annÃ©e
 def RechercheAnneeAcad(DB,dictDonnees):
     annee  = None
-    # cas forcé par l'appelant (prix famille)
+    # cas forcÃ© par l'appelant (prix famille)
     if "annee" in dictDonnees and int(dictDonnees["annee"]) > 0:
         annee = int(dictDonnees["annee"])
-    # l'activité est fournie dans la ligne (prix activité...)
+    # l'activitÃ© est fournie dans la ligne (prix activitÃ©...)
     elif "IDactivite" in dictDonnees and dictDonnees["IDactivite"] >0:
         IDactivite = dictDonnees["IDactivite"]
         deb, fin = DebutFin_Activite(DB, IDactivite)
         annee = GetAnAcad(fin)
-    # pièce famille, année récupérée sur la ligne, activité et individu à zéro
+    # piÃ¨ce famille, annÃ©e rÃ©cupÃ©rÃ©e sur la ligne, activitÃ© et individu Ã  zÃ©ro
     elif ("IDindividu" in dictDonnees
           and  dictDonnees["IDindividu"] == 0
           and dictDonnees["IDinscription"] < 2099):
         annee = dictDonnees["IDinscription"]
     return annee
 
-# Une seule fois par Annee académique
+# Une seule fois par Annee acadÃ©mique
 def CondAnnuelle(dictDonnees,codeArticle) :
     DB = dictDonnees['db']
     annee = RechercheAnneeAcad(DB,dictDonnees)
@@ -477,7 +476,7 @@ def CondAnnuelle(dictDonnees,codeArticle) :
     present=ArticlePresent(DB,codeArticle,listeIDnumPiece)
     return not present
 
-# Une seule fois par année civile
+# Une seule fois par annÃ©e civile
 def CondCivile(dictDonnees,codeArticle) :
     ret = True
     qte,mtt = None,None
@@ -496,12 +495,12 @@ def CondCivile(dictDonnees,codeArticle) :
             if present: ret = False
     return ret
 
-# Une seule fois par année académique
+# Une seule fois par annÃ©e acadÃ©mique
 def CondCumul(dictDonnees,codeArticle):
-    # teste la présence des inscriptions à cumul et alimente un dic 'Cumul' dans dictDonnees
+    # teste la prÃ©sence des inscriptions Ã  cumul et alimente un dic 'Cumul' dans dictDonnees
     DB = dictDonnees['db']
 
-    # calcul de l'année académique du début de l'activité ou année du niveau famille
+    # calcul de l'annÃ©e acadÃ©mique du dÃ©but de l'activitÃ© ou annÃ©e du niveau famille
     annee = RechercheAnneeAcad(DB,dictDonnees)
     dictDonnees['annee'] = annee
 
@@ -528,7 +527,7 @@ def CondCumul(dictDonnees,codeArticle):
         ;"""%(dictDonnees['IDfamille'],condAnnee)
     DB.ExecuterReq(req, MsgBox="CondCumul1")
     retour = DB.ResultatReq()
-    # appel des inscriptions et comptage des types 'séjour' hors enfants <6 ans au début du séjour
+    # appel des inscriptions et comptage des types 'sÃ©jour' hors enfants <6 ans au dÃ©but du sÃ©jour
     ddInscr = {}
     lstIDpieces = []
     lstIDactivite = []
@@ -537,9 +536,9 @@ def CondCumul(dictDonnees,codeArticle):
         for IDpiece, IDactivite, IDgroupe, IDunite, naiss, IDindividu, nature,\
             campeur, nbOuv, minOuv, maxOuv in retour:
             if campeur != 1:
-                continue # a priorité sur le paramétrage trfCumul qui élude les tarifs campeur qui n'entrent pas dans les cumuls
+                continue # a prioritÃ© sur le paramÃ©trage trfCumul qui Ã©lude les tarifs campeur qui n'entrent pas dans les cumuls
             if (IDactivite, IDindividu) in lstIDactivite:
-                # cas de plusieurs factures pour une même activité
+                # cas de plusieurs factures pour une mÃªme activitÃ©
                 continue
             lstIDactivite.append((IDactivite, IDindividu))
             if not IDpiece in list(ddInscr.keys()):
@@ -548,10 +547,10 @@ def CondCumul(dictDonnees,codeArticle):
                 if naiss and IDactivite:
                     age = AgeIndividu(DB,IDindividu,IDactivite,mute=True)
                 else:
-                    # l'age inconnu est supposé supérieur à 6 ans
+                    # l'age inconnu est supposÃ© supÃ©rieur Ã  6 ans
                     age = 99
                 ddInscr[IDpiece]['age'] = age
-            # plage d'activité avec moins d'un manquant par semaine pour éviter les activités parsemées
+            # plage d'activitÃ© avec moins d'un manquant par semaine pour Ã©viter les activitÃ©s parsemÃ©es
             plage = DeltaDate(minOuv, maxOuv)
             if (nbOuv > ddInscr[IDpiece]['nbOuv']) and (plage < nbOuv * 7 / 6):
                 ddInscr[IDpiece]['nbOuv'] = nbOuv
@@ -559,7 +558,7 @@ def CondCumul(dictDonnees,codeArticle):
                 ddInscr[IDpiece]['IDunite'] = IDunite
                 lstIDpieces.append(IDpiece)
 
-    # si non devis, il faut vérifier les nombres de consommations au lieu des ouvertures
+    # si non devis, il faut vÃ©rifier les nombres de consommations au lieu des ouvertures
     for IDpiece in lstIDpieces:
         if ddInscr[IDpiece]['nature'] != 'DEV':
             req = """
@@ -574,7 +573,7 @@ def CondCumul(dictDonnees,codeArticle):
             ddInscr[IDpiece]['nbConsos'] = recordset[0][0]
         else: ddInscr[IDpiece]['nbConsos'] = 0
 
-    # Exclure les pièces ayant déjà eu des réduction non cumulables
+    # Exclure les piÃ¨ces ayant dÃ©jÃ  eu des rÃ©duction non cumulables
     req = """
         SELECT matPieces.pieIDnumPiece
         FROM((matPieces 
@@ -595,12 +594,12 @@ def CondCumul(dictDonnees,codeArticle):
 
     dicCumul = {'nbReduc':0,'mtReduc':0}
 
-    # uniquement les séjours soit un minimum de 6 nuits soit au moins 7 jours d'activité
+    # uniquement les sÃ©jours soit un minimum de 6 nuits soit au moins 7 jours d'activitÃ©
     lstIDsejours = [x for x in list(ddInscr.keys()) if ddInscr[x]['nbConsos'] > 6]
     dicCumul['nbSejours'] = len(lstIDsejours)
     dicCumul['nbEligibles'] = len([x for x in lstIDsejours if ddInscr[x]['age'] >= 6 and ddInscr[x]['noCumul']==False])
 
-    # recherche des réductions cumul déja facturées pour le même article
+    # recherche des rÃ©ductions cumul dÃ©ja facturÃ©es pour le mÃªme article
     condPieEnCours = ""
     if "pieceEnCours" in list(dictDonnees.keys()) and dictDonnees["pieceEnCours"] > 0:
         condPieEnCours = "AND (NOT matPieces.pieIDnumPiece = %d)"%dictDonnees['pieceEnCours']
@@ -623,7 +622,7 @@ def CondCumul(dictDonnees,codeArticle):
         for nbReduc, mtReduc in retour:
             dicCumul['nbReduc'] += Nz(nbReduc)
             dicCumul['mtReduc'] -= Nz(mtReduc)
-    # Présence de lignes réduc déjà calculées
+    # PrÃ©sence de lignes rÃ©duc dÃ©jÃ  calculÃ©es
     dicCumul['dontPresNonFacture'] = int(0)
     for ligne in dictDonnees['lignes_piece']:
         if ligne['codeArticle'] == codeArticle :
@@ -654,9 +653,9 @@ def CondMinistere(dictDonnees,codeArticle) :
         retour = DB.ResultatReq()
         if retour[0][0]>0:
             ret = True
-    # ajout d'une condition sur la nature du tarif utilisé
+    # ajout d'une condition sur la nature du tarif utilisÃ©
     if ret:
-        # on appliquera la réduc ministère sur les seuls camps entrant dans les cumuls
+        # on appliquera la rÃ©duc ministÃ¨re sur les seuls camps entrant dans les cumuls
         tplcond = (dictDonnees['IDactivite'],
                    dictDonnees['IDgroupe'],
                    dictDonnees['IDcategorie_tarif'])
@@ -674,7 +673,7 @@ def CondMinistere(dictDonnees,codeArticle) :
     return ret
 
 def CondParrain(dictDonnees,codeArticle) :
-    # teste la presence d'une inscription pointant un membre de la famille comme parrain sans avoir abandonné son droit
+    # teste la presence d'une inscription pointant un membre de la famille comme parrain sans avoir abandonnÃ© son droit
     ret = False
     DB = dictDonnees['db']
     if "IDfamille" in dictDonnees:
@@ -693,7 +692,7 @@ def CondParrain(dictDonnees,codeArticle) :
     #fin CondParrain
 
 def ArticlePresent(DB,codeArticle,listeIDnumPiece):
-    # teste la présence de l'article dans la liste de pièces
+    # teste la prÃ©sence de l'article dans la liste de piÃ¨ces
     if len(listeIDnumPiece)==0: return False
     ret = False
     liste = ""
@@ -711,11 +710,11 @@ def ArticlePresent(DB,codeArticle,listeIDnumPiece):
     return ret
 
 def PiecesAnneeCivile(DB, annee, IDfamille, IDindividu):
-    # retourne la liste des pièces de l'année pour l'individu ou la famille
+    # retourne la liste des piÃ¨ces de l'annÃ©e pour l'individu ou la famille
     datDeb = str(annee)+"-01-01"
     datFin = str(annee)+"-12-31"
     if IDindividu == None:
-        # cas de recherche niveau famille l'IDindividu est 0 et l'année dans l'inscription
+        # cas de recherche niveau famille l'IDindividu est 0 et l'annÃ©e dans l'inscription
         req = """SELECT matPieces.pieIDnumPiece
                 FROM matPieces
                 WHERE pieIDinscription = '%s' AND pieIDfamille =  %d
@@ -736,9 +735,9 @@ def PiecesAnneeCivile(DB, annee, IDfamille, IDindividu):
 def PiecesAnneeAcademique(DB,annee,IDfamille,IDindividu):
     listeIDnumPieces = []
     try:
-        # retourne la liste des pièces de l'année pour l'individu ou la famille
+        # retourne la liste des piÃ¨ces de l'annÃ©e pour l'individu ou la famille
         if IDindividu == None or IDindividu == 0:
-            # cas de recherche niveau famille l'IDindividu est 0, l'année dans l'IDinscription
+            # cas de recherche niveau famille l'IDindividu est 0, l'annÃ©e dans l'IDinscription
             req = """SELECT matPieces.pieIDnumPiece
                     FROM matPieces
                     WHERE matPieces.pieIDinscription = %d AND pieIDfamille =  %d
@@ -761,10 +760,10 @@ def PiecesAnneeAcademique(DB,annee,IDfamille,IDindividu):
     return listeIDnumPieces
 
 def MultiParrain(codeArticle,dictDonnees,listeOLV):
-    #la condition parrain a déjà été appliquée (présence de parrainages affectés ou pas)
+    #la condition parrain a dÃ©jÃ  Ã©tÃ© appliquÃ©e (prÃ©sence de parrainages affectÃ©s ou pas)
     DB = dictDonnees['db']
     modele = None
-    # Appel de l'article original pour test de modif de son libellé.
+    # Appel de l'article original pour test de modif de son libellÃ©.
     req = """SELECT artCodeArticle, artLibelle
             FROM matArticles
             WHERE artCodeArticle LIKE '%s%%'
@@ -772,16 +771,16 @@ def MultiParrain(codeArticle,dictDonnees,listeOLV):
           """ % (codeArticle[:-2])
     DB.ExecuterReq(req,MsgBox = "GestionArticle.MultiParrain.matArticle")
     retArticle = DB.ResultatReq()
-    # Vérifie qu'il n'y a qu'un seul article parrainage paramétré
+    # VÃ©rifie qu'il n'y a qu'un seul article parrainage paramÃ©trÃ©
     if len(retArticle) != 1:
         texte = "La recherche article %s ne retourne pas un seul article \n\nRetour : %s" %(codeArticle[:-2],str(retArticle))
-        GestionDB.Messages().Box(("Incohérence à diagnostiquer "),texte)
+        GestionDB.Messages().Box(("IncohÃ©rence Ã  diagnostiquer "),texte)
         return
     (codeArticleModele, libelle) = retArticle[0]
     lgCodeArticle = len(codeArticleModele)
 
     i = 0
-    #Récupère dans olv le modèle Parrain
+    #RÃ©cupÃ¨re dans olv le modÃ¨le Parrain
     for ligne in listeOLV:
         if ligne.codeArticle[:lgCodeArticle] == codeArticleModele:
             i +=1
@@ -789,9 +788,9 @@ def MultiParrain(codeArticle,dictDonnees,listeOLV):
                 modele = copy.deepcopy(ligne)
     modele.codeArticle = codeArticleModele
 
-    # le modèle dans olv doit être supprimée car à personnaliser et dupliquer ensuite
+    # le modÃ¨le dans olv doit Ãªtre supprimÃ©e car Ã  personnaliser et dupliquer ensuite
     while i > 0 :
-        # Problème si on essaie de faire un seul passage détection et suppression
+        # ProblÃ¨me si on essaie de faire un seul passage dÃ©tection et suppression
         for ligne in listeOLV:
             if ligne.codeArticle[:lgCodeArticle] == codeArticleModele:
                 listeOLV.remove(ligne)
@@ -801,7 +800,7 @@ def MultiParrain(codeArticle,dictDonnees,listeOLV):
     IDpiece = 0
     if "pieceEnCours" in dictDonnees:
         IDpiece = dictDonnees["pieceEnCours"]
-    # teste la presence de pièces pointant la famille comme parrain sans avoir abandonné son droit et non imputé
+    # teste la presence de piÃ¨ces pointant la famille comme parrain sans avoir abandonnÃ© son droit et non imputÃ©
     if "IDfamille" in dictDonnees:
         IDfamille = dictDonnees["IDfamille"]
         req =   """
@@ -826,7 +825,7 @@ def MultiParrain(codeArticle,dictDonnees,listeOLV):
         dictDonnees['dicParrainages'] = {}
         alert = None
         txtIDuser = "8"+("0000"+ str(DB.IDutilisateurActuel()))[-4:]
-        # déroulement des pièces parrainées afin de vérifier leur règlement
+        # dÃ©roulement des piÃ¨ces parrainÃ©es afin de vÃ©rifier leur rÃ¨glement
         for IDnumPieceFilleul, parIDinscription, IDfilleul, nomFilleul, prenomFilleul, nomActiviteFilleul, \
             IDprestationFilleul,IDligneParrain in retPieces:
             if not IDprestationFilleul:
@@ -843,7 +842,7 @@ def MultiParrain(codeArticle,dictDonnees,listeOLV):
                 dicParr['parSolde'] = txtIDuser
                 dicParr["ligneChoix"]= ''
                 dicParr["parLibelle"]= ''
-            # recherche si le parrainé est encaissé sur IDprestationFilleul
+            # recherche si le parrainÃ© est encaissÃ© sur IDprestationFilleul
             mttSolde = 0
             if alert == None:
                 req = """SELECT prestations.montant, Sum(ventilation.montant)
@@ -868,7 +867,7 @@ def MultiParrain(codeArticle,dictDonnees,listeOLV):
             else :
                 alert = "    ok     "
             libelle =  prenomFilleul + ' '+ nomFilleul+ ' / ' + nomActiviteFilleul
-            # une seule pièce parrainée pour la même inscription
+            # une seule piÃ¨ce parrainÃ©e pour la mÃªme inscription
             if (dicParr["ligneChoix"] == ''):
                 dicParr["ligneChoix"]= alert + libelle
                 dicParr["parLibelle"]= prefixe + libelle
@@ -882,10 +881,10 @@ def MultiParrain(codeArticle,dictDonnees,listeOLV):
             dicParr["ixLigneChoix"] = i+1
             i +=1
 
-        # affichage et choix des lignes à imputer, suppression dans 'dicParrainages' des parrainages non retenus
+        # affichage et choix des lignes Ã  imputer, suppression dans 'dicParrainages' des parrainages non retenus
         if choixPossible :
             if dictDonnees['origine'] == 'verif':
-                # lors de la vérif on prend tous les parrainages possibles
+                # lors de la vÃ©rif on prend tous les parrainages possibles
                 choix = listeParrainages
                 interroChoix = wx.ID_OK
             else:
@@ -893,22 +892,22 @@ def MultiParrain(codeArticle,dictDonnees,listeOLV):
                 dlg = CTRL_ChoixListe.DialogCoches(None,LargeurCode= 40,LargeurLib= 300,minSize = (500,300),
                                                     listeOriginale=listeParrainages,
                                                     checked=True,
-                                                    titre = 'Choisissez les réductions parrainage à imputer !',
+                                                    titre = 'Choisissez les rÃ©ductions parrainage Ã  imputer !',
                                                     intro = intro)
                 interroChoix = dlg.ShowModal()
                 choix = dlg.choix
                 dlg.Destroy()
             if interroChoix == wx.ID_OK :
                 for item in listeParrainages :
-                    # seuls les parrainages retenus sont stockés, enregistrement lors de la validation de la pièce
-                    # stockage repris lors de l'enregistrement de la pièce  pour modifier parIDligneParr quand connu
+                    # seuls les parrainages retenus sont stockÃ©s, enregistrement lors de la validation de la piÃ¨ce
+                    # stockage repris lors de l'enregistrement de la piÃ¨ce  pour modifier parIDligneParr quand connu
                     if not item in choix:
                         for key, dicParr in list(dictDonnees['dicParrainages'].items()):
                             if dicParr['ixLigneChoix'] == item[0]:
                                 del dictDonnees['dicParrainages'][key]
             else :
                 choixPossible = False
-        # ici on calcule le montant de la réduction pour chaque ligne
+        # ici on calcule le montant de la rÃ©duction pour chaque ligne
         if choixPossible :
             i = 0
             for dicParr in list(dictDonnees['dicParrainages'].values()):
@@ -933,10 +932,10 @@ def MultiParrain(codeArticle,dictDonnees,listeOLV):
 
 class ActionsConditions() :
         def __init__(self, dictDonnees={}):
-            #pour le niveau famille dictDonnees doit contenir : IDfamille, IDactivite à minima
+            #pour le niveau famille dictDonnees doit contenir : IDfamille, IDactivite Ã  minima
             self.dictDonnees= dictDonnees
 
-        # Lancement de la fonction définie au dessus, retour du résultat
+        # Lancement de la fonction dÃ©finie au dessus, retour du rÃ©sultat
         def Condition(self,condition, codeArticle=None):
             result = True
             fonction= "KO"
@@ -946,25 +945,25 @@ class ActionsConditions() :
             else:
                 fonction = None
             if fonction == "KO":
-                GestionDB.MessageBox(None, "La condition '%s' de l'article '%s' n'est plus gérée!" %(condition,codeArticle) ,titre = "Article: condition obsolète !")
+                GestionDB.MessageBox(None, "La condition '%s' de l'article '%s' n'est plus gÃ©rÃ©e!" %(condition,codeArticle) ,titre = "Article: condition obsolÃ¨te !")
             elif fonction == False:
                 result = False
             elif fonction == None:
                 pass
             else:
                 if fonction not in globals():
-                    GestionDB.MessageBox(None, "La fonction '%s' est dans LISTEconditions mais non programmée dans GestionArticle.ActionsConditions!" % fonction ,titre = "Erreur Programmation !")
+                    GestionDB.MessageBox(None, "La fonction '%s' est dans LISTEconditions mais non programmÃ©e dans GestionArticle.ActionsConditions!" % fonction ,titre = "Erreur Programmation !")
                 else:
                     result = eval(fonction + '(self.dictDonnees,codeArticle)')
             return result #fin ActionsConditions
 
-        # la condition Multi permet de générer plusieurs lignes de réduction pour un seul article dupliqué
+        # la condition Multi permet de gÃ©nÃ©rer plusieurs lignes de rÃ©duction pour un seul article dupliquÃ©
         def ConditionMulti(self,condition,codeArticle, listeOLV):
-            # la condition MultiFam était utilisée auparavant pour générer plusieurs lignes de réduc par enfant
+            # la condition MultiFam Ã©tait utilisÃ©e auparavant pour gÃ©nÃ©rer plusieurs lignes de rÃ©duc par enfant
             if condition=="Parrain": MultiParrain(codeArticle ,self.dictDonnees,listeOLV)
             return
 
-#Programmation de chacun des modes de calcul des articles, retourne les éléments de prix calculés
+#Programmation de chacun des modes de calcul des articles, retourne les Ã©lÃ©ments de prix calculÃ©s
 def CalSimple(track, tracks, dictDonnees) :
     qte = 1.0
     mtt = qte * track.prixUnit
@@ -988,7 +987,7 @@ def Cal4j8j(track, tracks, dictDonnees) :
     return qte,mtt
 
 def CalJours(track, tracks, dictDonnees) :
-    # calcule le prix selon le nombre de jours de l'activité
+    # calcule le prix selon le nombre de jours de l'activitÃ©
     IDinscription = None
     if "IDinscription" in dictDonnees:
         IDinscription = dictDonnees["IDinscription"]
@@ -1001,7 +1000,7 @@ def CalJours(track, tracks, dictDonnees) :
     return qte,mtt
 
 def CalNuits(track, tracks, dictDonnees) :
-    # calcule le prix selon le nombre de jours de l'activitétrack = {Track} <DLG_PrixActivite.Track object at 0x0D60FED0>
+    # calcule le prix selon le nombre de jours de l'activitÃ©track = {Track} <DLG_PrixActivite.Track object at 0x0D60FED0>
     IDinscription = None
     if "IDinscription" in dictDonnees:
         IDinscription = dictDonnees["IDinscription"]
@@ -1027,7 +1026,7 @@ def CalReduction(track, tracks, dictDonnees) :
     return qte,mtt
 
 def CalRedSejour(track, tracks, dictDonnees):
-    # réduction en pourcentage des lignes de type 'sejour'
+    # rÃ©duction en pourcentage des lignes de type 'sejour'
     calcul = 0.0
     for altTrack in tracks:
         mtt = 0.0
@@ -1040,13 +1039,13 @@ def CalRedSejour(track, tracks, dictDonnees):
 def CalRedCumul(track, tracks, dictDonnees) :
     if not 'dicCumul' in list(dictDonnees.keys()):
         CondCumul(dictDonnees,track.codeArticle)
-    # réduction selon le nombre de camps >=6 nuits et enfants >=6 ans
+    # rÃ©duction selon le nombre de camps >=6 nuits et enfants >=6 ans
     qteElig = dictDonnees['dicCumul']['nbEligibles']
     qte = qteElig
-    # mot clé '{nbInscr}' dans le libellé (nbre de réduc / nbre éligibles)
+    # mot clÃ© '{nbInscr}' dans le libellÃ© (nbre de rÃ©duc / nbre Ã©ligibles)
     ante = dictDonnees['dicCumul']['nbReduc']
     if ante == 0 and dictDonnees['dicCumul']['mtReduc']>0:
-        # incohérence à rectifier
+        # incohÃ©rence Ã  rectifier
         mttreduc = dictDonnees['dicCumul']['mtReduc']
         for mtgrille in LISTEredCumul:
             ante += 1
@@ -1064,7 +1063,7 @@ def CalRedCumul(track, tracks, dictDonnees) :
     montant += dictDonnees['dicCumul']['mtReduc']
     montant = round(montant,2)
 
-    # intègre le nombre d'inscriptions dans le lbellé de réduction
+    # intÃ¨gre le nombre d'inscriptions dans le lbellÃ© de rÃ©duction
     track.libelle = track.libelleArticle.replace('{nbInscr}',txt)
     return qte,montant
     #fin CalRedEnfEte
@@ -1084,7 +1083,7 @@ def CalAnnuelle(track, tracks, dictDonnees) :
                 listeIDnumPiece.remove(ID)
         present=ArticlePresent(DB,codeArticle,listeIDnumPiece)
         if present:
-            track.libelle = "Justificatif à fournir année " + annee + " : " + track.libelle
+            track.libelle = "Justificatif Ã  fournir annÃ©e " + annee + " : " + track.libelle
             track.quantite = 0
             qte,mtt = 0,0
     return qte,mtt
@@ -1104,27 +1103,27 @@ def CalAbParrain(track, tracks, dictDonnees) :
     if nbreJours > 6 : qte = 1
     else:
         qte = 0
-    track.libelle = "Parrainage abandonné par le parrain"
+    track.libelle = "Parrainage abandonnÃ© par le parrain"
     track.quantite = qte
     montant = track.prixUnit * qte
     return qte,montant
 
 def CalParrain(track, *args) :
-    # Les calculs ont été fait lors de la génération de la ligne; cf multiParrain
+    # Les calculs ont Ã©tÃ© fait lors de la gÃ©nÃ©ration de la ligne; cf multiParrain
     qte,mtt = track.quantite,track.montantCalcul
     return qte,mtt
     #fin CalParrain
 
 def ArticlePreExist(article, ligne, dictDonnees):
     # ATTENTION : modifs faites sur article et ligne en plus du return
-    # teste l'article candidat à l'insertion, pour chaque ligne présente.
+    # teste l'article candidat Ã  l'insertion, pour chaque ligne prÃ©sente.
     # retourne forceArt, supprLigne, brkParr
     insertArt = True
     supprLign = False
     brkParr = False  # provoquera un break dans 'for ligne in listeOLV' pour parrainages
 
     if article.codeArticle[:6] != ligne.codeArticle[:6]:
-        # ne traite que si ça matche
+        # ne traite que si Ã§a matche
         return insertArt, supprLign, brkParr
 
     article.origine = "article_nvxCalcul"
@@ -1139,18 +1138,18 @@ def ArticlePreExist(article, ligne, dictDonnees):
     if (ligne.montant == article.montantCalcul
         or (ligne.montant == 0.0 and ligne.montantCalcul == article.montantCalcul)):
         if article.codeArticle == ligne.codeArticle:
-            # notamment les parrainages ne seront conservés qu'avec le même non article
+            # notamment les parrainages ne seront conservÃ©s qu'avec le mÃªme non article
             article.libelle = ligne.libelle
         supprLign = True
     else:
-        # montants différents, l'article sera présent et coché et la ligne laissée
+        # montants diffÃ©rents, l'article sera prÃ©sent et cochÃ© et la ligne laissÃ©e
         supprLign = False
         ligne.origine += "_faux"
         if article.quantite :
             article.prixUnit = article.montantCalcul / article.quantite
 
 
-    # CAS PARRAINAGE: les articles ont pu être renumérotés
+    # CAS PARRAINAGE: les articles ont pu Ãªtre renumÃ©rotÃ©s
     if article.codeArticle[:6] == '$$PARR' and ligne.codeArticle[:6] == '$$PARR':
         # recherche dans le dicParr
         dicParrainage = dictDonnees['dicParrainages']
@@ -1174,7 +1173,7 @@ class ActionsModeCalcul() :
         def __init__(self, dictDonnees={}):
             self.dictDonnees= dictDonnees
 
-        # Lancement de la fonction définie ci-dessus, retour du résultat
+        # Lancement de la fonction dÃ©finie ci-dessus, retour du rÃ©sultat
         def ModeCalcul(self,track,tracks):
             if not tracks: track = [] # used in text for 'eval'
             qte,mtt= None,None
@@ -1190,11 +1189,11 @@ class ActionsModeCalcul() :
             else:
                 fonction = None
             if fonction == "KO":
-                GestionDB.MessageBox(None, "Le mode de calcul '%s' de l'article '%s' n'est plus géré!" % (modeCalcul,track.codeArticle) ,titre = "Article: calcul obsolète !")
+                GestionDB.MessageBox(None, "Le mode de calcul '%s' de l'article '%s' n'est plus gÃ©rÃ©!" % (modeCalcul,track.codeArticle) ,titre = "Article: calcul obsolÃ¨te !")
             else:
                 if fonction:
                     if fonction not in globals():
-                        GestionDB.MessageBox(None, "La fonction '%s' est dans la liste des modes de calcul mais pas programmée dans GestionArticle.ActionsModeCalcul!" % fonction ,titre = "Erreur Programmation !")
+                        GestionDB.MessageBox(None, "La fonction '%s' est dans la liste des modes de calcul mais pas programmÃ©e dans GestionArticle.ActionsModeCalcul!" % fonction ,titre = "Erreur Programmation !")
                     else:
                         qte,mtt = eval(fonction + '(track,tracks,self.dictDonnees)')
 

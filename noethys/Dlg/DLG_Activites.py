@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #-----------------------------------------------------------
 # Application :    Noethys branche Matthania
 # Site internet :  www.noethys.com
@@ -44,8 +44,8 @@ class Dialog(wx.Dialog):
                            style=wx.DEFAULT_DIALOG_STYLE|wx.RESIZE_BORDER|wx.MAXIMIZE_BOX|wx.MINIMIZE_BOX)
         self.parent = parent
         
-        intro = _("Vous pouvez ici saisir, modifier ou supprimer des activités. Une activité peut être un Accueil de Loisirs, un séjour de vacances, une cantine scolaire, une garderie périscolaire, une crèche, une activité sportive ou culturelle, etc...")
-        titre = _("Gestion des activités")
+        intro = _("Vous pouvez ici saisir, modifier ou supprimer des activitÃ©s. Une activitÃ© peut Ãªtre un Accueil de Loisirs, un sÃ©jour de vacances, une cantine scolaire, une garderie pÃ©riscolaire, une crÃ¨che, une activitÃ© sportive ou culturelle, etc...")
+        titre = _("Gestion des activitÃ©s")
         self.ctrl_bandeau = CTRL_Bandeau.Bandeau(self, titre=titre, texte=intro, hauteurHtml=30, nomImage="Images/32x32/Activite.png")
         self.ctrl_listview = OL_Activites.ListView(self, id=-1, style=wx.LC_REPORT|wx.SUNKEN_BORDER|wx.LC_SINGLE_SEL|wx.LC_HRULES|wx.LC_VRULES)
         self.ctrl_listview.MAJ()
@@ -58,9 +58,9 @@ class Dialog(wx.Dialog):
         self.bouton_importer = wx.BitmapButton(self, -1, wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Document_import.png"), wx.BITMAP_TYPE_ANY))
         self.bouton_exporter = wx.BitmapButton(self, -1, wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Document_export.png"), wx.BITMAP_TYPE_ANY))
 
-        # Commande télécharger
+        # Commande tÃ©lÃ©charger
         self.ctrl_image = wx.StaticBitmap(self, -1, wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Updater.png"), wx.BITMAP_TYPE_ANY))
-        self.hyper_telecharger = Hyperlien(self, label=_("Télécharger des paramétrages d'activités"), infobulle=_("Cliquez ici pour télécharger et importer des paramétrages d'activités"), URL="telecharger")
+        self.hyper_telecharger = Hyperlien(self, label=_("TÃ©lÃ©charger des paramÃ©trages d'activitÃ©s"), infobulle=_("Cliquez ici pour tÃ©lÃ©charger et importer des paramÃ©trages d'activitÃ©s"), URL="telecharger")
 
         self.bouton_aide = CTRL_Bouton_image.CTRL(self, texte=_("Aide"), cheminImage=Chemins.GetStaticPath("Images/32x32/Aide.png"))
         self.bouton_fermer = CTRL_Bouton_image.CTRL(self, id=wx.ID_CANCEL, texte=_("Fermer"), cheminImage=Chemins.GetStaticPath("Images/32x32/Fermer.png"))
@@ -77,13 +77,13 @@ class Dialog(wx.Dialog):
         self.Bind(wx.EVT_BUTTON, self.OnBoutonAide, self.bouton_aide)
 
     def __set_properties(self):
-        self.SetTitle(_("Gestion des activités"))
-        self.bouton_ajouter.SetToolTip(_("Cliquez ici pour créer une activité"))
-        self.bouton_modifier.SetToolTip(_("Cliquez ici pour modifier l'activité sélectionnée dans la liste"))
-        self.bouton_supprimer.SetToolTip(_("Cliquez ici pour supprimer l'activité sélectionnée dans la liste"))
-        self.bouton_dupliquer.SetToolTip(_("Cliquez ici pour dupliquer l'activité sélectionnée dans la liste"))
-        self.bouton_importer.SetToolTip(_("Cliquez ici pour importer un paramétrage d'activité (.nxa)"))
-        self.bouton_exporter.SetToolTip(_("Cliquez ici pour exporter un ou plusieurs paramétrages d'activités (.nxa)"))
+        self.SetTitle(_("Gestion des activitÃ©s"))
+        self.bouton_ajouter.SetToolTip(_("Cliquez ici pour crÃ©er une activitÃ©"))
+        self.bouton_modifier.SetToolTip(_("Cliquez ici pour modifier l'activitÃ© sÃ©lectionnÃ©e dans la liste"))
+        self.bouton_supprimer.SetToolTip(_("Cliquez ici pour supprimer l'activitÃ© sÃ©lectionnÃ©e dans la liste"))
+        self.bouton_dupliquer.SetToolTip(_("Cliquez ici pour dupliquer l'activitÃ© sÃ©lectionnÃ©e dans la liste"))
+        self.bouton_importer.SetToolTip(_("Cliquez ici pour importer un paramÃ©trage d'activitÃ© (.nxa)"))
+        self.bouton_exporter.SetToolTip(_("Cliquez ici pour exporter un ou plusieurs paramÃ©trages d'activitÃ©s (.nxa)"))
         self.bouton_aide.SetToolTip(_("Cliquez ici pour obtenir de l'aide"))
         self.bouton_fermer.SetToolTip(_("Cliquez ici pour fermer"))
         self.SetMinSize((700, 600))

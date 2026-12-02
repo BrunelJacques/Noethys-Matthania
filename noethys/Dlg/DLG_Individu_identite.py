@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
 # Application :    Noethys branche Matthania
 # Site internet :  www.noethys.com
@@ -28,14 +28,14 @@ DICT_CIVILITES = Civilites.GetDictCivilites()
 def FiltreCar(texte):
     new = FP.NoPunctuation(texte)
     if new != texte:
-        wx.MessageBox("Les caractËres spÈciaux ne sont pas autorisÈs dans les noms!")
+        wx.MessageBox("Les caract√®res sp√©ciaux ne sont pas autoris√©s dans les noms!")
     return new
 
 class Sieste(wx.Choice):
     def __init__(self, parent):
         wx.Choice.__init__(self, parent, -1, choices=[]) 
         self.parent = parent
-        self.SetToolTip(wx.ToolTip(_("SÈlectionnez les infos particuliËres pour cet individu")))
+        self.SetToolTip(wx.ToolTip(_("S√©lectionnez les infos particuli√®res pour cet individu")))
         self.MAJ() 
     
     def MAJ(self):
@@ -50,8 +50,8 @@ class Sieste(wx.Choice):
         db.ExecuterReq(req,MsgBox="DLG_Individu_identite")
         listeDonnees = db.ResultatReq()
         db.Close()
-        self.dictDonnees = { 0 : (None, _("A prÈciser")) }
-        listeNoms = [ _("A prÈciser")]
+        self.dictDonnees = { 0 : (None, _("A pr√©ciser")) }
+        listeNoms = [ _("A pr√©ciser")]
         index = 1
         for IDtype_sieste, nom in listeDonnees :
             listeNoms.append(nom)
@@ -81,19 +81,19 @@ class Panel_identite(wx.Panel):
         
         self.majEffectuee = False
         
-        # IdentitÈ
+        # Identit√©
         self.staticbox_etatcivil_staticbox = wx.StaticBox(self, -1, _("Etat-civil"))
-        self.label_civilite = wx.StaticText(self.staticbox_etatcivil_staticbox, -1, _("CivilitÈ/genre :"))
+        self.label_civilite = wx.StaticText(self.staticbox_etatcivil_staticbox, -1, _("Civilit√©/genre :"))
         self.ctrl_civilite = CTRL_Saisie_civilite.Civilite(self.staticbox_etatcivil_staticbox)
         self.label_nomjfille = wx.StaticText(self.staticbox_etatcivil_staticbox, -1, _("Nom de jeune fille :"))
         self.ctrl_nomjfille = wx.TextCtrl(self.staticbox_etatcivil_staticbox, -1, "")
         self.label_nom = wx.StaticText(self.staticbox_etatcivil_staticbox, -1, _("Nom :"))
         self.ctrl_nom = wx.TextCtrl(self.staticbox_etatcivil_staticbox, -1, "")
-        self.label_prenom = wx.StaticText(self.staticbox_etatcivil_staticbox, -1, _("PrÈnom :"))
+        self.label_prenom = wx.StaticText(self.staticbox_etatcivil_staticbox, -1, _("Pr√©nom :"))
         self.ctrl_prenom = wx.TextCtrl(self.staticbox_etatcivil_staticbox, -1, "")
-        self.label_numsecu = wx.StaticText(self.staticbox_etatcivil_staticbox, -1, _("Num. sÈcu. :"))
+        self.label_numsecu = wx.StaticText(self.staticbox_etatcivil_staticbox, -1, _("Num. s√©cu. :"))
         self.ctrl_numsecu = CTRL_Saisie_numSecu.NumSecu(self.staticbox_etatcivil_staticbox)
-        self.label_nationalite = wx.StaticText(self.staticbox_etatcivil_staticbox, -1, _("NationalitÈ :"))
+        self.label_nationalite = wx.StaticText(self.staticbox_etatcivil_staticbox, -1, _("Nationalit√© :"))
         self.ctrl_nationalite = CTRL_Saisie_pays.SaisiePays(self.staticbox_etatcivil_staticbox, mode="nationalite")
         
         # Naissance
@@ -106,19 +106,19 @@ class Panel_identite(wx.Panel):
         self.label_lieunaiss = wx.StaticText(self.staticbox_naiss_staticbox, -1, _("Lieu | C.P. :"))
         self.ctrl_adressenaiss = CTRL_Saisie_adresse.Adresse(self.staticbox_naiss_staticbox)
         
-        # DÈcËs
+        # D√©c√®s
         self.staticbox_deces = wx.StaticBox(self, -1, _("Changement famille"))
         self.ctrl_deces = wx.CheckBox(self.staticbox_deces, -1, "")
-        self.label_deces = wx.StaticText(self.staticbox_deces, -1, _("AnnÈe :"))
+        self.label_deces = wx.StaticText(self.staticbox_deces, -1, _("Ann√©e :"))
         self.ctrl_annee_deces = wx.TextCtrl(self.staticbox_deces, -1, "")
         
         # Sieste
-        self.staticbox_sieste = wx.StaticBox(self, -1, _("ComplÈment info"))
+        self.staticbox_sieste = wx.StaticBox(self, -1, _("Compl√©ment info"))
         self.ctrl_sieste = Sieste(self.staticbox_sieste)
         self.bouton_sieste = wx.Button(self.staticbox_sieste, -1, "...", size=(20, 20))
         
-        # MÈmo
-        self.staticbox_memo = wx.StaticBox(self, -1, _("MÈmo"))
+        # M√©mo
+        self.staticbox_memo = wx.StaticBox(self, -1, _("M√©mo"))
         self.ctrl_memo = wx.TextCtrl(self.staticbox_memo, -1, "", style=wx.TE_MULTILINE)
 
         self.__set_properties()
@@ -151,17 +151,17 @@ class Panel_identite(wx.Panel):
         self.ctrl_nomjfille.Enable(False)
         self.label_nomjfille.Enable(False)
         self.ctrl_nom.SetToolTip(wx.ToolTip(_("Saisissez ici le nom de l'individu")))
-        self.ctrl_prenom.SetToolTip(wx.ToolTip(_("Saisissez ici le prÈnom de l'individu")))
+        self.ctrl_prenom.SetToolTip(wx.ToolTip(_("Saisissez ici le pr√©nom de l'individu")))
         self.ctrl_datenaiss.SetToolTip(wx.ToolTip(_("Saisissez ici la date de naissance de l'individu")))
         self.ctrl_datenaiss.SetMinSize((95, -1))
         self.ctrl_age.SetMinSize((60, -1))
         self.ctrl_age.SetToolTip(wx.ToolTip(_("Age de l'individu")))
         self.ctrl_age.Enable(False)
-        self.ctrl_deces.SetToolTip(wx.ToolTip(_("Cochez cette case si l'individu a changÈ de famille")))
-        self.ctrl_annee_deces.SetToolTip(wx.ToolTip(_("Saisissez ici l'annÈe de sÈparation")))
+        self.ctrl_deces.SetToolTip(wx.ToolTip(_("Cochez cette case si l'individu a chang√© de famille")))
+        self.ctrl_annee_deces.SetToolTip(wx.ToolTip(_("Saisissez ici l'ann√©e de s√©paration")))
         self.ctrl_annee_deces.SetMinSize((40, -1))
-        self.ctrl_sieste.SetToolTip(wx.ToolTip(_("SÈlectionnez ici des infos complÈmentaires pour cet individu")))
-        self.bouton_sieste.SetToolTip(wx.ToolTip(_("Cliquez ici pour accÈder ‡ la fenÍtre de gestion des infos complÈmentaires")))
+        self.ctrl_sieste.SetToolTip(wx.ToolTip(_("S√©lectionnez ici des infos compl√©mentaires pour cet individu")))
+        self.bouton_sieste.SetToolTip(wx.ToolTip(_("Cliquez ici pour acc√©der √† la fen√™tre de gestion des infos compl√©mentaires")))
         self.ctrl_memo.SetToolTip(wx.ToolTip(_("Saisissez ici les informations de votre choix concernant cet individu")))
 
     def __do_layout(self):
@@ -215,10 +215,10 @@ class Panel_identite(wx.Panel):
         
         grid_sizer_gauche.Add(staticbox_naiss, 1, wx.EXPAND | wx.LEFT | wx.RIGHT , 5)
         
-        # Grid sizer DÈcËs + Sieste
+        # Grid sizer D√©c√®s + Sieste
         grid_sizer_deces_sieste = wx.FlexGridSizer(rows=1, cols=2, vgap=5, hgap=5)
         
-        # StaticBox DÈcËs
+        # StaticBox D√©c√®s
         staticbox_deces = wx.StaticBoxSizer(self.staticbox_deces, wx.VERTICAL)
         grid_sizer_deces = wx.FlexGridSizer(rows=1, cols=3, vgap=5, hgap=5)
         grid_sizer_deces.Add(self.ctrl_deces, 0, wx.ALIGN_CENTER_VERTICAL, 0)
@@ -242,7 +242,7 @@ class Panel_identite(wx.Panel):
         # Finalisation du sizer gauche
         grid_sizer_base.Add(grid_sizer_gauche, 1, wx.EXPAND, 0)
         
-        # StaticBox MÈmo
+        # StaticBox M√©mo
         staticbox_memo = wx.StaticBoxSizer(self.staticbox_memo, wx.VERTICAL)
         staticbox_memo.Add(self.ctrl_memo, 1, wx.ALL|wx.EXPAND, 5)
         
@@ -258,7 +258,7 @@ class Panel_identite(wx.Panel):
         grid_sizer_base.Fit(self)
 
     def OnMaxLen(self,event):
-        mess = "Limite du nombre de caractËres atteinte"
+        mess = "Limite du nombre de caract√®res atteinte"
         wx.MessageBox(mess)
         if event != None :
             event.Skip()
@@ -276,7 +276,7 @@ class Panel_identite(wx.Panel):
             if len(prenom) > 0 : 
                 prenom = prenom[:1].upper() + prenom[1:]
             else:
-                prenom = _("PrÈnom")
+                prenom = _("Pr√©nom")
         txt = "%s" % (nom)
         if len(prenom.strip()) > 0:
             txt += ", %s" % (prenom)
@@ -313,19 +313,19 @@ class Panel_identite(wx.Panel):
         else:
             age = self.ctrl_datenaiss.GetAge()
             sexe = self.ctrl_civilite.GetSexe()
-            if sexe == "M" : texte = _("NÈ le %s (%d ans)") % (dateFR, age)
-            if sexe == "F" : texte = _("NÈe le %s (%d ans)") % (dateFR, age)
+            if sexe == "M" : texte = _("N√© le %s (%d ans)") % (dateFR, age)
+            if sexe == "F" : texte = _("N√©e le %s (%d ans)") % (dateFR, age)
             if age != None : self.ctrl_age.SetValue(_("%d ans") % age)
         self.Set_Header(nomLigne="datenaiss", texte=texte)
         if event:
             event.Skip()
         
     def OnChoiceCivilite(self, event):
-        # Signale que c'est une rubrique qui a ÈtÈ sÈlectionnÈe
+        # Signale que c'est une rubrique qui a √©t√© s√©lectionn√©e
         if self.ctrl_civilite.GetType() == "rubrique" :
             self.ctrl_civilite.SetFocus()
             return
-        # Applique la photo ‡ la fiche
+        # Applique la photo √† la fiche
         self.SetPhoto(nomFichier=Chemins.GetStaticPath("Images/128x128/%s" % self.ctrl_civilite.GetPhoto()))
         # Active ou non le controle NOM DE JEUNE FILLE
         if self.ctrl_civilite.GetCivilite() == "Madame" :
@@ -337,7 +337,7 @@ class Panel_identite(wx.Panel):
             self.ctrl_nomjfille.Enable(False)
             self.ctrl_nom.SetFocus()
 
-        # VÈrifie la prÈsence d'une dÈsignation famille change dÈsignation si elle est l'individu
+        # V√©rifie la pr√©sence d'une d√©signation famille change d√©signation si elle est l'individu
         if hasattr(self.parent.page2,"lstContacts"):
             lstContacts = self.parent.page2.lstContacts
             if len(lstContacts)>1:
@@ -357,7 +357,7 @@ class Panel_identite(wx.Panel):
 
         # MAJ Header Nom
         self.OnTextNomOuPrenom(None)
-        # DÈsactive certains contrÙles si c'est un organisme
+        # D√©sactive certains contr√¥les si c'est un organisme
         if self.ctrl_civilite.GetRubrique() == "AUTRE" :
             self.Set_Header(nomLigne="datenaiss", texte=self.ctrl_civilite.GetCivilite())
             etat = False
@@ -466,8 +466,8 @@ class Panel_identite(wx.Panel):
                 ctrl.Enable(False)
 
     def ValidationData(self):
-        """ Validation des donnÈes avant Sauvegarde """
-        # VÈrification de la possibilitÈ NOM + prÈnom sur deux lignes si disponibles
+        """ Validation des donn√©es avant Sauvegarde """
+        # V√©rification de la possibilit√© NOM + pr√©nom sur deux lignes si disponibles
         if self.Parent.page2.lstContacts:
             lstAdresse = self.Parent.page2.lstContacts[0].lstAdresse
             adresseCourte = False
@@ -481,44 +481,44 @@ class Panel_identite(wx.Panel):
                 nom = self.ctrl_nom.GetValue()
                 prenom = self.ctrl_prenom.GetValue()
                 if len(nom) + len(prenom) >= 37:
-                    dlg = wx.MessageDialog(self, _("Avec une adresse dÈj‡ longue, le prÈnom + le nom doit tenir sur 39 caractËres!"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
+                    dlg = wx.MessageDialog(self, _("Avec une adresse d√©j√† longue, le pr√©nom + le nom doit tenir sur 39 caract√®res!"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
                     dlg.ShowModal()
                     dlg.Destroy()
                     return False
 
-        # VÈrification de la civilitÈ
+        # V√©rification de la civilit√©
         if self.ctrl_civilite.GetID() == None :
-            dlg = wx.MessageDialog(self, _("Vous devez obligatoirement sÈlectionner une civilitÈ !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Vous devez obligatoirement s√©lectionner une civilit√© !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return False
         
-        # VÈrification du nom
+        # V√©rification du nom
         if self.ctrl_nom.GetValue() == "" :
             dlg = wx.MessageDialog(self, _("Vous devez obligatoirement saisir un nom !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return False
         
-        # VÈrification de la civilitÈ
+        # V√©rification de la civilit√©
         if self.ctrl_civilite.GetRubrique() != "AUTRE" and self.ctrl_prenom.GetValue() == "" :
-            dlg = wx.MessageDialog(self, _("Vous devez obligatoirement saisir un prÈnom !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Vous devez obligatoirement saisir un pr√©nom !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return False
         
-        # VÈrification de l'annÈe de dÈcËs
+        # V√©rification de l'ann√©e de d√©c√®s
         if self.ctrl_deces.GetValue() == True :
             if self.ctrl_annee_deces.GetValue() != "" :
                 try :
                     annee_deces = int(self.ctrl_annee_deces.GetValue())
                 except :
-                    dlg = wx.MessageDialog(self, _("L'annÈe de sÈparation que vous avez saisi n'est pas valide !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
+                    dlg = wx.MessageDialog(self, _("L'ann√©e de s√©paration que vous avez saisi n'est pas valide !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
                     dlg.ShowModal()
                     dlg.Destroy()
                     return False
                 if annee_deces < 1500 or annee_deces > 3000 :
-                    dlg = wx.MessageDialog(self, _("L'annÈe de sÈparation que vous avez saisi n'est pas valide !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
+                    dlg = wx.MessageDialog(self, _("L'ann√©e de s√©paration que vous avez saisi n'est pas valide !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
                     dlg.ShowModal()
                     dlg.Destroy()
                     return False
@@ -541,12 +541,12 @@ class Panel_identite(wx.Panel):
             "memo" : self.ctrl_memo.GetValue(),
             "IDtype_sieste" : self.ctrl_sieste.GetID(),
             }
-        # Si c'est un organisme, on efface le prÈnom saisi :
+        # Si c'est un organisme, on efface le pr√©nom saisi :
         IDcivilite = dictDonnees["IDcivilite"]
         if DICT_CIVILITES[IDcivilite]["sexe"] == None :
             dictDonnees["prenom"] = ""
         
-        # AnnÈe de dÈcËs
+        # Ann√©e de d√©c√®s
         if self.ctrl_annee_deces.GetValue() != "" :
             if self.ctrl_deces.GetValue() == True :
                 dictDonnees["annee_deces"] = int(self.ctrl_annee_deces.GetValue())
@@ -558,7 +558,7 @@ class Panel_identite(wx.Panel):
         return dictDonnees
 
     def Sauvegarde(self):
-        """ Sauvegarde des donnÈes dans la base """
+        """ Sauvegarde des donn√©es dans la base """
         dictDonnees = self.GetData()
         DB = GestionDB.DB()
         listeDonnees = [    
@@ -581,12 +581,12 @@ class Panel_identite(wx.Panel):
         DB.Close()
 
     def SetValeursDefaut(self, nom="", prenom="", IDcategorie=1):
-        """ Importe des valeurs par dÈfaut lors de la crÈation d'une fiche """
+        """ Importe des valeurs par d√©faut lors de la cr√©ation d'une fiche """
         self.parent.AffichePage("identite")
-        # Nom et prÈnom
+        # Nom et pr√©nom
         self.ctrl_nom.SetValue(nom.upper())
         self.ctrl_prenom.SetValue(prenom)
-        # CivilitÈ
+        # Civilit√©
         genre = self.RechercheGenre(prenom)
         if genre == None :
             self.ctrl_civilite.SetFocus()
@@ -601,7 +601,7 @@ class Panel_identite(wx.Panel):
         self.OnChoiceCivilite(None)
 
     def RechercheGenre(self, prenom=""):
-        """ Recherche le genre de l'individu suivant son prÈnom """
+        """ Recherche le genre de l'individu suivant son pr√©nom """
         db = GestionDB.DB(nomFichier=Chemins.GetStaticPath("Databases/Prenoms.dat"), suffixe=None)
         req = """SELECT prenom, genre
         FROM prenoms WHERE prenom='%s';""" % prenom.lower()

@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
 # Application :    Noethys, Matthania
 # Site internet :  www.noethys.com
@@ -29,11 +29,11 @@ import wx.lib.agw.pybusyinfo as PBI
 from Utils.UTILS_Dates import DateEngEnDateDD, DateEngFr
 
 
-TEXTE_INTRO = _("Veuillez trouver ci-dessous le montant réglé à notre organisme au titre des dons ouvrant droit à déduction fiscale :")
+TEXTE_INTRO = _("Veuillez trouver ci-dessous le montant rÃ©glÃ© Ã  notre organisme au titre des dons ouvrant droit Ã  dÃ©duction fiscale :")
 
 
 def GetTexteNoms(listeNoms=[]):
-    """ Récupère les noms sous la forme David DUPOND et Maxime DURAND... """
+    """ RÃ©cupÃ¨re les noms sous la forme David DUPOND et Maxime DURAND... """
     texteNoms = ""
     nbreIndividus = len(listeNoms)
     if nbreIndividus == 0 : texteNoms = ""
@@ -46,7 +46,7 @@ def GetTexteNoms(listeNoms=[]):
     return texteNoms
 
 def Supprime_accent(texte):
-    liste = [ ("é", "e"), ("è", "e"), ("ê", "e"), ("ë", "e"), ("à", "a"), ("û", "u"), ("ô", "o"), ("ç", "c"), ("î", "i"), ("ï", "i"),]
+    liste = [ ("Ã©", "e"), ("Ã¨", "e"), ("Ãª", "e"), ("Ã«", "e"), ("Ã ", "a"), ("Ã»", "u"), ("Ã´", "o"), ("Ã§", "c"), ("Ã®", "i"), ("Ã¯", "i"),]
     for a, b in liste :
         texte = texte.replace(a, b)
         texte = texte.replace(a.upper(), b.upper())
@@ -79,13 +79,13 @@ class CTRL_Options(wx.Panel):
         wx.Panel.__init__(self, parent, id=-1, style=wx.TAB_TRAVERSAL)
         self.parent = parent
         
-        self.label_modele = wx.StaticText(self, -1, _("Modèle :"))
+        self.label_modele = wx.StaticText(self, -1, _("ModÃ¨le :"))
         self.ctrl_modele = CTRL_Choix_modele.CTRL_Choice(self, categorie="attestation_fiscale")
         self.bouton_gestion_modeles = wx.BitmapButton(self, -1, wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Mecanisme.png"), wx.BITMAP_TYPE_ANY))
         
-        # Répertoire
+        # RÃ©pertoire
         self.label_repertoire = wx.StaticText(self, -1, _("Un par un :"))
-        self.checkbox_repertoire = wx.CheckBox(self, -1, _("Enregistrer les PDF dans le répertoire :"))
+        self.checkbox_repertoire = wx.CheckBox(self, -1, _("Enregistrer les PDF dans le rÃ©pertoire :"))
         self.ctrl_repertoire = wx.TextCtrl(self, -1, "")
         self.bouton_repertoire = wx.BitmapButton(self, -1, wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Repertoire.png"), wx.BITMAP_TYPE_ANY))
         
@@ -96,13 +96,13 @@ class CTRL_Options(wx.Panel):
         self.__set_properties()
         self.__do_layout()
 
-        # Init contrôles
+        # Init contrÃ´les
         self.OnCheckRepertoire(None)
 
     def __set_properties(self):
-        self.ctrl_modele.SetToolTip(_("Sélectionnez un modèle de documents"))
-        self.checkbox_repertoire.SetToolTip(_("Cochez cette case pour enregistrer un exemplaire de chaque attestation de rappel au format PDF dans le répertoire indiqué"))
-        self.bouton_repertoire.SetToolTip(_("Cliquez ici pour sélectionner un répertoire de destination"))
+        self.ctrl_modele.SetToolTip(_("SÃ©lectionnez un modÃ¨le de documents"))
+        self.checkbox_repertoire.SetToolTip(_("Cochez cette case pour enregistrer un exemplaire de chaque attestation de rappel au format PDF dans le rÃ©pertoire indiquÃ©"))
+        self.bouton_repertoire.SetToolTip(_("Cliquez ici pour sÃ©lectionner un rÃ©pertoire de destination"))
 
     def __do_layout(self):
         grid_sizer_base = wx.FlexGridSizer(rows=3, cols=1, vgap=10, hgap=10)
@@ -110,7 +110,7 @@ class CTRL_Options(wx.Panel):
         # Options
         grid_sizer_options = wx.FlexGridSizer(rows=3, cols=2, vgap=15, hgap=10)
         
-        # Modèle
+        # ModÃ¨le
         grid_sizer_options.Add(self.label_modele, 0, wx.ALIGN_RIGHT|wx.ALIGN_CENTER_VERTICAL|wx.TOP, 10)
         grid_sizer_modele = wx.FlexGridSizer(rows=1, cols=2, vgap=5, hgap=5)
         grid_sizer_modele.Add(self.ctrl_modele, 0, wx.EXPAND, 0)
@@ -118,7 +118,7 @@ class CTRL_Options(wx.Panel):
         grid_sizer_modele.AddGrowableCol(0)
         grid_sizer_options.Add(grid_sizer_modele, 1, wx.EXPAND|wx.TOP, 10)
         
-        # Répertoire
+        # RÃ©pertoire
         grid_sizer_options.Add(self.label_repertoire, 0, wx.ALIGN_RIGHT|wx.ALIGN_CENTER_VERTICAL, 0)
         grid_sizer_repertoire = wx.FlexGridSizer(rows=1, cols=3, vgap=5, hgap=5)
         grid_sizer_repertoire.Add(self.checkbox_repertoire, 0, wx.EXPAND, 0)
@@ -155,7 +155,7 @@ class CTRL_Options(wx.Panel):
                 cheminDefaut = ""
         else:
             cheminDefaut = ""
-        dlg = wx.DirDialog(self, _("Veuillez sélectionner un répertoire de destination :"), defaultPath=cheminDefaut, style=wx.DD_DEFAULT_STYLE | wx.DD_DIR_MUST_EXIST)
+        dlg = wx.DirDialog(self, _("Veuillez sÃ©lectionner un rÃ©pertoire de destination :"), defaultPath=cheminDefaut, style=wx.DD_DEFAULT_STYLE | wx.DD_DIR_MUST_EXIST)
         if dlg.ShowModal() == wx.ID_OK:
             self.ctrl_repertoire.SetValue(dlg.GetPath())
         dlg.Destroy()
@@ -174,19 +174,19 @@ class CTRL_Options(wx.Panel):
             "genre" : "",
             }
         
-        # Répertoire
+        # RÃ©pertoire
         if self.checkbox_repertoire.GetValue() == True :
             repertoire = self.ctrl_repertoire.GetValue() 
-            # Vérifie qu'un répertoire a été saisie
+            # VÃ©rifie qu'un rÃ©pertoire a Ã©tÃ© saisie
             if repertoire == "" :
-                dlg = wx.MessageDialog(self, _("Vous devez obligatoirement sélectionner un répertoire de destination !"), _("Erreur"), wx.OK | wx.ICON_EXCLAMATION)
+                dlg = wx.MessageDialog(self, _("Vous devez obligatoirement sÃ©lectionner un rÃ©pertoire de destination !"), _("Erreur"), wx.OK | wx.ICON_EXCLAMATION)
                 dlg.ShowModal()
                 dlg.Destroy()
                 self.ctrl_repertoire.SetFocus()
                 return False
-            # Vérifie que le répertoire existe
+            # VÃ©rifie que le rÃ©pertoire existe
             if os.path.isdir(repertoire) == False :
-                dlg = wx.MessageDialog(self, _("Le répertoire de destination que vous avez saisi n'existe pas !"), _("Erreur"), wx.OK | wx.ICON_EXCLAMATION)
+                dlg = wx.MessageDialog(self, _("Le rÃ©pertoire de destination que vous avez saisi n'existe pas !"), _("Erreur"), wx.OK | wx.ICON_EXCLAMATION)
                 dlg.ShowModal()
                 dlg.Destroy()
                 self.ctrl_repertoire.SetFocus()
@@ -194,10 +194,10 @@ class CTRL_Options(wx.Panel):
         else:
             repertoire = None
                 
-        # Récupération du modèle
+        # RÃ©cupÃ©ration du modÃ¨le
         IDmodele = self.ctrl_modele.GetID() 
         if IDmodele == None :
-            dlg = wx.MessageDialog(self, _("Vous devez obligatoirement sélectionner un modèle !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Vous devez obligatoirement sÃ©lectionner un modÃ¨le !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return False
@@ -224,7 +224,7 @@ class Panel(wx.Panel):
         self.ctrl_options = CTRL_Options(self.stbOptions)
 
         # Cerfas
-        self.stbAttest = wx.StaticBox(self, -1, _("Cerfas à éditer"))
+        self.stbAttest = wx.StaticBox(self, -1, _("Cerfas Ã  Ã©diter"))
         self.listviewAvecFooter = OL_Attestations_cerfa_edition.ListviewAvecFooter(self.stbAttest,  kwargs={})
         self.ctrl_attestations = self.listviewAvecFooter.GetListview()
 
@@ -252,12 +252,12 @@ class Panel(wx.Panel):
         self.Bind(wx.EVT_BUTTON, self.Apercu, self.bouton_imprimer)
 
     def __set_properties(self):
-        self.bouton_apercu_liste.SetToolTip(_("Cliquez ici pour afficher un aperçu avant impression de la liste"))
+        self.bouton_apercu_liste.SetToolTip(_("Cliquez ici pour afficher un aperÃ§u avant impression de la liste"))
         self.bouton_imprimer_liste.SetToolTip(_("Cliquez ici pour imprimer la liste"))
         self.bouton_export_texte.SetToolTip(_("Cliquez ici pour exporter la liste au format texte"))
         self.bouton_export_excel.SetToolTip(_("Cliquez ici pour exporter la liste au format Excel"))
-        self.bouton_email.SetToolTip(_("Cliquez ici pour accéder à l'envoi des Cerfas par Email"))
-        self.bouton_imprimer.SetToolTip(_("Cliquez ici pour imprimer les Cerfas générés"))
+        self.bouton_email.SetToolTip(_("Cliquez ici pour accÃ©der Ã  l'envoi des Cerfas par Email"))
+        self.bouton_imprimer.SetToolTip(_("Cliquez ici pour imprimer les Cerfas gÃ©nÃ©rÃ©s"))
 
     def __do_layout(self):
 
@@ -320,7 +320,7 @@ class Panel(wx.Panel):
         pass
 
     def MAJ(self):
-        dlgAttente = PBI.PyBusyInfo(_("Recherche des données..."), parent=None, title=_("Veuillez patienter..."), icon=wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Logo.png"), wx.BITMAP_TYPE_ANY))
+        dlgAttente = PBI.PyBusyInfo(_("Recherche des donnÃ©es..."), parent=None, title=_("Veuillez patienter..."), icon=wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Logo.png"), wx.BITMAP_TYPE_ANY))
         wx.Yield()
         listeCerfasGeneres = self.parent.page2.ctrl_attestations.listeCerfasGeneres
         periode = self.GetParent().page1.GetPeriode()
@@ -337,7 +337,7 @@ class Panel(wx.Panel):
     def Sauvegarder(self):
         """ Sauvegarde des attestations """
         # Demande la confirmation de sauvegarde
-        dlg = wx.MessageDialog(self, _("Souhaitez-vous mémoriser les attestations ?\n\n(Cliquez NON si c'était juste un test sinon cliquez OUI)"), _("Sauvegarde"), wx.YES_NO|wx.YES_DEFAULT|wx.CANCEL|wx.ICON_INFORMATION)
+        dlg = wx.MessageDialog(self, _("Souhaitez-vous mÃ©moriser les attestations ?\n\n(Cliquez NON si c'Ã©tait juste un test sinon cliquez OUI)"), _("Sauvegarde"), wx.YES_NO|wx.YES_DEFAULT|wx.CANCEL|wx.ICON_INFORMATION)
         reponse = dlg.ShowModal() 
         dlg.Destroy()
         if reponse != wx.ID_YES :
@@ -358,7 +358,7 @@ class Panel(wx.Panel):
                     regle = dictCompte["ventilation"] 
                     solde = total - regle
 
-                    # Liste des activités
+                    # Liste des activitÃ©s
                     texteActivites = ""
                     for IDactivite in self.listeActivites :
                         texteActivites += "%d;" % IDactivite
@@ -390,11 +390,11 @@ class Panel(wx.Panel):
 
                     IDattestation = DB.ReqInsert("attestations", listeDonnees)
                                         
-                    # Mémorisation de l'action dans l'historique
+                    # MÃ©morisation de l'action dans l'historique
                     UTILS_Historique.InsertActions([{
                             "IDfamille" : IDfamille,
                             "IDcategorie" : 27, 
-                            "action" : _("Edition d'un Cerfa  pour la période du %s au %s pour un total de %.02f ¤ ") % (DateEngFr(str(self.date_debut)), DateEngFr(str(self.date_fin)), total),
+                            "action" : _("Edition d'un Cerfa  pour la pÃ©riode du %s au %s pour un total de %.02f â‚¬ ") % (DateEngFr(str(self.date_debut)), DateEngFr(str(self.date_fin)), total),
                             },])
 
             DB.Close() 
@@ -404,7 +404,7 @@ class Panel(wx.Panel):
             DB.Close() 
             del dlgAttente
             traceback.print_exc(file=sys.stdout)
-            dlg = wx.MessageDialog(self, _("Désolé, le problème suivant a été rencontré dans la sauvegarde des attestations : \n\n%s") % err, _("Erreur"), wx.OK | wx.ICON_ERROR)
+            dlg = wx.MessageDialog(self, _("DÃ©solÃ©, le problÃ¨me suivant a Ã©tÃ© rencontrÃ© dans la sauvegarde des attestations : \n\n%s") % err, _("Erreur"), wx.OK | wx.ICON_ERROR)
             dlg.ShowModal()
             dlg.Destroy()
             return False
@@ -421,19 +421,19 @@ class Panel(wx.Panel):
     def GenerePDF(self,afficherDoc = False):
         tracks = self.ctrl_attestations.GetTracksCoches()
         if len(tracks) == 0:
-            if afficherDoc: texte = "à imprimer"
-            else: texte = "à envoyer"
-            dlg = wx.MessageDialog(self, _("Vous n'avez sélectionné aucune attestation %s !")%texte, _("Erreur"),
+            if afficherDoc: texte = "Ã  imprimer"
+            else: texte = "Ã  envoyer"
+            dlg = wx.MessageDialog(self, _("Vous n'avez sÃ©lectionnÃ© aucune attestation %s !")%texte, _("Erreur"),
                                    wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return False
 
-        """ Aperçu PDF des attestations """
-        # Validation des données saisies
+        """ AperÃ§u PDF des attestations """
+        # Validation des donnÃ©es saisies
         self.tracksOut = []
         for track in tracks:
-            #complémentation des track
+            #complÃ©mentation des track
             if isinstance(track.cerfa,str):
                 strCerfa = track.cerfa
             else:
@@ -449,12 +449,12 @@ class Panel(wx.Panel):
             trackOut = TrackOut(dictCerfa)
             self.tracksOut.append(trackOut)
 
-        # Récupération des options
+        # RÃ©cupÃ©ration des options
         dictOptions = self.GetOptions()
         if dictOptions == False :
             return False
 
-        # Impression des cotisations sélectionnées
+        # Impression des cotisations sÃ©lectionnÃ©es
         x = UTILS_Attestations_cerfa.Attestations_fiscales()
         resultat = x.Impression(tracks=self.tracksOut,
                                 afficherDoc=afficherDoc,
@@ -479,7 +479,7 @@ class Panel(wx.Panel):
             for ID, fichier in dictPieces.items() :
                 os.remove(fichier)  
 
-        # Récupération de toutes les adresses Emails
+        # RÃ©cupÃ©ration de toutes les adresses Emails
         DB = GestionDB.DB()
         req = """SELECT IDindividu, mail, travail_mail
         FROM individus;"""
@@ -490,7 +490,7 @@ class Panel(wx.Panel):
         for IDindividu, mail, travail_mail in listeAdressesIndividus :
             dictAdressesIndividus[IDindividu] = {"perso" : mail, "travail" : travail_mail}
                 
-        # Récupération des données adresse + champs + pièces
+        # RÃ©cupÃ©ration des donnÃ©es adresse + champs + piÃ¨ces
         listeDonnees = []
         listeAnomalies = []
         listeEnvoiNonDemande = []
@@ -499,7 +499,7 @@ class Panel(wx.Panel):
                                                           choixMultiple=False,
                                                           muet=False,
                                                           nomTitulaires=track.nomPrenom)
-            # Mémorisation des données
+            # MÃ©morisation des donnÃ©es
             if adresse not in (None, "", []) : 
                 if track.IDcerfa in dictPieces :
                     fichier = dictPieces[track.IDcerfa]
@@ -508,10 +508,10 @@ class Panel(wx.Panel):
             else :
                 listeAnomalies.append(track.nomPrenom)
         
-        # Annonce les anomalies trouvées
+        # Annonce les anomalies trouvÃ©es
         if len(listeAnomalies) > 0 :
-            texte = _("%d des familles sélectionnées n'ont pas d'adresse Email.\n\n") % len(listeAnomalies)
-            texte += _("Souhaitez-vous quand même continuer avec les %d autres familles ?") % len(listeDonnees)
+            texte = _("%d des familles sÃ©lectionnÃ©es n'ont pas d'adresse Email.\n\n") % len(listeAnomalies)
+            texte += _("Souhaitez-vous quand mÃªme continuer avec les %d autres familles ?") % len(listeDonnees)
             dlg = wx.MessageDialog(self, texte, _("Avertissement"), wx.YES_NO|wx.NO_DEFAULT|wx.CANCEL|wx.ICON_EXCLAMATION)
             reponse = dlg.ShowModal() 
             dlg.Destroy()
@@ -519,15 +519,15 @@ class Panel(wx.Panel):
                 SupprimerFichiersTemp()
                 return        
         
-        # Dernière vérification avant transfert
+        # DerniÃ¨re vÃ©rification avant transfert
         if len(listeDonnees) == 0 : 
-            dlg = wx.MessageDialog(self, _("Il ne reste finalement aucune attestation fiscale à envoyer par Email !"), _("Erreur"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Il ne reste finalement aucune attestation fiscale Ã  envoyer par Email !"), _("Erreur"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             SupprimerFichiersTemp()
             return
 
-        # Transfert des données vers DLG Mailer
+        # Transfert des donnÃ©es vers DLG Mailer
         from Dlg import DLG_Mailer
         dlg = DLG_Mailer.Dialog(self, categorie="attestation_fiscale")
         dlg.SetDonnees(listeDonnees, modificationAutorisee=False)

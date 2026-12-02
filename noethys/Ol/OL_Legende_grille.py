@@ -1,7 +1,7 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
-# Application :    Noethys, gestion multi-activités
+# Application :    Noethys, gestion multi-activitÃ©s
 # Site internet :  www.noethys.com
 # Auteur:           Ivan LUCAS
 # Copyright:       (c) 2010-11 Ivan LUCAS
@@ -24,17 +24,17 @@ from Ctrl.CTRL_ObjectListView import FastObjectListView, ColumnDefn, Filter, CTR
 
 
 LISTE_DONNEES = [
-    (_("Présence"), "Ok5", 1),
-    (_("Absence justifiée"), "absentj", 2),
-    (_("Absence injustifiée"), "absenti", 3),
+    (_("PrÃ©sence"), "Ok5", 1),
+    (_("Absence justifiÃ©e"), "absentj", 2),
+    (_("Absence injustifiÃ©e"), "absenti", 3),
     (_("Sans prestation"), "Gratuit", 5),
-    (_("Réservation"), "Reservation", 6),
+    (_("RÃ©servation"), "Reservation", 6),
     (_("Attente"), "Attente2", 7),
     (_("Refus"), "Refus", 8),
     (_("Places disponibles"), "Disponible", 9),
     (_("Seuil d'alerte"), "Seuil_alerte", 10),
     (_("Complet"), "Complet", 11),
-    (_("Forfait crédit"), "Forfait_credit", 11),
+    (_("Forfait crÃ©dit"), "Forfait_credit", 11),
     ]
 
 
@@ -53,13 +53,13 @@ class ListView(FastObjectListView):
         FastObjectListView.__init__(self, *args, **kwds)
         self.InitModel()
         self.InitObjectListView()
-        self.SetToolTip(wx.ToolTip(_("Retrouvez ici la liste des codes couleurs et icônes utilisés dans la grille des consommations")))
+        self.SetToolTip(wx.ToolTip(_("Retrouvez ici la liste des codes couleurs et icÃ´nes utilisÃ©s dans la grille des consommations")))
                         
     def InitModel(self):
         self.donnees = self.GetTracks()
             
     def GetTracks(self):
-        """ Récupération des données """
+        """ RÃ©cupÃ©ration des donnÃ©es """
         listeListeView = []
         for donnees in LISTE_DONNEES :
             track = Track(donnees)
@@ -68,7 +68,7 @@ class ListView(FastObjectListView):
         return listeListeView
       
     def InitObjectListView(self):
-        # Création du imageList
+        # CrÃ©ation du imageList
         indexTmp = 0
         for label, nomImage, ordre in LISTE_DONNEES :
             self.AddNamedImages(nomImage, wx.Bitmap(Chemins.GetStaticPath("Images/16x16/%s.png" % nomImage), wx.BITMAP_TYPE_PNG))
@@ -88,7 +88,7 @@ class ListView(FastObjectListView):
             ]
         
         self.SetColumns(liste_Colonnes)
-        self.SetEmptyListMsg(_("Aucune légende"))
+        self.SetEmptyListMsg(_("Aucune lÃ©gende"))
         self.SetEmptyListMsgFont(wx.FFont(11, wx.DEFAULT, False, "Tekton"))
 ##        self.SetSortColumn(self.columns[0])
         self.SetObjects(self.donnees)
@@ -110,7 +110,7 @@ class MyFrame(wx.Frame):
 if __name__ == '__main__':
     app = wx.App(0)
     #wx.InitAllImageHandlers()
-    frame_1 = MyFrame(None, -1, _("OL légende grille des consommations"))
+    frame_1 = MyFrame(None, -1, _("OL lÃ©gende grille des consommations"))
     app.SetTopWindow(frame_1)
     frame_1.Show()
     app.MainLoop()

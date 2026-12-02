@@ -1,7 +1,7 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
-# Application :    Noethys, gestion multi-activités
+# Application :    Noethys, gestion multi-activitÃ©s
 # Site internet :  www.noethys.com
 # Auteur:           Ivan LUCAS
 # Copyright:       (c) 2010-11 Ivan LUCAS
@@ -239,7 +239,7 @@ class Choix_beneficiaire(wx.Choice):
                 self.listeDonnees.append(self.lanceur.IDfamille)
                 
             else:
-                # Si on vient d'une fiche individuelle : on affiche les familles rattachées
+                # Si on vient d'une fiche individuelle : on affiche les familles rattachÃ©es
                 IDindividu = self.lanceur.IDindividu
                 if self.lanceur.dictFamillesRattachees != None :
                     for IDfamille, dictFamille in self.lanceur.dictFamillesRattachees.items() :
@@ -248,7 +248,7 @@ class Choix_beneficiaire(wx.Choice):
                             self.listeNoms.append(_("Famille de %s") % nomTitulaires)
                             self.listeDonnees.append(IDfamille)
 
-        # Remplissage du contrôle
+        # Remplissage du contrÃ´le
         self.SetItems(self.listeNoms)
         
         if len(self.listeNoms) > 0 :
@@ -326,7 +326,7 @@ class Choix_payeur(wx.Choice):
             self.listeNoms.append(nomTitulaires)
             self.listeDonnees.append((IDcompte_payeur, self.lanceur.IDfamille))
                 
-        # Remplissage du contrôle
+        # Remplissage du contrÃ´le
         self.SetItems(self.listeNoms)
         
         if len(self.listeNoms) > 0 :
@@ -362,7 +362,7 @@ class CTRL_Activites(wx.TextCtrl):
         self.Enable(False)
         self.listeDonnees = []
         
-        # Importation des activités
+        # Importation des activitÃ©s
         DB = GestionDB.DB()
         req = """SELECT IDactivite, nom, abrege
         FROM activites
@@ -390,7 +390,7 @@ class CTRL_Activites(wx.TextCtrl):
         self.SetValue(texte)
         
     def SetDonnees(self, donnees=None, format="texte"):
-        """ Importe les données au format texte ou liste """
+        """ Importe les donnÃ©es au format texte ou liste """
         if format == "texte" :
             if donnees == None : donnees = ""
             self.listeDonnees = UTILS_Divers.ConvertChaineEnListe(donnees)
@@ -400,7 +400,7 @@ class CTRL_Activites(wx.TextCtrl):
         self.MAJ() 
     
     def GetDonnees(self, format="texte"):
-        """ Retourne les données au format texte ou liste """
+        """ Retourne les donnÃ©es au format texte ou liste """
         if format == "texte" :
             return UTILS_Divers.ConvertListeEnChaine(self.listeDonnees)
         else :
@@ -417,7 +417,7 @@ class CTRL_Activites(wx.TextCtrl):
             if dictTemp["IDactivite"] in self.listeDonnees :
                 listePreSelections.append(index)
             index += 1
-        dlg = wx.MultiChoiceDialog(self, _("Cochez les activités à associer à la cotisation :"), _("Associer des activités"), listeLabels)
+        dlg = wx.MultiChoiceDialog(self, _("Cochez les activitÃ©s Ã  associer Ã  la cotisation :"), _("Associer des activitÃ©s"), listeLabels)
         dlg.SetSize((500, 550))
         dlg.SetSelections(listePreSelections)
         if dlg.ShowModal() == wx.ID_OK :
@@ -448,17 +448,17 @@ class CTRL_Parametres(wx.Panel):
         self.stbCotisation = wx.StaticBox(self, -1, _("Cotisation"))
         self.label_type = wx.StaticText(self.stbCotisation, -1, _("Type :"))
         self.ctrl_type = Choix_type(self.stbCotisation)
-        self.label_unite = wx.StaticText(self.stbCotisation, -1, _("Unité :"))
+        self.label_unite = wx.StaticText(self.stbCotisation, -1, _("UnitÃ© :"))
         self.ctrl_unite = Choix_unite(self.stbCotisation)
-        self.label_beneficiaire = wx.StaticText(self.stbCotisation, -1, _("Bénéfic. :"))
+        self.label_beneficiaire = wx.StaticText(self.stbCotisation, -1, _("BÃ©nÃ©fic. :"))
         self.ctrl_beneficiaire = Choix_beneficiaire(self.stbCotisation)
-        self.label_validite = wx.StaticText(self.stbCotisation, -1, _("Validité :"))
+        self.label_validite = wx.StaticText(self.stbCotisation, -1, _("ValiditÃ© :"))
         self.label_du = wx.StaticText(self.stbCotisation, -1, "du")
         self.ctrl_date_debut = CTRL_Saisie_date.Date(self.stbCotisation)
         self.label_au = wx.StaticText(self.stbCotisation, -1, _("au"))
         self.ctrl_date_fin = CTRL_Saisie_date.Date(self.stbCotisation)
 
-        self.label_activites = wx.StaticText(self.stbCotisation, -1, _("Activités :"))
+        self.label_activites = wx.StaticText(self.stbCotisation, -1, _("ActivitÃ©s :"))
         self.ctrl_activites = CTRL_Activites(self.stbCotisation)
         self.bouton_activites = wx.BitmapButton(self.stbCotisation, -1, wx.Bitmap(Chemins.GetStaticPath(u"Images/16x16/Modifier.png"), wx.BITMAP_TYPE_ANY))
 
@@ -466,20 +466,20 @@ class CTRL_Parametres(wx.Panel):
         self.ctrl_observations = wx.TextCtrl(self.stbCotisation, -1, "", style=wx.TE_MULTILINE)
 
         # Carte
-        self.stbCarte = wx.StaticBox(self, -1, _("Carte d'adhérent"))
-        self.label_creation = wx.StaticText(self.stbCarte, -1, _("Création :"))
+        self.stbCarte = wx.StaticBox(self, -1, _("Carte d'adhÃ©rent"))
+        self.label_creation = wx.StaticText(self.stbCarte, -1, _("CrÃ©ation :"))
         self.ctrl_creation = wx.CheckBox(self.stbCarte, -1, "")
-        self.label_numero = wx.StaticText(self.stbCarte, -1, _("Numéro :"))
+        self.label_numero = wx.StaticText(self.stbCarte, -1, _("NumÃ©ro :"))
 
         if self.mode_lot == True :
-            self.radio_numero_auto = wx.RadioButton(self.stbCarte, -1, _("Automatique à partir de"), style=wx.RB_GROUP)
+            self.radio_numero_auto = wx.RadioButton(self.stbCarte, -1, _("Automatique Ã  partir de"), style=wx.RB_GROUP)
             self.radio_numero_manuel = wx.RadioButton(self.stbCarte, -1, _("Manuel (saisie directe dans la liste)"))
 
         self.ctrl_numero = wx.TextCtrl(self.stbCarte, -1, "")
         self.label_date = wx.StaticText(self.stbCarte, -1, _("Date :"))
         self.ctrl_date_creation = CTRL_Saisie_date.Date2(self.stbCarte)
         self.ctrl_date_creation.SetDate(datetime.date.today())
-        self.label_depot = wx.StaticText(self.stbCarte, -1, _("Dépôt :"))
+        self.label_depot = wx.StaticText(self.stbCarte, -1, _("DÃ©pÃ´t :"))
         self.ctrl_depot = wx.TextCtrl(self.stbCarte, -1, "")
 
         # Prestation
@@ -510,10 +510,10 @@ class CTRL_Parametres(wx.Panel):
         self.__set_properties()
         self.__do_layout()
 
-        # Périodes de gestion
+        # PÃ©riodes de gestion
         self.gestion = UTILS_Gestion.Gestion(None)
 
-        # Init contrôles
+        # Init contrÃ´les
         self.ctrl_depot.Enable(False)
 
     def Init(self):
@@ -537,25 +537,25 @@ class CTRL_Parametres(wx.Panel):
             self.Importation()
 
     def __set_properties(self):
-        self.ctrl_type.SetToolTip(wx.ToolTip(_("Sélectionnez ici le type de cotisation")))
-        self.ctrl_unite.SetToolTip(wx.ToolTip(_("Sélectionnez ici l'unité de cotisation")))
-        self.ctrl_beneficiaire.SetToolTip(wx.ToolTip(_("Sélectionnez ici la famille ou l'individu qui bénéficie de cette cotisation")))
-        self.ctrl_date_debut.SetToolTip(wx.ToolTip(_("Saisissez ici la date de début de validité")))
-        self.ctrl_date_fin.SetToolTip(wx.ToolTip(_("Saisissez ici la date de fin de validité")))
-        self.bouton_activites.SetToolTip(wx.ToolTip(_("Cliquez ici pour associer une ou plusieurs activités à cette cotisation")))
+        self.ctrl_type.SetToolTip(wx.ToolTip(_("SÃ©lectionnez ici le type de cotisation")))
+        self.ctrl_unite.SetToolTip(wx.ToolTip(_("SÃ©lectionnez ici l'unitÃ© de cotisation")))
+        self.ctrl_beneficiaire.SetToolTip(wx.ToolTip(_("SÃ©lectionnez ici la famille ou l'individu qui bÃ©nÃ©ficie de cette cotisation")))
+        self.ctrl_date_debut.SetToolTip(wx.ToolTip(_("Saisissez ici la date de dÃ©but de validitÃ©")))
+        self.ctrl_date_fin.SetToolTip(wx.ToolTip(_("Saisissez ici la date de fin de validitÃ©")))
+        self.bouton_activites.SetToolTip(wx.ToolTip(_("Cliquez ici pour associer une ou plusieurs activitÃ©s Ã  cette cotisation")))
         self.ctrl_observations.SetToolTip(wx.ToolTip(_("Saisissez un texte libre (optionnel)")))
-        self.ctrl_creation.SetToolTip(wx.ToolTip(_("Selectionnez OUI si une carte d'adhérent a ete créee")))
+        self.ctrl_creation.SetToolTip(wx.ToolTip(_("Selectionnez OUI si une carte d'adhÃ©rent a ete crÃ©ee")))
         self.ctrl_numero.SetMinSize((70, -1))
-        self.ctrl_numero.SetToolTip(wx.ToolTip(_("Saisissez ici le numéro de la carte d'adhérent")))
-        self.ctrl_date_creation.SetToolTip(wx.ToolTip(_("Saisissez ici la date de création de la carte d'adhérent")))
+        self.ctrl_numero.SetToolTip(wx.ToolTip(_("Saisissez ici le numÃ©ro de la carte d'adhÃ©rent")))
+        self.ctrl_date_creation.SetToolTip(wx.ToolTip(_("Saisissez ici la date de crÃ©ation de la carte d'adhÃ©rent")))
         self.ctrl_depot.SetMinSize((70, -1))
-        self.ctrl_depot.SetToolTip(wx.ToolTip(_("Numero et date du dépôt")))
-        self.ctrl_facturer.SetToolTip(wx.ToolTip(_("Selectionnez OUI si la carte doit etre facturée")))
-        self.ctrl_date_prestation.SetToolTip(wx.ToolTip(_("Saisissez ici la date de la prestation à facturer")))
+        self.ctrl_depot.SetToolTip(wx.ToolTip(_("Numero et date du dÃ©pÃ´t")))
+        self.ctrl_facturer.SetToolTip(wx.ToolTip(_("Selectionnez OUI si la carte doit etre facturÃ©e")))
+        self.ctrl_date_prestation.SetToolTip(wx.ToolTip(_("Saisissez ici la date de la prestation Ã  facturer")))
         self.ctrl_montant.SetMinSize((70, -1))
         self.ctrl_montant.SetToolTip(wx.ToolTip(_("Saisissez ici le montant a facturer")))
-        self.ctrl_label.SetToolTip(wx.ToolTip(_("Saisissez ici le label de la prestation a créer")))
-        self.ctrl_payeur.SetToolTip(wx.ToolTip(_("Sélectionnez la famille à facturer")))
+        self.ctrl_label.SetToolTip(wx.ToolTip(_("Saisissez ici le label de la prestation a crÃ©er")))
+        self.ctrl_payeur.SetToolTip(wx.ToolTip(_("SÃ©lectionnez la famille Ã  facturer")))
 
     def __do_layout(self):
         grid_sizer_base = wx.FlexGridSizer(rows=4, cols=1, vgap=10, hgap=10)
@@ -596,7 +596,7 @@ class CTRL_Parametres(wx.Panel):
         staticbox_carte = wx.StaticBoxSizer(self.stbCarte, wx.VERTICAL)
         grid_sizer_carte = wx.FlexGridSizer(rows=4, cols=2, vgap=5, hgap=5)
 
-        # Création
+        # CrÃ©ation
         grid_sizer_carte.Add(self.label_creation, 0, wx.ALIGN_RIGHT | wx.ALIGN_CENTER_VERTICAL, 0)
         grid_sizer_creation = wx.FlexGridSizer(rows=1, cols=4, vgap=5, hgap=5)
         grid_sizer_creation.Add(self.ctrl_creation, 0, wx.ALIGN_CENTER_VERTICAL, 0)
@@ -685,7 +685,7 @@ class CTRL_Parametres(wx.Panel):
         self.OnChoixUnite(None)
 
     def OnChoixUnite(self, event):
-        # Récupère les données sur le type
+        # RÃ©cupÃ¨re les donnÃ©es sur le type
         dictDonneesType = self.ctrl_type.GetDetailDonnees()
         if dictDonneesType != None:
             carte = dictDonneesType["carte"]
@@ -694,7 +694,7 @@ class CTRL_Parametres(wx.Panel):
             if carte == 1:
                 self.ctrl_creation.SetValue(True)
 
-        # Récupère les données sur l'unité
+        # RÃ©cupÃ¨re les donnÃ©es sur l'unitÃ©
         dictDonneesUnite = self.ctrl_unite.GetDetailDonnees()
         if dictDonneesUnite != None:
             nomUnite = dictDonneesUnite["nom"]
@@ -704,7 +704,7 @@ class CTRL_Parametres(wx.Panel):
             label_prestation = dictDonneesUnite["label_prestation"]
             duree = dictDonneesUnite["duree"]
 
-            # Validité
+            # ValiditÃ©
             if date_debut != None and date_fin != None:
                 self.ctrl_date_debut.SetDate(date_debut)
                 self.ctrl_date_fin.SetDate(date_fin)
@@ -725,7 +725,7 @@ class CTRL_Parametres(wx.Panel):
             # Montant
             self.ctrl_montant.SetMontant(montant)
             if label_prestation != None:
-                # Label personnalisé
+                # Label personnalisÃ©
                 self.ctrl_label.SetValue(label_prestation)
             else:
                 # Label automatique
@@ -733,11 +733,11 @@ class CTRL_Parametres(wx.Panel):
                 self.ctrl_label.SetValue(label)
             self.ctrl_facturer.SetValue(True)
 
-            # MAJ ctrl bénéficiaires
+            # MAJ ctrl bÃ©nÃ©ficiaires
             if dictDonneesType != None and self.mode_lot == False :
                 self.ctrl_beneficiaire.SetListeDonnees(type)
 
-        # MAJ contrôles
+        # MAJ contrÃ´les
         self.OnChoixCreation(None)
         self.OnChoixFacturer(None)
 
@@ -764,7 +764,7 @@ class CTRL_Parametres(wx.Panel):
                 self.radio_numero_auto.Enable(False)
                 self.radio_numero_manuel.Enable(False)
 
-        # Affichage de la colonne numéro
+        # Affichage de la colonne numÃ©ro
         if self.mode_lot == True :
             self.OnRadioNumero(None)
 
@@ -784,21 +784,21 @@ class CTRL_Parametres(wx.Panel):
     def Validation(self):
         # Type
         if self.ctrl_type.GetID() == None:
-            dlg = wx.MessageDialog(self, _("Vous devez obligatoirement sélectionner un type de cotisation !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Vous devez obligatoirement sÃ©lectionner un type de cotisation !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return False
 
-        # Unité
+        # UnitÃ©
         if self.ctrl_unite.GetID() == None:
-            dlg = wx.MessageDialog(self, _("Vous devez obligatoirement sélectionner une unité de cotisation !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Vous devez obligatoirement sÃ©lectionner une unitÃ© de cotisation !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return False
 
-        # Validation de la date de début
+        # Validation de la date de dÃ©but
         if self.ctrl_date_debut.FonctionValiderDate() == False or self.ctrl_date_debut.GetDate() == None:
-            dlg = wx.MessageDialog(self, _("Vous devez saisir une date de début valide !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Vous devez saisir une date de dÃ©but valide !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             self.ctrl_date_debut.SetFocus()
@@ -812,13 +812,13 @@ class CTRL_Parametres(wx.Panel):
             self.ctrl_date_fin.SetFocus()
             return False
 
-        # Si la case CREATION est cochée
+        # Si la case CREATION est cochÃ©e
         if self.ctrl_creation.GetValue() == True:
 
-            # Vérifie la date de création
+            # VÃ©rifie la date de crÃ©ation
             date_creation = self.ctrl_date_creation.GetDate()
             if self.ctrl_date_creation.FonctionValiderDate() == False or date_creation == None:
-                dlg = wx.MessageDialog(self, _("Vous devez saisir une date de création de carte valide !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
+                dlg = wx.MessageDialog(self, _("Vous devez saisir une date de crÃ©ation de carte valide !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
                 dlg.ShowModal()
                 dlg.Destroy()
                 self.ctrl_date_creation.SetFocus()
@@ -826,18 +826,18 @@ class CTRL_Parametres(wx.Panel):
 
             if self.gestion.Verification("cotisations", date_creation) == False: return False
 
-            # Vérifie qu'un numéro de carte a été saisi
+            # VÃ©rifie qu'un numÃ©ro de carte a Ã©tÃ© saisi
             if self.ctrl_numero.GetValue() == "" and (self.mode_lot == False or self.radio_numero_manuel.GetValue() == True) :
-                dlg = wx.MessageDialog(self, _("Etes-vous sûr de ne pas vouloir saisir de numéro d'adhérent ?"), _("Confirmation"), wx.YES_NO | wx.NO_DEFAULT | wx.CANCEL | wx.ICON_INFORMATION)
+                dlg = wx.MessageDialog(self, _("Etes-vous sÃ»r de ne pas vouloir saisir de numÃ©ro d'adhÃ©rent ?"), _("Confirmation"), wx.YES_NO | wx.NO_DEFAULT | wx.CANCEL | wx.ICON_INFORMATION)
                 reponse = dlg.ShowModal()
                 dlg.Destroy()
                 if reponse != wx.ID_YES:
                     return False
 
-        # Si la case PRESTATION est cochée
+        # Si la case PRESTATION est cochÃ©e
         if self.ctrl_facturer.GetValue() == True:
 
-            # Vérifie la date de facturation
+            # VÃ©rifie la date de facturation
             date_prestation = self.ctrl_date_prestation.GetDate()
             if self.ctrl_date_prestation.FonctionValiderDate() == False or date_prestation == None:
                 dlg = wx.MessageDialog(self, _("Vous devez saisir une date de facturation valide !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
@@ -848,15 +848,15 @@ class CTRL_Parametres(wx.Panel):
 
             if self.gestion.Verification("prestations", date_prestation) == False: return False
 
-            # Vérifie le montant
+            # VÃ©rifie le montant
             if self.ctrl_montant.GetMontant() == 0.00:
-                dlg = wx.MessageDialog(self, _("Etes-vous sûr de ne pas vouloir saisir de montant ?"), _("Confirmation"), wx.YES_NO | wx.NO_DEFAULT | wx.CANCEL | wx.ICON_EXCLAMATION)
+                dlg = wx.MessageDialog(self, _("Etes-vous sÃ»r de ne pas vouloir saisir de montant ?"), _("Confirmation"), wx.YES_NO | wx.NO_DEFAULT | wx.CANCEL | wx.ICON_EXCLAMATION)
                 reponse = dlg.ShowModal()
                 dlg.Destroy()
                 if reponse != wx.ID_YES:
                     return False
 
-            # Vérifie le label de prestation
+            # VÃ©rifie le label de prestation
             if self.ctrl_label.GetValue() == "":
                 dlg = wx.MessageDialog(self, _("Vous devez obligatoirement saisir un label pour la facturation !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
                 dlg.ShowModal()
@@ -868,7 +868,7 @@ class CTRL_Parametres(wx.Panel):
 
             # Demande la confirmation de la suppression de la prestation
             if self.IDprestation != None:
-                dlg = wx.MessageDialog(self, _("Souhaitez-vous vraiment supprimer la prestation qui a déjà été créée pour cette cotisation ?"), _("Suppression"), wx.YES_NO | wx.NO_DEFAULT | wx.CANCEL | wx.ICON_INFORMATION)
+                dlg = wx.MessageDialog(self, _("Souhaitez-vous vraiment supprimer la prestation qui a dÃ©jÃ  Ã©tÃ© crÃ©Ã©e pour cette cotisation ?"), _("Suppression"), wx.YES_NO | wx.NO_DEFAULT | wx.CANCEL | wx.ICON_INFORMATION)
                 if dlg.ShowModal() != wx.ID_YES:
                     return False
                 dlg.Destroy()
@@ -878,7 +878,7 @@ class CTRL_Parametres(wx.Panel):
     def Sauvegarde(self):
         """ Sauvegarde """
 
-        # Récupération des données
+        # RÃ©cupÃ©ration des donnÃ©es
         donneesType = self.ctrl_type.GetDetailDonnees()
         if donneesType["type"] == "famille":
             # Si c'est une cotisation famille
@@ -897,7 +897,7 @@ class CTRL_Parametres(wx.Panel):
         activites = self.ctrl_activites.GetDonnees(format="texte")
         observations = self.ctrl_observations.GetValue()
 
-        # Création de la carte
+        # CrÃ©ation de la carte
         if self.ctrl_creation.GetValue() == True:
             date_creation_carte = self.ctrl_date_creation.GetDate()
             numero = self.ctrl_numero.GetValue()
@@ -939,7 +939,7 @@ class CTRL_Parametres(wx.Panel):
 
         if facturer == True:
 
-            # Création d'une prestation
+            # CrÃ©ation d'une prestation
             listeDonnees = [
                 ("IDcompte_payeur", IDcompte_payeur),
                 ("date", date_facturation),
@@ -956,7 +956,7 @@ class CTRL_Parametres(wx.Panel):
             else:
                 DB.ReqMAJ("prestations", listeDonnees, "IDprestation", IDprestation)
 
-                # Recherche si cette prestation a déjà été ventilée sur un règlement
+                # Recherche si cette prestation a dÃ©jÃ  Ã©tÃ© ventilÃ©e sur un rÃ¨glement
                 req = """SELECT IDventilation, ventilation.montant
                 FROM ventilation
                 LEFT JOIN reglements ON reglements.IDreglement = ventilation.IDreglement
@@ -968,7 +968,7 @@ class CTRL_Parametres(wx.Panel):
                 for IDventilation, montantTmp in listeVentilations:
                     montantVentilation += montantTmp
                 if montantVentilation > montant:
-                    # Si le montant total ventilé est supérieur au montant de la prestation :
+                    # Si le montant total ventilÃ© est supÃ©rieur au montant de la prestation :
                     montantVentilationTmp = 0.0
                     for IDventilation, montantTmp in listeVentilations:
                         montantVentilationTmp += montantTmp
@@ -983,7 +983,7 @@ class CTRL_Parametres(wx.Panel):
 
         else:
 
-            # Suppression d'une prestation précédemment créée
+            # Suppression d'une prestation prÃ©cÃ©demment crÃ©Ã©e
             if IDprestation != None:
                 DB.ReqDEL("prestations", "IDprestation", IDprestation)
                 DB.ReqDEL("ventilation", "IDprestation", IDprestation)
@@ -994,7 +994,7 @@ class CTRL_Parametres(wx.Panel):
 
         DB.Close()
 
-        # Mémorise l'action dans l'historique
+        # MÃ©morise l'action dans l'historique
         date_debut_periode = DateEngFr(str(date_debut))
         date_fin_periode = DateEngFr(str(date_fin))
         if nouvelleCotisation == True:
@@ -1007,7 +1007,7 @@ class CTRL_Parametres(wx.Panel):
             "IDindividu": IDindividu,
             "IDfamille": IDfamille,
             "IDcategorie": IDcategorie,
-            "action": _("%s de la cotisation ID%d '%s' pour la période du %s au %s") % (type, self.IDcotisation, label_prestation, date_debut_periode, date_fin_periode),
+            "action": _("%s de la cotisation ID%d '%s' pour la pÃ©riode du %s au %s") % (type, self.IDcotisation, label_prestation, date_debut_periode, date_fin_periode),
         }, ])
 
     def Importation(self):
@@ -1056,9 +1056,9 @@ class CTRL_Parametres(wx.Panel):
             self.ctrl_numero.SetValue(numero)
 
         if IDdepot_cotisation == None:
-            self.ctrl_depot.SetValue(_("Non déposée"))
+            self.ctrl_depot.SetValue(_("Non dÃ©posÃ©e"))
         else:
-            self.ctrl_depot.SetValue(_("Déposée sur le dépôt n°%d") % IDdepot_cotisation)
+            self.ctrl_depot.SetValue(_("DÃ©posÃ©e sur le dÃ©pÃ´t nÂ°%d") % IDdepot_cotisation)
             self.ctrl_creation.Enable(False)
             self.ctrl_date_creation.Enable(False)
             self.ctrl_numero.Enable(False)
@@ -1069,7 +1069,7 @@ class CTRL_Parametres(wx.Panel):
         else:
             self.ctrl_facturer.SetValue(True)
 
-            # Importation des données de la prestation
+            # Importation des donnÃ©es de la prestation
             DB = GestionDB.DB()
             req = """SELECT
             IDcompte_payeur, label, montant, date, IDfacture
@@ -1095,7 +1095,7 @@ class CTRL_Parametres(wx.Panel):
                 self.IDprestation = None
                 self.ctrl_facturer.SetValue(False)
 
-        # Init contrôles
+        # Init contrÃ´les
         self.OnChoixCreation(None)
         self.OnChoixFacturer(None)
 
@@ -1125,7 +1125,7 @@ class Dialog(wx.Dialog):
         self.Bind(wx.EVT_BUTTON, self.OnBoutonAide, self.bouton_aide)
         self.Bind(wx.EVT_BUTTON, self.OnBoutonOk, self.bouton_ok)
 
-        # Init contrôles
+        # Init contrÃ´les
         self.bouton_ok.SetFocus()
 
         if self.IDcotisation == None :
@@ -1142,7 +1142,7 @@ class Dialog(wx.Dialog):
     def __do_layout(self):
         grid_sizer_base = wx.FlexGridSizer(rows=4, cols=1, vgap=10, hgap=10)
 
-        # Paramètres
+        # ParamÃ¨tres
         grid_sizer_base.Add(self.ctrl_parametres, 1, wx.LEFT|wx.RIGHT|wx.TOP|wx.EXPAND, 10)
 
         # Boutons
@@ -1167,14 +1167,14 @@ class Dialog(wx.Dialog):
         UTILS_Aide.Aide("Cotisations1")
 
     def OnBoutonOk(self, event): 
-        # Vérification des données saisies
+        # VÃ©rification des donnÃ©es saisies
         if self.ctrl_parametres.Validation() == False :
             return False
 
         # Sauvegarde
         self.ctrl_parametres.Sauvegarde()
 
-        # Fermeture de la fenêtre
+        # Fermeture de la fenÃªtre
         self.EndModal(wx.ID_OK)
     
     def GetIDcotisation(self):

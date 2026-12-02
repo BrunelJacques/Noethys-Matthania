@@ -1,7 +1,7 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 # -----------------------------------------------------------
-# Application :    Noethys, gestion multi-activités
+# Application :    Noethys, gestion multi-activitÃ©s
 # Site internet :  www.noethys.com
 # Auteur:           Ivan LUCAS
 # Copyright:       (c) 2010-11 Ivan LUCAS
@@ -36,7 +36,7 @@ ID_ANNEE_ACTUELLE = 300
 ID_ANNEE_PRECEDENTE = 310
 ID_ANNEE_SUIVANTE = 320
 
-# expression régulière pour une date (JJ/MM/AAAA)
+# expression rÃ©guliÃ¨re pour une date (JJ/MM/AAAA)
 datePattern = re.compile(
     r"(?P<jour>[\d]{1,2})/(?P<mois>[\d]{1,2})/(?P<annee>[\d]{4})")
 
@@ -51,10 +51,10 @@ def ValideDate(texte, date_min="01/01/1900", date_max="01/01/2999", avecMessages
 
     listeErreurs = []
 
-    # Recherche depuis l'expression régulière
+    # Recherche depuis l'expression rÃ©guliÃ¨re
     date = datePattern.match(texte)
     if date:
-        # On vérifie que les chiffres existent
+        # On vÃ©rifie que les chiffres existent
         jour = int(date.group("jour"))
         if jour == 0 or jour > 31:
             listeErreurs.append("le jour")
@@ -63,27 +63,27 @@ def ValideDate(texte, date_min="01/01/1900", date_max="01/01/2999", avecMessages
             listeErreurs.append("le mois")
         annee = int(date.group("annee"))
         if annee < 1900 or annee > 2999:
-            listeErreurs.append("l'année")
+            listeErreurs.append("l'annÃ©e")
 
         # Affichage du message d'erreur
         if listeErreurs:
-            # Message en cas de date incomplète
+            # Message en cas de date incomplÃ¨te
             if avecMessages == True:
                 nbErreurs = len(listeErreurs)
                 if nbErreurs == 1:
-                    message = "Une incohérence a été détectée dans " + listeErreurs[0]
+                    message = "Une incohÃ©rence a Ã©tÃ© dÃ©tectÃ©e dans " + listeErreurs[0]
                 else:
-                    message = "Des incohérences ont été détectées dans " + \
+                    message = "Des incohÃ©rences ont Ã©tÃ© dÃ©tectÃ©es dans " + \
                               listeErreurs[0]
                     if nbErreurs == 2:
                         message += " et " + listeErreurs[1]
                     elif nbErreurs == 3:
                         message += ", " + listeErreurs[1] + " et " + listeErreurs[2]
-                message += " de la date que vous venez de saisir. Veuillez la vérifier."
+                message += " de la date que vous venez de saisir. Veuillez la vÃ©rifier."
                 wx.MessageBox(message, "Erreur de date")
             return False
         else:
-            # On vérifie que les dates sont comprises dans l'intervalle donné en paramètre
+            # On vÃ©rifie que les dates sont comprises dans l'intervalle donnÃ© en paramÃ¨tre
             date_min = int(str(date_min[6:10]) + str(date_min[3:5]) + str(date_min[:2]))
             date_max = int(str(date_max[6:10]) + str(date_max[3:5]) + str(date_max[:2]))
             date_sel = int(str(annee) + ('0' if mois < 10 else '') + str(mois) +
@@ -91,16 +91,16 @@ def ValideDate(texte, date_min="01/01/1900", date_max="01/01/2999", avecMessages
 
             if date_sel < date_min:
                 if avecMessages == True:
-                    message = "La date que vous venez de saisir semble trop ancienne. Veuillez la vérifier."
+                    message = "La date que vous venez de saisir semble trop ancienne. Veuillez la vÃ©rifier."
                     wx.MessageBox(message, "Erreur de date")
                 return False
             if date_sel > date_max:
                 if avecMessages == True:
-                    message = "La date que vous venez de saisir semble trop élevée. Veuillez la vérifier."
+                    message = "La date que vous venez de saisir semble trop Ã©levÃ©e. Veuillez la vÃ©rifier."
                     wx.MessageBox(message, "Erreur de date")
                 return False
 
-            # On vérifie que la date peut être transformée en Datetime
+            # On vÃ©rifie que la date peut Ãªtre transformÃ©e en Datetime
             try:
                 datetime.date(year=annee, month=mois, day=jour)
             except:
@@ -118,7 +118,7 @@ def PeriodeMois(date=None,decaleJours=-25):
     dt = date + datetime.timedelta(decaleJours)
     deb = datetime.date(dt.year,dt.month,1)
     fin = deb + datetime.timedelta(32) # va dans le mois suivant
-    fin = datetime.date(fin.year,fin.month,1) # début du mois suivant
+    fin = datetime.date(fin.year,fin.month,1) # dÃ©but du mois suivant
     fin = fin - datetime.timedelta(1)
     return [deb,fin]
 
@@ -135,17 +135,17 @@ class myparserinfo(parserinfo):
                 ("Sam", "Samedi"),
                 ("Dim", "Dimanche")]
     MONTHS = [("Jan", "Janvier"),
-              ("Fév", "Février"),
+              ("FÃ©v", "FÃ©vrier"),
               ("Mar", "Mars"),
               ("Avr", "Avril"),
               ("Mai", "Mai"),
               ("Juin", "Juin"),
               ("Juil", "Juillet"),
-              ("Aoû", "Août"),
+              ("AoÃ»", "AoÃ»t"),
               ("Sept", "Septembre"),
               ("Oct", "Octobre"),
               ("Nov", "Novembre"),
-              ("Déc", "Décembre"), ]
+              ("DÃ©c", "DÃ©cembre"), ]
     HMS = [("h", "hour", "hours"),
            ("m", "minute", "minutes"),
            ("s", "second", "seconds")]
@@ -159,7 +159,7 @@ class myparserinfo(parserinfo):
         parserinfo.__init__(self, dayfirst=True, yearfirst=False)
 
 class Date(wx.TextCtrl):
-    """ Contrôle Date simple """
+    """ ContrÃ´le Date simple """
     def __init__(self, parent, date_min="01/01/1900", date_max="01/01/2999",
                  size=(-1, -1), pos=wx.DefaultPosition):
         self.mask_date = UTILS_Config.GetParametre("mask_date", "##/##/####").replace('#',' ')
@@ -177,7 +177,7 @@ class Date(wx.TextCtrl):
             largeur = 110
         self.SetMinSize((largeur, -1))
         self.Bind(wx.EVT_KEY_DOWN, self.OnKeyDown)
-        #self.Bind(wx.EVT_TEXT, self.OnModif) # remplacé par KEY_DOWN
+        #self.Bind(wx.EVT_TEXT, self.OnModif) # remplacÃ© par KEY_DOWN
         self.Bind(wx.EVT_TEXT_ENTER, self.OnKillFocus)
         self.Bind(wx.EVT_KILL_FOCUS, self.OnKillFocus)
         self.Bind(wx.EVT_RIGHT_DOWN, self.OnContextMenu)
@@ -186,10 +186,10 @@ class Date(wx.TextCtrl):
     # mode replace au lieu d'insert
     def OnKeyDown(self,event):
         key = event.GetKeyCode()
-        # Récupère le digit
+        # RÃ©cupÃ¨re le digit
         digit = fp.GetDigit(key)
         if not digit:
-            # seuls les saisies de chiffres sont traités
+            # seuls les saisies de chiffres sont traitÃ©s
             event.Skip()
             return
 
@@ -204,10 +204,10 @@ class Date(wx.TextCtrl):
         new = self.GetValue()
         # Move cursor forward
         pas = 1
-        # on saute le séparateur existant
+        # on saute le sÃ©parateur existant
         if len(new) > pos and new[pos+1:pos+2] == self.separateur :
             pas = 2
-        # controle d'une saisie de l'année en deux digits
+        # controle d'une saisie de l'annÃ©e en deux digits
         lstDate = new.split(self.separateur)
         annee = lstDate[-1]
         if len(annee) == 4 and annee[:2] not in ('19','20'):
@@ -221,7 +221,7 @@ class Date(wx.TextCtrl):
     # exemple de fonctions wx.textCtrl
     """
     def OnText(self,event):
-        # récupérer la partie selectionnée avant
+        # rÃ©cupÃ©rer la partie selectionnÃ©e avant
         start, end = self.GetSelection()
         full_value = self.GetValue()
         selected_text = full_value[start:end]
@@ -244,7 +244,7 @@ class Date(wx.TextCtrl):
             # Quelque soit le format, le change en datetime
             if type(date) == str:
                 if date[2] == "/":
-                    # Si c'est une date française
+                    # Si c'est une date franÃ§aise
                     dateDD = datetime.date(year=int(date[6:10]), month=int(date[3:5]),
                                            day=int(date[:2]))
                 else:
@@ -255,7 +255,7 @@ class Date(wx.TextCtrl):
                 # Si c'est un datetime entre autre
                 dateDD = date
 
-            # Transformation en date française
+            # Transformation en date franÃ§aise
             dateFR = self.DateEngFr(str(dateDD))
             self.SetValue(dateFR)
             self.oldValue = dateFR
@@ -263,7 +263,7 @@ class Date(wx.TextCtrl):
             pass
 
     def GetDate(self, FR=False):
-        """ Récupère une date au format Datetime ou francaise"""
+        """ RÃ©cupÃ¨re une date au format Datetime ou francaise"""
         dateFR = self.GetValue()
         if dateFR == "  /  /    " or dateFR == "":
             return None
@@ -287,7 +287,7 @@ class Date(wx.TextCtrl):
         return text
 
     def OnKillFocus(self, event):
-        # Vérification de la date
+        # VÃ©rification de la date
         self.FonctionValiderDate()
         # Envoi un signal de changement de date au panel parent
         try:
@@ -354,23 +354,23 @@ class Date(wx.TextCtrl):
 
         listeFonctions = [
             (ID_SEMAINE_ACTUELLE, "Semaine actuelle"),
-            (ID_SEMAINE_PRECEDENTE, "Semaine précédente"),
+            (ID_SEMAINE_PRECEDENTE, "Semaine prÃ©cÃ©dente"),
             (ID_SEMAINE_SUIVANTE, "Semaine suivante"),
             (None, None),
             (ID_MOIS_ACTUEL, "Mois actuel"),
-            (ID_MOIS_PRECEDENT, "Mois précédent"),
+            (ID_MOIS_PRECEDENT, "Mois prÃ©cÃ©dent"),
             (ID_MOIS_SUIVANT, "Mois suivant"),
             (None, None),
-            (ID_ANNEE_ACTUELLE, "Année actuelle"),
-            (ID_ANNEE_PRECEDENTE, "Année précédente"),
-            (ID_ANNEE_SUIVANTE, "Année suivante"),
+            (ID_ANNEE_ACTUELLE, "AnnÃ©e actuelle"),
+            (ID_ANNEE_PRECEDENTE, "AnnÃ©e prÃ©cÃ©dente"),
+            (ID_ANNEE_SUIVANTE, "AnnÃ©e suivante"),
         ]
         for id, label in listeFonctions:
             if id == None:
                 menuPop.AppendSeparator()
             else:
                 sousMenu = UTILS_Adaptations.Menu()
-                sousMenu.AppendItem(wx.MenuItem(menuPop, id + 1, "Date de début"))
+                sousMenu.AppendItem(wx.MenuItem(menuPop, id + 1, "Date de dÃ©but"))
                 self.Bind(wx.EVT_MENU, self.OnActionMenu, id=id + 1)
                 sousMenu.AppendItem(wx.MenuItem(menuPop, id + 2, "Date de fin"))
                 self.Bind(wx.EVT_MENU, self.OnActionMenu, id=id + 2)
@@ -445,7 +445,7 @@ class Date(wx.TextCtrl):
             mois = calendar.monthrange(date.year, date.month)
             self.SetDate(datetime.date(date.year, date.month, mois[1]))
 
-        # Année
+        # AnnÃ©e
         if id == ID_ANNEE_ACTUELLE + 1:
             self.SetDate(datetime.date(dateJour.year, 1, 1))
         if id == ID_ANNEE_ACTUELLE + 2:
@@ -469,7 +469,7 @@ class Date(wx.TextCtrl):
             from Utils import UTILS_Aide
             UTILS_Aide.Aide("Slectionnerunedate")
 
-# Contrôle Date avec Bouton Calendrier inclus
+# ContrÃ´le Date avec Bouton Calendrier inclus
 class Date2(wx.Panel):
     def __init__(self, parent, date_min="01/01/1910", date_max="01/01/2030",
                  activeCallback=True, size=(-1, -1), heure=False, pos=wx.DefaultPosition):
@@ -484,7 +484,7 @@ class Date2(wx.Panel):
             Chemins.GetStaticPath(u"Images/16x16/Calendrier.png"), wx.BITMAP_TYPE_ANY))
         self.Bind(wx.EVT_BUTTON, self.OnBoutonCalendrier, self.bouton_calendrier)
         self.bouton_calendrier.SetToolTip(
-            wx.ToolTip("Cliquez ici pour sélectionner la date dans le calendrier"))
+            wx.ToolTip("Cliquez ici pour sÃ©lectionner la date dans le calendrier"))
 
         if heure == True:
             self.ctrl_heure = CTRL_Saisie_heure.Heure(self)
@@ -577,12 +577,12 @@ class Date2(wx.Panel):
     def SetFocus(self):
         self.ctrl_date.SetFocus()
 
-# Saisie d'une période avec Boutons Calendrier inclus
+# Saisie d'une pÃ©riode avec Boutons Calendrier inclus
 class Periode(wx.Panel):
     # pour positionnement debut fin horizontal : flexGridParams=(1,5,0,4)
     """ pour positionnement debut fin vertical : flexGridParams=(2,2,5,5)
         flexGrid: (nblignes, nbcolonnes, interligne, intercolonnes)
-        si nbcolonnes est >4 il y aura des espaces sup entre début et fin
+        si nbcolonnes est >4 il y aura des espaces sup entre dÃ©but et fin
     """
     def __init__(self, parent,
                  periode = None,
@@ -595,15 +595,15 @@ class Periode(wx.Panel):
         self.parent = parent
         self.periode = periode
         self.flexGridParams = flexGridParams
-        # Période
+        # PÃ©riode
         self.label_du = wx.StaticText(self, wx.ID_ANY, "Du")
         self.ctrl_date_debut = Date2(self)
         self.label_au = wx.StaticText(self, wx.ID_ANY, "au")
         self.ctrl_date_fin = Date2(self)
 
         # Properties
-        self.ctrl_date_debut.SetToolTip(wx.ToolTip("Saisir le début de la période"))
-        self.ctrl_date_fin.SetToolTip(wx.ToolTip("Saisir la fin de la période"))
+        self.ctrl_date_debut.SetToolTip(wx.ToolTip("Saisir le dÃ©but de la pÃ©riode"))
+        self.ctrl_date_fin.SetToolTip(wx.ToolTip("Saisir la fin de la pÃ©riode"))
 
         self.__do_layout()
         self.SetPeriode(self.periode)
@@ -614,9 +614,9 @@ class Periode(wx.Panel):
         grid_sizer_periode = wx.FlexGridSizer(*self.flexGridParams)
         grid_sizer_periode.Add(self.label_du, 0, wx.ALIGN_CENTER_VERTICAL, 0)
         grid_sizer_periode.Add(self.ctrl_date_debut, 0, wx.EXPAND, 0)
-        # augmente les espaces entre les dates selon indiqué
+        # augmente les espaces entre les dates selon indiquÃ©
         if self.flexGridParams[1] > 4:
-            espace = (self.flexGridParams[1] - 4)*5 # 5pt par colonne supplémentaire à 4
+            espace = (self.flexGridParams[1] - 4)*5 # 5pt par colonne supplÃ©mentaire Ã  4
             grid_sizer_periode.Add((espace,0), 0, 0, 0)
         grid_sizer_periode.Add(self.label_au, 0, wx.ALIGN_CENTER_VERTICAL, 0)
         grid_sizer_periode.Add(self.ctrl_date_fin, 0, wx.EXPAND, 0)
@@ -636,17 +636,17 @@ class Periode(wx.Panel):
 
     def OnChoixDate(self):
         debut, fin = self.GetDateDebut(), self.GetDateFin()
-        # incohérences dates saisies
+        # incohÃ©rences dates saisies
         if fin < debut:
             Beep()
             if self.periode[0] == debut:
-                # début inchangé, on l'aligne sur la fin
+                # dÃ©but inchangÃ©, on l'aligne sur la fin
                 self.periode = (fin, fin)
             else:
-                # on aligne la fin sur le début
+                # on aligne la fin sur le dÃ©but
                 self.periode = (debut, debut)
             self.SetPeriode(self.periode)
-            mess = "On continue?\n\nLa fin et le début ont été mis en cohérence"
+            mess = "On continue?\n\nLa fin et le dÃ©but ont Ã©tÃ© mis en cohÃ©rence"
             ret = wx.MessageBox(mess,"DATE CORRIGEE",style=wx.YES_NO|wx.ICON_EXCLAMATION)
             if ret != wx.YES:
                 return
@@ -673,7 +673,7 @@ class MyFrame(wx.Frame):
         self.ctrl1 = Date(panel)
         self.ctrl1.SetDate(datetime.date.today())
         self.ctrl2 = Date2(panel, heure=True)
-        self.bouton1 = wx.Button(panel, -1, "Tester la validité du ctrl 1")
+        self.bouton1 = wx.Button(panel, -1, "Tester la validitÃ© du ctrl 1")
         self.periode = Periode(panel,flexGridParams=(1,5,5,4))
         sizer_2 = wx.BoxSizer(wx.VERTICAL)
         sizer_2.Add(self.ctrl1, 1, wx.ALL | wx.EXPAND, 4)

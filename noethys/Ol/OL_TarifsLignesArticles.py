@@ -1,9 +1,9 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
 # Application :    Noethys, Matthania
 # Auteur:           Ivan LUCAS, JB, Jacques Brunel
-# Gestion de la table Articles définissant le regroupement des lignes
+# Gestion de la table Articles dÃ©finissant le regroupement des lignes
 #------------------------------------------------------------------------
 
 from Utils.UTILS_Traduction import _
@@ -53,7 +53,7 @@ class ListView(FastObjectListView):
         self.listeChampsSQL = [str((a)) for a, b, c in DATA_Tables.DB_DATA[self.nomTable]]
         self.listeChampsTrack = ["code", "libelle", "conditions", "calcul", "prix1", "prix2", "facture", "compta","nivFamille","nivActivite",]
         if len(self.listeChampsSQL) != len(self.listeChampsTrack) :
-            GestionDB.MessageBox(self, "Problème programmation des champs : " + self.nomTable)
+            GestionDB.MessageBox(self, "ProblÃ¨me programmation des champs : " + self.nomTable)
             self.Destroy()
         self.InitObjectListView()
         #fin _init
@@ -68,7 +68,7 @@ class ListView(FastObjectListView):
         self.evenRowsBackColor = wx.Colour(255, 255, 255)
         self.useExpansionColumn = True
         definitionColonnes = [
-            ColumnDefn("pré Coché", 'left',20, "preCoche", checkStateGetter="preCoche"),
+            ColumnDefn("prÃ© CochÃ©", 'left',20, "preCoche", checkStateGetter="preCoche"),
             ColumnDefn(_("Code"), "left", 80, "code", typeDonnee="texte"),
             ColumnDefn(_("Libelle"), 'left', 150,"libelle", typeDonnee="texte",isSpaceFilling = True),
             ColumnDefn(_("Conditions"), 'left', 60,"conditions", typeDonnee="texte"),
@@ -81,7 +81,7 @@ class ListView(FastObjectListView):
             ColumnDefn(_("Fam"), 'left',40, "nivFamille", typeDonnee="entier"),
             ]
         self.SetColumns(definitionColonnes)
-        self.SetEmptyListMsg(_("Aucun article défini"))
+        self.SetEmptyListMsg(_("Aucun article dÃ©fini"))
         self.SetEmptyListMsgFont(wx.FFont(11, wx.DEFAULT, faceName="Tekton"))
         self.SetSortColumn(self.columns[0])
         #self.CreateCheckStateColumn(3)
@@ -100,7 +100,7 @@ class ListView(FastObjectListView):
         #fin InitObjectListView
 
     def AppelDonnees(self):
-        """ Récupération des données sous forme liste de dictionnaires"""
+        """ RÃ©cupÃ©ration des donnÃ©es sous forme liste de dictionnaires"""
         donnees= []
         champsSQL = ""
         for item in self.listeChampsSQL :
@@ -114,7 +114,7 @@ class ListView(FastObjectListView):
 
         recordset = DB.ResultatReq()
         DB.Close()
-        # Transposition des données SQL avec les noms de champs utilisés en track
+        # Transposition des donnÃ©es SQL avec les noms de champs utilisÃ©s en track
         for item in recordset :
             i = 0
             if item[i][0] != "*" :
@@ -123,7 +123,7 @@ class ListView(FastObjectListView):
                     record[champ] = item[i]
                     i= i +1
                 donnees.append(record)
-        #Transpose les données de type listes avec clés en objets tracks avec attributs pour OLV
+        #Transpose les donnÃ©es de type listes avec clÃ©s en objets tracks avec attributs pour OLV
         listeListeView = []
         for item in donnees:
             track = Track(item)
@@ -188,7 +188,7 @@ class ListView(FastObjectListView):
         else:
             noSelection = False
             #ID = self.Selection()[0].Code
-        # Création du menu contextuel
+        # CrÃ©ation du menu contextuel
         menuPop = wx.Menu()
 
 
@@ -212,7 +212,7 @@ class ListView(FastObjectListView):
         menuPop.AppendSeparator()
     
         # Item Apercu avant impression
-        item = wx.MenuItem(menuPop, 40, _("Aperçu avant impression"))
+        item = wx.MenuItem(menuPop, 40, _("AperÃ§u avant impression"))
         bmp = wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Apercu.png"), wx.BITMAP_TYPE_PNG)
         item.SetBitmap(bmp)
         menuPop.Append(item)
@@ -242,7 +242,7 @@ class ListView(FastObjectListView):
     def SaisieArticle(self, selection, mode):
         articleNomsSQL = []
         if UTILS_Utilisateurs.VerificationDroitsUtilisateurActuel("parametrage_activites", "creer") == False :
-            GestionDB.MessageBox(self,"Vous n'avez pas les droits de paramétrage des  activités")
+            GestionDB.MessageBox(self,"Vous n'avez pas les droits de paramÃ©trage des  activitÃ©s")
         else :
             dlg = DLG_SaisieArticles.Dialog(self,mode)
             if mode == "ajout" :
@@ -270,7 +270,7 @@ class ListView(FastObjectListView):
     def Modifier(self, event):
         track = self.Selection()
         if len(self.Selection()) == 0 :
-            GestionDB.MessageBox(self, "Vous n'avez sélectionné aucun article dans la liste")
+            GestionDB.MessageBox(self, "Vous n'avez sÃ©lectionnÃ© aucun article dans la liste")
             return
         index = self.SelectedItemCount
         article = self.SaisieArticle(self.Selection(),"modif")

@@ -1,7 +1,7 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
-# Application :    Noethys, gestion multi-activités
+# Application :    Noethys, gestion multi-activitÃ©s
 # Site internet :  www.noethys.com
 # Auteur:           Ivan LUCAS, JB
 # Copyright:       (c) 2010-12 Ivan LUCAS
@@ -30,7 +30,7 @@ def Decimal(montant=0.0, decimales=2, plusProche=True):
     except:
         montant = 0
     if plusProche == False:
-        # tronque au nombre de décimales sans arrondi
+        # tronque au nombre de dÃ©cimales sans arrondi
         montant = int(montant * 10**decimales) / 10**decimales
     fmt = "{:.%df}"%decimales
     x = decimal.Decimal(fmt.format(montant))

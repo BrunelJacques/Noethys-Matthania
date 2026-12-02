@@ -1,7 +1,7 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
-# Application :    Noethys, gestion multi-activités
+# Application :    Noethys, gestion multi-activitÃ©s
 # Site internet :  www.noethys.com
 # Auteur:           Ivan LUCAS
 # Copyright:       (c) 2010-13 Ivan LUCAS
@@ -48,7 +48,7 @@ class CTRL_Utilisateurs(wx.CheckListBox):
             index += 1
     
     def Importation(self):
-        """ Récupère la liste des utilisateurs dans la base """
+        """ RÃ©cupÃ¨re la liste des utilisateurs dans la base """
         listeUtilisateurs = []
         DB = GestionDB.DB()
         req = """SELECT IDutilisateur, sexe, nom, prenom, mdp, profil, actif
@@ -106,7 +106,7 @@ class CTRL_Conditions(wx.Panel) :
         # Jour
         self.liste_jours = ("lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche")
         self.box_jour_staticbox = wx.StaticBox(self, wx.ID_ANY, _("Jour"))
-        self.check_jour = wx.CheckBox(self, wx.ID_ANY, _("Si le jour est parmi les jours cochés :"))
+        self.check_jour = wx.CheckBox(self, wx.ID_ANY, _("Si le jour est parmi les jours cochÃ©s :"))
         self.label_jours_scolaire = wx.StaticText(self, wx.ID_ANY, _("Sem. scolaires : "))
         self.check_scolaire_lundi = wx.CheckBox(self, wx.ID_ANY, "L")
         self.check_scolaire_mardi = wx.CheckBox(self, wx.ID_ANY, "M")
@@ -142,9 +142,9 @@ class CTRL_Conditions(wx.Panel) :
         self.radio_poste_2 = wx.RadioButton(self, wx.ID_ANY, _("Parmi les postes suivants :"))
         self.ctrl_postes = wx.TextCtrl(self, wx.ID_ANY, "")#, style=wx.TE_MULTILINE)
 
-        # Dernière sauvegarde
-        self.box_derniere_staticbox = wx.StaticBox(self, wx.ID_ANY, _("Dernière sauvegarde"))
-        self.check_derniere = wx.CheckBox(self, wx.ID_ANY, _("Si dernière sauv. date de plus de"))
+        # DerniÃ¨re sauvegarde
+        self.box_derniere_staticbox = wx.StaticBox(self, wx.ID_ANY, _("DerniÃ¨re sauvegarde"))
+        self.check_derniere = wx.CheckBox(self, wx.ID_ANY, _("Si derniÃ¨re sauv. date de plus de"))
         self.listeDelais = [(1, _("1 jour")), ]
         for x in range(2, 31) :
             self.listeDelais.append((x, _("%d jours") % x))
@@ -158,7 +158,7 @@ class CTRL_Conditions(wx.Panel) :
         self.box_utilisateur_staticbox = wx.StaticBox(self, wx.ID_ANY, _("Utilisateur"))
         self.check_utilisateur = wx.CheckBox(self, wx.ID_ANY, _("Si l'utilisateur est :"))
         self.radio_utilisateur_1 = wx.RadioButton(self, wx.ID_ANY, _("Moi (%s)") % self.GetUtilisateur()[1], style=wx.RB_GROUP)
-        self.radio_utilisateur_2 = wx.RadioButton(self, wx.ID_ANY, _("Parmi les utilisateurs cochés :"))
+        self.radio_utilisateur_2 = wx.RadioButton(self, wx.ID_ANY, _("Parmi les utilisateurs cochÃ©s :"))
         self.ctrl_utilisateurs = CTRL_Utilisateurs(self)
 
         self.__set_properties()
@@ -175,7 +175,7 @@ class CTRL_Conditions(wx.Panel) :
         self.Bind(wx.EVT_RADIOBUTTON, self.OnRadioUtilisateur, self.radio_utilisateur_1)
         self.Bind(wx.EVT_RADIOBUTTON, self.OnRadioUtilisateur, self.radio_utilisateur_2)
         
-        # Init contrôles
+        # Init contrÃ´les
         self.OnCheckJour(None)
         self.OnCheckHeure(None)
         self.OnCheckPoste(None)
@@ -204,13 +204,13 @@ class CTRL_Conditions(wx.Panel) :
         self.ctrl_heure_fin.SetToolTip(wx.ToolTip(_("Saisissez une heure maximale")))
         self.check_poste.SetToolTip(wx.ToolTip(_("Cochez cette case pour activer une condition de poste")))
         self.radio_poste_1.SetToolTip(wx.ToolTip(_("Uniquement pour ce poste")))
-        self.radio_poste_2.SetToolTip(wx.ToolTip(_("Uniquement parmi une liste de postes cochés")))
-        self.ctrl_postes.SetToolTip(wx.ToolTip(_("Saisissez les noms de poste du réseau séparés par des points-virgules (;)")))
-        self.check_derniere.SetToolTip(wx.ToolTip(_("Cochez cette case pour activer une condition de délai")))
-        self.ctrl_derniere.SetToolTip(wx.ToolTip(_("Sélectionnez un délai")))
+        self.radio_poste_2.SetToolTip(wx.ToolTip(_("Uniquement parmi une liste de postes cochÃ©s")))
+        self.ctrl_postes.SetToolTip(wx.ToolTip(_("Saisissez les noms de poste du rÃ©seau sÃ©parÃ©s par des points-virgules (;)")))
+        self.check_derniere.SetToolTip(wx.ToolTip(_("Cochez cette case pour activer une condition de dÃ©lai")))
+        self.ctrl_derniere.SetToolTip(wx.ToolTip(_("SÃ©lectionnez un dÃ©lai")))
         self.check_utilisateur.SetToolTip(wx.ToolTip(_("Cochez cette case pour activer une condition d'utilisateur")))
         self.radio_utilisateur_1.SetToolTip(wx.ToolTip(_("Uniquement cet utilisateur")))
-        self.radio_utilisateur_2.SetToolTip(wx.ToolTip(_("Uniquement parmi une liste d'utilisateurs cochés")))
+        self.radio_utilisateur_2.SetToolTip(wx.ToolTip(_("Uniquement parmi une liste d'utilisateurs cochÃ©s")))
         self.ctrl_utilisateurs.SetToolTip(wx.ToolTip(_("Cochez les utilisateurs")))
 
     def __do_layout(self):
@@ -281,7 +281,7 @@ class CTRL_Conditions(wx.Panel) :
         
         grid_sizer_gauche.Add(box_poste, 1, wx.EXPAND, 0)
         
-        # Dernière sauvegarde
+        # DerniÃ¨re sauvegarde
         box_derniere = wx.StaticBoxSizer(self.box_derniere_staticbox, wx.VERTICAL)
         grid_sizer_derniere = wx.FlexGridSizer(1, 2, 2, 2)
         grid_sizer_derniere.Add(self.check_derniere, 0, wx.ALIGN_CENTER_VERTICAL, 0)
@@ -395,7 +395,7 @@ class CTRL_Conditions(wx.Panel) :
             if dictUtilisateur != None :
                 nomUtilisateur = "%s %s" % (dictUtilisateur["nom"], dictUtilisateur["prenom"])
             else:
-                nomUtilisateur = "n°%d" % self.IDutilisateur
+                nomUtilisateur = "nÂ°%d" % self.IDutilisateur
         else:
             nomUtilisateur = _("Utilisateur inconnu")
         return IDutilisateur, nomUtilisateur
@@ -409,7 +409,7 @@ class CTRL_Conditions(wx.Panel) :
             jours_scolaires = ConvertListeEnChaine(self.GetJours("scolaire"))
             jours_vacances = ConvertListeEnChaine(self.GetJours("vacances"))
             if jours_scolaires == None and jours_vacances == None :
-                dlg = wx.MessageDialog(self, _("Vous avez coché la condition 'jour' mais vous n'avez coché aucun jour !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
+                dlg = wx.MessageDialog(self, _("Vous avez cochÃ© la condition 'jour' mais vous n'avez cochÃ© aucun jour !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
                 dlg.ShowModal()
                 dlg.Destroy()
                 return False
@@ -421,7 +421,7 @@ class CTRL_Conditions(wx.Panel) :
             heure_min = self.ctrl_heure_debut.GetHeure()
             heure_max = self.ctrl_heure_fin.GetHeure()
             if heure_min == None or heure_max == None :
-                dlg = wx.MessageDialog(self, _("Vous avez coché la condition 'heure' mais les heures saisies ne sont pas valides !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
+                dlg = wx.MessageDialog(self, _("Vous avez cochÃ© la condition 'heure' mais les heures saisies ne sont pas valides !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
                 dlg.ShowModal()
                 dlg.Destroy()
                 return False
@@ -435,12 +435,12 @@ class CTRL_Conditions(wx.Panel) :
             if self.radio_poste_2.GetValue() == True :
                 poste = self.ctrl_postes.GetValue() 
                 if poste == "" :
-                    dlg = wx.MessageDialog(self, _("Vous avez coché la condition 'poste' mais sans saisir de noms de postes !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
+                    dlg = wx.MessageDialog(self, _("Vous avez cochÃ© la condition 'poste' mais sans saisir de noms de postes !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
                     dlg.ShowModal()
                     dlg.Destroy()
                     return False
         
-        # Dernière sauvegarde
+        # DerniÃ¨re sauvegarde
         derniere = None
         if self.check_derniere.GetValue() == True :
             derniere = str(self.listeDelais[self.ctrl_derniere.GetSelection()][0])
@@ -453,13 +453,13 @@ class CTRL_Conditions(wx.Panel) :
             if self.radio_utilisateur_2.GetValue() == True :
                 listeUtilisateurs = self.ctrl_utilisateurs.GetIDcoches()
                 if len(listeUtilisateurs) == 0 :
-                    dlg = wx.MessageDialog(self, _("Vous avez coché la condition 'utilisateur' mais sans cocher d'utilisateurs dans la liste !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
+                    dlg = wx.MessageDialog(self, _("Vous avez cochÃ© la condition 'utilisateur' mais sans cocher d'utilisateurs dans la liste !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
                     dlg.ShowModal()
                     dlg.Destroy()
                     return False
                 utilisateur = ConvertListeEnChaine(listeUtilisateurs)
         
-        # Création du dictDonnées
+        # CrÃ©ation du dictDonnÃ©es
         dictDonnees["condition_jours_scolaires"] = jours_scolaires
         dictDonnees["condition_jours_vacances"] = jours_vacances
         dictDonnees["condition_heure"] = heures
@@ -469,7 +469,7 @@ class CTRL_Conditions(wx.Panel) :
         return dictDonnees
     
     def SetDonnees(self, dictDonnees={}):
-        """ Importation des données dans les contrôles """
+        """ Importation des donnÃ©es dans les contrÃ´les """
         # Jours
         jours_scolaires = dictDonnees["condition_jours_scolaires"]
         if jours_scolaires != None :
@@ -501,7 +501,7 @@ class CTRL_Conditions(wx.Panel) :
                 self.OnRadioPoste(None)
             self.check_poste.SetValue(True)
         
-        # Dernière sauvegarde
+        # DerniÃ¨re sauvegarde
         derniere = dictDonnees["condition_derniere"]
         if derniere != None :
             self.ctrl_derniere.SetSelection(int(derniere)-1)
@@ -535,15 +535,15 @@ class CTRL_Options(wx.Panel) :
         
         # Interface
         self.box_interface_staticbox = wx.StaticBox(self, wx.ID_ANY, _("Interface utilisateur"))
-        self.check_demander = wx.CheckBox(self, wx.ID_ANY, _("Demander à l'utilisateur la confirmation du lancement de la sauvegarde"))
+        self.check_demander = wx.CheckBox(self, wx.ID_ANY, _("Demander Ã  l'utilisateur la confirmation du lancement de la sauvegarde"))
         self.check_demander.SetValue(True)
-        self.check_confirmation = wx.CheckBox(self, wx.ID_ANY, _("Afficher un message de confirmation si sauvegarde réussie"))
+        self.check_confirmation = wx.CheckBox(self, wx.ID_ANY, _("Afficher un message de confirmation si sauvegarde rÃ©ussie"))
         self.check_interface = wx.CheckBox(self, wx.ID_ANY, _("Afficher l'interface du module de sauvegarde"))
 
         # Suppression
-        self.box_suppression_staticbox = wx.StaticBox(self, wx.ID_ANY, _("Sauvegardes obsolètes"))
-        self.check_suppression = wx.CheckBox(self, wx.ID_ANY, _("Supprimer les sauvegardes présentes dans le répertoire datant de plus de"))
-        self.listeAnciennete = [(2, _("2 jours")), (5, _("5 jours")), (7, _("1 semaine")), (14, _("2 semaines")), (21, _("3 semaines")), (30, _("1 mois")), (60, _("2 mois")), (90, _("3 mois")), (180, _("6 mois")), (365, _("1 année")), (730, _("2 années")), (1095, _("3 années")),]
+        self.box_suppression_staticbox = wx.StaticBox(self, wx.ID_ANY, _("Sauvegardes obsolÃ¨tes"))
+        self.check_suppression = wx.CheckBox(self, wx.ID_ANY, _("Supprimer les sauvegardes prÃ©sentes dans le rÃ©pertoire datant de plus de"))
+        self.listeAnciennete = [(2, _("2 jours")), (5, _("5 jours")), (7, _("1 semaine")), (14, _("2 semaines")), (21, _("3 semaines")), (30, _("1 mois")), (60, _("2 mois")), (90, _("3 mois")), (180, _("6 mois")), (365, _("1 annÃ©e")), (730, _("2 annÃ©es")), (1095, _("3 annÃ©es")),]
         listeLabels = []
         for nbre, label in self.listeAnciennete :
             listeLabels.append(label)
@@ -558,11 +558,11 @@ class CTRL_Options(wx.Panel) :
         self.OnCheckSuppression(None) 
         
     def __set_properties(self):
-        self.check_demander.SetToolTip(wx.ToolTip(_("Noethys affichera une boîte de dialogue proposant la sauvegarde. A défaut, la sauvegarde sera réalisée automatiquement sans demander l'avis de l'utilisateur.")))
-        self.check_interface.SetToolTip(wx.ToolTip(_("Pour afficher l'interface utilisateur avant la sauvegarde afin de permettre à l'utilisateur de modifier certains paramètres.")))
-        self.check_confirmation.SetToolTip(wx.ToolTip(_("Pour afficher un message de confirmation si la sauvegarde a été réussie.")))
+        self.check_demander.SetToolTip(wx.ToolTip(_("Noethys affichera une boÃ®te de dialogue proposant la sauvegarde. A dÃ©faut, la sauvegarde sera rÃ©alisÃ©e automatiquement sans demander l'avis de l'utilisateur.")))
+        self.check_interface.SetToolTip(wx.ToolTip(_("Pour afficher l'interface utilisateur avant la sauvegarde afin de permettre Ã  l'utilisateur de modifier certains paramÃ¨tres.")))
+        self.check_confirmation.SetToolTip(wx.ToolTip(_("Pour afficher un message de confirmation si la sauvegarde a Ã©tÃ© rÃ©ussie.")))
         self.check_suppression.SetToolTip(wx.ToolTip(_("Cochez cette case pour activer la suppression automatique des sauvegardes les plus anciennes")))
-        self.ctrl_suppression.SetToolTip(wx.ToolTip(_("Sélectionnez l'ancienneté des sauvegardes à supprimer")))
+        self.ctrl_suppression.SetToolTip(wx.ToolTip(_("SÃ©lectionnez l'anciennetÃ© des sauvegardes Ã  supprimer")))
 
     def __do_layout(self):
         grid_sizer_base = wx.FlexGridSizer(3, 1, 10, 10)
@@ -607,7 +607,7 @@ class CTRL_Options(wx.Panel) :
         return dictDonnees
 
     def SetDonnees(self, dictDonnees={}):
-        """ Importation des données dans les contrôles """
+        """ Importation des donnÃ©es dans les contrÃ´les """
         if dictDonnees["option_demander"] == "1" : 
             self.check_demander.SetValue(True)
         else :
@@ -638,7 +638,7 @@ class CTRL_Parametres(wx.Notebook):
         self.dictPages = {}
         
         listePages = [
-            (_("sauvegarde"), _("Sauvegarde"), DLG_Sauvegarde.CTRL_Parametres(self, labelControleNom=_("Préfixe")), "Sauvegarder_param.png"),
+            (_("sauvegarde"), _("Sauvegarde"), DLG_Sauvegarde.CTRL_Parametres(self, labelControleNom=_("PrÃ©fixe")), "Sauvegarder_param.png"),
             (_("conditions"), _("Conditions"), CTRL_Conditions(self), "Cocher.png"),
             (_("options"), _("Options"), CTRL_Options(self), "Options.png"),
             ]
@@ -652,7 +652,7 @@ class CTRL_Parametres(wx.Notebook):
             index += 1
         self.AssignImageList(il)
 
-        # Création des pages
+        # CrÃ©ation des pages
         index = 0
         for codePage, labelPage, ctrlPage, imgPage in listePages :
             self.AddPage(ctrlPage, labelPage)
@@ -670,7 +670,7 @@ class CTRL_Parametres(wx.Notebook):
         self.SetSelection(indexPage)
 
     def OnPageChanged(self, event):
-        """ Quand une page du notebook est sélectionnée """
+        """ Quand une page du notebook est sÃ©lectionnÃ©e """
         indexPage = event.GetSelection()
         page = self.GetPage(indexPage)
         page.Layout()
@@ -685,15 +685,15 @@ class Dialog(wx.Dialog):
         self.parent = parent
         self.IDsauvegarde = IDsauvegarde
 
-        # Généralités
-        self.box_generalites_staticbox = wx.StaticBox(self, -1, _("Généralites"))
-        self.label_nom = wx.StaticText(self, -1, _("Nom de la procédure :"))
+        # GÃ©nÃ©ralitÃ©s
+        self.box_generalites_staticbox = wx.StaticBox(self, -1, _("GÃ©nÃ©ralites"))
+        self.label_nom = wx.StaticText(self, -1, _("Nom de la procÃ©dure :"))
         self.ctrl_nom = wx.TextCtrl(self, -1, "")
         self.label_observations = wx.StaticText(self, -1, _("Observations :"))
         self.ctrl_observations = wx.TextCtrl(self, -1, "", style=wx.TE_MULTILINE)
         
-        # Paramètres
-        self.box_parametres_staticbox = wx.StaticBox(self, -1, _("Paramètres"))
+        # ParamÃ¨tres
+        self.box_parametres_staticbox = wx.StaticBox(self, -1, _("ParamÃ¨tres"))
         self.ctrl_parametres = CTRL_Parametres(self)
         
         # Boutons
@@ -708,16 +708,16 @@ class Dialog(wx.Dialog):
         self.Bind(wx.EVT_BUTTON, self.OnBoutonOk, self.bouton_ok)
         self.Bind(wx.EVT_BUTTON, self.OnBoutonAnnuler, self.bouton_annuler)
         
-        # Init contrôles
+        # Init contrÃ´les
         if self.IDsauvegarde != None :
             self.Importation() 
-            self.SetTitle(_("Modification d'une procédure de sauvegarde automatique"))
+            self.SetTitle(_("Modification d'une procÃ©dure de sauvegarde automatique"))
         else:
             self.ctrl_parametres.GetPageAvecCode("sauvegarde").ctrl_nom.SetValue("Noethys")
 
     def __set_properties(self):
-        self.SetTitle(_("Saisie d'une procédure de sauvegarde automatique"))
-        self.ctrl_nom.SetToolTip(wx.ToolTip(_("Saisissez un nom pour cette procédure de sauvegarde (Ex : 'Ma sauvegarde 1')")))
+        self.SetTitle(_("Saisie d'une procÃ©dure de sauvegarde automatique"))
+        self.ctrl_nom.SetToolTip(wx.ToolTip(_("Saisissez un nom pour cette procÃ©dure de sauvegarde (Ex : 'Ma sauvegarde 1')")))
         self.ctrl_observations.SetToolTip(wx.ToolTip(_("Vous pouvez saisir des observations [Optionnel]")))
         self.bouton_aide.SetToolTip(wx.ToolTip(_("Cliquez ici pour obtenir de l'aide")))
         self.bouton_ok.SetToolTip(wx.ToolTip(_("Cliquez ici pour valider")))
@@ -726,7 +726,7 @@ class Dialog(wx.Dialog):
     def __do_layout(self):
         grid_sizer_base = wx.FlexGridSizer(3, 1, 10, 10)
                 
-        # Généralités
+        # GÃ©nÃ©ralitÃ©s
         box_generalites = wx.StaticBoxSizer(self.box_generalites_staticbox, wx.VERTICAL)
         grid_sizer_generalites = wx.FlexGridSizer(2, 2, 10, 10)
         grid_sizer_generalites.Add(self.label_nom, 0, wx.ALIGN_RIGHT|wx.ALIGN_CENTER_VERTICAL, 0)
@@ -737,7 +737,7 @@ class Dialog(wx.Dialog):
         box_generalites.Add(grid_sizer_generalites, 1, wx.ALL|wx.EXPAND, 10)
         grid_sizer_base.Add(box_generalites, 1, wx.LEFT|wx.RIGHT|wx.TOP|wx.EXPAND, 10)
         
-        # Paramèters
+        # ParamÃ¨ters
         box_parametres = wx.StaticBoxSizer(self.box_parametres_staticbox, wx.VERTICAL)
         box_parametres.Add(self.ctrl_parametres, 1, wx.ALL|wx.EXPAND, 10)
         grid_sizer_base.Add(box_parametres, 1, wx.LEFT|wx.RIGHT|wx.EXPAND, 10)
@@ -767,7 +767,7 @@ class Dialog(wx.Dialog):
         self.EndModal(wx.ID_CANCEL)
     
     def Importation(self):
-        """ Importation des données """
+        """ Importation des donnÃ©es """
         listeChamps = [
             "nom", "observations", "date_derniere", 
             "sauvegarde_nom", "sauvegarde_motdepasse", "sauvegarde_repertoire", "sauvegarde_emails", "sauvegarde_fichiers_locaux", "sauvegarde_fichiers_reseau",
@@ -796,13 +796,13 @@ class Dialog(wx.Dialog):
             
     
     def Sauvegarde(self):
-        """ Sauvegarde des données """
-        # Récupération et validation des données
+        """ Sauvegarde des donnÃ©es """
+        # RÃ©cupÃ©ration et validation des donnÃ©es
         dictDonnees = {}
         
         nom = self.ctrl_nom.GetValue() 
         if nom == "" :
-            dlg = wx.MessageDialog(self, _("Vous devez saisir un nom pour cette procédure de sauvegarde !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Vous devez saisir un nom pour cette procÃ©dure de sauvegarde !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             self.ctrl_nom.SetFocus() 

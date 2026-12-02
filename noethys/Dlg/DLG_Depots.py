@@ -1,7 +1,7 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
-# Application :    Noethys, gestion multi-activités
+# Application :    Noethys, gestion multi-activitÃ©s
 # Site internet :  www.noethys.com
 # Auteur:           Ivan LUCAS
 # Copyright:       (c) 2010-11 Ivan LUCAS
@@ -26,14 +26,14 @@ import GestionDB
 from Utils import UTILS_Config
 from Utils.UTILS_Dates import  DateEngEnDateDD
 
-SYMBOLE = UTILS_Config.GetParametre("monnaie_symbole", "¤")
+SYMBOLE = UTILS_Config.GetParametre("monnaie_symbole", "â‚¬")
 
 
 
 class Track(object):
     def __init__(self, parent, donnees):
         self.parent = parent
-        self.IDpiece = donnees[-1]  # numero de ligne dans le dépôt
+        self.IDpiece = donnees[-1]  # numero de ligne dans le dÃ©pÃ´t
         self.IDreglement = donnees[0]
         self.compte_payeur = donnees[1]
         self.date = DateEngEnDateDD(donnees[2])
@@ -76,7 +76,7 @@ class Track(object):
         else:
             self.inclus = True
 
-        # Récupération du nom des titulaires
+        # RÃ©cupÃ©ration du nom des titulaires
         self.nomTitulaires = _(" ")
         try :
             self.nomTitulaires = self.parent.dict_titulaires[self.IDfamille]["titulairesSansCivilite"]
@@ -92,19 +92,19 @@ class Dialog(wx.Dialog):
         self.limit = 100
 
         # Bandeau
-        intro = _("Vous pouvez ici saisir, modifier ou supprimer des dépôts bancaires. ")
-        titre = _("Gestion des dépôts")
+        intro = _("Vous pouvez ici saisir, modifier ou supprimer des dÃ©pÃ´ts bancaires. ")
+        titre = _("Gestion des dÃ©pÃ´ts")
         self.ctrl_bandeau = CTRL_Bandeau.Bandeau(self, titre=titre, texte=intro, hauteurHtml=30, nomImage="Images/32x32/Banque.png")
         
         # Reglements disponibles
-        self.stbRegl = wx.StaticBox(self, -1, _("Règlements disponibles"))
+        self.stbRegl = wx.StaticBox(self, -1, _("RÃ¨glements disponibles"))
         kw = {"inclus" : False, "selectionPossible" : False, "size" : (-1, 180) }
         self.listviewAvecFooter1 = OL_Reglements_depots.ListviewAvecFooter(self.stbRegl,kwargs=kw)
         self.ctrl_reglements = self.listviewAvecFooter1.GetListview()
         self.ctrl_reglements.SetMinSize((600, 150))
 
-        # Dépôts
-        self.stbDep = wx.StaticBox(self, -1, _("Dépôts"))
+        # DÃ©pÃ´ts
+        self.stbDep = wx.StaticBox(self, -1, _("DÃ©pÃ´ts"))
         self.listviewAvecFooter2 = OL_Depots.ListviewAvecFooter(self.stbDep, kwargs={})
         self.ctrl_depots = self.listviewAvecFooter2.GetListview()
         self.ctrl_recherche = OL_Depots.CTRL_Outils(self.stbDep, listview=self.ctrl_depots)
@@ -115,10 +115,10 @@ class Dialog(wx.Dialog):
         self.bouton_imprimer = wx.BitmapButton(self.stbDep, -1, wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Imprimante.png"), wx.BITMAP_TYPE_ANY))
         
         # Options
-        self.check_images = wx.CheckBox(self, -1, _("Afficher les images des modes et émetteurs"))
+        self.check_images = wx.CheckBox(self, -1, _("Afficher les images des modes et Ã©metteurs"))
         self.check_images.SetValue(UTILS_Config.GetParametre("depots_afficher_images", defaut=True))
 
-        self.label_limit = wx.StaticText(self, -1, _("Dépots affichés limités à :"))
+        self.label_limit = wx.StaticText(self, -1, _("DÃ©pots affichÃ©s limitÃ©s Ã  :"))
         self.ctrl_limit = wx.TextCtrl(self, -1, "200", style=wx.TE_PROCESS_ENTER)
         
         # Boutons
@@ -142,13 +142,13 @@ class Dialog(wx.Dialog):
         self.ctrl_depots.MAJ()
 
     def __set_properties(self):
-        self.SetTitle(_("Gestion des dépôts"))
-        self.bouton_ajouter.SetToolTip(wx.ToolTip(_("Cliquez ici pour ajouter un dépôt")))
-        self.bouton_modifier.SetToolTip(wx.ToolTip(_("Cliquez ici pour modifier le dépôt sélectionné dans la liste")))
-        self.bouton_supprimer.SetToolTip(wx.ToolTip(_("Cliquez ici pour supprimer le dépôt sélectionné dans la liste")))
-        self.bouton_imprimer.SetToolTip(wx.ToolTip(_("Cliquez ici pour imprimer la liste des dépôts affichés")))
-        self.check_images.SetToolTip(wx.ToolTip(_("Cochez cette case pour afficher les images des modes et émetteurs dans chaque fenêtre du gestionnaire de dépôts")))
-        self.ctrl_limit.SetToolTip(wx.ToolTip("Modifiez le nombre de lignes de dépôt souhaité dans l'affichage"))
+        self.SetTitle(_("Gestion des dÃ©pÃ´ts"))
+        self.bouton_ajouter.SetToolTip(wx.ToolTip(_("Cliquez ici pour ajouter un dÃ©pÃ´t")))
+        self.bouton_modifier.SetToolTip(wx.ToolTip(_("Cliquez ici pour modifier le dÃ©pÃ´t sÃ©lectionnÃ© dans la liste")))
+        self.bouton_supprimer.SetToolTip(wx.ToolTip(_("Cliquez ici pour supprimer le dÃ©pÃ´t sÃ©lectionnÃ© dans la liste")))
+        self.bouton_imprimer.SetToolTip(wx.ToolTip(_("Cliquez ici pour imprimer la liste des dÃ©pÃ´ts affichÃ©s")))
+        self.check_images.SetToolTip(wx.ToolTip(_("Cochez cette case pour afficher les images des modes et Ã©metteurs dans chaque fenÃªtre du gestionnaire de dÃ©pÃ´ts")))
+        self.ctrl_limit.SetToolTip(wx.ToolTip("Modifiez le nombre de lignes de dÃ©pÃ´t souhaitÃ© dans l'affichage"))
         self.bouton_aide.SetToolTip(wx.ToolTip(_("Cliquez ici pour obtenir de l'aide")))
         self.bouton_fermer.SetToolTip(wx.ToolTip(_("Cliquez ici pour fermer")))
         self.ctrl_limit.SetMaxSize((60,20))
@@ -160,7 +160,7 @@ class Dialog(wx.Dialog):
         # Bandeau
         grid_sizer_base.Add(self.ctrl_bandeau, 0, wx.EXPAND, 0)
 
-        # Règlements
+        # RÃ¨glements
         staticbox_reglements = wx.StaticBoxSizer(self.stbRegl, wx.VERTICAL)
         grid_sizer_reglements = wx.FlexGridSizer(rows=1, cols=2, vgap=5, hgap=5)
         
@@ -171,7 +171,7 @@ class Dialog(wx.Dialog):
         staticbox_reglements.Add(grid_sizer_reglements, 1, wx.ALL|wx.EXPAND, 5)
         grid_sizer_base.Add(staticbox_reglements, 1, wx.LEFT|wx.RIGHT|wx.EXPAND, 10)
 
-        # Dépôts
+        # DÃ©pÃ´ts
         staticbox_depots = wx.StaticBoxSizer(self.stbDep, wx.VERTICAL)
         grid_sizer_depots = wx.FlexGridSizer(rows=1, cols=2, vgap=5, hgap=5)
         
@@ -232,10 +232,10 @@ class Dialog(wx.Dialog):
         tracks = self.GetTracks()
         self.ctrl_reglements.MAJ(tracks)
         # Label de staticbox
-        self.stbRegl.SetLabel(self.ctrl_reglements.GetLabelListe(_("règlements disponibles")))
+        self.stbRegl.SetLabel(self.ctrl_reglements.GetLabelListe(_("rÃ¨glements disponibles")))
 
     def GetTracks(self):
-        """ Récupération des données """
+        """ RÃ©cupÃ©ration des donnÃ©es """
         db = GestionDB.DB()
         req = """SELECT 
         reglements.IDreglement, reglements.IDcompte_payeur, reglements.date, 
@@ -283,11 +283,11 @@ class Dialog(wx.Dialog):
         self.ctrl_depots.Supprimer(None)
         
     def OnBoutonImprimer(self, event):               
-        # Création du menu contextuel
+        # CrÃ©ation du menu contextuel
         menuPop = UTILS_Adaptations.Menu()
         
         # Item Apercu avant impression
-        item = wx.MenuItem(menuPop, 20, _("Aperçu avant impression"))
+        item = wx.MenuItem(menuPop, 20, _("AperÃ§u avant impression"))
         bmp = wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Apercu.png"), wx.BITMAP_TYPE_PNG)
         item.SetBitmap(bmp)
         menuPop.AppendItem(item)

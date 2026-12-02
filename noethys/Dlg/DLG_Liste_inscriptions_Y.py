@@ -1,7 +1,7 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
-# Application :    Noethys, Matthania, modif des colonnes et de l'affichage des activités et gestion des catégories supprimées
+# Application :    Noethys, Matthania, modif des colonnes et de l'affichage des activitÃ©s et gestion des catÃ©gories supprimÃ©es
 # Site internet :  www.noethys.com
 # Auteur:           Ivan LUCAS, JB, Jacques BRUNEL
 # Copyright:       (c) 2010-11 Ivan LUCAS, JB
@@ -75,7 +75,7 @@ class CTRL_Activite(wx.Choice):
         index = 0
         for IDactivite, nom, date_debut in listeActivites :
             self.dictDonnees[index] = IDactivite
-            if nom == None : nom = "Activité inconnue"
+            if nom == None : nom = "ActivitÃ© inconnue"
             listeLabels.append(nom)
             index += 1
         self.SetItems(listeLabels)
@@ -200,7 +200,7 @@ class CTRL_Categories(wx.CheckListBox):
         FROM categories_tarifs
         WHERE IDactivite=%d
         ORDER BY nom;""" % self.IDactivite
-        # récup si manque enregistrement dans categorie_tarifs
+        # rÃ©cup si manque enregistrement dans categorie_tarifs
         req =   """ SELECT inscriptions.IDcategorie_tarif, inscriptions.IDactivite, categories_tarifs.nom
                     FROM inscriptions
                     LEFT JOIN categories_tarifs ON inscriptions.IDcategorie_tarif = categories_tarifs.IDcategorie_tarif
@@ -312,7 +312,7 @@ class CTRL_Colonnes(wx.CheckListBox):
                     selection = index
                 index += 1
 
-        # Sélection
+        # SÃ©lection
         if selection != None :
             self.Select(selection)
             self.EnsureVisible(selection)
@@ -351,12 +351,12 @@ class CTRL_Colonnes(wx.CheckListBox):
     def Monter(self):
         index = self.GetSelection()
         if index == -1 :
-            dlg = wx.MessageDialog(self, _("Vous n'avez sélectionné aucune colonne à déplacer !"), _("Erreur"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Vous n'avez sÃ©lectionnÃ© aucune colonne Ã  dÃ©placer !"), _("Erreur"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return False
         if index == 0 :
-            dlg = wx.MessageDialog(self, _("Cette colonne est déjà la première de la liste !"), _("Erreur"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Cette colonne est dÃ©jÃ  la premiÃ¨re de la liste !"), _("Erreur"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return False
@@ -365,12 +365,12 @@ class CTRL_Colonnes(wx.CheckListBox):
     def Descendre(self):
         index = self.GetSelection()
         if index == -1 :
-            dlg = wx.MessageDialog(self, _("Vous n'avez sélectionné aucune colonne à déplacer !"), _("Erreur"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Vous n'avez sÃ©lectionnÃ© aucune colonne Ã  dÃ©placer !"), _("Erreur"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return False
         if index == len(self.listeCodes)-1 :
-            dlg = wx.MessageDialog(self, _("Cette colonne est déjà la dernière de la liste !"), _("Erreur"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Cette colonne est dÃ©jÃ  la derniÃ¨re de la liste !"), _("Erreur"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return False
@@ -380,7 +380,7 @@ class CTRL_Colonnes(wx.CheckListBox):
         code = self.listeCodes[index]
         code2 = self.listeCodes[index + sens]
 
-        # Récupération des colonnes
+        # RÃ©cupÃ©ration des colonnes
         listeChamps = self.listview.GetListeChamps()
         index = 0
         for dictTemp in listeChamps :
@@ -392,7 +392,7 @@ class CTRL_Colonnes(wx.CheckListBox):
                 dictCode2 = dictTemp
             index += 1
 
-        # Déplacement des colonnes
+        # DÃ©placement des colonnes
         listeChamps[indexCode] = dictCode2
         listeChamps[indexCode2] = dictCode
         self.MAJ(selectCode=dictCode["code"])
@@ -405,11 +405,11 @@ class Parametres(wx.Panel):
         self.parent = parent
         self.listview = listview
         
-        # Activité
-        self.label_annee = wx.StaticText(self, -1, _("Année de fin de l'activité:"))
+        # ActivitÃ©
+        self.label_annee = wx.StaticText(self, -1, _("AnnÃ©e de fin de l'activitÃ©:"))
         self.ctrl_annee = CTRL_Annee(self)
         self.ctrl_annee.SetMinSize((60, -1))
-        self.box_activite_staticbox = wx.StaticBox(self, -1, _("Activité"))
+        self.box_activite_staticbox = wx.StaticBox(self, -1, _("ActivitÃ©"))
         self.ctrl_activite = CTRL_Activite(self)
         self.ctrl_activite.SetMinSize((300, -1))
 
@@ -417,8 +417,8 @@ class Parametres(wx.Panel):
         self.box_groupes_staticbox = wx.StaticBox(self, -1, _("Groupes"))
         self.ctrl_groupes = CTRL_Groupes(self)
         
-        # Catégories
-        self.box_categories_staticbox = wx.StaticBox(self, -1, _("Catégories"))
+        # CatÃ©gories
+        self.box_categories_staticbox = wx.StaticBox(self, -1, _("CatÃ©gories"))
         self.ctrl_categories = CTRL_Categories(self)
         
         # Regroupement
@@ -432,7 +432,7 @@ class Parametres(wx.Panel):
         self.bouton_bas = wx.BitmapButton(self, -1, wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Fleche_bas.png"), wx.BITMAP_TYPE_ANY))
 
         # Actualiser
-        self.bouton_actualiser = CTRL_Bouton_image.CTRL(self, texte=_("Rafraîchir la liste"), cheminImage="Images/32x32/Actualiser.png")
+        self.bouton_actualiser = CTRL_Bouton_image.CTRL(self, texte=_("RafraÃ®chir la liste"), cheminImage="Images/32x32/Actualiser.png")
 
         self.__set_properties()
         self.__do_layout()
@@ -446,12 +446,12 @@ class Parametres(wx.Panel):
         self.Bind(wx.EVT_BUTTON, self.OnBoutonBas, self.bouton_bas)
 
     def __set_properties(self):
-        self.ctrl_activite.SetToolTip(_("Sélectionnez une activité"))
-        self.ctrl_annee.SetToolTip(_("Précisez l'année pour limiter le choix des activités"))
-        self.ctrl_groupes.SetToolTip(_("Cochez les groupes à afficher"))
-        self.ctrl_categories.SetToolTip(_("Cochez les catégories à afficher"))
-        self.ctrl_regroupement.SetToolTip(_("Sélectionnez un regroupement"))
-        self.ctrl_colonnes.SetToolTip(_("Cochez les colonnes souhaitées"))
+        self.ctrl_activite.SetToolTip(_("SÃ©lectionnez une activitÃ©"))
+        self.ctrl_annee.SetToolTip(_("PrÃ©cisez l'annÃ©e pour limiter le choix des activitÃ©s"))
+        self.ctrl_groupes.SetToolTip(_("Cochez les groupes Ã  afficher"))
+        self.ctrl_categories.SetToolTip(_("Cochez les catÃ©gories Ã  afficher"))
+        self.ctrl_regroupement.SetToolTip(_("SÃ©lectionnez un regroupement"))
+        self.ctrl_colonnes.SetToolTip(_("Cochez les colonnes souhaitÃ©es"))
         self.bouton_actualiser.SetToolTip(_("Cliquez ici pour actualiser la liste"))
         self.bouton_haut.SetToolTip(_("Cliquez ici pour monter la colonne"))
         self.bouton_bas.SetToolTip(_("Cliquez ici pour descendre la colonne"))
@@ -459,7 +459,7 @@ class Parametres(wx.Panel):
     def __do_layout(self):
         grid_sizer_base = wx.FlexGridSizer(rows=6, cols=1, vgap=5, hgap=5)
         
-        # Activité
+        # ActivitÃ©
         box_activite = wx.StaticBoxSizer(self.box_activite_staticbox, wx.VERTICAL)
         box_annee = wx.FlexGridSizer(rows=1, cols=2, vgap=0, hgap=5)
         box_annee.Add(self.label_annee, 0, wx.LEFT|wx.RIGHT|wx.EXPAND, 5)
@@ -473,7 +473,7 @@ class Parametres(wx.Panel):
         box_groupes.Add(self.ctrl_groupes, 0, wx.ALL|wx.EXPAND, 5)
         grid_sizer_base.Add(box_groupes, 1, wx.EXPAND, 0)
         
-        # Catégories
+        # CatÃ©gories
         box_categories = wx.StaticBoxSizer(self.box_categories_staticbox, wx.VERTICAL)
         box_categories.Add(self.ctrl_categories, 0, wx.ALL|wx.EXPAND, 5)
         grid_sizer_base.Add(box_categories, 1, wx.EXPAND, 0)
@@ -523,7 +523,7 @@ class Parametres(wx.Panel):
         self.ctrl_activite.MAJ()
 
     def OnBoutonActualiser(self, event):
-        # Récupération des paramètres
+        # RÃ©cupÃ©ration des paramÃ¨tres
         IDactivite = self.ctrl_activite.GetActivite()
         ctrl_annee = self.ctrl_annee.GetValue()
         listeGroupes = self.ctrl_groupes.GetListeGroupes()
@@ -531,21 +531,21 @@ class Parametres(wx.Panel):
         regroupement = self.ctrl_regroupement.GetRegroupement()
         listeColonnes = self.ctrl_colonnes.GetListeColonnes()
 
-        # Vérifications
+        # VÃ©rifications
         if IDactivite == None :
-            dlg = wx.MessageDialog(self, _("Vous n'avez sélectionné aucune activité !"), _("Erreur"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Vous n'avez sÃ©lectionnÃ© aucune activitÃ© !"), _("Erreur"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return False
 
         if len(listeGroupes) == 0 :
-            dlg = wx.MessageDialog(self, _("Vous devez sélectionner au moins un groupe !"), _("Erreur"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Vous devez sÃ©lectionner au moins un groupe !"), _("Erreur"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return False
 
         """if len(listeCategories) == 0 :
-            dlg = wx.MessageDialog(self, _(u"Vous devez sélectionner au moins une catégorie !"), _(u"Erreur"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _(u"Vous devez sÃ©lectionner au moins une catÃ©gorie !"), _(u"Erreur"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return False"""
@@ -566,13 +566,13 @@ class Parametres(wx.Panel):
         listeParametres = []
         
         activite = self.ctrl_activite.GetLabelActivite()
-        listeParametres.append(_("Activité : %s") % activite)
+        listeParametres.append(_("ActivitÃ© : %s") % activite)
 
         groupes = self.ctrl_groupes.GetLabelsGroupes()
         listeParametres.append(_("Groupes : %s") % groupes)
 
         categories = self.ctrl_categories.GetLabelsCategories()
-        listeParametres.append(_("Catégories : %s") % categories)
+        listeParametres.append(_("CatÃ©gories : %s") % categories)
 
         labelParametres = " | ".join(listeParametres)
         return labelParametres
@@ -584,8 +584,8 @@ class Dialog(wx.Dialog):
         wx.Dialog.__init__(self, parent, -1, style=wx.DEFAULT_DIALOG_STYLE|wx.RESIZE_BORDER|wx.MAXIMIZE_BOX|wx.MINIMIZE_BOX)
         self.parent = parent
         
-        intro = _("Vous pouvez ici consulter et imprimer la liste des inscriptions. Commencez par sélectionner une activité avant de cliquer sur le bouton 'Rafraîchir la liste' pour afficher les résultats. Vous pouvez également regrouper les données par type d'informations et sélectionner les colonnes à afficher. Les données peuvent être ensuite imprimées ou exportées au format Texte ou Excel.")
-        titre = _("Liste des inscriptions à une activité")
+        intro = _("Vous pouvez ici consulter et imprimer la liste des inscriptions. Commencez par sÃ©lectionner une activitÃ© avant de cliquer sur le bouton 'RafraÃ®chir la liste' pour afficher les rÃ©sultats. Vous pouvez Ã©galement regrouper les donnÃ©es par type d'informations et sÃ©lectionner les colonnes Ã  afficher. Les donnÃ©es peuvent Ãªtre ensuite imprimÃ©es ou exportÃ©es au format Texte ou Excel.")
+        titre = _("Liste des inscriptions Ã  une activitÃ©")
         self.SetTitle("DLG_Liste_inscriptions_Y")
         self.ctrl_bandeau = CTRL_Bandeau.Bandeau(self, titre=titre, texte=intro, hauteurHtml=30, nomImage="Images/22x22/Smiley_nul.png")
 
@@ -613,13 +613,13 @@ class Dialog(wx.Dialog):
         self.Bind(wx.EVT_BUTTON, self.ExportExcel, self.bouton_excel)
         self.Bind(wx.EVT_BUTTON, self.OnBoutonAide, self.bouton_aide)
 
-        # Init contrôles
+        # Init contrÃ´les
         listeColonnes = self.ctrl_parametres.ctrl_colonnes.GetListeColonnes()
         self.ctrl_listview.MAJ(listeColonnes=listeColonnes)
 
     def __set_properties(self):
-        self.bouton_ouvrir_fiche.SetToolTip(wx.ToolTip(_(u"Cliquez ici pour ouvrir la fiche de la famille sélectionnée dans la liste")))
-        self.bouton_apercu.SetToolTip(wx.ToolTip(_(u"Cliquez ici pour créer un aperçu de la liste")))
+        self.bouton_ouvrir_fiche.SetToolTip(wx.ToolTip(_(u"Cliquez ici pour ouvrir la fiche de la famille sÃ©lectionnÃ©e dans la liste")))
+        self.bouton_apercu.SetToolTip(wx.ToolTip(_(u"Cliquez ici pour crÃ©er un aperÃ§u de la liste")))
         self.bouton_imprimer.SetToolTip(wx.ToolTip(_(u"Cliquez ici pour imprimer la liste")))
         self.bouton_texte.SetToolTip(wx.ToolTip(_(u"Cliquez ici pour exporter la liste au format Texte")))
         self.bouton_excel.SetToolTip(wx.ToolTip(_(u"Cliquez ici pour exporter la liste au format Excel")))
@@ -632,7 +632,7 @@ class Dialog(wx.Dialog):
         
         grid_sizer_contenu = wx.FlexGridSizer(rows=1, cols=3, vgap=5, hgap=5)
         
-        # Panel des paramètres
+        # Panel des paramÃ¨tres
         grid_sizer_contenu.Add(self.ctrl_parametres, 1, wx.EXPAND, 0)
         
         # Liste + Barre de recherche

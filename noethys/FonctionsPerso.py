@@ -1,6 +1,6 @@
 #!/usr/bin/env python
 #------------------------------------------------------------------------
-# Application :    Noethys, complété Matthania
+# Application :    Noethys, complÃ©tÃ© Matthania
 # Auteur:           Ivan LUCAS, Jacques Brunel
 # Copyright:       (c) 2010-11 Ivan LUCAS
 # Licence:         Licence GNU GPL
@@ -50,7 +50,7 @@ def NoPunctuation(txt = ''):
     return regex.replace('  ',' ')
 
 def GetDigit(key):
-    # pour chiffres, le code de la touche keyboard retourne le caractère en str. Linux ok
+    # pour chiffres, le code de la touche keyboard retourne le caractÃ¨re en str. Linux ok
     if 48 <= key <= 57:
         digit = chr(key)
     elif 324 <= key <= 333: # Keypad digits
@@ -69,8 +69,8 @@ def ChiffresSeuls(txt = "", permis = "0123456789+-.,"):
 
 def Supprime_accent(texte):
     if not texte: return
-    liste = [ ("é", "e"), ("è", "e"), ("ê", "e"), ("ë", "e"), ("à", "a"), ("û", "u"), ("ô", "o"),
-              ("ç", "c"), ("î", "i"), ("ï", "i"),("/", ""), ("\\", "")]
+    liste = [ ("Ã©", "e"), ("Ã¨", "e"), ("Ãª", "e"), ("Ã«", "e"), ("Ã ", "a"), ("Ã»", "u"), ("Ã´", "o"),
+              ("Ã§", "c"), ("Ã®", "i"), ("Ã¯", "i"),("/", ""), ("\\", "")]
     txtLow = texte.lower()
     for a, b in liste :
         if not a in txtLow: continue
@@ -86,7 +86,7 @@ def ListeToStr(lst=[], separateur=", "):
 
 # ----- Fonctions affichage -----------------------------
 def GetAttente(parent=None,mess="Travail en cours",titre="Veuillez patienter..."):
-    # parent doit être une fenêtre graphique wx
+    # parent doit Ãªtre une fenÃªtre graphique wx
     busy = wx.lib.agw.pybusyinfo.PyBusyInfo
     return busy(mess, title=titre,
                 icon=wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Logo.png"),
@@ -95,7 +95,7 @@ def GetAttente(parent=None,mess="Travail en cours",titre="Veuillez patienter..."
                 )
 
 def BoucleFrameOuverte(nom, WindowEnCours) :
-    """ Est utilisée dans FrameOuverte """
+    """ Est utilisÃ©e dans FrameOuverte """
     for children in WindowEnCours.GetChildren():
         if children.GetName() == nom : return children
         if len(children.GetChildren()) > 0 :
@@ -112,7 +112,7 @@ def FrameOuverte(nom) :
     reponse = BoucleFrameOuverte(nom, topWindow)
     return reponse
 
-# modifie le wx.StaticText pour gérer le redimensionnement
+# modifie le wx.StaticText pour gÃ©rer le redimensionnement
 class StaticWrapText(wx.StaticText):
     """A StaticText-like widget which implements word wrapping."""
     def __init__(self, *args, **kwargs):
@@ -139,7 +139,7 @@ class StaticWrapText(wx.StaticText):
         lines = []
 
         # get the maximum width (that of our parent)
-        max_width = self.GetParent().GetVirtualSizeTuple()[0]-20 # J'ai ajouté le -20 ici
+        max_width = self.GetParent().GetVirtualSizeTuple()[0]-20 # J'ai ajoutÃ© le -20 ici
         
         index = 0
         current = []
@@ -171,13 +171,13 @@ class StaticWrapText(wx.StaticText):
 # ------------------------------------------------------------------------
 
 def Creation_liste_pb_personnes():
-    """ Création de la liste des problèmes des personnes """
+    """ CrÃ©ation de la liste des problÃ¨mes des personnes """
     listeIDpersonne = Recherche_ContratsEnCoursOuAVenir()
     dictNomsPersonnes, dictProblemesPersonnes = Recherche_problemes_personnes(listeIDpersonnes = tuple(listeIDpersonne))
     return dictNomsPersonnes, dictProblemesPersonnes
                 
 def Recherche_problemes_personnes(listeIDpersonnes = (), infosPersonne=[]):
-    """ Recherche les problèmes dans les dossiers des personnes """
+    """ Recherche les problÃ¨mes dans les dossiers des personnes """
     
     dictProblemes = {}
     dictNoms = {}
@@ -196,7 +196,7 @@ def Recherche_problemes_personnes(listeIDpersonnes = (), infosPersonne=[]):
     DB.executerReq(req)
     listePersonnes = DB.resultatReq()
     
-    # Récupère ici les infos directement dans les contrôles de la fiche individuelle
+    # RÃ©cupÃ¨re ici les infos directement dans les contrÃ´les de la fiche individuelle
     if len(infosPersonne) != 0 :
         listePersonnes = infosPersonne
 
@@ -220,15 +220,15 @@ def Recherche_problemes_personnes(listeIDpersonnes = (), infosPersonne=[]):
         dictNoms[IDpersonne] = nom + " " + prenom
         problemesFiche = []
         
-        # Civilité
-        if civilite == "" or civilite == None : problemesFiche.append( ("Civilité") )
+        # CivilitÃ©
+        if civilite == "" or civilite == None : problemesFiche.append( ("CivilitÃ©") )
         # Nom
         if nom == "" or nom == None : problemesFiche.append( ("Nom de famille") )
         # Nom de jeune fille
         if civilite == "Mme" :
             if nom_jfille == "" or nom_jfille == None : problemesFiche.append( ("Nom de jeune fille") )
-        # Prénom
-        if prenom == "" or prenom == None : problemesFiche.append( ("Prénom") )
+        # PrÃ©nom
+        if prenom == "" or prenom == None : problemesFiche.append( ("PrÃ©nom") )
         # Date de naissance
         if str(date_naiss).strip(" ") == "" or date_naiss == None : problemesFiche.append( ("Date de naissance") )
         # CP_naissance
@@ -238,20 +238,20 @@ def Recherche_problemes_personnes(listeIDpersonnes = (), infosPersonne=[]):
         # Pays de naissance
         if pays_naiss == "" or pays_naiss == None or pays_naiss == 0 : problemesFiche.append( ("Pays de naissance") )
         # Nationalite
-        if nationalite == "" or nationalite == None or nationalite == 0 : problemesFiche.append( ("Nationalité") )
-        # Num Sécu
-        if str(num_secu).strip(" ") == "" or num_secu == None : problemesFiche.append( ("Numéro de sécurité sociale") )
-        # Adresse résidence
-        if adresse_resid == "" or adresse_resid == None : problemesFiche.append( ("Adresse de résidence") )
-        # Code postal résidence
-        if str(cp_resid).strip(" ") == "" or cp_resid == None : problemesFiche.append( ("Code postal de résidence") )
-        # Ville résidence
-        if ville_resid == "" or ville_resid == None : problemesFiche.append( ("Ville de résidence") )
+        if nationalite == "" or nationalite == None or nationalite == 0 : problemesFiche.append( ("NationalitÃ©") )
+        # Num SÃ©cu
+        if str(num_secu).strip(" ") == "" or num_secu == None : problemesFiche.append( ("NumÃ©ro de sÃ©curitÃ© sociale") )
+        # Adresse rÃ©sidence
+        if adresse_resid == "" or adresse_resid == None : problemesFiche.append( ("Adresse de rÃ©sidence") )
+        # Code postal rÃ©sidence
+        if str(cp_resid).strip(" ") == "" or cp_resid == None : problemesFiche.append( ("Code postal de rÃ©sidence") )
+        # Ville rÃ©sidence
+        if ville_resid == "" or ville_resid == None : problemesFiche.append( ("Ville de rÃ©sidence") )
         # Situation
         if IDsituation == "" or IDsituation == None or IDsituation == 0 : problemesFiche.append( ("Situation sociale") )
 
     
-        # Analyse des coordonnées
+        # Analyse des coordonnÃ©es
         req = """SELECT IDcoord
         FROM coordonnees
         WHERE IDpersonne=%d;
@@ -260,9 +260,9 @@ def Recherche_problemes_personnes(listeIDpersonnes = (), infosPersonne=[]):
         listeCoords = DB.resultatReq()
         
         if len(listeCoords) == 0 : 
-            problemesFiche.append( ("Coordonnées téléphoniques") )
+            problemesFiche.append( ("CoordonnÃ©es tÃ©lÃ©phoniques") )
         
-        # Met les données dans le dictionnaire
+        # Met les donnÃ©es dans le dictionnaire
         if len(problemesFiche) != 0 : 
             if (IDpersonne in dictProblemes) == False : dictProblemes[IDpersonne] = {}
             if len(problemesFiche) == 1 : 
@@ -273,12 +273,12 @@ def Recherche_problemes_personnes(listeIDpersonnes = (), infosPersonne=[]):
             
     
     #
-    # Analyse des pièces à fournir
+    # Analyse des piÃ¨ces Ã  fournir
     #
     
     date_jour = datetime.date.today()
     
-    # Initialisation de la base de données
+    # Initialisation de la base de donnÃ©es
     import GestionDB
     DB = GestionDB.DB()
         
@@ -287,7 +287,7 @@ def Recherche_problemes_personnes(listeIDpersonnes = (), infosPersonne=[]):
         piecesPerimees = []
         DictPieces = {}
         
-        # Recherche des pièces SPECIFIQUES que la personne doit fournir...
+        # Recherche des piÃ¨ces SPECIFIQUES que la personne doit fournir...
         req = """
         SELECT types_pieces.IDtype_piece, types_pieces.nom_piece
         FROM diplomes INNER JOIN diplomes_pieces ON diplomes.IDtype_diplome = diplomes_pieces.IDtype_diplome INNER JOIN types_pieces ON diplomes_pieces.IDtype_piece = types_pieces.IDtype_piece
@@ -299,7 +299,7 @@ def Recherche_problemes_personnes(listeIDpersonnes = (), infosPersonne=[]):
         if type(listePiecesAFournir) != list :
             listePiecesAFournir = list(listePiecesAFournir)
         
-        # Recherche des pièces BASIQUES que la personne doit fournir...
+        # Recherche des piÃ¨ces BASIQUES que la personne doit fournir...
         req = """
         SELECT diplomes_pieces.IDtype_piece, types_pieces.nom_piece
         FROM diplomes_pieces INNER JOIN types_pieces ON diplomes_pieces.IDtype_piece = types_pieces.IDtype_piece
@@ -310,7 +310,7 @@ def Recherche_problemes_personnes(listeIDpersonnes = (), infosPersonne=[]):
         
         listePiecesAFournir.extend(listePiecesBasiquesAFournir)
         
-        # Recherche des pièces que la personne possède
+        # Recherche des piÃ¨ces que la personne possÃ¨de
         req = """
         SELECT types_pieces.IDtype_piece, pieces.date_debut, pieces.date_fin
         FROM types_pieces LEFT JOIN pieces ON types_pieces.IDtype_piece = pieces.IDtype_piece
@@ -323,12 +323,12 @@ def Recherche_problemes_personnes(listeIDpersonnes = (), infosPersonne=[]):
         for IDtype_piece, date_debut, date_fin in listePieces :
             dictTmpPieces[IDtype_piece] = (date_debut, date_fin)
         
-        # Passe en revue toutes les pièces à fournir et regarde si la personne possède les pièces correspondantes
+        # Passe en revue toutes les piÃ¨ces Ã  fournir et regarde si la personne possÃ¨de les piÃ¨ces correspondantes
         for IDtype_piece, nom_piece in listePiecesAFournir :
             if (IDtype_piece in dictTmpPieces) == True :
                 date_debut = dictTmpPieces[IDtype_piece][0]
                 date_fin = dictTmpPieces[IDtype_piece][1]
-                # Recherche la validité
+                # Recherche la validitÃ©
                 date_fin = datetime.date(int(date_fin[:4]), int(date_fin[5:7]), int(date_fin[8:10]))
                 reste = str(date_fin - date_jour)
                 if reste != "0:00:00":
@@ -355,21 +355,21 @@ def Recherche_problemes_personnes(listeIDpersonnes = (), infosPersonne=[]):
                 piecesPerimees.append(nom_piece)
 
     
-        # Met les listes de problèmes dans un dictionnaire
+        # Met les listes de problÃ¨mes dans un dictionnaire
         if len(piecesManquantes) != 0 : 
             if (IDpersonne in dictProblemes) == False : dictProblemes[IDpersonne] = {}
             if len(piecesManquantes) == 1 : 
-                categorie = "1 pièce manquante"
+                categorie = "1 piÃ¨ce manquante"
             else:
-                categorie = str(len(piecesManquantes))  + " pièces manquantes"
+                categorie = str(len(piecesManquantes))  + " piÃ¨ces manquantes"
             dictProblemes[IDpersonne][categorie] = piecesManquantes
 
         if len(piecesPerimees) != 0 : 
             if (IDpersonne in dictProblemes) == False : dictProblemes[IDpersonne] = {}
             if len(piecesPerimees) == 1 : 
-                categorie = "1 pièce bientôt périmée"
+                categorie = "1 piÃ¨ce bientÃ´t pÃ©rimÃ©e"
             else:
-                categorie = str(len(piecesPerimees))  + " pièces bientôt périmées"
+                categorie = str(len(piecesPerimees))  + " piÃ¨ces bientÃ´t pÃ©rimÃ©es"
             dictProblemes[IDpersonne][categorie] = piecesPerimees
         
         
@@ -389,20 +389,20 @@ def Recherche_problemes_personnes(listeIDpersonnes = (), infosPersonne=[]):
             due = contrat[2]
             # Signature
             if signature == "" or signature == "Non" : 
-                txt = "Contrat non signé"
+                txt = "Contrat non signÃ©"
                 problemesContrats.append( (txt) )
             # DUE
             if due == "" or due == "Non" : 
-                txt = "DUE à faire"
+                txt = "DUE Ã  faire"
                 problemesContrats.append( (txt) )
         
-        # Met les données dans le dictionnaire
+        # Met les donnÃ©es dans le dictionnaire
         if len(problemesContrats) != 0 : 
             if (IDpersonne in dictProblemes) == False : dictProblemes[IDpersonne] = {}
             if len(problemesContrats) == 1 : 
-                categorie = "1 contrat à voir"
+                categorie = "1 contrat Ã  voir"
             else:
-                categorie = str(len(problemesContrats))  + " contrats à voir"
+                categorie = str(len(problemesContrats))  + " contrats Ã  voir"
             dictProblemes[IDpersonne][categorie] = problemesContrats
     
 
@@ -438,7 +438,7 @@ def Recherche_ContratsEnCoursOuAVenir() :
 # ----------------------------------------------------------------------------------------------------------------------------------------------------------
 
 def EnvoyerMail(adresses = [], sujet="", message=""):
-    """ Envoyer un Email avec le client de messagerie par défaut """
+    """ Envoyer un Email avec le client de messagerie par dÃ©faut """
     if len(adresses) == 1 :
         commande = "mailto:%s" % adresses[0]
     else:
@@ -475,7 +475,7 @@ def Aide(numItem=None):
 ##    return
     
 ##    # ------- TEMPORAIRE : ---------------
-##    txtMessage = _("Le système d'aide n'est pas encore fonctionnel (actuellement en cours de rédaction).\n\nVous pouvez tout de même trouver actuellement de l'aide sur le forum de TeamWorks à l'adresse suivante : \nhttp://teamworks.forumactif.com (ou cliquez dans la barre de menu sur 'Aide' puis 'Accéder au Forum').")
+##    txtMessage = _("Le systÃ¨me d'aide n'est pas encore fonctionnel (actuellement en cours de rÃ©daction).\n\nVous pouvez tout de mÃªme trouver actuellement de l'aide sur le forum de TeamWorks Ã  l'adresse suivante : \nhttp://teamworks.forumactif.com (ou cliquez dans la barre de menu sur 'Aide' puis 'AccÃ©der au Forum').")
 ##    dlg = wx.MessageDialog(None, txtMessage, _("Aide"), wx.OK | wx.ICON_INFORMATION)
 ##    dlg.ShowModal()
 ##    dlg.Destroy()
@@ -489,22 +489,22 @@ def Aide(numItem=None):
     dictAide = {
         1 : ("Leplanning", "", "planning"),
         2 : ("ImprimeruneDUE", "", "Edition DUE"),
-        3 : ("Envoyerunmailgroup", "", "Envoi mail groupé"),
-        4 : ("Creerunnouveaufichier", "", "Créer un nouveau fichier"),
-        5 : ("Imprimerunelistedeprsences", "", "Impression d'une liste de présences"),
+        3 : ("Envoyerunmailgroup", "", "Envoi mail groupÃ©"),
+        4 : ("Creerunnouveaufichier", "", "CrÃ©er un nouveau fichier"),
+        5 : ("Imprimerunelistedeprsences", "", "Impression d'une liste de prÃ©sences"),
         6 : ("Lescontrats", "", "Impression d'un contrat ou d'une DUE"),
         7 : ("Laprotectionparmotdepasse", "", "Saisie du mot de passe d'ouverture"),
-        8 : ("Lescatgoriesdeprsences", "", "Config Catégories de présences"),
-        9 : ("Lespriodesdevacances", "", "Saisie d'une période de vacances"),
+        8 : ("Lescatgoriesdeprsences", "", "Config CatÃ©gories de prÃ©sences"),
+        9 : ("Lespriodesdevacances", "", "Saisie d'une pÃ©riode de vacances"),
         10 : ("Lestypesdecontrats", "", "Config types de contrats"),
-        11 : ("Lescatgoriesdeprsences", "", "Saisie d'une cat de présences"),
+        11 : ("Lescatgoriesdeprsences", "", "Saisie d'une cat de prÃ©sences"),
         12 : ("Personnes", "", "Panneau Personnes"),
         13 : ("Lesvaleursdepoints", "", "Saisie val point"),
-        14 : ("Appliquerunmodledeprsences", "creer_modele", "Saisie d'un modèle"),
+        14 : ("Appliquerunmodledeprsences", "creer_modele", "Saisie d'un modÃ¨le"),
         15 : ("Lespaysetnationalits", "", "Config pays"),
-        16 : ("Lestypesdepices", "", "Config types pièces"),
+        16 : ("Lestypesdepices", "", "Config types piÃ¨ces"),
         17 : ("Lasauvegardeautomatique", "", "Panel sauvegarde automatique"),
-        18 : ("Creerunesauvegarde", "", "Créer une sauvegarde occasionnelle"),
+        18 : ("Creerunesauvegarde", "", "CrÃ©er une sauvegarde occasionnelle"),
         19 : ("Restaurerunesauvegarde", "", "Restaurer une sauvegarde"),
         20 : ("Leschampsdecontrats", "", "Saisie champs contrats"),
         21 : ("Ladresse", "", "Gestion des villes"),
@@ -515,28 +515,28 @@ def Aide(numItem=None):
         26 : ("Laprotectionparmotdepasse", "", "Config Password"),
         27 : ("Lesvaleursdepoints", "", "Config val_point"),
         28 : ("Rechercherdesmisesjour", "", "Updater"),
-        29 : ("Crerunepice", "", "Saisie pièces"),
+        29 : ("Crerunepice", "", "Saisie piÃ¨ces"),
         30 : ("Imprimerdesphotosdepersonnes", "", ""),
-        31 : ("Lesmodlesdecontrats", "", "wiz création modele contrat"),
+        31 : ("Lesmodlesdecontrats", "", "wiz crÃ©ation modele contrat"),
         32 : ("Laprotectionparmotdepasse", "", "Saisie pwd"),
-        33 : ("Saisirunetcheunique", "", "Saisie d'une présence"),
-        34 : ("Lesjoursfris", "", "Config jours fériés"),
+        33 : ("Saisirunetcheunique", "", "Saisie d'une prÃ©sence"),
+        34 : ("Lesjoursfris", "", "Config jours fÃ©riÃ©s"),
         35 : ("Leschampsdecontrats", "", "Config champs contrats"),
         36 : ("Enregistrerunremboursement", "", "Saisie remboursement"),
-        37 : ("Imprimeruncontrat", "", "wiz édition contrat"),
+        37 : ("Imprimeruncontrat", "", "wiz Ã©dition contrat"),
         38 : ("Lesclassifications", "", "Config classifications"),
-        39 : ("Lesjoursfris", "", "Saisie jour férié"),
-        40 : ("Appliquerunmodledeprsences", "", "Application modèle de présences"),
+        39 : ("Lesjoursfris", "", "Saisie jour fÃ©riÃ©"),
+        40 : ("Appliquerunmodledeprsences", "", "Application modÃ¨le de prÃ©sences"),
         41 : ("Lestypesdecontrats", "", "Saisie types contrats"),
         42 : ("Attribuerunephoto", "", "Editeur photo"),
-        43 : ("Lespriodesdevacances", "", "Config périodes vacances"),
-        44 : ("Enregistrerundplacement", "", "Saisie déplacement"),
+        43 : ("Lespriodesdevacances", "", "Config pÃ©riodes vacances"),
+        44 : ("Enregistrerundplacement", "", "Saisie dÃ©placement"),
         45 : ("Lesgadgets", "", "Config gadgets"),
         46 : ("ExporterlespersonnesdansMSOutl", "", "Export Outlook"),
         47 : ("Ouvrirunfichier", "", "Ouvrir un fichier"),
         48 : ("Lestypesdequalifications", "", "Config types diplomes"),
-        49 : ("Assistantdemarrage", "", "Assistant démarrage"),
-        50 : ("Lestypesdepices", "", "Saisie types pièces"),
+        49 : ("Assistantdemarrage", "", "Assistant dÃ©marrage"),
+        50 : ("Lestypesdepices", "", "Saisie types piÃ¨ces"),
         51 : ("Lecalendrier", "", "Le calendrier"),
         52 : ("Lesmodlesdecontrats", "", "Config modeles contrats"),
         53 : ("Lalistedespersonnes", "Options", "Config liste personnes"),
@@ -544,9 +544,9 @@ def Aide(numItem=None):
         55 : ("Lalistedespersonnes", "export_liste", "export liste personnes"),
         56 : ("Lalistedespersonnes", "Imprimer_liste", "Imprimer liste Personnes"),
         57 : ("Laficheindividuelle", "", "Fiche individuelle"),
-        58 : ("Lagestiondesscnarios", "", "Les scénarios"),
+        58 : ("Lagestiondesscnarios", "", "Les scÃ©narios"),
         59 : ("Lesstatistiques", "", "Les statistiques"),
-        60 : ("Lagestiondesutilisateurs", "", "La gestion des utilisateurs réseau"),
+        60 : ("Lagestiondesutilisateurs", "", "La gestion des utilisateurs rÃ©seau"),
         } # NumItem : nomPage, nomAncre, Description
     
     if numItem != None :
@@ -556,14 +556,14 @@ def Aide(numItem=None):
         
         # Aide LINUX : sur internet
         
-        # Préparation du fichier chm
+        # PrÃ©paration du fichier chm
         nomFichier = "http://www.clsh-lannilis.com/teamworks/aide/tw.htm"
-        # Préparation de la page HTML
+        # PrÃ©paration de la page HTML
         if nomPage != "" :
             page = "?" + nomPage + ".html"
         else:
             page = ""
-        # Préparation de l'ancre
+        # PrÃ©paration de l'ancre
         if nomAncre != "" :
             ancre = "#" + nomAncre
         else:
@@ -574,14 +574,14 @@ def Aide(numItem=None):
     else:
         # Aide WINDOWS avec le CHM
         
-        # Préparation du fichier chm
+        # PrÃ©paration du fichier chm
         nomFichier = "Aide/teamworks.chm"
-        # Préparation de la page HTML
+        # PrÃ©paration de la page HTML
         if nomPage != "" :
             page = "::/" + nomPage + ".html"
         else:
             page = ""
-        # Préparation de l'ancre
+        # PrÃ©paration de l'ancre
         if nomAncre != "" :
             ancre = "#" + nomAncre
         else:
@@ -592,7 +592,7 @@ def Aide(numItem=None):
         Popen(commande)
 
 def RecupNomCadrePersonne(IDpersonne):
-    """ Récupère le nom du cadre de décoration pour une personne donnée """
+    """ RÃ©cupÃ¨re le nom du cadre de dÃ©coration pour une personne donnÃ©e """
     import GestionDB
     DB = GestionDB.DB()
     req = "SELECT cadre_photo FROM personnes WHERE IDpersonne=%d;" % IDpersonne
@@ -605,7 +605,7 @@ def RecupNomCadrePersonne(IDpersonne):
     return cadre_photo
 
 def VideRepertoireTemp():
-    """ Supprimer tous les fichiers du répertoire TEMP """
+    """ Supprimer tous les fichiers du rÃ©pertoire TEMP """
     for rep in ("Temp/", UTILS_Fichiers.GetRepTemp()) :
         if os.path.isdir(rep) :
             for nomFichier in os.listdir(rep) :
@@ -620,20 +620,20 @@ def VideRepertoireTemp():
                     print(err)
 
 def VideRepertoireUpdates(forcer=False):
-    """ Supprimer les fichiers temporaires du répertoire Updates """
+    """ Supprimer les fichiers temporaires du rÃ©pertoire Updates """
     try :
         listeReps = UTILS_Fichiers.GetRepUpdates()
         numVersionActuelle = GetVersionLogiciel()
         for nomRep in os.listdir(listeReps) :
             resultat = NeedMaj(versionApp=numVersionActuelle, versionMaj=nomRep)
             if resultat == False or forcer == True :
-                # Le rep est pour une version égale ou plus ancienne
+                # Le rep est pour une version Ã©gale ou plus ancienne
                 if numVersionActuelle != nomRep or forcer == True :
-                    # Si la version est ancienne, suppression du répertoire
+                    # Si la version est ancienne, suppression du rÃ©pertoire
                     import shutil
                     shutil.rmtree(UTILS_Fichiers.GetRepUpdates(nomRep))
                 else:
-                    # La version est égale : on la laisse pour l'instant
+                    # La version est Ã©gale : on la laisse pour l'instant
                     pass
     except Exception as err:
         print(err)
@@ -673,13 +673,13 @@ def AfficheStatsProgramme():
                     if "prt.Print()" in line : nbreImpressionsOL += 1
                     # Recherche une impression PDF avec reportlab
                     if "doc.build(story)" in line : nbreImpressionsPDF += 1
-                    # Recherche des boîtes de dialogue
+                    # Recherche des boÃ®tes de dialogue
                     if "wx.MessageDialog(" in line : nbreBoitesDialogue += 1
                     # Recherche le nbre de fonctions
                     if " def " in line : nbreFonctions += 1
 
                 fichier.close()
-                # Mémorise les résultats
+                # MÃ©morise les rÃ©sultats
                 listeResultats.append((nomFichier, nbreLignes))
                 nbreLignesTotal += nbreLignes
     
@@ -687,7 +687,7 @@ def AfficheStatsProgramme():
     from Data.DATA_Tables import DB_DATA
     nbreTables = len(list(DB_DATA.keys())) + 2
     
-    # Affiche les résultats
+    # Affiche les rÃ©sultats
     for nomFichier, nbreLignes in listeResultats :
         print("%s ---> %d lignes" % (nomFichier, nbreLignes))
     print("----------------------------------------")
@@ -700,7 +700,7 @@ def AfficheStatsProgramme():
     print("Nbre total d'impressions PDF = %d" % nbreImpressionsPDF) 
     print("Nbre total de boites de dialogue = %d" % nbreBoitesDialogue) 
     print("----------------------------------------")
-    print("Nbre tables de données = %d" % nbreTables)
+    print("Nbre tables de donnÃ©es = %d" % nbreTables)
 
 def GetRepertoireProjet(fichier=""):
     frozen = getattr(sys, 'frozen', '')
@@ -737,9 +737,9 @@ def GetVersionLogiciel(datee=False):
     return numVersion
 
 def ConvertVersionTuple(txtVersion=""):
-    """ Convertit un numéro de version texte en tuple """
+    """ Convertit un numÃ©ro de version texte en tuple """
     if "(" in txtVersion:
-        # si la version est avec ('date'), il faut s'en tenir au numéro version
+        # si la version est avec ('date'), il faut s'en tenir au numÃ©ro version
         txtVersion = txtVersion.split("(")[0]
     texteVersion = ChiffresSeuls(txtVersion)
     tupleTemp = []
@@ -750,7 +750,7 @@ def ConvertVersionTuple(txtVersion=""):
 
 def NeedMaj(versionApp="", versionMaj=""):
     """ Compare 2 versions """
-    """ Return True si la version MAJ est plus récente """
+    """ Return True si la version MAJ est plus rÃ©cente """
     b,a = [[int(n) for n in version.split(".")] for version in [versionMaj, versionApp]]
     return b>a
 
@@ -770,7 +770,7 @@ def OuvrirCalculatrice():
 def Formate_taille_octets(size):
     """
     fonction qui prend en argument un nombre d'octets
-    et renvoie la taille la plus adapté
+    et renvoie la taille la plus adaptÃ©
     """
     seuil_Kio = 1024
     seuil_Mio = 1024 * 1024
@@ -800,7 +800,7 @@ def GetIDfichier():
     return IDfichier
 
 def GenerationIDdoc():
-    """ Génération d'un ID unique à base de la date, de l'heure de l'IDfichier et d'un numéro aléatoire """
+    """ GÃ©nÃ©ration d'un ID unique Ã  base de la date, de l'heure de l'IDfichier et d'un numÃ©ro alÃ©atoire """
     IDfichier = GetIDfichier()[14:17]
     import random
     numAleatoire = random.randint(100, 999)
@@ -809,7 +809,7 @@ def GenerationIDdoc():
     return IDdoc
 
 def GenerationNomDoc(prefixe="", extension="pdf", unique=True):
-    """ Génération d'un nom de document dans le répertoire Temp"""
+    """ GÃ©nÃ©ration d'un nom de document dans le rÃ©pertoire Temp"""
     if unique:
         corps = GenerationIDdoc()
     else:
@@ -818,7 +818,7 @@ def GenerationNomDoc(prefixe="", extension="pdf", unique=True):
     return UTILS_Fichiers.GetRepTemp(nomDoc)
 
 def InsertThemeDansOL():
-    """ Pour insérer la prise en charge des thèmes dans les OL """
+    """ Pour insÃ©rer la prise en charge des thÃ¨mes dans les OL """
     # Get fichiers
     listeFichiers = os.listdir(os.getcwd())
     indexFichier = 0
@@ -846,7 +846,7 @@ def InsertThemeDansOL():
 
                 listeLignes.append(ligne)
 
-            # Clôture des fichiers
+            # ClÃ´ture des fichiers
             fichier.close()
 
             # Ecriture du nouveau fichier
@@ -865,7 +865,7 @@ if __name__ == "__main__":
     """
     import wx.lib.dialogs as dialogs
     image = wx.Bitmap("Static/Images/32x32/Activite.png", wx.BITMAP_TYPE_ANY)
-    message2 = "Ceci est un message super méga long qui doit prendre pas mal de place !\n" * 50
+    message2 = "Ceci est un message super mÃ©ga long qui doit prendre pas mal de place !\n" * 50
     dlg = dialogs.MultiMessageDialog(None, "Ceci est le message 1", caption = "Message Box", msg2=message2, style = wx.ICON_EXCLAMATION | wx.OK | wx.CANCEL, icon=None, btnLabels={wx.ID_OK : "Ok", wx.ID_CANCEL : "Annuler"})
     attente = GetAttente(dlg)
     dlg.ShowModal()
@@ -880,10 +880,10 @@ if __name__ == "__main__":
 ##        print x
 ##    print "-------------------- Modules trouves : %d --------------------" % len(listeModules) 
     
-    # Créer des données virtuelles dans DB
+    # CrÃ©er des donnÃ©es virtuelles dans DB
     #InsertThemeDansOL()
 
-    # Génération d'un nom de document
+    # GÃ©nÃ©ration d'un nom de document
     #print GenerationNomDoc("document", "pdf")
     
     print(NeedMaj("1.3.2.1", "1.3.2.05"))

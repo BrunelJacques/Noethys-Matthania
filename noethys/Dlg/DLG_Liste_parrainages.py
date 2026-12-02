@@ -1,7 +1,7 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
-# Application :    Noethys, suivi de contrôle des parrainages évolution de cerfa
+# Application :    Noethys, suivi de contrÃ´le des parrainages Ã©volution de cerfa
 # Auteur:          Ivan LUCAS, JB
 # Licence:         Licence GNU GPL
 #------------------------------------------------------------------------
@@ -28,12 +28,12 @@ class Dialog(wx.Dialog):
                            size=(1350,600))
         self.parent = parent
         self.annee = 0
-        intro = _("Vous trouvez ici une liste de contrôle des inscriptions parrainées sur la période. Une ligne pour chaque famille filleule regroupe ses inscriptions parrainées")
+        intro = _("Vous trouvez ici une liste de contrÃ´le des inscriptions parrainÃ©es sur la pÃ©riode. Une ligne pour chaque famille filleule regroupe ses inscriptions parrainÃ©es")
         titre = _("Liste des parrainages")
         self.ctrl_bandeau = CTRL_Bandeau.Bandeau(self, titre=titre, texte=intro, hauteurHtml=30, nomImage="Images/22x22/Smiley_nul.png")
 
-        # Période
-        self.periode_staticbox = wx.StaticBox(self, -1, _("Période de référence"))
+        # PÃ©riode
+        self.periode_staticbox = wx.StaticBox(self, -1, _("PÃ©riode de rÃ©fÃ©rence"))
         self.label_date_debut = wx.StaticText(self, -1, "Du")
         self.ctrl_date_debut = CTRL_Saisie_date.Date2(self)
         self.label_date_fin = wx.StaticText(self, -1, _("Au"))
@@ -41,15 +41,15 @@ class Dialog(wx.Dialog):
         self.btn_plus = wx.Button(self,label="+1an",size=(40,25))
         self.btn_moins = wx.Button(self,label="-1an",size=(40,25))
 
-        # Paramètres
+        # ParamÃ¨tres
         self.options_staticbox = wx.StaticBox(self, -1, _("Filtres"))
-        self.ctrl_anterieur = wx.CheckBox(self,label=" Report des parrainages antérieurs")
+        self.ctrl_anterieur = wx.CheckBox(self,label=" Report des parrainages antÃ©rieurs")
         self.ctrl_anterieur.SetMinSize((200, -1))
 
-        self.ctrl_post = wx.CheckBox(self,label=" Avec les réductions postérieures")
+        self.ctrl_post = wx.CheckBox(self,label=" Avec les rÃ©ductions postÃ©rieures")
         self.ctrl_post.SetMinSize((200, -1))
 
-        self.btnInfo1 = wx.StaticText(self,-1, " COULEURS : azur-Impayés,pbRatio; cyste-Réduc.orphelines; saumon-Réduc.perdues; rose-Pb parrain")
+        self.btnInfo1 = wx.StaticText(self,-1, " COULEURS : azur-ImpayÃ©s,pbRatio; cyste-RÃ©duc.orphelines; saumon-RÃ©duc.perdues; rose-Pb parrain")
 
         # ListeView
         self.listviewAvecFooter = OL_Liste_parrainages.ListviewAvecFooter(self, kwargs={}) 
@@ -67,13 +67,13 @@ class Dialog(wx.Dialog):
         self.bouton_liste_export_excel = wx.BitmapButton(self, -1, wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Excel.png"), wx.BITMAP_TYPE_ANY))
         
         # Actualiser
-        self.bouton_actualiser = CTRL_Bouton_image.CTRL(self, texte=_("Rafraîchir la liste"), cheminImage=Chemins.GetStaticPath("Images/32x32/Actualiser.png"))
+        self.bouton_actualiser = CTRL_Bouton_image.CTRL(self, texte=_("RafraÃ®chir la liste"), cheminImage=Chemins.GetStaticPath("Images/32x32/Actualiser.png"))
         self.bouton_fermer = CTRL_Bouton_image.CTRL(self, id=wx.ID_CANCEL, texte=_("Fermer"), cheminImage=Chemins.GetStaticPath("Images/32x32/Fermer.png"))
 
         self.__set_properties()
         self.__do_layout()
 
-        # Init contrôles
+        # Init contrÃ´les
         wx.CallAfter(self.MAJ)
 
     def __set_properties(self):
@@ -89,18 +89,18 @@ class Dialog(wx.Dialog):
         self.Bind(wx.EVT_BUTTON, self.OnBtnPlusMoins, self.btn_plus)
         self.Bind(wx.EVT_BUTTON, self.OnBtnPlusMoins, self.btn_moins)
 
-        self.ctrl_date_debut.SetToolTip(_("Saisissez la date de début de période"))
-        self.ctrl_date_fin.SetToolTip(_("Saisissez la date de fin de période"))
+        self.ctrl_date_debut.SetToolTip(_("Saisissez la date de dÃ©but de pÃ©riode"))
+        self.ctrl_date_fin.SetToolTip(_("Saisissez la date de fin de pÃ©riode"))
         self.btn_plus.SetToolTip("Cliquez pour avancer d'un an les dates")
         self.btn_moins.SetToolTip("Cliquez pour reculer d'un an les dates")
         self.btn_plus.Name = 'plus'
         self.btn_moins.Name = 'moins'
 
-        self.ctrl_anterieur.SetToolTip(_("Il s'agit des parrainages qui étaient en attente au début de période et de leurs réductions ultérieures liées."))
-        self.ctrl_post.SetToolTip(_("Il s'agit des réductions qui ont pu être attribuées postérieurement à la période étudiée."))
-        self.bouton_ouvrir_parrain.SetToolTip(_("Cliquez ici pour ouvrir la fiche famille du parrain de la ligne sélectionnée"))
-        self.bouton_ouvrir_filleul.SetToolTip(_("Cliquez ici pour ouvrir la fiche famille du filleul de la ligne sélectionnée"))
-        self.bouton_apercu.SetToolTip(_("Cliquez ici pour créer un aperçu avant impression de la liste"))
+        self.ctrl_anterieur.SetToolTip(_("Il s'agit des parrainages qui Ã©taient en attente au dÃ©but de pÃ©riode et de leurs rÃ©ductions ultÃ©rieures liÃ©es."))
+        self.ctrl_post.SetToolTip(_("Il s'agit des rÃ©ductions qui ont pu Ãªtre attribuÃ©es postÃ©rieurement Ã  la pÃ©riode Ã©tudiÃ©e."))
+        self.bouton_ouvrir_parrain.SetToolTip(_("Cliquez ici pour ouvrir la fiche famille du parrain de la ligne sÃ©lectionnÃ©e"))
+        self.bouton_ouvrir_filleul.SetToolTip(_("Cliquez ici pour ouvrir la fiche famille du filleul de la ligne sÃ©lectionnÃ©e"))
+        self.bouton_apercu.SetToolTip(_("Cliquez ici pour crÃ©er un aperÃ§u avant impression de la liste"))
         self.bouton_imprimer.SetToolTip(_("Cliquez ici pour imprimer directement la liste"))
         self.bouton_liste_export_texte.SetToolTip(_("Cliquez ici pour exporter cette liste au format Texte"))
         self.bouton_liste_export_excel.SetToolTip(_("Cliquez ici pour exporter cette liste au format Excel"))
@@ -108,7 +108,7 @@ class Dialog(wx.Dialog):
         self.bouton_fermer.SetToolTip(_("Cliquez ici pour fermer"))
         self.SetMinSize((1000, 700))
 
-        # Données par défaut
+        # DonnÃ©es par dÃ©faut
         anneeActuelle = datetime.date.today().year
         self.ctrl_date_debut.SetDate(datetime.date(anneeActuelle-1, 1, 1))
         self.ctrl_date_fin.SetDate(datetime.date(anneeActuelle-1, 12, 31))
@@ -119,10 +119,10 @@ class Dialog(wx.Dialog):
         grid_sizer_base = wx.FlexGridSizer(rows=5, cols=1, vgap=10, hgap=10)
         grid_sizer_base.Add(self.ctrl_bandeau, 0, wx.EXPAND, 0)
 
-        # Paramètres
+        # ParamÃ¨tres
         grid_sizer_params = wx.FlexGridSizer(rows=1, cols=2, vgap=3, hgap=0)
 
-        # Date de référence
+        # Date de rÃ©fÃ©rence
         staticbox_periode = wx.StaticBoxSizer(self.periode_staticbox, wx.VERTICAL)
         grid_sizer_periode = wx.FlexGridSizer(rows=3, cols=3, vgap=5, hgap=5)
         grid_sizer_periode.Add(self.label_date_debut, 0, wx.ALIGN_CENTER_VERTICAL, 0)
@@ -134,7 +134,7 @@ class Dialog(wx.Dialog):
         staticbox_periode.Add(grid_sizer_periode, 1, wx.ALL | wx.EXPAND, 5)
         grid_sizer_params.Add(staticbox_periode, 1, wx.RIGHT | wx.EXPAND, 5)
 
-        # Autres paramètres
+        # Autres paramÃ¨tres
         staticbox_options = wx.StaticBoxSizer(self.options_staticbox, wx.VERTICAL)
         grid_sizer_options = wx.FlexGridSizer(rows=2, cols=2, vgap=5, hgap=5)
         grid_sizer_options.Add(self.ctrl_anterieur, 0, wx.ALIGN_CENTER_VERTICAL, 0)
@@ -197,7 +197,7 @@ class Dialog(wx.Dialog):
 
     def MAJ(self, event=None):
         # MAJ de la liste
-        attente = wx.BusyInfo(_("Recherche des données..."), self)
+        attente = wx.BusyInfo(_("Recherche des donnÃ©es..."), self)
         self.ctrl_listview.MAJ() 
         del attente
         

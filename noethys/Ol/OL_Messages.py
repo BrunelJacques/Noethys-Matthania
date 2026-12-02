@@ -1,7 +1,7 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
-# Application :    Noethys, gestion multi-activités
+# Application :    Noethys, gestion multi-activitÃ©s
 # Site internet :  www.noethys.com
 # Auteur:           Ivan LUCAS
 # Copyright:       (c) 2010-11 Ivan LUCAS
@@ -57,7 +57,7 @@ class Track(object):
     
 class ListView(FastObjectListView):
     def __init__(self, *args, **kwds):
-        # Récupération des paramètres perso
+        # RÃ©cupÃ©ration des paramÃ¨tres perso
         mode = kwds.pop("mode", "accueil") # "accueil", "famille", "individu", "liste"
         self.IDfamille = kwds.pop("IDfamille", None)
         self.IDindividu = kwds.pop("IDindividu", None)
@@ -85,7 +85,7 @@ class ListView(FastObjectListView):
         self.donnees = self.GetTracks()
 
     def GetTracks(self):
-        """ Récupération des données """
+        """ RÃ©cupÃ©ration des donnÃ©es """
         listeID = None
         
         condition = ""
@@ -95,7 +95,7 @@ class ListView(FastObjectListView):
         if MODE == "individu" : condition = "WHERE IDindividu=%d" % self.IDindividu
         # Si on vient de l'accueil
         if MODE == "accueil" : condition = "WHERE afficher_accueil=1 AND date_parution<='%s'" % str(datetime.date.today())
-        # Si on souhaite une liste complète des messages
+        # Si on souhaite une liste complÃ¨te des messages
         if MODE == "liste" : condition = ""
 
         DB = GestionDB.DB()
@@ -105,7 +105,7 @@ class ListView(FastObjectListView):
         %s;""" % condition
         ret = DB.ExecuterReq(req)
         if ret != "ok":
-            # compatibilité anciennes bases
+            # compatibilitÃ© anciennes bases
             req = """SELECT IDmessage, type, IDcategorie, date_saisie, IDutilisateur, date_parution, priorite,
             afficher_accueil, afficher_liste, IDfamille, IDindividu, texte, nom, rappel, NULL
             FROM messages 
@@ -133,10 +133,10 @@ class ListView(FastObjectListView):
         self.evenRowsBackColor = wx.Colour(255, 255, 255)
         self.useExpansionColumn = True
         
-        # Préparation de la listeImages
+        # PrÃ©paration de la listeImages
         imgImportant = self.AddNamedImages("attention", wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Attention.png"), wx.BITMAP_TYPE_PNG))
         
-        # Formatage des données
+        # Formatage des donnÃ©es
         def GetImagePriorite(track):
             if track.priorite == "HAUTE" : return imgImportant
             else: return None
@@ -168,7 +168,7 @@ class ListView(FastObjectListView):
             self.selectionTrack = None
         self.InitModel()
         self.InitObjectListView()
-        # Sélection d'un item
+        # SÃ©lection d'un item
         if self.selectionTrack != None :
             self.SelectObject(self.selectionTrack, deselectOthers=True, ensureVisible=True)
         self.selectionID = None
@@ -188,7 +188,7 @@ class ListView(FastObjectListView):
             noSelection = False
             ID = self.Selection()[0].IDmessage
                 
-        # Création du menu contextuel
+        # CrÃ©ation du menu contextuel
         menuPop = UTILS_Adaptations.Menu()
 
         # Item Modifier
@@ -218,7 +218,7 @@ class ListView(FastObjectListView):
 
         menuPop.AppendSeparator()
     
-        # Génération automatique des fonctions standards
+        # GÃ©nÃ©ration automatique des fonctions standards
         self.GenerationContextMenu(menuPop, titre=_("Liste des messages"))
         
         self.PopupMenu(menuPop)
@@ -240,7 +240,7 @@ class ListView(FastObjectListView):
         if MODE == "famille" and UTILS_Utilisateurs.VerificationDroitsUtilisateurActuel("familles_messages", "modifier") == False : return
         if MODE == "individu" and UTILS_Utilisateurs.VerificationDroitsUtilisateurActuel("individus_messages", "modifier") == False : return
         if len(self.Selection()) == 0 :
-            dlg = wx.MessageDialog(self, _("Vous n'avez sélectionné aucun message à modifier dans la liste !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Vous n'avez sÃ©lectionnÃ© aucun message Ã  modifier dans la liste !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return
@@ -256,7 +256,7 @@ class ListView(FastObjectListView):
         if MODE == "famille" and UTILS_Utilisateurs.VerificationDroitsUtilisateurActuel("familles_messages", "supprimer") == False : return
         if MODE == "individu" and UTILS_Utilisateurs.VerificationDroitsUtilisateurActuel("individus_messages", "supprimer") == False : return
         if len(self.Selection()) == 0 :
-            dlg = wx.MessageDialog(self, _("Vous n'avez sélectionné aucun message à supprimer dans la liste !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Vous n'avez sÃ©lectionnÃ© aucun message Ã  supprimer dans la liste !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return
@@ -271,7 +271,7 @@ class ListView(FastObjectListView):
             DB.ReqDEL("messages", "IDmessage", IDmessage)
             DB.Close() 
             
-            # Mémorise l'action dans l'historique
+            # MÃ©morise l'action dans l'historique
             if len(texte) > 450 : texte = texte[450:] + "..."
             UTILS_Historique.InsertActions([{
                 "IDindividu" : IDindividu,

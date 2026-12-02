@@ -1,9 +1,9 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
 # Application :    Noethys, Matthania
 # Auteur:           Ivan LUCAS, JB, Jacques Brunel
-# Gestion de la table Articles dÈfinissant le regroupement des lignes
+# Gestion de la table Articles d√©finissant le regroupement des lignes
 #------------------------------------------------------------------------
 
 from Utils.UTILS_Traduction import _
@@ -15,7 +15,7 @@ from Data import DATA_Tables
 from Ctrl.CTRL_ObjectListView import FastObjectListView, ColumnDefn, CTRL_Outils
 from Utils import UTILS_Utilisateurs
 from Utils import UTILS_Config
-SYMBOLE = UTILS_Config.GetParametre("monnaie_symbole", "§")
+SYMBOLE = UTILS_Config.GetParametre("monnaie_symbole", "‚Ç¨")
 
 class Track(object):
     def __init__(self, donnees):
@@ -56,11 +56,11 @@ class ListView(FastObjectListView):
         self.listeChampsSQL = [str((a)) for a, b, c in DATA_Tables.DB_DATA[self.nomTable]]
         self.listeChampsTrack = ["code", "libelle", "conditions", "calcul", "prix1", "prix2", "facture", "compta","nivFamille","nivActivite",]
         if len(self.listeChampsSQL) != len(self.listeChampsTrack) :
-            GestionDB.MessageBox(self, "ProblËme programmation des champs : " + self.nomTable)
+            GestionDB.MessageBox(self, "Probl√®me programmation des champs : " + self.nomTable)
             self.Destroy()
 
     def GetDonnees(self):
-        """ RÈcupÈration des donnÈes sous forme liste de dictionnaires"""
+        """ R√©cup√©ration des donn√©es sous forme liste de dictionnaires"""
         donnees= []
         champsSQL = ""
         for item in self.listeChampsSQL :
@@ -71,7 +71,7 @@ class ListView(FastObjectListView):
         DB.ExecuterReq(req,MsgBox="ExecuterReq")
         recordset = DB.ResultatReq()
         DB.Close()
-        # Transposition des donnÈes SQL avec les noms de champs utilisÈs en track
+        # Transposition des donn√©es SQL avec les noms de champs utilis√©s en track
         for item in recordset :
             i = 0
             record = {}
@@ -82,7 +82,7 @@ class ListView(FastObjectListView):
         return donnees
 
     def GetTracks(self):
-        #Transpose les donnÈes de type listes avec clÈs en objets tracks avec attributs pour OLV
+        #Transpose les donn√©es de type listes avec cl√©s en objets tracks avec attributs pour OLV
         donnees = self.GetDonnees()
         listeListeView = []
         for item in donnees:
@@ -115,7 +115,7 @@ class ListView(FastObjectListView):
             ColumnDefn(_("Act"), 'left',30, "nivActivite", typeDonnee="entier"),
             ]
         self.SetColumns(definitionColonnes)
-        self.SetEmptyListMsg(_("Aucun article dÈfini"))
+        self.SetEmptyListMsg(_("Aucun article d√©fini"))
         self.SetEmptyListMsgFont(wx.FFont(11, wx.DEFAULT, faceName="Tekton"))
         self.SetSortColumn(self.columns[0])
         self.SetObjects(self.listeOLV)
@@ -136,7 +136,7 @@ class ListView(FastObjectListView):
         else:
             noSelection = False
             ID = self.Selection()[0].code
-        # CrÈation du menu contextuel
+        # Cr√©ation du menu contextuel
         menuPop = wx.Menu()
 
         # Item Ajouter
@@ -167,7 +167,7 @@ class ListView(FastObjectListView):
         menuPop.AppendSeparator()
     
         # Item Apercu avant impression
-        item = wx.MenuItem(menuPop, 40, _("AperÁu avant impression"))
+        item = wx.MenuItem(menuPop, 40, _("Aper√ßu avant impression"))
         bmp = wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Apercu.png"), wx.BITMAP_TYPE_PNG)
         item.SetBitmap(bmp)
         menuPop.Append(item)
@@ -196,7 +196,7 @@ class ListView(FastObjectListView):
     def SaisieArticle(self, selection, mode):
         articleNomsSQL = []
         if UTILS_Utilisateurs.VerificationDroitsUtilisateurActuel("parametrage_activites", "creer") == False :
-            GestionDB.MessageBox(self,"Vous n'avez pas les droits de paramÈtrage des  activitÈs")
+            GestionDB.MessageBox(self,"Vous n'avez pas les droits de param√©trage des  activit√©s")
         else :
             dlg = DLG_SaisieArticles.Dialog(self,mode)
             if mode != "ajout" :
@@ -222,7 +222,7 @@ class ListView(FastObjectListView):
 
     def Modifier(self, event):
         if len(self.Selection()) == 0 :
-            GestionDB.MessageBox(self, "Vous n'avez sÈlectionnÈ aucun article dans la liste")
+            GestionDB.MessageBox(self, "Vous n'avez s√©lectionn√© aucun article dans la liste")
             return
         index = self.SelectedItemCount
         oldCode = self.Selection()[0].code
@@ -248,12 +248,12 @@ class ListView(FastObjectListView):
     def Supprimer(self, event):
         if UTILS_Utilisateurs.VerificationDroitsUtilisateurActuel("parametrage_activites", "supprimer") == False : return
         if len(self.Selection()) == 0 :
-            dlg = wx.MessageDialog(self, _("Vous n'avez sÈlectionnÈ aucun article dans la liste"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Vous n'avez s√©lectionn√© aucun article dans la liste"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return
         track = self.Selection()[0]
-        # VÈrifie que ce type de article n'a pas dÈj‡ ÈtÈ utilisÈ
+        # V√©rifie que ce type de article n'a pas d√©j√† √©t√© utilis√©
         DB = GestionDB.DB()
         req ="""SELECT COUNT(ligCodeArticle)
                 FROM matPiecesLignes
@@ -263,7 +263,7 @@ class ListView(FastObjectListView):
         resultat = DB.ResultatReq()
         nbreArticles = resultat[0][0]
         if nbreArticles > 0 :
-            dlg = wx.MessageDialog(self, _("Cet article '%s' a dÈj‡ ÈtÈ attribuÈ %d fois.\n\nVous ne pouvez donc pas le supprimer !") % (track.code,nbreArticles), _("Suppression impossible"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Cet article '%s' a d√©j√† √©t√© attribu√© %d fois.\n\nVous ne pouvez donc pas le supprimer !") % (track.code,nbreArticles), _("Suppression impossible"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return

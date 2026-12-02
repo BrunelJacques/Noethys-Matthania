@@ -1,7 +1,7 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
-# Application :    Noethys, dérive de OL_Attestations_cerfa, pour ctrl parrainages
+# Application :    Noethys, dÃ©rive de OL_Attestations_cerfa, pour ctrl parrainages
 # Auteur:           Ivan LUCAS, JB
 # Licence:         Licence GNU GPL
 #------------------------------------------------------------------------
@@ -18,7 +18,7 @@ from Utils.UTILS_Traduction import _
 from Ctrl.CTRL_ObjectListView import ObjectListView, ColumnDefn, CTRL_Outils, PanelAvecFooter
 from Utils.UTILS_Dates import DateEngFr
 
-SYMBOLE = UTILS_Config.GetParametre("monnaie_symbole", "¤")
+SYMBOLE = UTILS_Config.GetParametre("monnaie_symbole", "â‚¬")
 
 FondCyste = wx.Colour(255, 200, 250) # Mauve clair
 FondRose = wx.Colour(255, 117, 117) # Rose clair
@@ -109,7 +109,7 @@ class ListView(ObjectListView):
                 if not IDprestation in lstIDprestations:
                     lstIDprestations.append(IDprestation)
 
-                # exclusion des réductions hors période
+                # exclusion des rÃ©ductions hors pÃ©riode
                 dteReduc = item[champs.index('ligDate')]
                 post=1
                 if (not self.post) and dteReduc and dteReduc > str(self.dteFin):
@@ -136,7 +136,7 @@ class ListView(ObjectListView):
                     dictKeys[IDparrain] = (periode,IDparrain,IDfilleul)
                 dictP['lstIDprestations'] = []
                 dictP = dictParrainages[(periode,IDparrain,IDfilleul)]
-                # première série de calculs
+                # premiÃ¨re sÃ©rie de calculs
                 # ['prenoms','nbInscriptions','nbAbandons','nbAttente','caFilleuls','solde','regle','mttReduc','datesReduc','ratio','flagOk']
 
                 dictP['prenoms'].append("%s"%item[champs.index('prenom')])
@@ -155,7 +155,7 @@ class ListView(ObjectListView):
                 if item[champs.index('montant')] != None:
                     dictP['caFilleuls'] += item[champs.index('montant')]
 
-        # recherche des ventilations réglant les prestations
+        # recherche des ventilations rÃ©glant les prestations
         req = """
             SELECT ventilation.IDcompte_payeur, ventilation.IDprestation, Sum(ventilation.montant)
             FROM ventilation
@@ -164,7 +164,7 @@ class ListView(ObjectListView):
             ;"""%(str(lstIDprestations)[1:-1],str(lstIDfilleuls)[1:-1],)
         DB.ExecuterReq(req,MsgBox="OL_Liste_parrainages.GetDonnees3")
         lstReglements = DB.ResultatReq()
-        # constitution d'un dictionnaire des règlements
+        # constitution d'un dictionnaire des rÃ¨glements
         dictReglements = {}
         if len(lstReglements) > 0:
             for IDfilleul, IDprestation,regle in lstReglements:
@@ -172,7 +172,7 @@ class ListView(ObjectListView):
                     dictReglements[(IDfilleul,IDprestation)] = 0.0
                 dictReglements[IDfilleul,IDprestation] += regle
 
-        # recherche réductions orphelines sur les parrains retenus
+        # recherche rÃ©ductions orphelines sur les parrains retenus
         where = """
             WHERE (matPiecesLignes.ligCodeArticle Like '%%parrain%%')
                     AND (matParrainages.parIDligneParr Is Null) 
@@ -194,20 +194,20 @@ class ListView(ObjectListView):
         DB.ExecuterReq(req,MsgBox="OL_Liste_parrainages.GetDonnees2")
         lstReductions = DB.ResultatReq()
         DB.Close()
-        # inclusion des réductions orphelines sur la première clé du parrain
+        # inclusion des rÃ©ductions orphelines sur la premiÃ¨re clÃ© du parrain
         if len(lstReductions) > 0:
             for IDparrain, montant in lstReductions:
                 dictP = dictParrainages[dictKeys[IDparrain]]
                 dictP['mttReduc'] -= montant
                 dictP['datesReduc'].append("orphelines")
-                # maqueur flag présence d'au moins une orpheline
+                # maqueur flag prÃ©sence d'au moins une orpheline
                 if dictP['flagOk'] & 1 == 0:
                     dictP['flagOk'] = 1 | dictP['flagOk']
 
-        # complète les champs calculés
+        # complÃ¨te les champs calculÃ©s
         for key, dictP in dictParrainages.items() :
             (periode, IDparrain, IDfilleul) = key
-            # ajout des ventilations de la prestation dans le réglé
+            # ajout des ventilations de la prestation dans le rÃ©glÃ©
             for IDprestation in dictP['lstIDprestations']:
                 if (IDfilleul, IDprestation) in dictReglements:
                     dictP['regle'] += dictReglements[(IDfilleul, IDprestation)]
@@ -217,7 +217,7 @@ class ListView(ObjectListView):
             if dictP['caFilleuls'] == 0: dictP['caFilleuls'] = 1.0
             dictP['ratio'] = round(100 * dictP['mttReduc'] / dictP['caFilleuls'] )
 
-            # marqueur flag réduction perdue
+            # marqueur flag rÃ©duction perdue
             if dictP['IDligneParr'] and ((not dictP['reduction']) or dictP['reduction'] == 0):
                 if dictP['flagOk'] & 2 == 0:
                     dictP['flagOk'] = 2 | dictP['flagOk']
@@ -231,7 +231,7 @@ class ListView(ObjectListView):
         # fin GetDonnees
 
     def GetTracks(self):
-        # Récupération des données prestations
+        # RÃ©cupÃ©ration des donnÃ©es prestations
         lstDonneesOlv = []
         for key, dict in self.GetDonnees().items() :
             track = Track(dict)
@@ -247,7 +247,7 @@ class ListView(ObjectListView):
         self.imgDepannage = self.AddNamedImages("depannage", wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Depannage.png"), wx.BITMAP_TYPE_PNG))
 
         def GetImgParrain(track):
-            # nom du parrain absent non pointé par la table matParrainages
+            # nom du parrain absent non pointÃ© par la table matParrainages
             ret = None
             if track.flagOk & 4 == 4:
                 ret =  self.imgDepannage
@@ -255,25 +255,25 @@ class ListView(ObjectListView):
 
         def GetImgReduc(track):
             ret = None
-            # cumul 1 et 2 :Présence de réduction orphelines de pointeur et parrainages pointant du vide
+            # cumul 1 et 2 :PrÃ©sence de rÃ©duction orphelines de pointeur et parrainages pointant du vide
             if track.flagOk & 3 == 3:
                 ret = self.imgVert
-            # le pointage a été forcé
+            # le pointage a Ã©tÃ© forcÃ©
             elif track.IDligneParr == 0:
                 ret = self.imgOk
-            # Présence de réduction orphelines de pointeur
+            # PrÃ©sence de rÃ©duction orphelines de pointeur
             elif track.flagOk & 1:
                 ret = self.imgOrange
-            # Réduction: parrainages pointe du vide dans les lignes de réductions
+            # RÃ©duction: parrainages pointe du vide dans les lignes de rÃ©ductions
             elif track.flagOk & 2:
                 ret =  self.imgRouge
             return ret
 
         def GetImgSolde(track):
-            # non réglé mais pas de réduction accordée
+            # non rÃ©glÃ© mais pas de rÃ©duction accordÃ©e
             if track.solde > 0 and track.reduction == 0:
                 return self.imgVert
-            # non réglé
+            # non rÃ©glÃ©
             if track.solde > 0 :
                 return self.imgRouge
             return
@@ -325,7 +325,7 @@ class ListView(ObjectListView):
         self.evenRowsBackColor = "#F0FBED" # Vert clair
         self.rowFormatter = rowFormatter
 
-        # Paramètres ListView
+        # ParamÃ¨tres ListView
         self.useExpansionColumn = True
 
         lstColonnes = [
@@ -335,25 +335,25 @@ class ListView(ObjectListView):
                        imageGetter = GetImgParrain),
             ColumnDefn("No filleul", 'right', 40, 'IDfilleul', typeDonnee='entier'),
             ColumnDefn("Fam. filleuls", 'left', -1, 'libFilleul', typeDonnee='texte',isSpaceFilling=True),
-            ColumnDefn("Prénoms des filleuls", 'left', 100, 'prenoms', typeDonnee='texte',
+            ColumnDefn("PrÃ©noms des filleuls", 'left', 100, 'prenoms', typeDonnee='texte',
                        stringConverter=FmtListe),
             ColumnDefn("Inscrits ", 'right', 50, 'nbInscriptions', typeDonnee='entier'),
             ColumnDefn("Abandon Filleul", 'right', 50, 'nbAbandons', typeDonnee='entier'),
-            ColumnDefn("Attente Réduc", 'right', 50, 'nbAttente', typeDonnee='entier'),
-            ColumnDefn("Facturé", 'right', 80, 'caFilleuls', typeDonnee='entier',stringConverter=FmtMontant),
-            ColumnDefn("Reste à régler", 'right', 80, 'solde', typeDonnee='entier',stringConverter=FmtMontant,
+            ColumnDefn("Attente RÃ©duc", 'right', 50, 'nbAttente', typeDonnee='entier'),
+            ColumnDefn("FacturÃ©", 'right', 80, 'caFilleuls', typeDonnee='entier',stringConverter=FmtMontant),
+            ColumnDefn("Reste Ã  rÃ©gler", 'right', 80, 'solde', typeDonnee='entier',stringConverter=FmtMontant,
                         imageGetter = GetImgSolde),
-            ColumnDefn("Réductions", 'right', 60, 'mttReduc', typeDonnee='entier',stringConverter=FmtMontant,
+            ColumnDefn("RÃ©ductions", 'right', 60, 'mttReduc', typeDonnee='entier',stringConverter=FmtMontant,
                        imageGetter = GetImgReduc),
-            ColumnDefn("Dates Réductions", 'left', 120, 'datesReduc', typeDonnee='texte',
+            ColumnDefn("Dates RÃ©ductions", 'left', 120, 'datesReduc', typeDonnee='texte',
                         stringConverter=FmtListe),
-            ColumnDefn("% réduc /  CA ", 'center', 50, 'ratio', typeDonnee='entier',stringConverter=FmtEntier,
+            ColumnDefn("% rÃ©duc /Â  CA ", 'center', 50, 'ratio', typeDonnee='entier',stringConverter=FmtEntier,
                        imageGetter = GetImgRatio),
             ColumnDefn("ko", 'center', 60, 'flagOk', typeDonnee='texte')]
         
         self.SetColumns(lstColonnes)
         #self.SetSortColumn(self.columns[1])
-        self.SetEmptyListMsg(_("Aucun parrainage sur la période"))
+        self.SetEmptyListMsg(_("Aucun parrainage sur la pÃ©riode"))
         self.SetEmptyListMsgFont(wx.FFont(11, wx.DEFAULT, faceName="Tekton"))
         self.SetObjects(self.donnees)
 
@@ -391,7 +391,7 @@ class ListView(ObjectListView):
             self.selectionTrack = None
         self.donnees = self.GetTracks()
         self.InitObjectListView()
-        # Sélection d'un item
+        # SÃ©lection d'un item
         if self.selectionTrack != None :
             self.SelectObject(self.selectionTrack, deselectOthers=True, ensureVisible=True)
         self.selectionID = None
@@ -414,20 +414,20 @@ class ListView(ObjectListView):
         if len(self.Selection()) > 0 :
             ID = self.Selection()[0].IDparrain
         
-        # Création du menu contextuel
+        # CrÃ©ation du menu contextuel
         menuPop = wx.Menu()
         
         menuPop.AppendSeparator()
 
-        # Accès au parrain
-        item = wx.MenuItem(menuPop, 10, _("Accéder à la fiche parrain"))
+        # AccÃ¨s au parrain
+        item = wx.MenuItem(menuPop, 10, _("AccÃ©der Ã  la fiche parrain"))
         bmp = wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Responsable_legal.png"), wx.BITMAP_TYPE_PNG)
         item.SetBitmap(bmp)
         menuPop.Append(item)
         self.Bind(wx.EVT_MENU, self.OuvrirFicheParrain, id=10)
 
-        # Accès au filleul
-        item = wx.MenuItem(menuPop, 20, _("Accéder à la fiche filleul"))
+        # AccÃ¨s au filleul
+        item = wx.MenuItem(menuPop, 20, _("AccÃ©der Ã  la fiche filleul"))
         bmp = wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Famille.png"), wx.BITMAP_TYPE_PNG)
         item.SetBitmap(bmp)
         menuPop.Append(item)
@@ -436,7 +436,7 @@ class ListView(ObjectListView):
         menuPop.AppendSeparator()
 
         # Item Apercu avant impression
-        item = wx.MenuItem(menuPop, 40, _("Aperçu avant impression"))
+        item = wx.MenuItem(menuPop, 40, _("AperÃ§u avant impression"))
         bmp = wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Apercu.png"), wx.BITMAP_TYPE_PNG)
         item.SetBitmap(bmp)
         menuPop.Append(item)
@@ -489,7 +489,7 @@ class ListView(ObjectListView):
     def OuvrirFicheParrain(self, event):
         if UTILS_Utilisateurs.VerificationDroitsUtilisateurActuel("familles_fiche", "consulter") == False : return
         if len(self.Selection()) == 0 :
-            dlg = wx.MessageDialog(self, _("Vous n'avez sélectionné aucune famille à ouvrir !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Vous n'avez sÃ©lectionnÃ© aucune famille Ã  ouvrir !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return
@@ -501,7 +501,7 @@ class ListView(ObjectListView):
     def OuvrirFicheFilleul(self, event):
         if UTILS_Utilisateurs.VerificationDroitsUtilisateurActuel("familles_fiche", "consulter") == False : return
         if len(self.Selection()) == 0 :
-            dlg = wx.MessageDialog(self, _("Vous n'avez sélectionné aucune famille à ouvrir !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Vous n'avez sÃ©lectionnÃ© aucune famille Ã  ouvrir !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return
@@ -550,7 +550,7 @@ class MyFrame(wx.Frame):
         elif footer == "outils":
             self.myOlv = ListView(panel, -1)
             self.myOlv.MAJ()
-            #spécifique pour outils de recherche
+            #spÃ©cifique pour outils de recherche
             self.ctrl_recherche = CTRL_Outils(panel, listview=self.myOlv.GetListview(), afficherCocher=True)
             self.ctrl_recherche.SetBackgroundColour((255, 255, 255))
             ###

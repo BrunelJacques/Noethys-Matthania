@@ -1,11 +1,11 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
 # Application :    Noethys, Matthania
 # Auteur:          Ivan LUCAS, JB, Jacques Brunel
 # Licence:         Licence GNU GPL
 # Gestion de la piece en modifiction
-# Adapté à partir de DLG_InscriptionModif
+# AdaptÃ© Ã  partir de DLG_InscriptionModif
 #------------------------------------------------------------------------
 
 from Utils.UTILS_Traduction import _
@@ -56,19 +56,19 @@ class DlgMenu(wx.Dialog):
 
         if mode == "ajouter":
             if droitCreation: parent.selection = self.Ajouter()
-            else: GestionDB.MessageBox(self, "Vous ne disposez pas de droits pour créer des individus_inscriptions")
+            else: GestionDB.MessageBox(self, "Vous ne disposez pas de droits pour crÃ©er des individus_inscriptions")
 
 
         if mode == "supprimer":
             if droitCreation: self.Supprimer()
-            else: GestionDB.MessageBox(self, "Vous ne disposez pas de droits pour créer des individus_inscriptions")
+            else: GestionDB.MessageBox(self, "Vous ne disposez pas de droits pour crÃ©er des individus_inscriptions")
 
         if len(selection) >0:
             self.VerifTransports()
         self.DB.Close()
 
     def VerifTransports(self):
-        # Checkpoint pour tracker des pertes d'info constatées, à des fins de débug
+        # Checkpoint pour tracker des pertes d'info constatÃ©es, Ã  des fins de dÃ©bug
         IDinscription = self.selection[0].IDinscription
         req = """
             SELECT matPieces.pieIDtranspAller, matPieces.pieIDtranspRetour, 
@@ -85,16 +85,16 @@ class DlgMenu(wx.Dialog):
             mess = ""
             for IDpieAller,IDpieRetour,prixAller,prixRetour,IDtrspAller,IDtrspRetour in recordset:
                 if Nz(IDpieAller) > 0 and Nz(IDtrspAller) == 0:
-                    mess += "Un transport Aller a été envisagé pour %6.2f¤, mais son détail a disparu!\n" % float(Nz(prixAller))
+                    mess += "Un transport Aller a Ã©tÃ© envisagÃ© pour %6.2fâ‚¬, mais son dÃ©tail a disparu!\n" % float(Nz(prixAller))
                 if Nz(IDpieRetour) > 0 and Nz(IDtrspRetour) == 0:
-                    mess += "Un transport Retour a été envisagé pour %6.2f¤, mais son détail a disparu!\n" % float(Nz(prixAller))
+                    mess += "Un transport Retour a Ã©tÃ© envisagÃ© pour %6.2fâ‚¬, mais son dÃ©tail a disparu!\n" % float(Nz(prixAller))
             if len(mess) > 0:
-                mess1 = "Perte d'info constatée\n\n" + mess
-                mess1 += "\nMémorisez votre action et décrivez-là"
-                ret = wx.MessageBox(mess1,"Incoherence pièce",style=wx.ICON_ERROR)
+                mess1 = "Perte d'info constatÃ©e\n\n" + mess
+                mess1 += "\nMÃ©morisez votre action et dÃ©crivez-lÃ "
+                ret = wx.MessageBox(mess1,"Incoherence piÃ¨ce",style=wx.ICON_ERROR)
 
     def GetPiece_Supprimer(self, parent, IDinscription, IDindividu, IDactivite):
-        #retourne False pour abandon, None pour suppression sans piece, True pour self.dictPiece alimentée
+        #retourne False pour abandon, None pour suppression sans piece, True pour self.dictPiece alimentÃ©e
         self.dictPiece = {}
         listeChamps = ["pieIDnumPiece", "pieIDinscription", "pieIDprestation", "pieIDfamille","pieDateCreation", "pieUtilisateurCreateur", "pieNature", "pieNature", "pieEtat", "pieCommentaire"]
         champs=" "
@@ -117,40 +117,40 @@ class DlgMenu(wx.Dialog):
                 reqPiece = self.GetPieceModif(self.parent,IDindividu,IDactivite)
                 if reqPiece: return True
                 else: return False
-            #la piece ne correspond pas à l'inscription
+            #la piece ne correspond pas Ã  l'inscription
             else:
-                dlg = GestionDB.MessageBox(parent, _("Suppression impossible car NoInscription dans piece différent "), titre = "Confirmation")
+                dlg = GestionDB.MessageBox(parent, _("Suppression impossible car NoInscription dans piece diffÃ©rent "), titre = "Confirmation")
                 return False
         else:
-            # On demande quelle piece supprimer  et on récupére l'IDinscription
+            # On demande quelle piece supprimer  et on rÃ©cupÃ©re l'IDinscription
             reqPiece = self.GetPieceModif(self.parent,IDindividu,IDactivite)
             if reqPiece : return True
             return False
         #fin GetPieceSupprime
 
     def ChoixInscription(self):
-        # Choix de la famille si multi (ajouté pour forcer un choix si plusieurs possibles)
+        # Choix de la famille si multi (ajoutÃ© pour forcer un choix si plusieurs possibles)
         fGest = GestionInscription.Forfaits(self,DB=self.DB)
         if not fGest.GetFamille(self):
             self.Destroy()
-        # Ouverture de la fenêtre d'inscription choix de l'activité, groupe, catTarif
+        # Ouverture de la fenÃªtre d'inscription choix de l'activitÃ©, groupe, catTarif
         dlg = DLG_Inscription.Dialog(self,IDindividu=self.IDindividu)
         dlg.SetFamille(self.listeNoms, self.listeFamille, self.IDfamille, False)
         choixInscription = dlg.ShowModal()
         if choixInscription != wx.ID_OK:
             return wx.ID_ABORT
         self.IDactivite = dlg.GetIDactivite()
-        # Vérifie que l'individu n'est pas déjà inscrit à cette activite
+        # VÃ©rifie que l'individu n'est pas dÃ©jÃ  inscrit Ã  cette activite
         for inscription in self.parent.listeListeView :
             if inscription.IDactivite == self.IDactivite and inscription.IDindividu == self.IDindividu :
-                dlg2 = wx.MessageDialog(self, _("Cet individu est déjà inscrit à l'activité '%s' !") % inscription.nom_activite, _("Erreur de saisie"), wx.OK | wx.ICON_ERROR)
+                dlg2 = wx.MessageDialog(self, _("Cet individu est dÃ©jÃ  inscrit Ã  l'activitÃ© '%s' !") % inscription.nom_activite, _("Erreur de saisie"), wx.OK | wx.ICON_ERROR)
                 dlg2.ShowModal()
                 dlg2.Destroy()
                 return
         IDgroupe =  dlg.GetIDgroupe()
         IDcategorie_tarif = dlg.GetIDcategorie()
         if IDgroupe == None or IDcategorie_tarif == None :
-            GestionDB.MessageBox(self,"Pour une inscription il faut préciser une activité, un groupe et une catégorie de tarif!\nIl y a aussi la possibilité de facturer ici sans inscription")
+            GestionDB.MessageBox(self,"Pour une inscription il faut prÃ©ciser une activitÃ©, un groupe et une catÃ©gorie de tarif!\nIl y a aussi la possibilitÃ© de facturer ici sans inscription")
             dlg.Destroy()
             return wx.ID_CANCEL
         self.memeAct = False
@@ -179,7 +179,7 @@ class DlgMenu(wx.Dialog):
             ("nom_categorie_tarif", dlg.GetNomCategorie()),
             ("IDparrain",None),
             ("parrainAbandon",False),
-            ("commentaire", str(datetime.date.today()) + " Activité: " + dlg.GetNomActivite() + "Groupe: " + dlg.GetNomGroupe()+ "\nCampeur : " + self.dictDonnees["nom_individu"]+ " | Famille : " + self.dictDonnees["nom_famille"]),
+            ("commentaire", str(datetime.date.today()) + " ActivitÃ©: " + dlg.GetNomActivite() + "Groupe: " + dlg.GetNomGroupe()+ "\nCampeur : " + self.dictDonnees["nom_individu"]+ " | Famille : " + self.dictDonnees["nom_famille"]),
             ]
         self.dictDonnees = fGest.ModifDictDonnees(self,ajoutListe)
         dlg.Destroy()
@@ -188,7 +188,7 @@ class DlgMenu(wx.Dialog):
         #fin ChoixInscription
 
     def SetInscription(self):
-        # Enregistre l'inscription façon noethys
+        # Enregistre l'inscription faÃ§on noethys
         if not self.memeAct:
             retour = self.DB.ReqInsert("inscriptions", self.listeDonnees, retourID=False)
             if retour != "ok":
@@ -205,7 +205,7 @@ class DlgMenu(wx.Dialog):
         #fin SetInscription
 
     def PrixActivite(self):
-        # En cas de création de nouvelle pièce, pas en modif
+        # En cas de crÃ©ation de nouvelle piÃ¨ce, pas en modif
         fTar = DLG_PrixActivite.DlgTarification(self,self.dictDonnees)
         retPrix =fTar.ShowModal()
 
@@ -232,7 +232,7 @@ class DlgMenu(wx.Dialog):
                     self.dictDonnees["nature"] = "DEV"
                     fGest.ModifiePieceCree(self,self.dictDonnees)
 
-            # Gestion des compléments transport cotisation et reduction famille
+            # Gestion des complÃ©ments transport cotisation et reduction famille
             fTransp = DLG_InscriptionComplements.DlgTransports(self.dictDonnees)
             transports =fTransp.ShowModal()
             self.dictDonnees = fTransp.CompleteDictDonnees(self.dictDonnees)
@@ -245,7 +245,7 @@ class DlgMenu(wx.Dialog):
                 fGest.ModifiePieceCree(self,self.dictDonnees)
             fTransp.Destroy()
 
-            # si seulement réservation on saute l'enregistrement de prestation
+            # si seulement rÃ©servation on saute l'enregistrement de prestation
             if self.dictDonnees['nature'] in ("COM","FAC"):
                 # Enregistre la prestation
                 IDprestation = fGest.AjoutPrestation(self,self.dictDonnees)
@@ -267,17 +267,17 @@ class DlgMenu(wx.Dialog):
         ret = self.ChoixInscription()
         if ret != wx.ID_OK:
             return ret
-        #la clé 'coches' précise s'il faut tout décocher les articles ou pas
+        #la clÃ© 'coches' prÃ©cise s'il faut tout dÃ©cocher les articles ou pas
         self.dictDonnees['coches'] = True
-        # L'ance l'écran de tarification de l'activité
+        # L'ance l'Ã©cran de tarification de l'activitÃ©
         ret = self.PrixActivite()
         self.Historise("AjoutInscription")
         return ret
         #fin Ajouter
 
     def AjouterPiece(self, razConsos = False):
-        # se distingue de Ajouter car on crée une nouvelle pièce alors qu'il en existe
-        # d'autres qui ont déjà été facturées et non modifiables,
+        # se distingue de Ajouter car on crÃ©e une nouvelle piÃ¨ce alors qu'il en existe
+        # d'autres qui ont dÃ©jÃ  Ã©tÃ© facturÃ©es et non modifiables,
         individu = self.dictDonnees["IDindividu"]
         activite = self.dictDonnees["IDactivite"]
         for cle in ["IDnumPiece","IDprestation","nature","noFacture","dateFacturation"]:
@@ -300,25 +300,25 @@ class DlgMenu(wx.Dialog):
         #fin AjouterPiece
 
     def Modifier(self):
-        #tests préalables
+        #tests prÃ©alables
         if len(self.selection) == 0 :
-            GestionDB.MessageBox(self, "Vous n'avez sélectionné aucune inscription à modifier dans la liste")
+            GestionDB.MessageBox(self, "Vous n'avez sÃ©lectionnÃ© aucune inscription Ã  modifier dans la liste")
             return
         select = self.selection[0]
         self.IDinscription = select.IDinscription
         fGest = GestionInscription.Forfaits(self,self.DB)
         reqPiece = fGest.GetPieceModif(self,select.IDindividu,select.IDactivite,
                                        DB=self.DB, IDfamille=self.IDfamille)
-        # GetPieceModif False pour abandon, None pour absence de piece, True pour self.dictPiece alimentée
+        # GetPieceModif False pour abandon, None pour absence de piece, True pour self.dictPiece alimentÃ©e
         if reqPiece == None:
-            GestionDB.MessageBox(self, _("Pas de pièce associée à cette inscription!\nLa modification est impossible"))
+            GestionDB.MessageBox(self, _("Pas de piÃ¨ce associÃ©e Ã  cette inscription!\nLa modification est impossible"))
             fGest.NeutraliseReport(select.IDfamille, select.IDindividu, select.IDactivite)
 
             return
         if reqPiece == False:
             return
 
-        # présence d'une pièce pointée dans fGest
+        # prÃ©sence d'une piÃ¨ce pointÃ©e dans fGest
         self.dictDonneesOrigine = fGest.dictPiece
         fGest = GestionInscription.Forfaits(self,DB=self.DB)
         if not self.IDfamille:
@@ -342,19 +342,19 @@ class DlgMenu(wx.Dialog):
                 if etatFacture > 2:
                     texte = "Elle est consultable et peut faire l'objet d'un avoir global"
                 else:
-                    texte = "Par 'Facturation' une rétrogradation en commande est possible"
-            GestionDB.MessageBox(self, "Facturé : seules les notes sont modifiables!\n" + texte,titre="Information")
+                    texte = "Par 'Facturation' une rÃ©trogradation en commande est possible"
+            GestionDB.MessageBox(self, "FacturÃ© : seules les notes sont modifiables!\n" + texte,titre="Information")
             self.dictDonneesOrigine["origine"]= "consult"
 
-        #appel du dialogue de modification et récup de la saisie des données
+        #appel du dialogue de modification et rÃ©cup de la saisie des donnÃ©es
         fMod = DLG_InscriptionModif.Dialog(self,self.dictDonneesOrigine,self.dictFamillesRattachees)
         modif = fMod.ShowModal()
 
-        # retour sur validation des modifs, chaîne sur niveau famille
+        # retour sur validation des modifs, chaÃ®ne sur niveau famille
         if modif == wx.ID_OK:
             self.dictDonnees = fMod.dictDonnees
             self.Historise("ModificationInscription")
-            # Vérifier pour confirmer les réductions liées aux inscriptions...
+            # VÃ©rifier pour confirmer les rÃ©ductions liÃ©es aux inscriptions...
             self.dictDonnees['lanceur'] = 'individu'
             fFam = DLG_PrixFamille.DlgTarification(self,self.dictDonnees)
             ret = fFam.ShowModal()
@@ -370,17 +370,17 @@ class DlgMenu(wx.Dialog):
                 except :
                     pass
 
-        #retour sur nouvelle pièce
+        #retour sur nouvelle piÃ¨ce
         elif modif == wx.ID_APPLY:
-            # Cas d'un ajout de lignes complémentaires à la facture principale de l'activité
+            # Cas d'un ajout de lignes complÃ©mentaires Ã  la facture principale de l'activitÃ©
             self.dictDonnees = fMod.dictDonnees
             self.AjouterPiece(razConsos=True)
 
-        # Cas de la génération d'un avoir global de la pièce
+        # Cas de la gÃ©nÃ©ration d'un avoir global de la piÃ¨ce
         elif modif == wx.ID_BOTTOM:
             self.dictDonnees = fMod.dictDonnees
-            self.Historise("AvoirGénéré")
-            # Vérifier pour confirmer les réductions liées aux inscriptions...
+            self.Historise("AvoirGÃ©nÃ©rÃ©")
+            # VÃ©rifier pour confirmer les rÃ©ductions liÃ©es aux inscriptions...
             self.dictDonnees['lanceur'] = 'individu_avoir'
             fFam = DLG_PrixFamille.DlgTarification(self,self.dictDonnees)
             ret = fFam.ShowModal()
@@ -389,15 +389,15 @@ class DlgMenu(wx.Dialog):
 
     def Supprimer(self):
         if len(self.selection) == 0 :
-            GestionDB.MessageBox(self, _("Vous n'avez sélectionné aucune inscription à supprimer dans la liste"))
+            GestionDB.MessageBox(self, _("Vous n'avez sÃ©lectionnÃ© aucune inscription Ã  supprimer dans la liste"))
             return
         for select in self.selection:
             # Gestion du type de suppression
             fGest = GestionInscription.Forfaits(self,DB=self.DB)
             reqPiece = fGest.GetPiece_Supprimer(self, select.IDinscription, select.IDindividu, select.IDactivite)
-            #GetPieceSupprime retourne False pour abandon, None pour suppresion sans piece, True pour self.dictPiece alimentée
+            #GetPieceSupprime retourne False pour abandon, None pour suppresion sans piece, True pour self.dictPiece alimentÃ©e
             if reqPiece == None:
-                # pas de pièce
+                # pas de piÃ¨ce
                 fGest = GestionInscription.Forfaits(self,DB=self.DB)
                 fGest.SuppressionInscription(select.IDinscription)
                 self.parent.MAJ()
@@ -409,18 +409,18 @@ class DlgMenu(wx.Dialog):
                 self.dictDonnees = fGest.dictPiece
                 suppressible = fGest.PieceModifiable(self,self.dictDonnees)
                 if not suppressible :
-                    GestionDB.MessageBox(self, "Facture bloquée, ne peut pas être supprimée!\nElle est consultable et peut faire l'objet d'un avoir")
+                    GestionDB.MessageBox(self, "Facture bloquÃ©e, ne peut pas Ãªtre supprimÃ©e!\nElle est consultable et peut faire l'objet d'un avoir")
                     continue
                 if self.dictDonnees['nature'] in ['FAC','AVO'] :
-                    GestionDB.MessageBox(self, "Une Facture doit d'abord être rétrogradée en commande pour être supprimée !\nElle est consultable et peut faire l'objet d'un avoir")
+                    GestionDB.MessageBox(self, "Une Facture doit d'abord Ãªtre rÃ©trogradÃ©e en commande pour Ãªtre supprimÃ©e !\nElle est consultable et peut faire l'objet d'un avoir")
                     continue
                 if len(list(self.dictDonnees.keys()))> 1:
-                    dlg = wx.MessageDialog(self, _("Confirmez vous la suppression de %s  crée le %s par %s \n %s ")% (Decod(self.dictDonnees["nature"]),Decod(self.dictDonnees["dateCreation"]),Decod(self.dictDonnees["utilisateurCreateur"]),Decod(self.dictDonnees["commentaire"])), _("Suppression"), wx.YES_NO|wx.NO_DEFAULT|wx.CANCEL|wx.ICON_INFORMATION)
+                    dlg = wx.MessageDialog(self, _("Confirmez vous la suppression de %s  crÃ©e le %s par %s \n %s ")% (Decod(self.dictDonnees["nature"]),Decod(self.dictDonnees["dateCreation"]),Decod(self.dictDonnees["utilisateurCreateur"]),Decod(self.dictDonnees["commentaire"])), _("Suppression"), wx.YES_NO|wx.NO_DEFAULT|wx.CANCEL|wx.ICON_INFORMATION)
                     if dlg.ShowModal() != wx.ID_YES:
                         continue
                     fGest.SuppressionPiece(self, self.dictDonnees)
                     self.Historise("SuppressionInscription")
-                # Vérifier pour confirmer les réductions liées aux inscriptions...
+                # VÃ©rifier pour confirmer les rÃ©ductions liÃ©es aux inscriptions...
                 self.dictDonnees['lanceur'] = 'individu'
                 fFam = DLG_PrixFamille.DlgTarification(self,self.dictDonnees)
                 fFam.ShowModal()
@@ -431,7 +431,7 @@ class DlgMenu(wx.Dialog):
 
     def Historise(self,action):
         fGest = GestionInscription.Forfaits(self,DB=self.DB)
-        # Mémorise l'action dans l'historique
+        # MÃ©morise l'action dans l'historique
         IDindividu = self.dictDonnees["IDindividu"]
         IDfamille = self.dictDonnees["IDfamille"]
         commentaire = Decod(self.dictDonnees["commentaire"])

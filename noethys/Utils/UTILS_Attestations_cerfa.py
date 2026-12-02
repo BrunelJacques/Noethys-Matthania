@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
 # Application :    Noethys, Matthania
 # Site internet :  www.noethys.com
@@ -18,7 +18,7 @@ import FonctionsPerso as fp
 import wx.lib.agw.pybusyinfo as PBI
 
 from Utils import UTILS_Config
-SYMBOLE = UTILS_Config.GetParametre("monnaie_symbole", "¤")
+SYMBOLE = UTILS_Config.GetParametre("monnaie_symbole", "â‚¬")
 MONNAIE_SINGULIER = UTILS_Config.GetParametre("monnaie_singulier", _("Euro"))
 MONNAIE_DIVISION = UTILS_Config.GetParametre("monnaie_division", _("Centime"))
 
@@ -35,10 +35,10 @@ DICT_CIVILITES = DATA_Civilites.GetDictCivilites()
 class Attestations_fiscales():
     def __init__(self):
 
-        """ Récupération de toutes les données de base """
+        """ RÃ©cupÃ©ration de toutes les donnÃ©es de base """
         DB = GestionDB.DB()
             
-        # Récupération des infos sur l'organisme
+        # RÃ©cupÃ©ration des infos sur l'organisme
         req = """SELECT nom, rue, cp, ville, tel, fax, mail, site, num_agrement, num_siret, code_ape
         FROM organisateur
         WHERE IDorganisateur=1;""" 
@@ -69,7 +69,7 @@ class Attestations_fiscales():
 
     def GetDonneesImpression(self, tracks=[], dictOptions={}):
         """ Impression des factures """
-        dlgAttente = PBI.PyBusyInfo(_("Recherche des données..."), parent=None, title=_("Veuillez patienter..."), icon=wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Logo.png"), wx.BITMAP_TYPE_ANY))
+        dlgAttente = PBI.PyBusyInfo(_("Recherche des donnÃ©es..."), parent=None, title=_("Veuillez patienter..."), icon=wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Logo.png"), wx.BITMAP_TYPE_ANY))
         wx.Yield()
 
         dictDonnees = {}
@@ -80,17 +80,17 @@ class Attestations_fiscales():
             IDfamille = track.IDfamille
             IDcerfa = track.IDcerfa
             if IDcerfa == 0:
-                # numéro provisoire
+                # numÃ©ro provisoire
                 ix -=1
                 IDcerfa = ix
-            # Formatage du texte d'intro supprimé
+            # Formatage du texte d'intro supprimÃ©
             textIntro = ""
             if track.fin == track.debut:
                 fin = None
             else:
                 fin = track.fin
 
-            # Mémorisation des données
+            # MÃ©morisation des donnÃ©es
             montant_lettres = ""
             mttLet = UTILS_Conversion.trad(track.montant_retenu, MONNAIE_SINGULIER, MONNAIE_DIVISION),
             if isinstance(mttLet, tuple):
@@ -135,7 +135,7 @@ class Attestations_fiscales():
                 }
             # Mode de versement
             autre = True
-            if "Chè" in track.labelModeRegl:
+            if "ChÃ¨" in track.labelModeRegl:
                 autre = False
                 dictDonnee["{NUMERAIRE}"]= "X"
                 dictDonnee["{CHEQUE}"]= "X"
@@ -147,7 +147,7 @@ class Attestations_fiscales():
                 autre = False
                 dictDonnee["{NUMERAIRE}"]= "X"
                 dictDonnee["{CHEQUE}"]= "X"
-            if "Prél" in track.labelModeRegl:
+            if "PrÃ©l" in track.labelModeRegl:
                 autre = False
                 dictDonnee["{NUMERAIRE}"]= "X"
                 dictDonnee["{CHEQUE}"]= "X"
@@ -175,17 +175,17 @@ class Attestations_fiscales():
     def Impression(self, tracks=[], nomDoc=None, afficherDoc=True,
                    dictOptions=None, repertoire=None, repertoireTemp=False):
         """ Impression des factures """
-        # Récupération des données à partir des IDrappel
+        # RÃ©cupÃ©ration des donnÃ©es Ã  partir des IDrappel
         self.afficherDoc = afficherDoc
         resultat = self.GetDonneesImpression(tracks, dictOptions)
         if resultat == False :
             return False
         dictDonnees, dictChampsFusion = resultat
         
-        # Récupération des paramètres d'affichage
+        # RÃ©cupÃ©ration des paramÃ¨tres d'affichage
         if dictOptions == None :
             if afficherDoc == False :
-                dlg = DLG_Apercu_attestation_fiscale.Dialog(None, titre=_("Sélection des paramètres de l'attestation fiscale"), intro=_("Sélectionnez ici les paramètres d'affichage de l'attestation fiscale"))
+                dlg = DLG_Apercu_attestation_fiscale.Dialog(None, titre=_("SÃ©lection des paramÃ¨tres de l'attestation fiscale"), intro=_("SÃ©lectionnez ici les paramÃ¨tres d'affichage de l'attestation fiscale"))
                 dlg.bouton_ok.SetImageEtTexte("Images/32x32/Valider.png", _("Ok"))
             else :
                 dlg = DLG_Apercu_attestation_fiscale.Dialog(None)
@@ -196,15 +196,15 @@ class Attestations_fiscales():
                 dlg.Destroy()
                 return False
 
-        # Création des PDF à l'unité
+        # CrÃ©ation des PDF Ã  l'unitÃ©
         def CreationPDFeclates(repertoireCible=""):
             dictPieces = {}
             if not repertoireCible:
                 repertoireCible = ""
-            dlgAttente = PBI.PyBusyInfo(_("Génération des attestations fiscales à l'unité au format PDF..."), parent=None, title=_("Veuillez patienter..."), icon=wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Logo.png"), wx.BITMAP_TYPE_ANY))
+            dlgAttente = PBI.PyBusyInfo(_("GÃ©nÃ©ration des attestations fiscales Ã  l'unitÃ© au format PDF..."), parent=None, title=_("Veuillez patienter..."), icon=wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Logo.png"), wx.BITMAP_TYPE_ANY))
             wx.Yield()
             if self.afficherDoc and len(dictDonnees)>3:
-                wx.MessageBox("Nous n'afficherons que les trois premiers fichiers,\nvous trouverez les autres dans le répertoire de destination des PDF")
+                wx.MessageBox("Nous n'afficherons que les trois premiers fichiers,\nvous trouverez les autres dans le rÃ©pertoire de destination des PDF")
             try :
                 index = 0
                 for IDcerfa, dictAttestation in dictDonnees.items() :
@@ -228,23 +228,23 @@ class Attestations_fiscales():
             except Exception as err:
                 del dlgAttente
                 traceback.print_exc(file=sys.stdout)
-                dlg = wx.MessageDialog(None, _("Désolé, le problème suivant a été rencontré dans l'édition des attestations fiscales : \n\n%s") % err, _("Erreur"), wx.OK | wx.ICON_ERROR)
+                dlg = wx.MessageDialog(None, _("DÃ©solÃ©, le problÃ¨me suivant a Ã©tÃ© rencontrÃ© dans l'Ã©dition des attestations fiscales : \n\n%s") % err, _("Erreur"), wx.OK | wx.ICON_ERROR)
                 dlg.ShowModal()
                 dlg.Destroy()
                 return False
 
         dictPieces = {}
 
-        # Détail car Répertoire souhaité par l'utilisateur ou pour les Emails)
+        # DÃ©tail car RÃ©pertoire souhaitÃ© par l'utilisateur ou pour les Emails)
         if repertoire != None or afficherDoc == False:
             dictPieces = CreationPDFeclates(repertoire)
             if dictPieces == False :
                 return False
         # Fabrication du PDF global
         else:
-            dlgAttente = PBI.PyBusyInfo(_("Création du PDF des attestations fiscales..."), parent=None, title=_("Veuillez patienter..."), icon=wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Logo.png"), wx.BITMAP_TYPE_ANY))
+            dlgAttente = PBI.PyBusyInfo(_("CrÃ©ation du PDF des attestations fiscales..."), parent=None, title=_("Veuillez patienter..."), icon=wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Logo.png"), wx.BITMAP_TYPE_ANY))
             wx.Yield() 
-            self.EcritStatusbar(_("Création du PDF des attestations fiscales en cours... veuillez patienter..."))
+            self.EcritStatusbar(_("CrÃ©ation du PDF des attestations fiscales en cours... veuillez patienter..."))
             try :
                 UTILS_Impression_attestation_cerfa.Impression(dictDonnees, dictOptions, IDmodele=dictOptions["IDmodele"],
                                                                ouverture=afficherDoc, nomFichier=nomDoc)
@@ -253,7 +253,7 @@ class Attestations_fiscales():
             except Exception as err:
                 del dlgAttente
                 traceback.print_exc(file=sys.stdout)
-                dlg = wx.MessageDialog(None, _("Désolé, le problème suivant a été rencontré dans l'édition des attestations fiscales : \n\n%s") % err, _("Erreur"), wx.OK | wx.ICON_ERROR)
+                dlg = wx.MessageDialog(None, _("DÃ©solÃ©, le problÃ¨me suivant a Ã©tÃ© rencontrÃ© dans l'Ã©dition des attestations fiscales : \n\n%s") % err, _("Erreur"), wx.OK | wx.ICON_ERROR)
                 dlg.ShowModal()
                 dlg.Destroy()
                 return False

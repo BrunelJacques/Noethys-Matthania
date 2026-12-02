@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
 # Application :    Noethys, Matthania
 # Auteur:          Ivan LUCAS, JB, Jacques Brunel
@@ -39,7 +39,7 @@ class Notebook(wx.Notebook):
             index += 1
         self.AssignImageList(il)
 
-        # Création des pages
+        # CrÃ©ation des pages
         index = 0
         for codePage, labelPage, ctrlPage, imgPage in self.listePages :
             command = str("self.page%d = %s" % (index, ctrlPage))
@@ -58,7 +58,7 @@ class Notebook(wx.Notebook):
         self.SetSelection(indexPage)
 
     def OnPageChanged(self, event):
-        """ Quand une page du notebook est sélectionnée """
+        """ Quand une page du notebook est sÃ©lectionnÃ©e """
         indexAnciennePage = event.GetOldSelection()
         indexPage = event.GetSelection()
         codePage = self.listePages[indexAnciennePage][0]
@@ -103,9 +103,9 @@ class PanelArticles(wx.Panel):
         self.Bind(wx.EVT_BUTTON, self.Modifier, self.bouton_modifier)
 
     def __set_properties(self):
-        self.ctrl_listview.SetToolTip(_("Un clic sur les coches pour ajouter l'article au tarif ou le précocher. Un double clic est pour modifier l'article"))
-        self.bouton_ajouter.SetToolTip(_("Créer un nouvel article inexistant"))
-        self.bouton_modifier.SetToolTip(_("Modifier les caractéristiques de l'article sélectionné dans la liste"))
+        self.ctrl_listview.SetToolTip(_("Un clic sur les coches pour ajouter l'article au tarif ou le prÃ©cocher. Un double clic est pour modifier l'article"))
+        self.bouton_ajouter.SetToolTip(_("CrÃ©er un nouvel article inexistant"))
+        self.bouton_modifier.SetToolTip(_("Modifier les caractÃ©ristiques de l'article sÃ©lectionnÃ© dans la liste"))
         self.SetMinSize((800, 600))
 
     def __do_layout(self):
@@ -150,7 +150,7 @@ class PanelAffectations(wx.Panel):
     def __init__(self, parent, IDfamille=None):
         wx.Panel.__init__(self, parent, id=-1, name="panel_quotients", style=wx.TAB_TRAVERSAL)
         self.parent = parent
-        self.stbAffectations = wx.StaticBox(self, -1, _("Affectations en consultation seulement, pour modif passer par l'activité"))
+        self.stbAffectations = wx.StaticBox(self, -1, _("Affectations en consultation seulement, pour modif passer par l'activitÃ©"))
         self.ctrl_annee = parent.ctrl_annee
         self.ctrl_listview = OL_TarifsLignesAffectations.ListView(self.stbAffectations, id=-1, style=wx.LC_REPORT|wx.SUNKEN_BORDER)
         self.ctrl_listview.cellEditMode = FastObjectListView.CELLEDIT_SINGLECLICK
@@ -193,13 +193,13 @@ class Dialog(wx.Dialog):
         self.mode = mode
         self.parent = parent
         self.titre = ("Gestion d'un Tarif")
-        intro = ("Crée ou modifie un tarif par la table matTarifsNoms et matTarifsLignes. Seuls les articles cochés seront proposés dans le tarif en plus de ceux préfixés '*'")
+        intro = ("CrÃ©e ou modifie un tarif par la table matTarifsNoms et matTarifsLignes. Seuls les articles cochÃ©s seront proposÃ©s dans le tarif en plus de ceux prÃ©fixÃ©s '*'")
         self.SetTitle("DLG_TarifsLignes")
         self.ctrl_bandeau = CTRL_Bandeau.Bandeau(self, titre=self.titre, texte=intro,  hauteurHtml=15, nomImage="Images/22x22/Smiley_nul.png")
         self.stbNOM = wx.StaticBox(self, -1, _("Nom du Tarif"))
         self.stbBTN= wx.StaticBox(self, -1, )
 
-        #Elements gérés
+        #Elements gÃ©rÃ©s
         self.label_code = wx.StaticText(self.stbNOM, -1, "Code : ")
         self.ctrl_code = wx.TextCtrl(self.stbNOM, -1, "",size=(100, 20))
         self.label_libelle = wx.StaticText(self.stbNOM, -1, "Libelle : ")
@@ -207,7 +207,7 @@ class Dialog(wx.Dialog):
         self.bouton_aide = CTRL_Bouton_image.CTRL(self, texte=_("Aide"), cheminImage=Chemins.GetStaticPath("Images/32x32/Aide.png"))
         self.bouton_ok = CTRL_Bouton_image.CTRL(self, texte=_("Ok"), cheminImage=Chemins.GetStaticPath("Images/32x32/Valider.png"))
         self.bouton_annuler = CTRL_Bouton_image.CTRL(self.stbBTN, id=wx.ID_CANCEL, texte=_("Annuler"), cheminImage=Chemins.GetStaticPath("Images/32x32/Annuler.png"))
-        self.label_annee = wx.StaticText(self.stbBTN, -1, "Activités depuis : ")
+        self.label_annee = wx.StaticText(self.stbBTN, -1, "ActivitÃ©s depuis : ")
         self.ctrl_annee = wx.TextCtrl(self.stbBTN, -1, "",size=(100, 20))
         self.GetAnnee()
 
@@ -228,12 +228,12 @@ class Dialog(wx.Dialog):
             self.label_code.Enable(False)
             self.ctrl_code.Enable(False)
         self.ctrl_code.SetToolTip(_("16carMaxi - Saisissez ici un code de tarif qui permettra de l'appeler directement. "))
-        self.ctrl_libelle.SetToolTip(_("128carMax - Saisissez ici une déscription du tarif"))
+        self.ctrl_libelle.SetToolTip(_("128carMax - Saisissez ici une dÃ©scription du tarif"))
         self.bouton_aide.SetToolTip(_("Cliquez ici pour obtenir de l'aide"))
         self.bouton_ok.SetToolTip(_("Cliquez ici pour valider et fermer"))
         self.bouton_annuler.SetToolTip(_("Cliquez ici pour annuler et fermer"))
-        self.label_annee.SetToolTip(_("Saisissez un filtre pour voir les activités antérieures"))
-        self.ctrl_annee.SetToolTip(_("Saisissez un filtre pour voir les activités antérieures"))
+        self.label_annee.SetToolTip(_("Saisissez un filtre pour voir les activitÃ©s antÃ©rieures"))
+        self.ctrl_annee.SetToolTip(_("Saisissez un filtre pour voir les activitÃ©s antÃ©rieures"))
         self.notebook.SetMinSize((-1, 260))
         self.SetMinSize((800, 600))
 
@@ -284,15 +284,15 @@ class Dialog(wx.Dialog):
         UTILS_Aide.Aide("Noms")
 
     def OnBoutonOk(self, event):
-        # Vérification des données saisies
+        # VÃ©rification des donnÃ©es saisies
         textCode = self.ctrl_code.GetValue()
         if textCode == "" :
-            dlg = wx.MessageDialog(self, _("Vous devez obligatoirement donner un code à ce nom_ !"), _("Erreur"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Vous devez obligatoirement donner un code Ã  ce nom_ !"), _("Erreur"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             self.ctrl_code.SetFocus()
             return
-        # Fermeture de la fenêtre
+        # Fermeture de la fenÃªtre
         self.SauveDonnees()
         self.EndModal(wx.ID_OK)
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
-# Application :    Noethys, gestion multi-activités
+# Application :    Noethys, gestion multi-activitÃ©s
 # Site internet :  www.noethys.com
 # Auteur:           Ivan LUCAS
 # Copyright:       (c) 2010-13 Ivan LUCAS
@@ -58,7 +58,7 @@ class CTRL(wx.Panel):
         self.listviewAvecFooter = OL_Factures.ListviewAvecFooter(self, kwargs=kwargs)
         self.ctrl_factures = self.listviewAvecFooter.GetListview()
         
-        # Ctrl des filtres de sélection
+        # Ctrl des filtres de sÃ©lection
         self.ctrl_filtres = DLG_Filtres_factures.CTRL_Filtres(self, filtres=filtres, ctrl_factures=self.ctrl_factures)
         
         # Commandes de liste
@@ -74,7 +74,7 @@ class CTRL(wx.Panel):
         self.ctrl_afficher_annulations = wx.CheckBox(self, -1, "N'afficher que les avoirs")
         self.hyper_tout = Hyperlien(self, label=_("Tout cocher"), infobulle=_("Cliquez ici pour tout cocher"), URL="tout")
         self.label_separation = wx.StaticText(self, -1, "|")
-        self.hyper_rien = Hyperlien(self, label=_("Tout décocher"), infobulle=_("Cliquez ici pour tout décocher"), URL="rien")
+        self.hyper_rien = Hyperlien(self, label=_("Tout dÃ©cocher"), infobulle=_("Cliquez ici pour tout dÃ©cocher"), URL="rien")
 
         self.__set_properties()
         self.__do_layout()
@@ -88,13 +88,13 @@ class CTRL(wx.Panel):
         self.Bind(wx.EVT_CHECKBOX, self.OnCheckAnnulations, self.ctrl_afficher_annulations)
         
     def __set_properties(self):
-        self.bouton_apercu.SetToolTip(wx.ToolTip(_("Cliquez ici pour afficher un aperçu de la facture sélectionnée")))
-        self.bouton_email.SetToolTip(wx.ToolTip(_("Cliquez pour envoyer la sélection de factures par Email")))
-        self.bouton_liste_apercu.SetToolTip(wx.ToolTip(_("Cliquez ici pour afficher un aperçu avant impression de cette liste")))
-        self.bouton_imprimer.SetToolTip(wx.ToolTip(_("Cliquez ici pour imprimer l'ensemble des factures listées")))
+        self.bouton_apercu.SetToolTip(wx.ToolTip(_("Cliquez ici pour afficher un aperÃ§u de la facture sÃ©lectionnÃ©e")))
+        self.bouton_email.SetToolTip(wx.ToolTip(_("Cliquez pour envoyer la sÃ©lection de factures par Email")))
+        self.bouton_liste_apercu.SetToolTip(wx.ToolTip(_("Cliquez ici pour afficher un aperÃ§u avant impression de cette liste")))
+        self.bouton_imprimer.SetToolTip(wx.ToolTip(_("Cliquez ici pour imprimer l'ensemble des factures listÃ©es")))
         self.bouton_liste_export_texte.SetToolTip(wx.ToolTip(_("Cliquez ici pour exporter cette liste au format Texte")))
         self.bouton_liste_export_excel.SetToolTip(wx.ToolTip(_("Cliquez ici pour exporter cette liste au format Excel")))
-        self.ctrl_afficher_annulations.SetToolTip(wx.ToolTip(_("Cochez cette case pour afficher les factures annulées dans la liste")))
+        self.ctrl_afficher_annulations.SetToolTip(wx.ToolTip(_("Cochez cette case pour afficher les factures annulÃ©es dans la liste")))
 
     def __do_layout(self):
         grid_sizer_base = wx.FlexGridSizer(rows=2, cols=1, vgap=5, hgap=5)

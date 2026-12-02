@@ -1,7 +1,7 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #-----------------------------------------------------------
-# Application :    Noethys, gestion multi-activitÈs
+# Application :    Noethys, gestion multi-activit√©s
 # Site internet :  www.noethys.com
 # Auteur:          Ivan LUCAS
 # Copyright:       (c) 2010-18 Ivan LUCAS
@@ -24,23 +24,23 @@ from Ctrl import CTRL_Assistant_sorties
 
 
 LISTE_ASSISTANTS = [
-    {"code": "nouveau", "image": "Generation.png", "nom": _("CrÈer une nouvelle activitÈ"),
-     "description": _("Personnalisez votre nouvelle activitÈ de A ‡ Z")},
+    {"code": "nouveau", "image": "Generation.png", "nom": _("Cr√©er une nouvelle activit√©"),
+     "description": _("Personnalisez votre nouvelle activit√© de A √† Z")},
 
-    {"code": "annuelle", "image": "Basket.png", "nom": _("Une activitÈ culturelle ou sportive annuelle"),
-     "description": _("Assistant pour crÈer une activitÈ annuelle : club de gym, danse, couture, etc...")},
+    {"code": "annuelle", "image": "Basket.png", "nom": _("Une activit√© culturelle ou sportive annuelle"),
+     "description": _("Assistant pour cr√©er une activit√© annuelle : club de gym, danse, couture, etc...")},
 
-    {"code": "sejour", "image": "Camping.png", "nom": _("Un sÈjour"),
-     "description": _("Assistant pour crÈer un sÈjour, un camp, un mini-camp...")},
+    {"code": "sejour", "image": "Camping.png", "nom": _("Un s√©jour"),
+     "description": _("Assistant pour cr√©er un s√©jour, un camp, un mini-camp...")},
 
     {"code": "stage", "image": "Guitare.png", "nom": _("Un stage"),
-     "description": _("Assistant pour crÈer un stage de thÈ‚tre, de danse, de guitare, etc...")},
+     "description": _("Assistant pour cr√©er un stage de th√©√¢tre, de danse, de guitare, etc...")},
 
     {"code": "cantine", "image": "Repas.png", "nom": _("Une cantine"),
-     "description": _("Assistant pour crÈer une cantine avec un ou plusieurs services")},
+     "description": _("Assistant pour cr√©er une cantine avec un ou plusieurs services")},
 
     {"code": "sorties", "image": "Bus.png", "nom": _("Des sorties familiales"),
-     "description": _("Assistant pour crÈer une activitÈ de gestion de sorties familiales...")},
+     "description": _("Assistant pour cr√©er une activit√© de gestion de sorties familiales...")},
 
 ]
 
@@ -115,7 +115,7 @@ class CTRL(ULC.UltimateListCtrl):
         self.Remplissage()
 
     def Remplissage(self):
-        """ Remplissage du contrÙle """
+        """ Remplissage du contr√¥le """
         self.ClearAll()
         self.InsertColumn(0, "Column 1") 
 

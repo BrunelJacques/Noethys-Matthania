@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
 # Application :    Noethys, Matthania
 # Site internet :  www.noethys.com
@@ -59,7 +59,7 @@ class Track(object):
         self.champ_recherche = "%s %s %s" % (nom, prenom, nom)
 
     def GetRattachements(self):
-        # RÈcupÈration des rattachements dans la base
+        # R√©cup√©ration des rattachements dans la base
         DB = GestionDB.DB()
         req = """
         SELECT rattachements.IDcategorie, rattachements.IDfamille, 
@@ -77,7 +77,7 @@ class Track(object):
         lstRattachOrphelins = []
         rattachements = None
         dictTitulaires = {}
-        txtTitulaires = _("RattachÈ ‡ aucune famille")
+        txtTitulaires = _("Rattach√© √† aucune famille")
         if len(listeRattachements) == 1 :
             rattachement = listeRattachements[0]
             (IDcategorie, IDfamille, titulaire, familles_id) = rattachement
@@ -103,7 +103,7 @@ class Track(object):
             else:
                 txtTitulaires = None
         if len(lstRattachOrphelins) > 0:
-            # correction de l'anomalie de non prÈsence dans familles de l'id famille
+            # correction de l'anomalie de non pr√©sence dans familles de l'id famille
             for IDfamille in lstRattachOrphelins:
                 req = """
                 DELETE FROM rattachements 
@@ -123,7 +123,7 @@ class Track(object):
 class ListView(FastObjectListView):
     def __init__(self, *args, **kwds):
         self.categorie = kwds.pop("categorie", None)
-        # RÈcupÈration des paramËtres perso
+        # R√©cup√©ration des param√®tres perso
         self.texteRecherche = ""
         self.itemSelected = False
         self.popupIndex = -1
@@ -161,13 +161,13 @@ class ListView(FastObjectListView):
                 nom, valeur = parametre.split("===")
                 dictParametres[nom] = valeur
 
-        # Groupes d'activitÈs
+        # Groupes d'activit√©s
         self.dictParametres["groupes_activites"] = []
         if "liste_groupes_activites" in dictParametres:
             listeID = [int(ID) for ID in dictParametres["liste_groupes_activites"].split(";")]
             self.dictParametres["groupes_activites"] = listeID
 
-        # ActivitÈs
+        # Activit√©s
         self.dictParametres["activites"] = []
         if "liste_activites" in dictParametres:
             listeID = [int(ID) for ID in dictParametres["liste_activites"].split(";")]
@@ -188,7 +188,7 @@ class ListView(FastObjectListView):
         self.Modifier(None)
 
     def GetTracks(self,inPayeurs):
-        # RÈcupÈration des donnÈes dans la base
+        # R√©cup√©ration des donn√©es dans la base
         listeChamps = (
             "individus.IDindividu", "rattachements.IDfamille", "IDcivilite", "individus.nom", "prenom",
             "nom_jfille","date_naiss", "adresse_auto", "rue_resid", "cp_resid", "ville_resid",
@@ -197,7 +197,7 @@ class ListView(FastObjectListView):
         condition = "1"
         db = GestionDB.DB()
         if self.texteRecherche and len(self.texteRecherche) > 0 :
-            #on teste une saisie numÈrique
+            #on teste une saisie num√©rique
             try :
                 ID = int(self.texteRecherche)
             except :
@@ -209,7 +209,7 @@ class ListView(FastObjectListView):
                 # recherche dans les noms de payeurs
                 condition = "((payeurs.nom LIKE '%%%s%%') AND (rattachements.IDcategorie=1))"% (self.texteRecherche)
             else:
-                # SAISIE alpha et recherche Èlargie au noms jeune fille
+                # SAISIE alpha et recherche √©largie au noms jeune fille
                 if db.isNetwork == True :
                     # Version MySQL
                     concat = "CONCAT(individus.nom, ' ', IFNULL(individus.prenom,' '), ' ',individus.nom, IFNULL(nom_jfille,' '))"
@@ -222,7 +222,7 @@ class ListView(FastObjectListView):
                                 OR individus.nom_jfille LIKE '%%%s%%'
                                 """ % (self.texteRecherche, self.texteRecherche,self.texteRecherche)
 
-        # LEFT JOIN a nÈcessitÈ un index IDindividu sur rattachements
+        # LEFT JOIN a n√©cessit√© un index IDindividu sur rattachements
         if inPayeurs and len(self.texteRecherche) > 0 and ID <= 0:
             req = """
                     SELECT %s
@@ -243,10 +243,10 @@ class ListView(FastObjectListView):
         listeDonnees = db.ResultatReq()
         db.Close()
 
-        # RÈcupÈration du dictionnaire des civilitÈs
+        # R√©cup√©ration du dictionnaire des civilit√©s
         dictCivilites = Civilites.GetDictCivilites()
 
-        # CrÈation du dictionnaire des donnÈes
+        # Cr√©ation du dictionnaire des donn√©es
         dictIndividus = {}
         for valeurs in listeDonnees :
             IDindividu = valeurs[0]
@@ -255,7 +255,7 @@ class ListView(FastObjectListView):
             for index in range(0, len(listeChamps)) :
                 nomChamp = listeChamps[index]
                 dictTemp[nomChamp] = valeurs[index]
-            # Infos sur la civilitÈ
+            # Infos sur la civilit√©
             if dictTemp["IDcivilite"] != None and dictTemp["IDcivilite"] != "" :
                 dictTemp["genre"] = dictCivilites[dictTemp["IDcivilite"]]["sexe"]
                 dictTemp["categorieCivilite"] = dictCivilites[dictTemp["IDcivilite"]]["categorie"]
@@ -283,7 +283,7 @@ class ListView(FastObjectListView):
 
             dictIndividus[IDindividu] = dictTemp
         
-        # VÈrifie si le dictIndividus est diffÈrent du prÈcÈdent pour empÍcher l'actualisation de la liste
+        # V√©rifie si le dictIndividus est diff√©rent du pr√©c√©dent pour emp√™cher l'actualisation de la liste
         if dictIndividus == self.dictIndividus and len(self.listeActivites) == 0 and len(self.listeGroupesActivites) == 0 and self.forceActualisation == False :
             return None
         else :
@@ -291,7 +291,7 @@ class ListView(FastObjectListView):
         
         filtre = None
 
-        # Si filtre activitÈs
+        # Si filtre activit√©s
         if len(self.listeActivites) > 0 :
             if len(self.listeActivites) == 0 : conditionActivites = "()"
             elif len(self.listeActivites) == 1 : conditionActivites = "(%d)" % self.listeActivites[0]
@@ -309,7 +309,7 @@ class ListView(FastObjectListView):
             for ID, nom in listeDonnees :
                 filtre.append(ID)
 
-        # Si filtre Groupes d'activitÈs
+        # Si filtre Groupes d'activit√©s
         if len(self.listeGroupesActivites) > 0 :
             if len(self.listeGroupesActivites) == 0 : conditionGroupesActivites = "()"
             elif len(self.listeGroupesActivites) == 1 : conditionGroupesActivites = "(%d)" % self.listeGroupesActivites[0]
@@ -328,7 +328,7 @@ class ListView(FastObjectListView):
             for ID, nom in listeDonnees :
                 filtre.append(ID)
 
-        # CrÈation des Tracks
+        # Cr√©ation des Tracks
         listeListeView = []
         self.dictTracks = {}
         for IDindividu, dictTemp in dictIndividus.items() :
@@ -340,7 +340,7 @@ class ListView(FastObjectListView):
         return listeListeView
       
     def InitObjectListView(self):
-        # CrÈation du imageList
+        # Cr√©ation du imageList
         for categorie, civilites in Civilites.LISTE_CIVILITES :
             for IDcivilite, CiviliteLong, CiviliteAbrege, nomImage, genre in civilites :
                 indexImg = self.AddNamedImages(nomImage, wx.Bitmap(Chemins.GetStaticPath("Images/16x16/%s"% nomImage), wx.BITMAP_TYPE_PNG))
@@ -365,15 +365,15 @@ class ListView(FastObjectListView):
             ColumnDefn("Ind.", "left", 60, "IDindividu", typeDonnee="entier", imageGetter=GetImageCivilite),
             ColumnDefn("Fam.", "left", 40, "IDfamille", typeDonnee="entier"),
             ColumnDefn(_("Nom"), 'left', 100, "nom", typeDonnee="texte"),
-            ColumnDefn(_("PrÈnom"), "left", 80, "prenom", typeDonnee="texte"),
+            ColumnDefn(_("Pr√©nom"), "left", 80, "prenom", typeDonnee="texte"),
             ColumnDefn(_("Nom naiss."), "left", 80, "nom_naiss", typeDonnee="texte"),
             ColumnDefn(_("Date naiss."), "left", 72, "date_naiss", typeDonnee="date", stringConverter=FormateDate),
             ColumnDefn(_("Age"), "left", 50, "age", typeDonnee="entier", stringConverter=FormateAge),
             ColumnDefn(_("Rue"), "left", 150, "rue_resid", typeDonnee="texte"),
             ColumnDefn(_("C.P."), "left", 50, "cp_resid", typeDonnee="texte"),
             ColumnDefn(_("Ville"), "left", 100, "ville_resid", typeDonnee="texte"),
-            ColumnDefn(_("TÈl. domicile"), "left", 100, "tel_domicile", typeDonnee="texte"),
-            ColumnDefn(_("TÈl. mobile"), "left", 100, "tel_mobile", typeDonnee="texte"),
+            ColumnDefn(_("T√©l. domicile"), "left", 100, "tel_domicile", typeDonnee="texte"),
+            ColumnDefn(_("T√©l. mobile"), "left", 100, "tel_mobile", typeDonnee="texte"),
             ColumnDefn(_("Email"), "left", 150, "mail", typeDonnee="texte"),
             ColumnDefn(_("Recherche"), "left", 0, "champ_recherche", typeDonnee="texte"),
             ]
@@ -384,11 +384,11 @@ class ListView(FastObjectListView):
        
     def MAJ(self, IDindividu=None, forceActualisation=False, inPayeurs=None):
         if inPayeurs == None:
-            # reprend par dÈfaut l'ancienne valeur
+            # reprend par d√©faut l'ancienne valeur
             inPayeurs = self.inPayeurs
         else:
             self.inPayeurs = inPayeurs
-        # MÈmorise l'individu sÈlectionnÈ avant la MAJ
+        # M√©morise l'individu s√©lectionn√© avant la MAJ
         if IDindividu == None :
             selectionTrack = self.Selection()
             if len(selectionTrack) > 0 :        
@@ -406,7 +406,7 @@ class ListView(FastObjectListView):
         self.Reselection(IDindividu)
     
     def Reselection(self, IDindividu=None):
-        """ Re-sÈlection aprËs MAJ de la liste """
+        """ Re-s√©lection apr√®s MAJ de la liste """
         if IDindividu in self.dictTracks :
             track = self.dictTracks[IDindividu]
             self.SelectObject(track, deselectOthers=True, ensureVisible=True)
@@ -427,7 +427,7 @@ class ListView(FastObjectListView):
             noSelection = False
             ID = self.Selection()[0].IDindividu
                 
-        # CrÈation du menu contextuel
+        # Cr√©ation du menu contextuel
         menuPop = wx.Menu()
 
         # Item Modifier
@@ -473,7 +473,7 @@ class ListView(FastObjectListView):
         
         menuPop.AppendSeparator()
 
-        # GÈnÈration automatique des fonctions standards
+        # G√©n√©ration automatique des fonctions standards
         self.GenerationContextMenu(menuPop, titre=_("Liste des individus"), orientation=wx.LANDSCAPE)
         
         self.PopupMenu(menuPop)
@@ -489,7 +489,7 @@ class ListView(FastObjectListView):
         if dlgRattach.ShowModal() == wx.ID_OK:
             dictRattach = dlgRattach.GetDictData()
             IDfamille = dlgRattach.GetIDfamille()
-            # si l'individu crÈÈ Ètait dÈj‡ dans une famille, pas de nouveau rattachement
+            # si l'individu cr√©√© √©tait d√©j√† dans une famille, pas de nouveau rattachement
             if IDfamille:
                 dictRattach = None
         dlgRattach.Destroy()
@@ -509,7 +509,7 @@ class ListView(FastObjectListView):
 
         # Si on est dans le panel de recherche d'individus
         if len(self.Selection()) == 0 :
-            dlg = wx.MessageDialog(self, _("Vous n'avez sÈlectionnÈ aucun individu dans la liste !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Vous n'avez s√©lectionn√© aucun individu dans la liste !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return
@@ -519,11 +519,11 @@ class ListView(FastObjectListView):
         ouvrirGrille=False
         ouvrirFicheInd = False
         if event != None :
-            # Ouverture grille de l'individu si touche CTRL enfoncÈe
+            # Ouverture grille de l'individu si touche CTRL enfonc√©e
             if wx.GetKeyState(wx.WXK_CONTROL) == True or event.GetId() == 60 :
                 ouvrirGrille=True
             
-            # Ouverture fiche de l'individu si touche SHIFT enfoncÈe
+            # Ouverture fiche de l'individu si touche SHIFT enfonc√©e
             if wx.GetKeyState(wx.WXK_SHIFT) == True or event.GetId() == 70 :
                 ouvrirFicheInd = True
         
@@ -545,9 +545,9 @@ class ListView(FastObjectListView):
         if rattachements != None :
             rattachements.sort()
 
-        # RattachÈ ‡ aucune famille
+        # Rattach√© √† aucune famille
         if rattachements == None :
-            dlg = wx.MessageDialog(self, _("Cet individu n'est rattachÈ ‡ aucune famille.\n\nSouhaitez-vous ouvrir sa fiche Individu ?"), _("Confirmation"), wx.YES_NO|wx.YES_DEFAULT|wx.CANCEL|wx.ICON_INFORMATION)
+            dlg = wx.MessageDialog(self, _("Cet individu n'est rattach√© √† aucune famille.\n\nSouhaitez-vous ouvrir sa fiche Individu ?"), _("Confirmation"), wx.YES_NO|wx.YES_DEFAULT|wx.CANCEL|wx.ICON_INFORMATION)
             reponse = dlg.ShowModal()
             dlg.Destroy()
             if reponse !=  wx.ID_YES :
@@ -562,22 +562,22 @@ class ListView(FastObjectListView):
                 self.MAJ()
                 return
 
-        # RattachÈe ‡ une seule famille
+        # Rattach√©e √† une seule famille
         elif len(rattachements) == 1 :
             IDcategorie, IDfamille, titulaire = rattachements[0]
-        # RattachÈe ‡ plusieurs familles
+        # Rattach√©e √† plusieurs familles
         else:
             listeNoms = []
             for IDcategorie, IDfamille, titulaire in rattachements :
                 nomTitulaires = dictTitulaires[IDfamille]
                 if IDcategorie == 1 :
-                    nomCategorie = _("reprÈsentant")
+                    nomCategorie = _("repr√©sentant")
                     if titulaire == 1 :
                         nomCategorie += _(" titulaire")
                 if IDcategorie == 2 : nomCategorie = _("enfant")
                 if IDcategorie == 3 : nomCategorie = _("contact")
                 listeNoms.append(_("%d: %s (en tant que %s)") % (IDfamille, nomTitulaires, nomCategorie))
-            dlg = wx.SingleChoiceDialog(self, _("Cet individu est rattachÈ ‡ %d familles.\nLa fiche de quelle famille souhaitez-vous ouvrir ?") % len(listeNoms), _("Rattachements multiples"), listeNoms, wx.CHOICEDLG_STYLE)
+            dlg = wx.SingleChoiceDialog(self, _("Cet individu est rattach√© √† %d familles.\nLa fiche de quelle famille souhaitez-vous ouvrir ?") % len(listeNoms), _("Rattachements multiples"), listeNoms, wx.CHOICEDLG_STYLE)
             IDfamilleSelection = None
             if dlg.ShowModal() == wx.ID_OK:
                 indexSelection = dlg.GetSelection()
@@ -608,7 +608,7 @@ class ListView(FastObjectListView):
                 else:
                     self.MAJ() 
             except : pass
-            # MÈmorisation pour l'historique de la barre de recherche rapide
+            # M√©morisation pour l'historique de la barre de recherche rapide
             if IDindividu not in self.historique :
                 self.historique.append(IDindividu)
                 if len(self.historique) > 30 :
@@ -617,7 +617,7 @@ class ListView(FastObjectListView):
     def Supprimer(self, event):
         if UTILS_Utilisateurs.VerificationDroitsUtilisateurActuel("individus_fiche", "consulter") == False : return
         if len(self.Selection()) == 0 :
-            dlg = wx.MessageDialog(self, _("Vous n'avez sÈlectionnÈ aucun individu dans la liste"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Vous n'avez s√©lectionn√© aucun individu dans la liste"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return
@@ -625,7 +625,7 @@ class ListView(FastObjectListView):
         
         DB = GestionDB.DB()
         
-        # VÈrifie si cet individu n'est pas rattachÈ ‡ une famille
+        # V√©rifie si cet individu n'est pas rattach√© √† une famille
         req = """
         SELECT IDrattachement, IDfamille
         FROM rattachements
@@ -634,13 +634,13 @@ class ListView(FastObjectListView):
         DB.ExecuterReq(req,MsgBox="OL_Individus2")
         listeDonnees = DB.ResultatReq()
         if len(listeDonnees) > 0 :
-            dlg = wx.MessageDialog(self, _("Vous ne pouvez pas supprimer cette fiche car elle est rattachÈe ‡ au moins une famille.\n\nSi vous souhaitez vraiment la supprimer, veuillez effectuer cette action ‡ partir de la fiche famille !"), _("Suppression impossible"), wx.OK | wx.ICON_ERROR)
+            dlg = wx.MessageDialog(self, _("Vous ne pouvez pas supprimer cette fiche car elle est rattach√©e √† au moins une famille.\n\nSi vous souhaitez vraiment la supprimer, veuillez effectuer cette action √† partir de la fiche famille !"), _("Suppression impossible"), wx.OK | wx.ICON_ERROR)
             dlg.ShowModal()
             dlg.Destroy()
             DB.Close()
             return False
 
-        # VÈrifie si cet individu n'est pas rattachÈ ‡ une inscription
+        # V√©rifie si cet individu n'est pas rattach√© √† une inscription
         req = """
         SELECT IDinscription, IDfamille
         FROM inscriptions
@@ -651,7 +651,7 @@ class ListView(FastObjectListView):
         if len(listeDonnees) > 0:
             IDfamille = listeDonnees[0][1]
             dlg = wx.MessageDialog(self,
-                "Vous ne pouvez pas supprimer cette fiche car elle est rattachÈe ‡ au moins une inscription.\n\nSi vous souhaitez vraiment la supprimer, veuillez effectuer cette action ‡ partir de la fiche famille %d, aprËs avoir recrÈÈ le rattachement!"%IDfamille,
+                "Vous ne pouvez pas supprimer cette fiche car elle est rattach√©e √† au moins une inscription.\n\nSi vous souhaitez vraiment la supprimer, veuillez effectuer cette action √† partir de la fiche famille %d, apr√®s avoir recr√©√© le rattachement!"%IDfamille,
                 "Suppression impossible", wx.OK | wx.ICON_ERROR)
             dlg.ShowModal()
             dlg.Destroy()
@@ -690,17 +690,17 @@ class ListView(FastObjectListView):
         
         DB.Commit() 
 
-        # MÈmorise l'action dans l'historique
+        # M√©morise l'action dans l'historique
         import Utils.UTILS_Historique as UTILS_Historique
         UTILS_Historique.InsertActions([{
                 "IDindividu" : IDindividu,
                 "IDcategorie" : 12,
-                "action" : "Suppression de l'individu %d, sans historique d'activitÈ" % IDindividu,
+                "action" : "Suppression de l'individu %d, sans historique d'activit√©" % IDindividu,
                 },])
 
         DB.Close()
                 
-        dlg = wx.MessageDialog(self, _("La fiche Individu a ÈtÈ supprimÈe avec succËs."), _("Suppression"), wx.OK | wx.ICON_INFORMATION)
+        dlg = wx.MessageDialog(self, _("La fiche Individu a √©t√© supprim√©e avec succ√®s."), _("Suppression"), wx.OK | wx.ICON_INFORMATION)
         dlg.ShowModal()
         dlg.Destroy()
 
@@ -722,7 +722,7 @@ class CTRL_Outils(wx.Panel):
         wx.Panel.__init__(self, parent, id=-1, style=style)
         self.listview = listview
 
-        # ContrÙles
+        # Contr√¥les
         self.barreRecherche = BarreRecherche(self, listview=listview, texteDefaut=texteDefaut, historique=historique)
         import wx.lib.platebtn as platebtn
 
@@ -732,7 +732,7 @@ class CTRL_Outils(wx.Panel):
         self.bouton_filtrer.SetToolTip("Cliquez ici pour filtrer cette liste")
 
         menu = wx.Menu()
-        item = wx.MenuItem(menu, 10, "Ajouter, modifier ou supprimer des filtres", "Cliquez ici pour accÈder ‡ la gestion des filtres de listes")
+        item = wx.MenuItem(menu, 10, "Ajouter, modifier ou supprimer des filtres", "Cliquez ici pour acc√©der √† la gestion des filtres de listes")
         item.SetBitmap(wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Filtre.png"), wx.BITMAP_TYPE_ANY))
         menu.Append(item)
         menu.AppendSeparator()
@@ -745,13 +745,13 @@ class CTRL_Outils(wx.Panel):
         # Bouton Cocher
         if afficherCocher == True :
             self.bouton_cocher = platebtn.PlateButton(self, -1, " Cocher", wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Cocher.png"), wx.BITMAP_TYPE_ANY))
-            self.bouton_cocher.SetToolTip("Cliquez ici pour cocher ou dÈcocher rapidement tous les ÈlÈments de cette liste")
+            self.bouton_cocher.SetToolTip("Cliquez ici pour cocher ou d√©cocher rapidement tous les √©l√©ments de cette liste")
 
             menu = wx.Menu()
-            item = wx.MenuItem(menu, 20, "Tout cocher", "Cliquez ici pour cocher tous les ÈlÈments de la liste")
+            item = wx.MenuItem(menu, 20, "Tout cocher", "Cliquez ici pour cocher tous les √©l√©ments de la liste")
             item.SetBitmap(wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Cocher.png"), wx.BITMAP_TYPE_ANY))
             menu.Append(item)
-            item = wx.MenuItem(menu, 21, "Tout dÈcocher", "Cliquez ici pour dÈcocher tous les ÈlÈments de la liste")
+            item = wx.MenuItem(menu, 21, "Tout d√©cocher", "Cliquez ici pour d√©cocher tous les √©l√©ments de la liste")
             item.SetBitmap(wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Decocher.png"), wx.BITMAP_TYPE_ANY))
             menu.Append(item)
             self.bouton_cocher.SetMenu(menu)
@@ -774,10 +774,10 @@ class CTRL_Outils(wx.Panel):
         event.Skip()
 
     def MAJ_ctrl_filtrer(self):
-        """ Met ‡ jour l'image du bouton Filtrage """
+        """ Met √† jour l'image du bouton Filtrage """
         nbreFiltres = len(self.listview.listeFiltresColonnes)
 
-        # Modifie l'image selon le nbre de filtres activÈs
+        # Modifie l'image selon le nbre de filtres activ√©s
         if nbreFiltres == 0 :
             nomImage = "Filtre"
         elif nbreFiltres < 10 :
@@ -787,14 +787,14 @@ class CTRL_Outils(wx.Panel):
         self.bouton_filtrer.SetBitmap(wx.Bitmap(Chemins.GetStaticPath("Images/16x16/%s.png")% nomImage, wx.BITMAP_TYPE_ANY))
         self.bouton_filtrer.Refresh()
 
-        # Modifie le tip en fonction des filtres activÈs
+        # Modifie le tip en fonction des filtres activ√©s
         if nbreFiltres == 0 :
             texte = "Cliquez ici pour filtrer cette liste"
         else :
             if nbreFiltres == 1 :
-                texte = "Cliquez ici pour filtrer cette liste\n> 1 filtre activÈ"
+                texte = "Cliquez ici pour filtrer cette liste\n> 1 filtre activ√©"
             else :
-                texte = "Cliquez ici pour filtrer cette liste\n> %d filtres activÈs" % nbreFiltres
+                texte = "Cliquez ici pour filtrer cette liste\n> %d filtres activ√©s" % nbreFiltres
         self.bouton_filtrer.SetToolTip(texte)
 
     def OnBoutonFiltrer(self, event):
@@ -818,7 +818,7 @@ class CTRL_Outils(wx.Panel):
 
     def OnMenu(self, event):
         ID = event.GetId()
-        # AccÈder ‡ la gestion des filtres
+        # Acc√©der √† la gestion des filtres
         if ID == 10 :
             self.OnBoutonFiltrer(None)
         # Supprimer tous les filtres
@@ -829,7 +829,7 @@ class CTRL_Outils(wx.Panel):
         # Tout cocher
         if ID == 20 :
             self.listview.CocheListeTout()
-        # Tout dÈcocher
+        # Tout d√©cocher
         if ID == 21 :
             self.listview.CocheListeRien()
 
@@ -887,7 +887,7 @@ class BarreRecherche(wx.SearchCtrl):
         self.Recherche(self.GetValue())
 
     def OnText(self, evt):
-        #‡ chaque frappe du clavier on ne fait rien qu'un petit test
+        #√† chaque frappe du clavier on ne fait rien qu'un petit test
         txtSearch = self.GetValue().replace("'","\\'")
         try :
             ID = int(txtSearch)

@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
 # Application :    Noethys branche Matthania
 # Site internet :  www.noethys.com
@@ -21,10 +21,10 @@ DICT_CATEGORIES = {
     "car" : {"singulier":_("compagnie de cars"), "pluriel":_("compagnies de cars"), "image":"Car"},
     "navette" : {"singulier":_("type de navettes"), "pluriel":_("types de navettes"), "image":"Bus"},
     "taxi" : {"singulier":_("compagnie de taxis"), "pluriel":_("compagnies de taxis"), "image":"Taxi"},
-    "avion" : {"singulier":_("compagnie aérienne"), "pluriel":_("compagnies aériennes"), "image":"Avion"},
+    "avion" : {"singulier":_("compagnie aÃ©rienne"), "pluriel":_("compagnies aÃ©riennes"), "image":"Avion"},
     "bateau" : {"singulier":_("compagnie maritime"), "pluriel":_("compagnies maritimes"), "image":"Bateau"},
     "train" : {"singulier":_("compagnie ferroviaire"), "pluriel":_("compagnies ferroviaires"), "image":"Train"},
-    "metro" : {"singulier":_("compagnie de métros"), "pluriel":_("compagnies de métro"), "image":"Metro"},
+    "metro" : {"singulier":_("compagnie de mÃ©tros"), "pluriel":_("compagnies de mÃ©tro"), "image":"Metro"},
     }
 
 
@@ -36,15 +36,15 @@ class Dialog(wx.Dialog):
         self.mode = mode
         self.categorie = categorie
         
-        # Recherche les caractéristiques de la catégorie
+        # Recherche les caractÃ©ristiques de la catÃ©gorie
         self.categorieSingulier = DICT_CATEGORIES[self.categorie]["singulier"]
         self.categoriePluriel = DICT_CATEGORIES[self.categorie]["pluriel"]
         self.nomImage = DICT_CATEGORIES[self.categorie]["image"]
         
         # Affichage des textes d'intro
         if self.mode == "selection" :
-            intro = _("Vous pouvez ici sélectionner une %s. Double-cliquez sur une ligne pour effectuer rapidement la sélection.") % self.categorieSingulier
-            titre = _("Sélection d'une %s") % self.categorieSingulier
+            intro = _("Vous pouvez ici sÃ©lectionner une %s. Double-cliquez sur une ligne pour effectuer rapidement la sÃ©lection.") % self.categorieSingulier
+            titre = _("SÃ©lection d'une %s") % self.categorieSingulier
             
         else:
             intro = _("Vous pouvez ici saisir, modifier ou supprimer des %s.") % self.categoriePluriel
@@ -81,8 +81,8 @@ class Dialog(wx.Dialog):
 
     def __set_properties(self):
         self.bouton_ajouter.SetToolTip(_("Cliquez ici pour ajouter une %s") % self.categorieSingulier)
-        self.bouton_modifier.SetToolTip(_("Cliquez ici pour modifier la %s sélectionnée dans la liste") % self.categorieSingulier)
-        self.bouton_supprimer.SetToolTip(_("Cliquez ici pour supprimer la %s sélectionnée dans la liste") % self.categorieSingulier)
+        self.bouton_modifier.SetToolTip(_("Cliquez ici pour modifier la %s sÃ©lectionnÃ©e dans la liste") % self.categorieSingulier)
+        self.bouton_supprimer.SetToolTip(_("Cliquez ici pour supprimer la %s sÃ©lectionnÃ©e dans la liste") % self.categorieSingulier)
         self.bouton_aide.SetToolTip(_("Cliquez ici pour obtenir de l'aide"))
         self.bouton_fermer.SetToolTip(_("Cliquez ici pour fermer"))
         self.bouton_ok.SetToolTip(_("Cliquez ici pour valider et fermer"))
@@ -139,11 +139,11 @@ class Dialog(wx.Dialog):
     def OnBouton_ok(self, event):
         IDcompagnie = self.GetIDcompagnie()
         if IDcompagnie == None :
-            dlg = wx.MessageDialog(self, _("Vous n'avez sélectionné aucune compagnie dans la liste"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Vous n'avez sÃ©lectionnÃ© aucune compagnie dans la liste"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return
-        # Fermeture de la fenêtre
+        # Fermeture de la fenÃªtre
         self.EndModal(wx.ID_OK)
 
     def OnBoutonAide(self, event): 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #-----------------------------------------------------------
 # Application :    Noethys, Matthania
 # Site internet :  www.noethys.com
@@ -70,7 +70,7 @@ class CTRL_Modes_reglements(wx.CheckListBox):
     def CocheSome(self):
         index = 0
         for index in range(0, len(self.listeModes)):
-            if self.listeModes[index][0][:3].lower() in ("chè","che","che","vir","esp","cb "):
+            if self.listeModes[index][0][:3].lower() in ("chÃ¨","che","che","vir","esp","cb "):
                 self.Check(index)
             index += 1
 
@@ -95,8 +95,8 @@ class Parametres(wx.Panel):
         wx.Panel.__init__(self, parent, id=-1, name="panel_parametres", style=wx.TAB_TRAVERSAL)
         self.parent = parent
         
-        # Période
-        self.stbPeriode = wx.StaticBox(self, -1, _("Période de référence"))
+        # PÃ©riode
+        self.stbPeriode = wx.StaticBox(self, -1, _("PÃ©riode de rÃ©fÃ©rence"))
         self.label_date_debut = wx.StaticText(self.stbPeriode, -1, "Du")
         self.ctrl_date_debut = CTRL_Saisie_date.Date2(self.stbPeriode)
         self.label_date_fin = wx.StaticText(self.stbPeriode, -1, _("Au"))
@@ -104,29 +104,29 @@ class Parametres(wx.Panel):
         self.btn_plus = wx.Button(self.stbPeriode,label="+1an",size=(40,25))
         self.btn_moins = wx.Button(self.stbPeriode,label="-1an",size=(40,25))
 
-        # Séparation
-        self.stbSaisie = wx.StaticBox(self, -1, _("Sélection des dons :"))
+        # SÃ©paration
+        self.stbSaisie = wx.StaticBox(self, -1, _("SÃ©lection des dons :"))
         self.check_prestations = wx.CheckBox(self.stbSaisie, -1, _(" saisis en prestations de type Don"))
-        self.check_factures = wx.CheckBox(self.stbSaisie, -1, _(" saisis en lignes Don sur pièces"))
+        self.check_factures = wx.CheckBox(self.stbSaisie, -1, _(" saisis en lignes Don sur piÃ¨ces"))
         self.check_prestations.SetValue(True)
         self.check_factures.SetValue(True)
 
-        # Modes de règlements
-        self.stbModes = wx.StaticBox(self, -1, _("Modes de règlement"))
+        # Modes de rÃ¨glements
+        self.stbModes = wx.StaticBox(self, -1, _("Modes de rÃ¨glement"))
         self.ctrl_modes = CTRL_Modes_reglements(self.stbModes)
 
         # Actualiser
-        self.bouton_actualiser = CTRL_Bouton_image.CTRL(self, texte=_("Rafraîchir la liste"), cheminImage=Chemins.GetStaticPath("Images/32x32/Actualiser.png"))
+        self.bouton_actualiser = CTRL_Bouton_image.CTRL(self, texte=_("RafraÃ®chir la liste"), cheminImage=Chemins.GetStaticPath("Images/32x32/Actualiser.png"))
 
         self.__set_properties()
         self.__do_layout()
         
 
-        # Init Contrôles
+        # Init ContrÃ´les
 
     def __set_properties(self):
-        self.ctrl_date_debut.SetToolTip(_("Saisissez la date de début de période"))
-        self.ctrl_date_fin.SetToolTip(_("Saisissez la date de fin de période"))
+        self.ctrl_date_debut.SetToolTip(_("Saisissez la date de dÃ©but de pÃ©riode"))
+        self.ctrl_date_fin.SetToolTip(_("Saisissez la date de fin de pÃ©riode"))
         self.bouton_actualiser.SetToolTip(_("Cliquez ici pour actualiser la liste"))
         self.btn_plus.SetToolTip("Cliquez pour avancer d'un an les dates")
         self.btn_moins.SetToolTip("Cliquez pour reculer d'un an les dates")
@@ -139,7 +139,7 @@ class Parametres(wx.Panel):
     def __do_layout(self):
         grid_sizer_base = wx.FlexGridSizer(rows=4, cols=1, vgap=10, hgap=10)
         
-        # Date de référence
+        # Date de rÃ©fÃ©rence
         staticbox_periode = wx.StaticBoxSizer(self.stbPeriode, wx.VERTICAL)
         grid_sizer_periode = wx.FlexGridSizer(rows=3, cols=3, vgap=5, hgap=5)
         grid_sizer_periode.Add(self.label_date_debut, 0, wx.ALIGN_CENTER_VERTICAL, 0)
@@ -159,7 +159,7 @@ class Parametres(wx.Panel):
         staticbox_saisie.Add(grid_sizer_saisie, 0, wx.EXPAND|wx.ALL, 5)
         grid_sizer_base.Add(staticbox_saisie, 1, wx.RIGHT|wx.EXPAND, 5)
 
-        # Modes de règlements
+        # Modes de rÃ¨glements
         staticbox_modes = wx.StaticBoxSizer(self.stbModes, wx.VERTICAL)
         staticbox_modes.Add(self.ctrl_modes, 1, wx.ALL|wx.EXPAND, 5)
         grid_sizer_base.Add(staticbox_modes, 1, wx.RIGHT|wx.EXPAND, 5)
@@ -182,44 +182,44 @@ class Parametres(wx.Panel):
         self.OnBoutonActualiser(None)
 
     def OnBoutonActualiser(self, event): 
-        # Validation de la période
+        # Validation de la pÃ©riode
         date_debut = self.ctrl_date_debut.GetDate() 
         if self.ctrl_date_debut.FonctionValiderDate() == False or date_debut == None :
-            dlg = wx.MessageDialog(self, _("La date de début de période semble incorrecte !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("La date de dÃ©but de pÃ©riode semble incorrecte !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return False
         
         date_fin = self.ctrl_date_fin.GetDate() 
         if self.ctrl_date_fin.FonctionValiderDate() == False or date_fin == None :
-            dlg = wx.MessageDialog(self, _("La date de fin de période semble incorrecte !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("La date de fin de pÃ©riode semble incorrecte !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return False
         
         if date_fin < date_debut :
-            dlg = wx.MessageDialog(self, _("La date de début de période est supérieure à la date de fin !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("La date de dÃ©but de pÃ©riode est supÃ©rieure Ã  la date de fin !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return False
 
-        # Validation des modes de règlement
+        # Validation des modes de rÃ¨glement
         listeModes = self.GetModes()
         if len(listeModes) == 0 :
-            dlg = wx.MessageDialog(self, _("Vous devez sélectionner au moins un mode de règlement !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Vous devez sÃ©lectionner au moins un mode de rÃ¨glement !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return False
 
-        # Vérification droits utilisateurs
+        # VÃ©rification droits utilisateurs
         if UTILS_Utilisateurs.VerificationDroitsUtilisateurActuel("facturation_attestations", "creer", afficheMessage=False) == False :
-            dlg = wx.MessageDialog(self, _("Vous n'avez pas l'autorisation de générer des attestations !"), _("Action non autorisée"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Vous n'avez pas l'autorisation de gÃ©nÃ©rer des attestations !"), _("Action non autorisÃ©e"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return False
         
         # MAJ de la liste des prestations
-        dlgAttente = PBI.PyBusyInfo(_("Recherche des données..."), parent=None, title=_("Veuillez patienter..."), icon=wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Logo.png"), wx.BITMAP_TYPE_ANY))
+        dlgAttente = PBI.PyBusyInfo(_("Recherche des donnÃ©es..."), parent=None, title=_("Veuillez patienter..."), icon=wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Logo.png"), wx.BITMAP_TYPE_ANY))
         wx.Yield() 
         try :
             self.MAJprestations() 
@@ -249,12 +249,12 @@ class Panel(wx.Panel):
         wx.Panel.__init__(self, parent, id=-1, style=wx.TAB_TRAVERSAL)
         self.parent = parent
 
-        # Panel Paramètres
+        # Panel ParamÃ¨tres
         self.ctrl_parametres = Parametres(self)
         
         # CTRL Prestations
-        self.stbPrestations = wx.StaticBox(self, -1, _("Liste des dons à attester"))
-        self.label_commentaires = wx.StaticText(self.stbPrestations, -1, _("C'est la part don réglée qui sera retenue. (Don - réglé hors période)"))
+        self.stbPrestations = wx.StaticBox(self, -1, _("Liste des dons Ã  attester"))
+        self.label_commentaires = wx.StaticText(self.stbPrestations, -1, _("C'est la part don rÃ©glÃ©e qui sera retenue. (Don - rÃ©glÃ© hors pÃ©riode)"))
 
         self.listviewAvecFooter = OL_Attestations_cerfa_prestations.ListviewAvecFooter(self.stbPrestations,  kwargs={})
         self.ctrl_listview = self.listviewAvecFooter.GetListview()
@@ -263,19 +263,19 @@ class Panel(wx.Panel):
 
         self.__do_layout()
         
-        # Données par défaut
+        # DonnÃ©es par dÃ©faut
         anneeActuelle = datetime.date.today().year
         self.ctrl_parametres.ctrl_date_debut.SetDate(datetime.date(anneeActuelle-1, 1, 1))
         self.ctrl_parametres.ctrl_date_fin.SetDate(datetime.date(anneeActuelle-1, 12, 31))
 
-        # Init contrôles
+        # Init contrÃ´les
         self.ctrl_parametres.MAJprestations()
 
     def __do_layout(self):
         grid_sizer_base = wx.FlexGridSizer(rows=3, cols=1, vgap=10, hgap=10)
         grid_sizer_contenu = wx.FlexGridSizer(rows=1, cols=2, vgap=5, hgap=5)
         
-        # Panel des paramètres
+        # Panel des paramÃ¨tres
         grid_sizer_contenu.Add(self.ctrl_parametres, 1, wx.EXPAND, 0)
         
         # Ctrl des prestations
@@ -337,7 +337,7 @@ class MyFrame(wx.Frame):
         
     def OnBoutonTest(self, event):
         """ Bouton Test """
-        # Test d'affichage des résultats
+        # Test d'affichage des rÃ©sultats
         listePrestations = self.ctrl.GetPrestations()
         from Ol import OL_Attestations_cerfa_selection
         frm = OL_Attestations_cerfa_selection.MyFrame(self, listePrestations)

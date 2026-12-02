@@ -1,7 +1,7 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
-# Application :    Noethys, gestion multi-activités
+# Application :    Noethys, gestion multi-activitÃ©s
 # Site internet :  www.noethys.com
 # Auteur:           Ivan LUCAS
 # Copyright:       (c) 2010-11 Ivan LUCAS
@@ -53,13 +53,13 @@ class Dialog(wx.Dialog):
         self.listeChamps = listeChamps 
         self.texte = texte
 
-        self.label_intro = wx.StaticText(self, -1, _("Vous pouvez écrire votre texte et insérer des champs en double-cliquant sur un item de la liste."), style=wx.ALIGN_CENTER)
+        self.label_intro = wx.StaticText(self, -1, _("Vous pouvez Ã©crire votre texte et insÃ©rer des champs en double-cliquant sur un item de la liste."), style=wx.ALIGN_CENTER)
 
         self.stbTexte = wx.StaticBox(self, -1, _("Saisie de texte"))
         self.ctrl_texte = wx.TextCtrl(self.stbTexte, -1, self.texte, style=wx.TE_MULTILINE)
         self.hyper_formule = Hyperlien(self.stbTexte,
-                                       label= "Insérer une formule conditionnelle",
-                                       infobulle= "Cliquez ici pour insérer une formule conditionnelle",
+                                       label= "InsÃ©rer une formule conditionnelle",
+                                       infobulle= "Cliquez ici pour insÃ©rer une formule conditionnelle",
                                        URL="")
 
         self.stbChamps = wx.StaticBox(self, -1, _("Champs disponibles"))
@@ -123,7 +123,7 @@ class Dialog(wx.Dialog):
         self.EndModal(wx.ID_CANCEL)
 
     def OnBouton_ok(self, event):
-        # Fermeture de la fenêtre
+        # Fermeture de la fenÃªtre
         self.EndModal(wx.ID_OK)
     
     def GetTexte(self):
@@ -141,7 +141,7 @@ if __name__ == "__main__":
     #wx.InitAllImageHandlers()
     listeChamps = [
         (_("Nom de l'individu"), _("DUPOND"), "{NOM_INDIVIDU}"),
-        (_("Prénom de l'individu"), _("Gérard"), "{PRENOM_INDIVIDU}"),
+        (_("PrÃ©nom de l'individu"), _("GÃ©rard"), "{PRENOM_INDIVIDU}"),
         ]
     dialog_1 = Dialog(None, texte=_("coucou !"), listeChamps=listeChamps)
     app.SetTopWindow(dialog_1)

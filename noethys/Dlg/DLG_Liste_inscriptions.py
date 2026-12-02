@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
 # Application :   Selection d'inscriptions pour liste et pour action
 # Site internet :  www.noethys.com Matthania
@@ -27,7 +27,7 @@ class Notebook(wx.Notebook):
         #      codePage,       labelPage,         ctrlPage,              imgPage
         self.listePages = [
             ("selection", _("Selection_filtres"), "PanelSelection(self)", "Composition.png"),
-            ("liste", _("Liste_résultat"), "PanelListe(self)", "Cocher.png"),
+            ("liste", _("Liste_rÃ©sultat"), "PanelListe(self)", "Cocher.png"),
             ]
         # ImageList pour le NoteBook
         il = wx.ImageList(16, 16)
@@ -37,7 +37,7 @@ class Notebook(wx.Notebook):
             index += 1
         self.AssignImageList(il)
 
-        # Création des pages
+        # CrÃ©ation des pages
         index = 0
         for codePage, labelPage, ctrlPage, imgPage in self.listePages :
             exec("self.page%d = %s" % (index, ctrlPage))
@@ -55,7 +55,7 @@ class Notebook(wx.Notebook):
         self.SetSelection(indexPage)
 
     def OnPageChanged(self, event):
-        """ Quand une page du notebook est sélectionnée """
+        """ Quand une page du notebook est sÃ©lectionnÃ©e """
         indexAnciennePage = event.GetOldSelection()
         indexPage = event.GetSelection()
         codePage = self.listePages[indexAnciennePage][0]
@@ -96,7 +96,7 @@ class PanelSelection(wx.Panel):
 
         grid_sizer_contenu = wx.FlexGridSizer(rows=1, cols=1, vgap=5, hgap=5)
 
-        # Panel des paramètres
+        # Panel des paramÃ¨tres
         grid_sizer_contenu.Add(self.ctrl_parametres, 1, wx.EXPAND, 0)
 
         grid_sizer_contenu.AddGrowableRow(0)
@@ -136,8 +136,8 @@ class PanelListe(wx.Panel):
         self.Bind(wx.EVT_BUTTON, self.ExportExcel, self.bouton_excel)
 
     def __set_properties(self):
-        self.bouton_ouvrir_fiche.SetToolTip(_("Cliquez ici pour ouvrir la fiche de la famille sélectionnée dans la liste"))
-        self.bouton_apercu.SetToolTip(_("Cliquez ici pour créer un aperçu de la liste"))
+        self.bouton_ouvrir_fiche.SetToolTip(_("Cliquez ici pour ouvrir la fiche de la famille sÃ©lectionnÃ©e dans la liste"))
+        self.bouton_apercu.SetToolTip(_("Cliquez ici pour crÃ©er un aperÃ§u de la liste"))
         self.bouton_imprimer.SetToolTip(_("Cliquez ici pour imprimer la liste"))
         self.bouton_texte.SetToolTip(_("Cliquez ici pour exporter la liste au format Texte"))
         self.bouton_excel.SetToolTip(_("Cliquez ici pour exporter la liste au format Excel"))
@@ -199,8 +199,8 @@ class Dialog(wx.Dialog):
         wx.Dialog.__init__(self, parent, -1, style=wx.DEFAULT_DIALOG_STYLE|wx.RESIZE_BORDER|wx.MAXIMIZE_BOX|wx.MINIMIZE_BOX)
         self.parent = parent
         
-        intro = _("Vous pouvez ici consulter et imprimer la liste des inscriptions. Commencez par sélectionner des activités avant de cliquer sur le bouton 'Valider' pour afficher les résultats. Vous pouvez également regrouper les données par type d'informations et sélectionner les colonnes à afficher. Les données peuvent être ensuite imprimées ou exportées au format Texte ou Excel.")
-        titre = _("Liste paramétrable des inscriptions")
+        intro = _("Vous pouvez ici consulter et imprimer la liste des inscriptions. Commencez par sÃ©lectionner des activitÃ©s avant de cliquer sur le bouton 'Valider' pour afficher les rÃ©sultats. Vous pouvez Ã©galement regrouper les donnÃ©es par type d'informations et sÃ©lectionner les colonnes Ã  afficher. Les donnÃ©es peuvent Ãªtre ensuite imprimÃ©es ou exportÃ©es au format Texte ou Excel.")
+        titre = _("Liste paramÃ©trable des inscriptions")
         self.SetTitle("DLG_Liste_inscriptions")
         self.ctrl_bandeau = CTRL_Bandeau.Bandeau(self, titre=titre, texte=intro, hauteurHtml=30, nomImage="Images/22x22/Smiley_nul.png")
 

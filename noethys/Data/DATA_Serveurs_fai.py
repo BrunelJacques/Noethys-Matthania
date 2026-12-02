@@ -1,7 +1,7 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #-----------------------------------------------------------
-# Application :    Noethys, gestion multi-activités
+# Application :    Noethys, gestion multi-activitÃ©s
 # Site internet :  www.noethys.com
 # Auteur:           Ivan LUCAS
 # Copyright:       (c) 2010-11 Ivan LUCAS
@@ -14,7 +14,7 @@ LISTE_SERVEURS_FAI = [
     ( "ALICE ADSL", "smtp.aliceadsl.fr", None, False, False),
     ( "AOL", "smtp.neuf.fr", None, False, False),
     ( "Bouygues BBOX", "smtp.bbox.fr", None, False, False),
-    ( "Bouygues Télécom", "smtp.bouygtel.fr", None, False, False),
+    ( "Bouygues TÃ©lÃ©com", "smtp.bouygtel.fr", None, False, False),
     ( "CEGETEL", "smtp.cegetel.net", None, False, False),
     ( "CLUB INTERNET", "mail.club-internet.fr", None, False, False),
     ( "DARTY BOX", "smtpauth.dbmail.com", None, False, False),
@@ -28,7 +28,7 @@ LISTE_SERVEURS_FAI = [
     ( "MAGIC ONLINE", "smtp.magic.fr", None, False, False),
     ( "NERIM", "smtp.nerim.net", None, False, False),
     ( "NOOS", "mail.noos.fr", None, False, False),
-    ( "Numéricable", "smtp.numericable.fr", None, False, False),
+    ( "NumÃ©ricable", "smtp.numericable.fr", None, False, False),
     ( "ORANGE", "smtp.orange.fr", None, False, False),
     ( "OREKA", "mail.oreka.fr", None, False, False),
     ( "SYMPATICO", "smtp1.sympatico.ca", None, False, False),

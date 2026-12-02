@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
 # Matthania JB : un seul point de greffage from Ol import OL_IndividuInscriptions
 # Application :    Noethys branche Matthania
@@ -27,7 +27,7 @@ class PanelMessages(wx.Panel):
         self.IDindividu = IDindividu
         self.dictFamillesRattachees = dictFamillesRattachees
 
-        self.stbInfos = wx.StaticBox(self, -1, _("Messages individu à diffuser"))
+        self.stbInfos = wx.StaticBox(self, -1, _("Messages individu Ã  diffuser"))
 
         # HTL
         self.ctrl_infos = CTRL_Informations.CTRL(self.stbInfos, IDfamille=None,
@@ -48,13 +48,13 @@ class PanelMessages(wx.Panel):
         self.Bind(wx.EVT_BUTTON, self.OnBoutonModifier, self.bouton_modifier)
         self.Bind(wx.EVT_BUTTON, self.OnBoutonSupprimer, self.bouton_supprimer)
 
-        # Propriétés
+        # PropriÃ©tÃ©s
         self.bouton_ajouter.SetToolTip(
-            wx.ToolTip(_("Cliquez ici pour saisir un mémo individuel")))
+            wx.ToolTip(_("Cliquez ici pour saisir un mÃ©mo individuel")))
         self.bouton_modifier.SetToolTip(
-            wx.ToolTip(_("Cliquez ici pour modifier le mémo individuel sélectionné")))
+            wx.ToolTip(_("Cliquez ici pour modifier le mÃ©mo individuel sÃ©lectionnÃ©")))
         self.bouton_supprimer.SetToolTip(
-            wx.ToolTip(_("Cliquez ici pour supprimer le mémo individuel sélectionné")))
+            wx.ToolTip(_("Cliquez ici pour supprimer le mÃ©mo individuel sÃ©lectionnÃ©")))
 
         # Layout
         grid_sizer_base = wx.FlexGridSizer(rows=1, cols=2, vgap=5, hgap=5)
@@ -101,7 +101,7 @@ class PanelMessages(wx.Panel):
             dataItem = None
         if dataItem == None or dataItem["type"] != "message":
             dlg = wx.MessageDialog(self,
-                                   _("Vous n'avez sélectionné aucun message à modifier dans la liste !"),
+                                   _("Vous n'avez sÃ©lectionnÃ© aucun message Ã  modifier dans la liste !"),
                                    _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
@@ -123,7 +123,7 @@ class PanelMessages(wx.Panel):
             dataItem = None
         if dataItem == None or dataItem["type"] != "message":
             dlg = wx.MessageDialog(self,
-                                   _("Vous n'avez sélectionné aucun message à supprimer dans la liste !"),
+                                   _("Vous n'avez sÃ©lectionnÃ© aucun message Ã  supprimer dans la liste !"),
                                    _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
@@ -144,7 +144,7 @@ class PanelMessages(wx.Panel):
         self.ctrl_infos.MAJ()
 
     def ValidationData(self):
-        """ Return True si les données sont valides et pretes à être sauvegardées """
+        """ Return True si les donnÃ©es sont valides et pretes Ã  Ãªtre sauvegardÃ©es """
         return True
 
     def Sauvegarde(self):
@@ -181,15 +181,15 @@ class Panel(wx.Panel):
         self.Bind(wx.EVT_BUTTON, self.OnBoutonImprimer, self.bouton_imprimer)
         self.Bind(wx.EVT_BUTTON, self.OnBoutonForfait, self.bouton_forfait)
 
-        # Propriétés
-        self.bouton_ajouter_inscription.SetToolTip(wx.ToolTip(_("Cliquez ici pour inscrire l'individu à une activité")))
-        self.bouton_modifier_inscription.SetToolTip(wx.ToolTip(_("Cliquez ici pour modifier l'inscription sélectionnée")))
-        self.bouton_supprimer_inscription.SetToolTip(wx.ToolTip(_("Cliquez ici pour supprimer l'inscription sélectionnée")))
-        self.bouton_forfait.SetToolTip(wx.ToolTip(_("Cliquez ici pour saisir manuellement des forfaits datés")))
+        # PropriÃ©tÃ©s
+        self.bouton_ajouter_inscription.SetToolTip(wx.ToolTip(_("Cliquez ici pour inscrire l'individu Ã  une activitÃ©")))
+        self.bouton_modifier_inscription.SetToolTip(wx.ToolTip(_("Cliquez ici pour modifier l'inscription sÃ©lectionnÃ©e")))
+        self.bouton_supprimer_inscription.SetToolTip(wx.ToolTip(_("Cliquez ici pour supprimer l'inscription sÃ©lectionnÃ©e")))
+        self.bouton_forfait.SetToolTip(wx.ToolTip(_("Cliquez ici pour saisir manuellement des forfaits datÃ©s")))
 
         # Layout
         #grid_sizer_base = wx.FlexGridSizer(rows=2, cols=1, vgap=0, hgap=0)
-        grid_sizer_base = wx.BoxSizer(wx.VERTICAL) # préférable pour growing différencié
+        grid_sizer_base = wx.BoxSizer(wx.VERTICAL) # prÃ©fÃ©rable pour growing diffÃ©renciÃ©
 
         # Inscriptions
         staticbox_inscriptions = wx.StaticBoxSizer(self.stb, wx.VERTICAL)
@@ -224,7 +224,7 @@ class Panel(wx.Panel):
             noSelection = False
             ID = self.ctrl_inscriptions.Selection()[0].IDinscription
 
-        # Création du menu contextuel
+        # CrÃ©ation du menu contextuel
         menuPop = wx.Menu()
 
         # Item Recu
@@ -238,7 +238,7 @@ class Panel(wx.Panel):
         menuPop.AppendSeparator()
         
         # Item Apercu avant impression
-        item = wx.MenuItem(menuPop, 20, _("Aperçu avant impression"))
+        item = wx.MenuItem(menuPop, 20, _("AperÃ§u avant impression"))
         bmp = wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Apercu.png"), wx.BITMAP_TYPE_PNG)
         item.SetBitmap(bmp)
         menuPop.Append(item)
@@ -255,20 +255,20 @@ class Panel(wx.Panel):
         menuPop.Destroy()
         
     def OnBoutonForfait(self, event):
-        """ Saisir un forfait daté """
+        """ Saisir un forfait datÃ© """
         if UTILS_Utilisateurs.VerificationDroitsUtilisateurActuel("consommations_conso", "creer") == False : return
         
-        # Recherche si l'individu est rattaché à d'autres familles
+        # Recherche si l'individu est rattachÃ© Ã  d'autres familles
         listeNoms = []
         listeFamille = []
-        # Vérifie que l'individu est rattaché comme REPRESENTANT ou ENFANT à une famille
+        # VÃ©rifie que l'individu est rattachÃ© comme REPRESENTANT ou ENFANT Ã  une famille
         if self.dictFamillesRattachees != None :
             valide = False
             for IDfamille, dictFamille in self.dictFamillesRattachees.items() :
                 if dictFamille["IDcategorie"] in (1, 2) :
                     valide = True
             if valide == False :
-                dlg = wx.MessageDialog(self, _("Pour être inscrit à une activité, un individu doit obligatoirement être rattaché comme représentant ou enfant à une fiche famille !"), _("Inscription impossible"), wx.OK | wx.ICON_EXCLAMATION)
+                dlg = wx.MessageDialog(self, _("Pour Ãªtre inscrit Ã  une activitÃ©, un individu doit obligatoirement Ãªtre rattachÃ© comme reprÃ©sentant ou enfant Ã  une fiche famille !"), _("Inscription impossible"), wx.OK | wx.ICON_EXCLAMATION)
                 dlg.ShowModal()
                 dlg.Destroy()
                 return
@@ -278,7 +278,7 @@ class Panel(wx.Panel):
             listeFamille.append(IDfamille)
             listeNoms.append(self.dictFamillesRattachees[IDfamille]["nomsTitulaires"])
         else:
-            # Si rattachée à plusieurs familles
+            # Si rattachÃ©e Ã  plusieurs familles
             for IDfamille, dictFamille in self.dictFamillesRattachees.items() :
                 IDcategorie = dictFamille["IDcategorie"]
                 if IDcategorie in (1, 2) :
@@ -288,8 +288,8 @@ class Panel(wx.Panel):
             if len(listeFamille) == 1 :
                 IDfamille = listeFamille[0]
             else:
-                # On demande à quelle famille rattacher cette inscription
-                dlg = wx.SingleChoiceDialog(self, _("Cet individu est rattaché à %d familles.\nA quelle famille souhaitez-vous rattacher cette inscription ?") % len(listeNoms), _("Rattachements multiples"), listeNoms, wx.CHOICEDLG_STYLE)
+                # On demande Ã  quelle famille rattacher cette inscription
+                dlg = wx.SingleChoiceDialog(self, _("Cet individu est rattachÃ© Ã  %d familles.\nA quelle famille souhaitez-vous rattacher cette inscription ?") % len(listeNoms), _("Rattachements multiples"), listeNoms, wx.CHOICEDLG_STYLE)
                 if dlg.ShowModal() == wx.ID_OK:
                     indexSelection = dlg.GetSelection()
                     IDfamille = listeFamille[indexSelection]
@@ -298,10 +298,10 @@ class Panel(wx.Panel):
                     dlg.Destroy()
                     return
         
-        # Récupère la liste des activités sur lesquelle l'individu est inscrit
+        # RÃ©cupÃ¨re la liste des activitÃ©s sur lesquelle l'individu est inscrit
         listeActivites = self.ctrl_inscriptions.GetListeActivites()
         
-        # Affiche la fenêtre de saisie d'un forfait daté
+        # Affiche la fenÃªtre de saisie d'un forfait datÃ©
         from Dlg import DLG_Appliquer_forfait
         dlg = DLG_Appliquer_forfait.Dialog(self, IDfamille=IDfamille, listeActivites=listeActivites, listeIndividus=[self.IDindividu,])
         if dlg.ShowModal() == wx.ID_OK :

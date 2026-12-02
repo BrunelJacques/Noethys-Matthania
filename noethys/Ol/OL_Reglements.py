@@ -1,7 +1,7 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
-# Application :    Matthania déroute vers DLG_Saisie_reglement, et ajout colonne ventilation
+# Application :    Matthania dÃ©route vers DLG_Saisie_reglement, et ajout colonne ventilation
 # Site internet :  www.noethys.com
 # Auteur:           Ivan LUCAS, JB, Jacques Brunel
 # Copyright:       (c) 2010-11 Ivan LUCAS, JB
@@ -20,7 +20,7 @@ from Utils import UTILS_Utilisateurs
 from Utils import UTILS_Identification
 from Dlg import DLG_Saisie_reglement
 from Utils import UTILS_Config
-SYMBOLE = UTILS_Config.GetParametre("monnaie_symbole", "¤")
+SYMBOLE = UTILS_Config.GetParametre("monnaie_symbole", "â‚¬")
 
 from Ctrl.CTRL_ObjectListView import FastObjectListView, ColumnDefn, Filter, CTRL_Outils, PanelAvecFooter
 
@@ -69,7 +69,7 @@ class Track(object):
     
 class ListView(FastObjectListView):
     def __init__(self, *args, **kwds):
-        # Récupération des paramètres perso
+        # RÃ©cupÃ©ration des paramÃ¨tres perso
         self.IDcompte_payeur = kwds.pop("IDcompte_payeur", None)
         self.IDdepot = kwds.pop("IDdepot", None)
         self.mode = kwds.pop("mode", "famille")
@@ -97,7 +97,7 @@ class ListView(FastObjectListView):
         self.donnees = self.GetTracks()
 
     def GetTracks(self):
-        """ Récupération des données """
+        """ RÃ©cupÃ©ration des donnÃ©es """
         listeID = None
         if self.mode == "depot" :
             if self.IDdepot == None :
@@ -170,12 +170,12 @@ class ListView(FastObjectListView):
             # nouveau numero
             if item[0] != IDreglement:
                 if IDreglement != 0:
-                    #  fin du règlement précédent
+                    #  fin du rÃ¨glement prÃ©cÃ©dent
                     finReglement(track,lstNumeros)
                 track = Track(item)
                 lstNumeros = []
                 IDreglement = item[0]
-            # même règlement à incrémenter
+            # mÃªme rÃ¨glement Ã  incrÃ©menter
             else:
                 numero = str(item[-1])
                 if not numero in lstNumeros:
@@ -242,24 +242,24 @@ class ListView(FastObjectListView):
             ColumnDefn(_("ID"), "left", 0, "IDreglement", typeDonnee="entier"),
             ColumnDefn(_("Date"), 'left', 110, "date", typeDonnee="date",
                        stringConverter=DateComplete),
-            ColumnDefn(_("Differé"), 'left', 110, "date_differe", typeDonnee="date",
+            ColumnDefn(_("DifferÃ©"), 'left', 110, "date_differe", typeDonnee="date",
                        stringConverter=DateComplete),
             ColumnDefn(_("Mode"), 'left', 120, "nom_mode", typeDonnee="texte"),
             ColumnDefn(_("Emetteur"), 'left', 80, "nom_emetteur", typeDonnee="texte"),
-            ColumnDefn(_("Numéro"), 'left', 60, "numero_piece", typeDonnee="texte"),
+            ColumnDefn(_("NumÃ©ro"), 'left', 60, "numero_piece", typeDonnee="texte"),
             ColumnDefn(_("Payeur"), 'left', 130, "nom_payeur", typeDonnee="texte"),
             ColumnDefn(_("Montant"), 'right', 60, "montant", typeDonnee="montant", stringConverter=FormateMontant),
-            #ColumnDefn(_(u"Ventilé"), 'right', 80, "montant_ventilation", typeDonnee="montant", stringConverter=FormateMontant, imageGetter=GetImageVentilation),
+            #ColumnDefn(_(u"VentilÃ©"), 'right', 80, "montant_ventilation", typeDonnee="montant", stringConverter=FormateMontant, imageGetter=GetImageVentilation),
             ColumnDefn(_("A Ventiler"), 'right', 80, "resteAVentiler", typeDonnee="montant", stringConverter=FormateMontant, imageGetter=GetImageVentilation),
-            ColumnDefn(_("Dépôt"), 'left', 90, "date_depot", typeDonnee="date", stringConverter=FormateDateCourt, imageGetter=GetImageDepot),
-            ColumnDefn(_("IDDépôt"), "left", 40, "IDdepot", typeDonnee="entier"),
+            ColumnDefn(_("DÃ©pÃ´t"), 'left', 90, "date_depot", typeDonnee="date", stringConverter=FormateDateCourt, imageGetter=GetImageDepot),
+            ColumnDefn(_("IDDÃ©pÃ´t"), "left", 40, "IDdepot", typeDonnee="entier"),
             ColumnDefn(_("VentilFactures no "), 'left', 110, "ventilation", typeDonnee="texte"),
             ColumnDefn(_("compta"), "left", 70, "compta", typeDonnee="entier"),
             ColumnDefn(_("user"), 'left', 70, "utilisateur", typeDonnee="texte"),
             ]
         
         self.SetColumns(liste_Colonnes)
-        self.SetEmptyListMsg(_("Aucun règlement"))
+        self.SetEmptyListMsg(_("Aucun rÃ¨glement"))
         self.SetEmptyListMsgFont(wx.FFont(11, wx.DEFAULT, faceName="Tekton"))
 ##        self.SetSortColumn(self.columns[1])
         self.SortBy(self.numColonneTri, ascending=self.ordreAscendant)
@@ -274,7 +274,7 @@ class ListView(FastObjectListView):
             self.selectionTrack = None
         self.InitModel()
         self.InitObjectListView()
-        # Sélection d'un item
+        # SÃ©lection d'un item
         if self.selectionTrack != None :
             self.SelectObject(self.selectionTrack, deselectOthers=True, ensureVisible=True)
         self.selectionID = None
@@ -293,7 +293,7 @@ class ListView(FastObjectListView):
             noSelection = False
             ID = self.Selection()[0].IDreglement
                 
-        # Création du menu contextuel
+        # CrÃ©ation du menu contextuel
         menuPop = wx.Menu()
 
         if self.mode != "liste" :
@@ -324,13 +324,13 @@ class ListView(FastObjectListView):
         # Item Ventilation Automatique
         sousMenuVentilation = wx.Menu()
         
-        item = wx.MenuItem(sousMenuVentilation, 201, _("Uniquement le règlement sélectionné"))
+        item = wx.MenuItem(sousMenuVentilation, 201, _("Uniquement le rÃ¨glement sÃ©lectionnÃ©"))
         item.SetBitmap(wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Magique.png"), wx.BITMAP_TYPE_PNG))
         sousMenuVentilation.Append(item)
         self.Bind(wx.EVT_MENU, self.VentilationAuto, id=201)
         if noSelection == True : item.Enable(False)
 
-        item = wx.MenuItem(sousMenuVentilation, 202, "Tous les règlements")
+        item = wx.MenuItem(sousMenuVentilation, 202, "Tous les rÃ¨glements")
         item.SetBitmap(wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Magique.png"),
                                  wx.BITMAP_TYPE_PNG))
         sousMenuVentilation.Append(item)
@@ -341,7 +341,7 @@ class ListView(FastObjectListView):
         menuPop.AppendSeparator()
         
         # Item Editer RECU
-        item = wx.MenuItem(menuPop, 60, _("Editer un reçu (PDF)"))
+        item = wx.MenuItem(menuPop, 60, _("Editer un reÃ§u (PDF)"))
         item.SetBitmap(wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Apercu.png"), wx.BITMAP_TYPE_PNG))
         menuPop.Append(item)
         self.Bind(wx.EVT_MENU, self.EditerRecu, id=60)
@@ -349,7 +349,7 @@ class ListView(FastObjectListView):
         
         menuPop.AppendSeparator()
     
-        # Génération automatique des fonctions standards
+        # GÃ©nÃ©ration automatique des fonctions standards
         self.GenerationContextMenu(menuPop, dictParametres=self.GetParametresImpression())
 
         self.PopupMenu(menuPop)
@@ -363,7 +363,7 @@ class ListView(FastObjectListView):
         total = self.GetDetailReglements()
 
         dictParametres = {
-            "titre" : _("Liste des règlements"),
+            "titre" : _("Liste des rÃ¨glements"),
             "intro" : intro,
             "total" : total,
             "orientation" : wx.LANDSCAPE,
@@ -372,7 +372,7 @@ class ListView(FastObjectListView):
 
     def EditerRecu(self, event):
         if len(self.Selection()) == 0 :
-            dlg = wx.MessageDialog(self, _("Vous n'avez sélectionné aucun règlement dans la liste !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Vous n'avez sÃ©lectionnÃ© aucun rÃ¨glement dans la liste !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return
@@ -383,7 +383,7 @@ class ListView(FastObjectListView):
         dlg.Destroy()
 
     def GetDetailReglements(self):
-        # Récupération des chiffres
+        # RÃ©cupÃ©ration des chiffres
         nbreTotal = 0
         montantTotal = 0.0
         dictDetails = {}
@@ -393,15 +393,15 @@ class ListView(FastObjectListView):
                 nbreTotal += 1
                 # Nbre total
                 montantTotal += track.montant
-                # Détail
+                # DÃ©tail
                 if (track.IDmode in dictDetails) == False :
                     dictDetails[track.IDmode] = { "label" : track.nom_mode, "nbre" : 0, "montant" : 0.0}
                 dictDetails[track.IDmode]["nbre"] += 1
                 dictDetails[track.IDmode]["montant"] += track.montant
-        # Création du texte
-        texte = _("%d règlements (%.2f ¤) : ") % (nbreTotal, montantTotal)
+        # CrÃ©ation du texte
+        texte = _("%d rÃ¨glements (%.2f â‚¬) : ") % (nbreTotal, montantTotal)
         for IDmode, dictDetail in dictDetails.items() :
-            texteDetail = "%d %s (%.2f ¤), " % (dictDetail["nbre"], dictDetail["label"], dictDetail["montant"])
+            texteDetail = "%d %s (%.2f â‚¬), " % (dictDetail["nbre"], dictDetail["label"], dictDetail["montant"])
             texte += texteDetail
         if len(dictDetails) > 0 :
             texte = texte[:-2] + "."
@@ -411,7 +411,7 @@ class ListView(FastObjectListView):
 
     def Impression(self, mode="preview"):
         if self.donnees == None or len(self.donnees) == 0 :
-            dlg = wx.MessageDialog(self, _("Il n'y a aucune donnée à imprimer !"), _("Erreur"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Il n'y a aucune donnÃ©e Ã  imprimer !"), _("Erreur"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return
@@ -421,7 +421,7 @@ class ListView(FastObjectListView):
             total += track.montant
         txtTotal = self.GetDetailReglements()
         from Utils import UTILS_Printer
-        prt = UTILS_Printer.ObjectListViewPrinter(self, titre=_("Liste des règlements"), intro=txtIntro, total=txtTotal, format="A", orientation=wx.LANDSCAPE)
+        prt = UTILS_Printer.ObjectListViewPrinter(self, titre=_("Liste des rÃ¨glements"), intro=txtIntro, total=txtTotal, format="A", orientation=wx.LANDSCAPE)
         if mode == "preview" :
             prt.Preview()
         else:
@@ -435,11 +435,11 @@ class ListView(FastObjectListView):
 
     def ExportTexte(self, event):
         from Utils import UTILS_Export
-        UTILS_Export.ExportTexte(self, titre=_("Liste des règlements"))
+        UTILS_Export.ExportTexte(self, titre=_("Liste des rÃ¨glements"))
 
     def ExportExcel(self, event):
         from Utils import UTILS_Export
-        UTILS_Export.ExportExcel(self, titre=_("Liste des règlements"))
+        UTILS_Export.ExportExcel(self, titre=_("Liste des rÃ¨glements"))
 
     def Ajouter(self, event):
         if self.IDcompte_payeur != None and UTILS_Utilisateurs.VerificationDroitsUtilisateurActuel("familles_reglements", "creer") == False : return
@@ -461,15 +461,15 @@ class ListView(FastObjectListView):
         if self.IDcompte_payeur != None and UTILS_Utilisateurs.VerificationDroitsUtilisateurActuel("familles_reglements", "modifier") == False : return
         
         if len(self.Selection()) == 0 :
-            dlg = wx.MessageDialog(self, _("Vous n'avez sélectionné aucun règlement à modifier dans la liste !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Vous n'avez sÃ©lectionnÃ© aucun rÃ¨glement Ã  modifier dans la liste !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return
         IDreglement = self.Selection()[0].IDreglement
 
-        # Avertissement si appartient à un prélèvement
+        # Avertissement si appartient Ã  un prÃ©lÃ¨vement
         if self.Selection()[0].IDprelevement != None :
-            dlg = wx.MessageDialog(self, _("Ce règlement est rattaché à un prélèvement automatique.\n\nSouhaitez-vous vraiment le modifier ?"), _("Avertissement"), wx.YES_NO|wx.NO_DEFAULT|wx.CANCEL|wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Ce rÃ¨glement est rattachÃ© Ã  un prÃ©lÃ¨vement automatique.\n\nSouhaitez-vous vraiment le modifier ?"), _("Avertissement"), wx.YES_NO|wx.NO_DEFAULT|wx.CANCEL|wx.ICON_EXCLAMATION)
             reponse = dlg.ShowModal() 
             dlg.Destroy()
             if reponse != wx.ID_YES :
@@ -485,7 +485,7 @@ class ListView(FastObjectListView):
         if self.IDcompte_payeur != None and UTILS_Utilisateurs.VerificationDroitsUtilisateurActuel("familles_reglements", "supprimer") == False : return
         
         if len(self.Selection()) == 0 :
-            dlg = wx.MessageDialog(self, _("Vous n'avez sélectionné aucun règlement à supprimer dans la liste"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Vous n'avez sÃ©lectionnÃ© aucun rÃ¨glement Ã  supprimer dans la liste"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return
@@ -493,29 +493,29 @@ class ListView(FastObjectListView):
         IDdepot = self.Selection()[0].IDdepot
         montant = self.Selection()[0].montant
         compta = self.Selection()[0].compta
-        # Si transféré en compta: annulation
+        # Si transfÃ©rÃ© en compta: annulation
         if compta != None :
-            dlg = wx.MessageDialog(self, _("Ce règlement est déjà transféré en compta. Vous ne pouvez donc pas le supprimer !"), _("Règlement en compta"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Ce rÃ¨glement est dÃ©jÃ  transfÃ©rÃ© en compta. Vous ne pouvez donc pas le supprimer !"), _("RÃ¨glement en compta"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return
 
-        # Si appartient à un dépot : annulation
+        # Si appartient Ã  un dÃ©pot : annulation
         if IDdepot != None and montant != 0:
-            dlg = wx.MessageDialog(self, _("Ce règlement est déjà attribué à un dépôt. Vous ne pouvez donc pas le supprimer !"), _("Règlement déposé"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Ce rÃ¨glement est dÃ©jÃ  attribuÃ© Ã  un dÃ©pÃ´t. Vous ne pouvez donc pas le supprimer !"), _("RÃ¨glement dÃ©posÃ©"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return
         
-        # Avertissement si appartient à un prélèvement
+        # Avertissement si appartient Ã  un prÃ©lÃ¨vement
         if self.Selection()[0].IDprelevement != None :
-            dlg = wx.MessageDialog(self, _("Ce règlement est rattaché à un prélèvement automatique.\n\nSouhaitez-vous vraiment le supprimer ?"), _("Avertissement"), wx.YES_NO|wx.NO_DEFAULT|wx.CANCEL|wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Ce rÃ¨glement est rattachÃ© Ã  un prÃ©lÃ¨vement automatique.\n\nSouhaitez-vous vraiment le supprimer ?"), _("Avertissement"), wx.YES_NO|wx.NO_DEFAULT|wx.CANCEL|wx.ICON_EXCLAMATION)
             reponse = dlg.ShowModal() 
             dlg.Destroy()
             if reponse != wx.ID_YES :
                 return
 
-        # Recherche si frais de gestion existant pour ce règlement
+        # Recherche si frais de gestion existant pour ce rÃ¨glement
         DB = GestionDB.DB()
         req = """SELECT IDprestation, montant_initial, label
         FROM prestations
@@ -526,19 +526,19 @@ class ListView(FastObjectListView):
         DB.Close()
         if len(listeFrais) > 0 :
             IDprestationFrais, montantFrais, labelFrais = listeFrais[0]
-            dlg = wx.MessageDialog(self, _("Une prestation d'un montant de %.2f %s pour frais de gestion est associée à ce règlement. Cette prestation sera automatiquement supprimée en même temps que le règlement.\n\nConfirmez-vous tout de même la suppression de ce règlement ?") % (montantFrais, SYMBOLE), _("Avertissement"), wx.YES_NO|wx.NO_DEFAULT|wx.CANCEL|wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Une prestation d'un montant de %.2f %s pour frais de gestion est associÃ©e Ã  ce rÃ¨glement. Cette prestation sera automatiquement supprimÃ©e en mÃªme temps que le rÃ¨glement.\n\nConfirmez-vous tout de mÃªme la suppression de ce rÃ¨glement ?") % (montantFrais, SYMBOLE), _("Avertissement"), wx.YES_NO|wx.NO_DEFAULT|wx.CANCEL|wx.ICON_EXCLAMATION)
             if dlg.ShowModal() != wx.ID_YES :
                 return
         else :
             IDprestationFrais = None
         
         # Demande de confirmation de suppression
-        dlg = wx.MessageDialog(self, _("Confirmez-vous la suppression de ce règlement ?"), _("Suppression"), wx.YES_NO|wx.NO_DEFAULT|wx.CANCEL|wx.ICON_INFORMATION)
+        dlg = wx.MessageDialog(self, _("Confirmez-vous la suppression de ce rÃ¨glement ?"), _("Suppression"), wx.YES_NO|wx.NO_DEFAULT|wx.CANCEL|wx.ICON_INFORMATION)
         if dlg.ShowModal() == wx.ID_YES :
             DB = GestionDB.DB()
             DB.ReqDEL("reglements", "IDreglement", IDreglement)
             DB.ReqDEL("ventilation", "IDreglement", IDreglement)
-            # Mémorise l'action dans l'historique
+            # MÃ©morise l'action dans l'historique
             req = """SELECT IDfamille
             FROM comptes_payeurs
             WHERE IDcompte_payeur=%d
@@ -546,13 +546,13 @@ class ListView(FastObjectListView):
             DB.ExecuterReq(req,MsgBox="OL_Reglements")
             IDfamille = DB.ResultatReq()[0][0]
             
-            montant = "%.2f ¤" % self.Selection()[0].montant
+            montant = "%.2f â‚¬" % self.Selection()[0].montant
             texteMode = self.Selection()[0].nom_mode
             textePayeur = self.Selection()[0].nom_payeur
             UTILS_Historique.InsertActions([{
                 "IDfamille" : IDfamille,
                 "IDcategorie" : 8, 
-                "action" : _("Suppression du règlement ID%d : %s en %s payé par %s") % (IDreglement, montant, texteMode, textePayeur),
+                "action" : _("Suppression du rÃ¨glement ID%d : %s en %s payÃ© par %s") % (IDreglement, montant, texteMode, textePayeur),
                 },])
             
             # Suppression des frais de gestion
@@ -568,15 +568,15 @@ class ListView(FastObjectListView):
     def Dupliquer(self, event):
         if self.IDcompte_payeur != None and UTILS_Utilisateurs.VerificationDroitsUtilisateurActuel("familles_reglements", "dupliquer") == False : return
         if len(self.Selection()) == 0 :
-            dlg = wx.MessageDialog(self, _("Vous n'avez sélectionné aucun règlement à dupliquer dans la liste !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Vous n'avez sÃ©lectionnÃ© aucun rÃ¨glement Ã  dupliquer dans la liste !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return
         IDreglement = self.Selection()[0].IDreglement
 
-        # Avertissement si appartient à un prélèvement
+        # Avertissement si appartient Ã  un prÃ©lÃ¨vement
         if self.Selection()[0].IDprelevement != None :
-            dlg = wx.MessageDialog(self, _("Ce règlement est rattaché à un prélèvement automatique.\n\nSouhaitez-vous vraiment le dupliquer ?"), _("Avertissement"), wx.YES_NO|wx.NO_DEFAULT|wx.CANCEL|wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Ce rÃ¨glement est rattachÃ© Ã  un prÃ©lÃ¨vement automatique.\n\nSouhaitez-vous vraiment le dupliquer ?"), _("Avertissement"), wx.YES_NO|wx.NO_DEFAULT|wx.CANCEL|wx.ICON_EXCLAMATION)
             reponse = dlg.ShowModal()
             dlg.Destroy()
             if reponse != wx.ID_YES :
@@ -588,7 +588,7 @@ class ListView(FastObjectListView):
         for descr in dicoDB["reglements"]:
             lstChamps.append(descr[0])
         #champs = GestionDB.ListeToStr(lstChamps)
-        # rappelle le règlement pour avoir toute les données dans l'ordre des champs
+        # rappelle le rÃ¨glement pour avoir toute les donnÃ©es dans l'ordre des champs
         DB = GestionDB.DB()
         req = """SELECT * FROM reglements
         WHERE IDreglement=%d;
@@ -608,12 +608,12 @@ class ListView(FastObjectListView):
                     if lstChamps[i] == "IDutilisateur": valeur = UTILS_Identification.GetIDutilisateur()
                     lstDonnees.append((lstChamps[i],valeur))
                 i += 1
-        newID = DB.ReqInsert("reglements",lstDonnees,commit = True,retourID=True,MsgBox = "Insertion de règlement par dupliquer")
+        newID = DB.ReqInsert("reglements",lstDonnees,commit = True,retourID=True,MsgBox = "Insertion de rÃ¨glement par dupliquer")
         DB.Close()
         # MAJ de l'affichage
         self.MAJ()
         selection = [x for x in self.innerList if x.IDreglement == newID]
-        # vérification de la modification de dates
+        # vÃ©rification de la modification de dates
         if len(selection) >=1:
             self.SelectObjects(selection)
             dates = (selection[0].date,selection[0].date_differe)
@@ -621,7 +621,7 @@ class ListView(FastObjectListView):
             obj = self.Selection()[0]
             if dates == (obj.date,obj.date_differe):
                 mess = "Risque de doublon!\n\n"
-                mess += "La duplication n'a pas été suivie d'une modification de dates."
+                mess += "La duplication n'a pas Ã©tÃ© suivie d'une modification de dates."
                 wx.MessageBox(mess,"Remarque non bloquante")
         #fin Dupliquer
 
@@ -631,9 +631,9 @@ class ListView(FastObjectListView):
         from Ol.OL_Verification_ventilation import VentilationAuto
         ID = event.GetId() 
         if ID == 201 :
-            # Uniquement la ligne sélectionnée
+            # Uniquement la ligne sÃ©lectionnÃ©e
             if len(self.Selection()) == 0 :
-                dlg = wx.MessageDialog(self, _("Vous n'avez sélectionné aucun règlement !"), _("Erreur"), wx.OK | wx.ICON_EXCLAMATION)
+                dlg = wx.MessageDialog(self, _("Vous n'avez sÃ©lectionnÃ© aucun rÃ¨glement !"), _("Erreur"), wx.OK | wx.ICON_EXCLAMATION)
                 dlg.ShowModal()
                 dlg.Destroy()
                 return
@@ -643,7 +643,7 @@ class ListView(FastObjectListView):
         # Toutes les lignes
         if ID == 202 :
             if len(self.donnees) == 0 :
-                dlg = wx.MessageDialog(self, _("La liste des règlements est vide !"), _("Erreur"), wx.OK | wx.ICON_EXCLAMATION)
+                dlg = wx.MessageDialog(self, _("La liste des rÃ¨glements est vide !"), _("Erreur"), wx.OK | wx.ICON_EXCLAMATION)
                 dlg.ShowModal()
                 dlg.Destroy()
                 return
@@ -660,7 +660,7 @@ class ListView(FastObjectListView):
         self.MAJ()
 
         if solde >= 0.0 :
-            dlg = wx.MessageDialog(self, _("Il est impossible de créer un remboursement car il n'y a pas d'avoir !\n\nLe solde du compte est de %.2f %s.") % (-solde, SYMBOLE), _("Erreur"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Il est impossible de crÃ©er un remboursement car il n'y a pas d'avoir !\n\nLe solde du compte est de %.2f %s.") % (-solde, SYMBOLE), _("Erreur"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return False
@@ -678,7 +678,7 @@ class BarreRecherche(wx.SearchCtrl):
         self.parent = parent
         self.rechercheEnCours = False
         
-        self.SetDescriptiveText(_("Rechercher un règlement..."))
+        self.SetDescriptiveText(_("Rechercher un rÃ¨glement..."))
         self.ShowSearchButton(True)
         
         self.listView = self.parent.ctrl_reglements
@@ -715,7 +715,7 @@ class BarreRecherche(wx.SearchCtrl):
 class ListviewAvecFooter(PanelAvecFooter):
     def __init__(self, parent, kwargs={}):
         dictColonnes = {
-            "nom_mode" : {"mode" : "nombre", "singulier" : _("règlement"), "pluriel" : _("règlements"), "alignement" : wx.ALIGN_CENTER},
+            "nom_mode" : {"mode" : "nombre", "singulier" : _("rÃ¨glement"), "pluriel" : _("rÃ¨glements"), "alignement" : wx.ALIGN_CENTER},
             "montant" : {"mode" : "total"},
             "resteAVentiler" : {"mode" : "total"},
             }

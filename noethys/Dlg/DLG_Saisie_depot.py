@@ -1,10 +1,10 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
 # Application :    Noethys branche Matthania
 # Site internet :  www.noethys.com
 # Auteur:           Ivan LUCAS, JB
-# Fonction: appelé à partir de OL_Depots gère le cartouche d'un dépot
+# Fonction: appelÃ© Ã  partir de OL_Depots gÃ¨re le cartouche d'un dÃ©pot
 # Copyright:       (c) 2010-11 Ivan LUCAS, JB
 # Licence:         Licence GNU GPL
 #------------------------------------------------------------------------
@@ -26,7 +26,7 @@ import Chemins
 import GestionDB
 
 from Utils import UTILS_Config
-SYMBOLE = UTILS_Config.GetParametre("monnaie_symbole", "¤")
+SYMBOLE = UTILS_Config.GetParametre("monnaie_symbole", "â‚¬")
 
 
 class Choix_compte(wx.Choice):
@@ -86,7 +86,7 @@ class Choix_mode(wx.ComboCtrl):
         self.SetListeDonnees()
 
     def SetListeDonnees(self):
-        nom = "------- Aucun mode de règlement choisi -------"
+        nom = "------- Aucun mode de rÃ¨glement choisi -------"
         self.SetText(nom)
         DB = GestionDB.DB()
         req = """SELECT IDmode, label
@@ -112,7 +112,7 @@ class Choix_mode(wx.ComboCtrl):
         return self.listeID[index]
 
 class ListCtrlComboPopup(wx.ComboPopup):
-    # complément pour ComboCtrl modifiable après choix
+    # complÃ©ment pour ComboCtrl modifiable aprÃ¨s choix
     def Init(self):
         self.value = -1
         self.curitem = -1
@@ -169,11 +169,11 @@ class Dialog(wx.Dialog):
         self.nom = ""
         self.saisie = False
         # Reglements
-        self.stbParams = wx.StaticBox(self, -1, _("Paramètres"))
-        self.label_nom = wx.StaticText(self.stbParams, -1, _("Nom du dépôt :"))
+        self.stbParams = wx.StaticBox(self, -1, _("ParamÃ¨tres"))
+        self.label_nom = wx.StaticText(self.stbParams, -1, _("Nom du dÃ©pÃ´t :"))
         self.ctrl_nom = Choix_mode(self.stbParams)
 
-        self.label_date = wx.StaticText(self.stbParams, -1, _("Date du dépôt :"))
+        self.label_date = wx.StaticText(self.stbParams, -1, _("Date du dÃ©pÃ´t :"))
         self.ctrl_date = CTRL_Saisie_date.Date2(self.stbParams)
         self.label_verrouillage = wx.StaticText(self.stbParams, -1, _("Verrouillage :"))
         self.ctrl_verrouillage = wx.CheckBox(self.stbParams, -1, "")
@@ -185,7 +185,7 @@ class Dialog(wx.Dialog):
         self.ctrl_observations = wx.TextCtrl(self.stbParams, -1, "", style=wx.TE_MULTILINE)
         
         # Reglements
-        self.stbReglements = wx.StaticBox(self, -1, _("Règlements"))
+        self.stbReglements = wx.StaticBox(self, -1, _("RÃ¨glements"))
         kwd = {"inclus": True,
                "style": wx.LC_REPORT | wx.SUNKEN_BORDER | wx.LC_HRULES | wx.LC_VRULES | wx.LB_MULTIPLE,
                "selectionPossible":True
@@ -194,12 +194,12 @@ class Dialog(wx.Dialog):
         self.ctrl_reglements = self.listviewAvecFooter.GetListview()
         
         self.ctrl_infos = CTRL_Infos(self.stbReglements, hauteur=32, couleurFond="#F0FBED" , style=wx.html.HW_NO_SELECTION | wx.html.HW_SCROLLBAR_NEVER | wx.SUNKEN_BORDER)
-        self.bouton_ajouter = CTRL_Bouton_image.CTRL(self.stbReglements, texte=_("Ajouter ou retirer des règlements"), cheminImage="Images/32x32/Reglement_ajouter.png")
+        self.bouton_ajouter = CTRL_Bouton_image.CTRL(self.stbReglements, texte=_("Ajouter ou retirer des rÃ¨glements"), cheminImage="Images/32x32/Reglement_ajouter.png")
         
         # Boutons
         self.bouton_aide = CTRL_Bouton_image.CTRL(self, texte=_("Aide"), cheminImage="Images/32x32/Aide.png")
         self.bouton_imprimer = CTRL_Bouton_image.CTRL(self, texte=_("Imprimer"), cheminImage="Images/32x32/Imprimante.png")
-        self.bouton_avis_depots = CTRL_Bouton_image.CTRL(self, texte=_("Envoyer les avis de dépôt"), cheminImage="Images/32x32/Emails_exp.png")
+        self.bouton_avis_depots = CTRL_Bouton_image.CTRL(self, texte=_("Envoyer les avis de dÃ©pÃ´t"), cheminImage="Images/32x32/Emails_exp.png")
         self.bouton_nouveau = CTRL_Bouton_image.CTRL(self, texte=_("Ok\nNouveau"), cheminImage="Images/32x32/Valider.png")
         self.bouton_ok = CTRL_Bouton_image.CTRL(self, texte=_("Ok"), cheminImage="Images/32x32/Valider.png")
         self.bouton_annuler = CTRL_Bouton_image.CTRL(self, texte=_("Annuler"), cheminImage="Images/32x32/Annuler.png")
@@ -218,32 +218,32 @@ class Dialog(wx.Dialog):
 
         # Importation lors d'une modification
         if self.IDdepot != None :
-            self.SetTitle(_("Modification d'un dépôt"))
+            self.SetTitle(_("Modification d'un dÃ©pÃ´t"))
             self.Importation()
             self.OnCheckVerrouillage(None)
         else:
-            self.SetTitle(_("Saisie d'un dépôt"))
+            self.SetTitle(_("Saisie d'un dÃ©pÃ´t"))
             self.ctrl_date.SetDate(datetime.date.today())
         self.Init()
 
     def Init(self):
-        # Importation des règlements
+        # Importation des rÃ¨glements
         self.tracks = self.GetTracks(self.IDdepot)
         self.ctrl_reglements.MAJ(tracks=self.tracks)
         self.MAJinfos()
 
     def __set_properties(self):
-        self.ctrl_date.SetToolTip(wx.ToolTip(_("Saisissez la date de dépôt")))
-        self.bouton_imprimer.SetToolTip(wx.ToolTip(_("Cliquez ici pour imprimer la liste des règlements du dépôt")))
-        self.bouton_avis_depots.SetToolTip(wx.ToolTip(_("Cliquez ici pour envoyer par Email des avis de dépôts")))
-        self.ctrl_verrouillage.SetToolTip(wx.ToolTip(_("Cochez cette case si le dépôt doit être verrouillé. Dans ce cas, il devient impossible de modifier la liste des règlements qui le contient !")))
-        self.ctrl_nom.SetToolTip(wx.ToolTip("Sélectionnez un mode règlement pour nom dépôt, modifiable ensuite"))
-        self.ctrl_code_compta.SetToolTip(wx.ToolTip(_("Ce code comptable s'il est numérique aura priorité sur celui de l'organisme bancaire. Utile uniquement pour déroger aux comptes par défaut")))
-        self.ctrl_compte.SetToolTip(wx.ToolTip(_("Sélectionnez le compte bancaire d'encaissement")))
+        self.ctrl_date.SetToolTip(wx.ToolTip(_("Saisissez la date de dÃ©pÃ´t")))
+        self.bouton_imprimer.SetToolTip(wx.ToolTip(_("Cliquez ici pour imprimer la liste des rÃ¨glements du dÃ©pÃ´t")))
+        self.bouton_avis_depots.SetToolTip(wx.ToolTip(_("Cliquez ici pour envoyer par Email des avis de dÃ©pÃ´ts")))
+        self.ctrl_verrouillage.SetToolTip(wx.ToolTip(_("Cochez cette case si le dÃ©pÃ´t doit Ãªtre verrouillÃ©. Dans ce cas, il devient impossible de modifier la liste des rÃ¨glements qui le contient !")))
+        self.ctrl_nom.SetToolTip(wx.ToolTip("SÃ©lectionnez un mode rÃ¨glement pour nom dÃ©pÃ´t, modifiable ensuite"))
+        self.ctrl_code_compta.SetToolTip(wx.ToolTip(_("Ce code comptable s'il est numÃ©rique aura prioritÃ© sur celui de l'organisme bancaire. Utile uniquement pour dÃ©roger aux comptes par dÃ©faut")))
+        self.ctrl_compte.SetToolTip(wx.ToolTip(_("SÃ©lectionnez le compte bancaire d'encaissement")))
         self.ctrl_observations.SetToolTip(wx.ToolTip(_("[Optionnel] Saisissez des commentaires")))
-        self.bouton_ajouter.SetToolTip(wx.ToolTip(_("Cliquez ici pour ajouter ou retirer des règlements de ce dépôt")))
+        self.bouton_ajouter.SetToolTip(wx.ToolTip(_("Cliquez ici pour ajouter ou retirer des rÃ¨glements de ce dÃ©pÃ´t")))
         self.bouton_aide.SetToolTip(wx.ToolTip(_("Cliquez ici obtenir de l'aide")))
-        self.bouton_nouveau.SetToolTip(wx.ToolTip(_("Cliquez ici pour valider et créer un nouveau dépôt")))
+        self.bouton_nouveau.SetToolTip(wx.ToolTip(_("Cliquez ici pour valider et crÃ©er un nouveau dÃ©pÃ´t")))
         self.bouton_ok.SetToolTip(wx.ToolTip(_("Cliquez ici pour valider")))
         self.bouton_annuler.SetToolTip(wx.ToolTip(_("Cliquez ici pour annuler")))
         self.ctrl_code_compta.SetMinSize((120,20))
@@ -320,7 +320,7 @@ class Dialog(wx.Dialog):
         return self.ctrl_reglements.GetTracks(IDdepot=IDdepot,IDreglement=None)
 
     def Importation(self):
-        """ Importation des données """
+        """ Importation des donnÃ©es """
         DB = GestionDB.DB()
         req = """SELECT IDdepot, date, nom, verrouillage, IDcompte, observations, code_compta
         FROM depots 
@@ -349,31 +349,31 @@ class Dialog(wx.Dialog):
             self.ctrl_code_compta.SetValue(code_compta)
 
     def OnBoutonAjouter(self, event): 
-        # Vérifier si compte sélectionné
+        # VÃ©rifier si compte sÃ©lectionnÃ©
         IDcompte = self.ctrl_compte.GetID()
         IDmode = self.ctrl_nom.GetID()
         if (IDmode == None) and (len(self.ctrl_reglements.modelObjects) > 0):
             IDmode = self.ctrl_reglements.modelObjects[0].IDmode            
         if IDcompte == 0 or IDcompte == None : 
-            dlg = wx.MessageDialog(self, _("Vous devez obligatoirement sélectionner un compte bancaire !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Vous devez obligatoirement sÃ©lectionner un compte bancaire !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             self.ctrl_compte.SetFocus()
             return False
         date = self.ctrl_date.GetDate()
-        # Vérifier le dépot contient des règlements transférés en compta
+        # VÃ©rifier le dÃ©pot contient des rÃ¨glements transfÃ©rÃ©s en compta
         haltela = False
         for track in self.tracks:
             if track.compta:
                 haltela = True
         if haltela :
-            dlg = wx.MessageDialog(self, _("Un règlement transféré en compta bloque la modif du dépôt !\n"
-                                           "Regardez la dernière colonne du tableau"), _("Impossible"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Un rÃ¨glement transfÃ©rÃ© en compta bloque la modif du dÃ©pÃ´t !\n"
+                                           "Regardez la derniÃ¨re colonne du tableau"), _("Impossible"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return False
 
-        # Ouverture DLG Sélection réglements
+        # Ouverture DLG SÃ©lection rÃ©glements
         dlg = DLG_Saisie_depot_ajouter.Dialog(self, tracks=self.tracks,
                                               IDcompte=IDcompte,
                                               IDmode=IDmode,
@@ -384,7 +384,7 @@ class Dialog(wx.Dialog):
                 try:
                     self.ctrl_nom.SetID(modemodif)
                 except: pass
-            # Récupère les tracks de la saisie_depot_ajouter cadre du bas
+            # RÃ©cupÃ¨re les tracks de la saisie_depot_ajouter cadre du bas
             self.tracks = dlg.GetTracks()
             self.ctrl_reglements.MAJ(self.tracks)
             self.MAJinfos()
@@ -403,7 +403,7 @@ class Dialog(wx.Dialog):
 
     def OnBoutonAnnuler(self, event):
         if self.saisie and len(self.ctrl_reglements.modelObjects) > 0 :
-            dlg = wx.MessageDialog(self, _("Souhaitez-vous vraiment annuler ?\n\nLes éventuelles modifications effectuées seront perdues..."), _("Annulation"), wx.YES_NO|wx.YES_DEFAULT|wx.CANCEL|wx.ICON_QUESTION)
+            dlg = wx.MessageDialog(self, _("Souhaitez-vous vraiment annuler ?\n\nLes Ã©ventuelles modifications effectuÃ©es seront perdues..."), _("Annulation"), wx.YES_NO|wx.YES_DEFAULT|wx.CANCEL|wx.ICON_QUESTION)
             reponse = dlg.ShowModal()
             dlg.Destroy()
             if reponse != wx.ID_YES :
@@ -421,11 +421,11 @@ class Dialog(wx.Dialog):
             self.Init()
 
     def Sauvegardes(self):
-        # Sauvegarde des paramètres
+        # Sauvegarde des paramÃ¨tres
         etat = self.Sauvegarde_depot()
         if etat == False :
             return False
-        # Sauvegarde des règlements
+        # Sauvegarde des rÃ¨glements
         self.Sauvegarde_reglements()
         return True
 
@@ -434,11 +434,11 @@ class Dialog(wx.Dialog):
         if len(self.ctrl_reglements.modelObjects) == 0:
             if self.IDdepot == None:
                 dlg = wx.MessageDialog(self,
-                                   "Aucun règlement dans ce dépôt, Abandonnez ou Ajoutez-en",
+                                   "Aucun rÃ¨glement dans ce dÃ©pÃ´t, Abandonnez ou Ajoutez-en",
                                    "Erreur de saisie", wx.OK | wx.ICON_EXCLAMATION)
             else:
                 dlg = wx.MessageDialog(self,
-                                   "Aucune ligne! Si le dépôt éxistait préalablement, Abandonnez puis supprimez-le à partir de la liste des dépôts",
+                                   "Aucune ligne! Si le dÃ©pÃ´t Ã©xistait prÃ©alablement, Abandonnez puis supprimez-le Ã  partir de la liste des dÃ©pÃ´ts",
                                    "Erreur de saisie", wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
@@ -471,7 +471,7 @@ class Dialog(wx.Dialog):
         IDcompte = self.ctrl_compte.GetID()
         if IDcompte == 0 : 
             IDcompte = None
-            dlg = wx.MessageDialog(self, _("Etes-vous sûr de ne pas vouloir sélectionner de compte bancaire pour ce dépôt ?"), _("Confirmation"), wx.YES_NO|wx.NO_DEFAULT|wx.CANCEL|wx.ICON_INFORMATION)
+            dlg = wx.MessageDialog(self, _("Etes-vous sÃ»r de ne pas vouloir sÃ©lectionner de compte bancaire pour ce dÃ©pÃ´t ?"), _("Confirmation"), wx.YES_NO|wx.NO_DEFAULT|wx.CANCEL|wx.ICON_INFORMATION)
             reponse = dlg.ShowModal()
             dlg.Destroy()
             if reponse !=  wx.ID_YES :
@@ -484,7 +484,7 @@ class Dialog(wx.Dialog):
         # Code compta
         code_compta = self.ctrl_code_compta.GetValue() 
 
-        # nom dépot, priorité si modifié
+        # nom dÃ©pot, prioritÃ© si modifiÃ©
         nom = self.ctrl_nom.GetValue()
         if not nom in self.ctrl_nom.listeNoms:
             self.nom = nom
@@ -520,8 +520,8 @@ class Dialog(wx.Dialog):
         return self.IDdepot
     
     def MAJinfos(self):
-        """ Créé le texte infos avec les stats du dépôt """
-        # Récupération des chiffres
+        """ CrÃ©Ã© le texte infos avec les stats du dÃ©pÃ´t """
+        # RÃ©cupÃ©ration des chiffres
         nbreTotal = 0
         montantTotal = 0.0
         dictDetails = {}
@@ -531,14 +531,14 @@ class Dialog(wx.Dialog):
                 nbreTotal += 1
                 # Nbre total
                 montantTotal += track.montant
-                # Détail
+                # DÃ©tail
                 if (track.IDmode in dictDetails) == False :
                     dictDetails[track.IDmode] = { "label" : track.nom_mode, "nbre" : 0, "montant" : 0.0}
                 dictDetails[track.IDmode]["nbre"] += 1
                 dictDetails[track.IDmode]["montant"] += track.montant
-        # Création du texte
+        # CrÃ©ation du texte
         self.nom = ""
-        texte = _("<B>%d règlements (%.2f %s) : </B>") % (nbreTotal, montantTotal, SYMBOLE)
+        texte = _("<B>%d rÃ¨glements (%.2f %s) : </B>") % (nbreTotal, montantTotal, SYMBOLE)
         for IDmode, dictDetail in dictDetails.items() :
             texteDetail = "%d %s (%.2f %s), " % (dictDetail["nbre"], dictDetail["label"], dictDetail["montant"], SYMBOLE)
             texte += texteDetail
@@ -550,14 +550,14 @@ class Dialog(wx.Dialog):
             texte = texte[:-7] + "</B>"
         self.ctrl_infos.SetLabel(texte)
         # Label de staticbox
-        self.stbReglements.SetLabel(self.ctrl_reglements.GetLabelListe(_("règlements")))
+        self.stbReglements.SetLabel(self.ctrl_reglements.GetLabelListe(_("rÃ¨glements")))
     
     def OnBoutonImprimer(self, event):
-        # Création du menu contextuel
+        # CrÃ©ation du menu contextuel
         menuPop = wx.Menu()
 
         # Item Apercu avant impression
-        item = wx.MenuItem(menuPop, 20, _("Aperçu avant impression"))
+        item = wx.MenuItem(menuPop, 20, _("AperÃ§u avant impression"))
         bmp = wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Apercu.png"), wx.BITMAP_TYPE_PNG)
         item.SetBitmap(bmp)
         menuPop.Append(item)
@@ -583,11 +583,11 @@ class Dialog(wx.Dialog):
         listeParametres = []
 
         nom = self.ctrl_nom.GetValue()
-        listeParametres.append(_("Nom du dépôt : %s") % nom)
+        listeParametres.append(_("Nom du dÃ©pÃ´t : %s") % nom)
         
         date = self.ctrl_date.GetDate() 
         if date == None : 
-            date = _("Non spécifiée")
+            date = _("Non spÃ©cifiÃ©e")
         else :
             date = DateEngFr(str(date))
         listeParametres.append(_("Date : %s") % date)
@@ -602,9 +602,9 @@ class Dialog(wx.Dialog):
         listeParametres.append(_("Compte : %s %s") % (nomCompte, numCompte))
 
         if self.ctrl_verrouillage.GetValue() == True :
-            listeParametres.append(_("Dépôt verrouillé"))
+            listeParametres.append(_("DÃ©pÃ´t verrouillÃ©"))
         else :
-            listeParametres.append(_("Dépôt déverrouillé"))
+            listeParametres.append(_("DÃ©pÃ´t dÃ©verrouillÃ©"))
         
         labelParametres = " | ".join(listeParametres)
         return labelParametres
@@ -620,7 +620,7 @@ class Dialog(wx.Dialog):
         self.EnvoyerAvisDepots() 
     
     def EnvoyerAvisDepots(self):
-        """ Envoi des avis de dépôt par Email aux familles """                        
+        """ Envoi des avis de dÃ©pÃ´t par Email aux familles """                        
         # Recherche des adresses des individus
         DB = GestionDB.DB()
         req = """SELECT individus.IDindividu, mail, travail_mail
@@ -635,7 +635,7 @@ class Dialog(wx.Dialog):
         # Recherche des titulaires
         dictTitulaires = UTILS_Titulaires.GetTitulaires() 
         
-        # Recherche les familles abonnées à ce service
+        # Recherche les familles abonnÃ©es Ã  ce service
         listeDonnees = []
         for track in self.tracks :
             if (not(track.email_depots in (None, ""))) and track.inclus == True :
@@ -652,7 +652,7 @@ class Dialog(wx.Dialog):
                 # Nom de correspondant de la famille
                 nomTitulaires = dictTitulaires[track.IDfamille]["titulairesSansCivilite"]
                 
-                # Champs sur le règlement
+                # Champs sur le rÃ¨glement
                 dictChamps = {
                     "{ID_REGLEMENT}" : str(track.IDreglement),
                     "{DATE_REGLEMENT}" : DateEngFr(str(track.date)),
@@ -688,7 +688,7 @@ class Dialog(wx.Dialog):
         listeSucces = dlg.listeSucces
         dlg.Destroy()
         
-        # Mémorisation des avis envoyés avec succès
+        # MÃ©morisation des avis envoyÃ©s avec succÃ¨s
         DB = GestionDB.DB()
         listeIDreglements = []
         for track in listeSucces :

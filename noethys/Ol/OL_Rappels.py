@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
 # Application :    Noethys branche Matthania
 # Site internet :  www.noethys.com
@@ -22,7 +22,7 @@ from Utils import UTILS_Titulaires
 from Utils import UTILS_Config
 from Utils import UTILS_Rappels
 
-SYMBOLE = UTILS_Config.GetParametre("monnaie_symbole", "¤")
+SYMBOLE = UTILS_Config.GetParametre("monnaie_symbole", "â‚¬")
 from Ctrl.CTRL_ObjectListView import FastObjectListView, ColumnDefn, Filter, CTRL_Outils, PanelAvecFooter
 
 
@@ -63,7 +63,7 @@ class ListView(FastObjectListView):
         self.filtres = filtres
 
     def GetListeRappels(self):
-        # Récupération des impayés et recherche liste des payeurs à relancer
+        # RÃ©cupÃ©ration des impayÃ©s et recherche liste des payeurs Ã  relancer
         DB = GestionDB.DB()
 
         if self.lstIDfamilles != []:
@@ -71,7 +71,7 @@ class ListView(FastObjectListView):
         else: where = "WHERE "
         listeIDfamilles = []
         dictComptes = {}
-        # Prestations partiellement réglées, puis sans ventilation
+        # Prestations partiellement rÃ©glÃ©es, puis sans ventilation
         for ventil in (True,False):
             if ventil :
                 champ = ", Sum(ventilation.montant) AS mtt_ventil "
@@ -126,7 +126,7 @@ class ListView(FastObjectListView):
             dictComptes[IDfamille]["numero"]= numero
             dictComptes[IDfamille]["IDrappel"]= IDrappel
 
-        # purge éventuelle des sans rappel, si lancé par DLG_Rappels_impression
+        # purge Ã©ventuelle des sans rappel, si lancÃ© par DLG_Rappels_impression
         if self.onlyRappels:
             lstIDtemp = [ x for x in listeIDfamilles]
             for IDfamille in listeIDfamilles:
@@ -135,7 +135,7 @@ class ListView(FastObjectListView):
                     lstIDtemp.remove(IDfamille)
             listeIDfamilles = lstIDtemp
 
-        # Recherche identité des titulaires des familles
+        # Recherche identitÃ© des titulaires des familles
         req = """SELECT lst.IDfamille, individus.IDindividu, individus.nom, individus.prenom, individus.ville_resid, individus_1.ville_resid
                 FROM (
                     SELECT familles.IDfamille, Max(rattachements.IDindividu) AS lstIndivi
@@ -158,7 +158,7 @@ class ListView(FastObjectListView):
             else:
                 dictComptes[IDfamille]["ville"]= villeAuto
 
-        # Recherche dernière activité inscrite
+        # Recherche derniÃ¨re activitÃ© inscrite
         req = """SELECT inscriptions.IDfamille, Max(activites.abrege)
                 FROM inscriptions
                 INNER JOIN activites ON inscriptions.IDactivite = activites.IDactivite
@@ -177,7 +177,7 @@ class ListView(FastObjectListView):
         return dictComptes
 
     def GetTracks(self):
-        # Récupération des données
+        # RÃ©cupÃ©ration des donnÃ©es
         dictComptes = self.GetListeRappels()
         listeListeView = []
         listeDus = list(dictComptes.keys())
@@ -215,7 +215,7 @@ class ListView(FastObjectListView):
         self.oddRowsBackColor = wx.Colour(255, 255, 255) #"#EEF4FB" # Bleu
         self.evenRowsBackColor = "#F0FBED" # Vert
 
-        # Paramètres ListView
+        # ParamÃ¨tres ListView
         self.useExpansionColumn = True
 
         dictColonnes = {
@@ -225,8 +225,8 @@ class ListView(FastObjectListView):
             "ville" : ColumnDefn(_("Ville"), "left", 100, "ville", typeDonnee="texte"),
             "solde" : ColumnDefn(_("Solde"), "right", 80, "solde", typeDonnee="montant", stringConverter=FormateMontant),
             "retard" : ColumnDefn(_("Retard"), "centre", 80, "minDatePrest", typeDonnee="date", stringConverter=FormateDate),
-            "activite" : ColumnDefn(_("Activité"), "centre", 80, "lastInscri", typeDonnee="texte"),
-            "rappel" : ColumnDefn(_("Rappelé"), "centre", 80, "lastRappel", typeDonnee="date", stringConverter=FormateDate),
+            "activite" : ColumnDefn(_("ActivitÃ©"), "centre", 80, "lastInscri", typeDonnee="texte"),
+            "rappel" : ColumnDefn(_("RappelÃ©"), "centre", 80, "lastRappel", typeDonnee="date", stringConverter=FormateDate),
             "numero" : ColumnDefn("No", "left", 60, "numero", typeDonnee="entier"),
             }
 
@@ -261,7 +261,7 @@ class ListView(FastObjectListView):
 
         self.InitModel()
         self.InitObjectListView()
-        # Sélection d'un item
+        # SÃ©lection d'un item
         if self.selectionTrack != None :
             self.SelectObject(self.selectionTrack, deselectOthers=True, ensureVisible=True)
         self.selectionID = None
@@ -285,12 +285,12 @@ class ListView(FastObjectListView):
         #if len(self.Selection()) > 0 :
         #    ID = self.Selection()[0].IDrappel
         
-        # Création du menu contextuel
+        # CrÃ©ation du menu contextuel
         menuPop = wx.Menu()
 
 
-        # Item Rééditer la lettre
-        item = wx.MenuItem(menuPop, 60, _("Aperçu PDF de la lettre de rappel"))
+        # Item RÃ©Ã©diter la lettre
+        item = wx.MenuItem(menuPop, 60, _("AperÃ§u PDF de la lettre de rappel"))
         bmp = wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Apercu.png"), wx.BITMAP_TYPE_PNG)
         item.SetBitmap(bmp)
         menuPop.Append(item)
@@ -318,7 +318,7 @@ class ListView(FastObjectListView):
 
 
         # Appel de la famille
-        item = wx.MenuItem(menuPop, 35, _("Accéder à la famille"))
+        item = wx.MenuItem(menuPop, 35, _("AccÃ©der Ã  la famille"))
         bmp = wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Famille.png"), wx.BITMAP_TYPE_PNG)
         item.SetBitmap(bmp)
         menuPop.Append(item)
@@ -333,15 +333,15 @@ class ListView(FastObjectListView):
             menuPop.Append(item)
             self.Bind(wx.EVT_MENU, self.CocheTout, id=70)
 
-            # Item Tout décocher
-            item = wx.MenuItem(menuPop, 80, _("Tout décocher"))
+            # Item Tout dÃ©cocher
+            item = wx.MenuItem(menuPop, 80, _("Tout dÃ©cocher"))
             menuPop.Append(item)
             self.Bind(wx.EVT_MENU, self.CocheRien, id=80)
 
             menuPop.AppendSeparator()
 
         # Item Apercu avant impression
-        item = wx.MenuItem(menuPop, 40, _("Aperçu avant impression"))
+        item = wx.MenuItem(menuPop, 40, _("AperÃ§u avant impression"))
         bmp = wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Apercu.png"), wx.BITMAP_TYPE_PNG)
         item.SetBitmap(bmp)
         menuPop.Append(item)
@@ -375,7 +375,7 @@ class ListView(FastObjectListView):
     
     def Reedition(self, event):
         if len(self.Selection()) == 0 :
-            dlg = wx.MessageDialog(self, _("Vous n'avez sélectionné aucune lettre à imprimer !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Vous n'avez sÃ©lectionnÃ© aucune lettre Ã  imprimer !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return
@@ -386,7 +386,7 @@ class ListView(FastObjectListView):
     def EnvoyerEmail(self, event):
         """ Envoyer la lettre par Email """
         if len(self.Selection()) == 0 :
-            dlg = wx.MessageDialog(self, _("Vous n'avez sélectionné aucune lettre de rappel à envoyer par Email !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Vous n'avez sÃ©lectionnÃ© aucune lettre de rappel Ã  envoyer par Email !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return
@@ -398,7 +398,7 @@ class ListView(FastObjectListView):
         UTILS_Envoi_email.EnvoiEmailFamilles(parent=self, IDfamille=track.IDfamille, nomDoc=nomDoc, categorie="rappel")
     
     def CreationPDF(self, nomDoc="", afficherDoc=True):        
-        """ Création du PDF pour Email """
+        """ CrÃ©ation du PDF pour Email """
         IDfamille = self.Selection()[0].IDfamille
         facturation = UTILS_Rappels.Facturation(lstIDfamille=[IDfamille,])
         resultat = facturation.Impression(nomDoc=nomDoc, afficherDoc=False)
@@ -411,7 +411,7 @@ class ListView(FastObjectListView):
         total = _("%d factures. ") % len(self.donnees)
         if self.filtres != None :
             from Dlg.DLG_Filtres_rappels import GetTexteFiltres 
-            intro = total + _("Filtres de sélection : %s") % GetTexteFiltres(self.filtres)
+            intro = total + _("Filtres de sÃ©lection : %s") % GetTexteFiltres(self.filtres)
         else :
             intro = None
         return intro, total
@@ -460,7 +460,7 @@ class ListView(FastObjectListView):
         if self.IDcompte_payeur == None and UTILS_Utilisateurs.VerificationDroitsUtilisateurActuel("facturation_rappels", "supprimer") == False : return
         
         if len(self.Selection()) == 0 and len(self.GetTracksCoches()) == 0 :
-            dlg = wx.MessageDialog(self, _("Vous n'avez sélectionné aucune lettre de rappel à supprimer dans la liste !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Vous n'avez sÃ©lectionnÃ© aucune lettre de rappel Ã  supprimer dans la liste !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return
@@ -468,7 +468,7 @@ class ListView(FastObjectListView):
         if len(self.GetTracksCoches()) > 0 :
             # Suppression multiple
             listeSelections = self.GetTracksCoches()
-            dlg = wx.MessageDialog(self, _("Souhaitez-vous vraiment supprimer les %d lettres de rappel cochées ?") % len(listeSelections), _("Suppression"), wx.YES_NO|wx.NO_DEFAULT|wx.CANCEL|wx.ICON_INFORMATION)
+            dlg = wx.MessageDialog(self, _("Souhaitez-vous vraiment supprimer les %d lettres de rappel cochÃ©es ?") % len(listeSelections), _("Suppression"), wx.YES_NO|wx.NO_DEFAULT|wx.CANCEL|wx.ICON_INFORMATION)
             reponse = dlg.ShowModal() 
             dlg.Destroy()
             if reponse != wx.ID_YES :
@@ -477,7 +477,7 @@ class ListView(FastObjectListView):
         else :
             # Suppression unique
             listeSelections = self.Selection()        
-            dlg = wx.MessageDialog(self, _("Souhaitez-vous vraiment supprimer la lettre de rappel n°%d ?") % listeSelections[0].numero, _("Suppression"), wx.YES_NO|wx.NO_DEFAULT|wx.CANCEL|wx.ICON_INFORMATION)
+            dlg = wx.MessageDialog(self, _("Souhaitez-vous vraiment supprimer la lettre de rappel nÂ°%d ?") % listeSelections[0].numero, _("Suppression"), wx.YES_NO|wx.NO_DEFAULT|wx.CANCEL|wx.ICON_INFORMATION)
             reponse = dlg.ShowModal() 
             dlg.Destroy()
             if reponse != wx.ID_YES :
@@ -500,14 +500,14 @@ class ListView(FastObjectListView):
         self.MAJ() 
         
         # Confirmation de suppression
-        dlg = wx.MessageDialog(self, _("%d lettres(s) de rappel supprimée(s) avec succès.") % len(listeSelections), _("Suppression"), wx.OK | wx.ICON_INFORMATION)
+        dlg = wx.MessageDialog(self, _("%d lettres(s) de rappel supprimÃ©e(s) avec succÃ¨s.") % len(listeSelections), _("Suppression"), wx.OK | wx.ICON_INFORMATION)
         dlg.ShowModal()
         dlg.Destroy()
 
     def OuvrirFicheFamille(self,event):
         # Ouverture de la fiche famille
         if len(self.Selection()) == 0 :
-            dlg = wx.MessageDialog(self, _("Vous n'avez sélectionné aucune fiche famille à ouvrir !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Vous n'avez sÃ©lectionnÃ© aucune fiche famille Ã  ouvrir !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return

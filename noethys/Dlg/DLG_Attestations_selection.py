@@ -1,7 +1,7 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
-# Application :    Noethys, gestion multi-activités
+# Application :    Noethys, gestion multi-activitÃ©s
 # Site internet :  www.noethys.com
 # Auteur:           Ivan LUCAS
 # Copyright:       (c) 2010-11 Ivan LUCAS
@@ -30,7 +30,7 @@ def DateEngFr(textDate):
     return text
 
 def GetTexteNoms(listeNoms=[]):
-    """ Récupère les noms sous la forme David DUPOND et Maxime DURAND... """
+    """ RÃ©cupÃ¨re les noms sous la forme David DUPOND et Maxime DURAND... """
     texteNoms = ""
     nbreIndividus = len(listeNoms)
     if nbreIndividus == 0 : texteNoms = ""
@@ -43,7 +43,7 @@ def GetTexteNoms(listeNoms=[]):
     return texteNoms
 
 def Supprime_accent(texte):
-    liste = [ ("é", "e"), ("è", "e"), ("ê", "e"), ("ë", "e"), ("à", "a"), ("û", "u"), ("ô", "o"), ("ç", "c"), ("î", "i"), ("ï", "i"),]
+    liste = [ ("Ã©", "e"), ("Ã¨", "e"), ("Ãª", "e"), ("Ã«", "e"), ("Ã ", "a"), ("Ã»", "u"), ("Ã´", "o"), ("Ã§", "c"), ("Ã®", "i"), ("Ã¯", "i"),]
     for a, b in liste :
         texte = texte.replace(a, b)
         texte = texte.replace(a.upper(), b.upper())
@@ -109,7 +109,7 @@ def Supprime_accent(texte):
 ##        return self.dictDonnees[index]["ID"]
 ##    
 ##    def GetInfos(self):
-##        """ Récupère les infos sur le signataire sélectionné """
+##        """ RÃ©cupÃ¨re les infos sur le signataire sÃ©lectionnÃ© """
 ##        index = self.GetSelection()
 ##        if index == -1 : return None
 ##        return self.dictDonnees[index]
@@ -140,7 +140,7 @@ class Hyperlien(Hyperlink.HyperLinkCtrl):
         self.UpdateLink()
 
 class Dialog(wx.Dialog):
-    # alimenté par DLG_Attestations_annuelles, il affiche les prestations puis lance DLG_Impression attestations
+    # alimentÃ© par DLG_Attestations_annuelles, il affiche les prestations puis lance DLG_Impression attestations
     def __init__(self, parent, date_debut=None, date_fin=None, dateNaiss=None, listeActivites=[], listePrestations=[]):
         wx.Dialog.__init__(self, parent, -1, name="DLG_Attestations_selection", style=wx.DEFAULT_DIALOG_STYLE|wx.RESIZE_BORDER|wx.MAXIMIZE_BOX|wx.MINIMIZE_BOX)
         self.parent = parent
@@ -154,14 +154,14 @@ class Dialog(wx.Dialog):
         self.donnees = {}
         
         # Attestations
-        self.stbAttest = wx.StaticBox(self, -1, _("Attestations à créer"))
+        self.stbAttest = wx.StaticBox(self, -1, _("Attestations Ã  crÃ©er"))
         self.ctrl_attestations = CTRL_Attestations_selection.CTRL(self.stbAttest, date_debut=self.date_debut, date_fin=self.date_fin, dateNaiss=self.dateNaiss, listeActivites=self.listeActivites, listePrestations=self.listePrestations)
         
-        self.hyper_payes = Hyperlien(self.stbAttest, label=_("Sélectionner uniquement les payés"), infobulle=_("Cliquez ici pour sélectionner uniquement les payés"), URL="payes")
+        self.hyper_payes = Hyperlien(self.stbAttest, label=_("SÃ©lectionner uniquement les payÃ©s"), infobulle=_("Cliquez ici pour sÃ©lectionner uniquement les payÃ©s"), URL="payes")
         self.label_separation_1 = wx.StaticText(self.stbAttest, -1, "|")
-        self.hyper_tout = Hyperlien(self.stbAttest, label=_("Tout sélectionner"), infobulle=_("Cliquez ici pour tout sélectionner"), URL="tout")
+        self.hyper_tout = Hyperlien(self.stbAttest, label=_("Tout sÃ©lectionner"), infobulle=_("Cliquez ici pour tout sÃ©lectionner"), URL="tout")
         self.label_separation_2 = wx.StaticText(self.stbAttest, -1, "|")
-        self.hyper_rien = Hyperlien(self.stbAttest, label=_("Tout désélectionner"), infobulle=_("Cliquez ici pour tout désélectionner"), URL="rien")
+        self.hyper_rien = Hyperlien(self.stbAttest, label=_("Tout dÃ©sÃ©lectionner"), infobulle=_("Cliquez ici pour tout dÃ©sÃ©lectionner"), URL="rien")
 
         # Options des documents
         self.ctrl_parametres = CTRL_Attestations_options.CTRL(self, listeActivites=listeActivites)
@@ -169,7 +169,7 @@ class Dialog(wx.Dialog):
         # Boutons
         self.bouton_aide = CTRL_Bouton_image.CTRL(self, texte=_("Aide"), cheminImage="Images/32x32/Aide.png")
         self.bouton_liste = CTRL_Bouton_image.CTRL(self, texte=_("Liste"), cheminImage="Images/32x32/Imprimante.png")
-        self.bouton_ok = CTRL_Bouton_image.CTRL(self, texte=_("Aperçu"), cheminImage="Images/32x32/Apercu.png")
+        self.bouton_ok = CTRL_Bouton_image.CTRL(self, texte=_("AperÃ§u"), cheminImage="Images/32x32/Apercu.png")
         self.bouton_annuler = CTRL_Bouton_image.CTRL(self, texte=_("Fermer"), cheminImage="Images/32x32/Fermer.png")
         
         self.Bind(wx.EVT_BUTTON, self.OnBoutonAide, self.bouton_aide)
@@ -181,14 +181,14 @@ class Dialog(wx.Dialog):
         self.__set_properties()
         self.__do_layout()
 
-        # Init contrôles
+        # Init contrÃ´les
         self.ctrl_attestations.MAJ() 
 
     def __set_properties(self):
-        self.SetTitle(_("Sélection des attestations à éditer"))
+        self.SetTitle(_("SÃ©lection des attestations Ã  Ã©diter"))
         self.bouton_aide.SetToolTip(_("Cliquez ici pour obtenir de l'aide"))
-        self.bouton_liste.SetToolTip(_("Cliquez ici pour imprimer la liste affichée"))
-        self.bouton_ok.SetToolTip(_("Cliquez ici pour créer l'aperçu des attestations (PDF)"))
+        self.bouton_liste.SetToolTip(_("Cliquez ici pour imprimer la liste affichÃ©e"))
+        self.bouton_ok.SetToolTip(_("Cliquez ici pour crÃ©er l'aperÃ§u des attestations (PDF)"))
         self.bouton_annuler.SetToolTip(_("Cliquez ici pour fermer"))
         self.SetMinSize((600, 650))
 
@@ -268,44 +268,44 @@ class Dialog(wx.Dialog):
     def OnBoutonAnnuler(self, event):
         if self.impressionEffectuee == True :
             self.Sauvegarder() 
-        # Fermeture de la fenêtre
+        # Fermeture de la fenÃªtre
         self.EndModal(200)
 
     def OnBoutonOk(self, event):
-        # Récupération du dictOptions
+        # RÃ©cupÃ©ration du dictOptions
         dictOptions = self.ctrl_parametres.GetOptions() 
         if dictOptions == False :
             return False
         
-        # Récupération du signataire
+        # RÃ©cupÃ©ration du signataire
         infosSignataire = self.ctrl_parametres.ctrl_parametres.GetInfosSignataire() 
         if infosSignataire == None :
-            dlg = wx.MessageDialog(self, _("Vous n'avez sélectionné aucun signataire !"), _("Annulation"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Vous n'avez sÃ©lectionnÃ© aucun signataire !"), _("Annulation"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return False
                 
-        # Création du PDF
+        # CrÃ©ation du PDF
         dictComptes = self.ctrl_attestations.GetDonnees(dictOptions=dictOptions, infosSignataire=infosSignataire) 
     
-        # Si aucune attestation à créer
+        # Si aucune attestation Ã  crÃ©er
         if len(dictComptes) == 0 : 
-            dlg = wx.MessageDialog(self, _("Il n'y a aucune attestation à créer !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Il n'y a aucune attestation Ã  crÃ©er !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return
 
-        # Préparation des commentaires
+        # PrÃ©paration des commentaires
         dictCommentaires = {}
         for track in self.listePrestations :
             if track["commentaire"] != "" :
                 dictCommentaires[(track["label"], track["IDactivite"])] = track["commentaire"]
         dictOptions["dictCommentaires"] = dictCommentaires
 
-        # Création des PDF à l'unité
+        # CrÃ©ation des PDF Ã  l'unitÃ©
         repertoire = dictOptions["repertoire_copie"]
         if repertoire not in (None, "") :
-            dlgAttente = wx.BusyInfo(_(u"Génération des attestations à l'unité au format PDF..."), None)
+            dlgAttente = wx.BusyInfo(_(u"GÃ©nÃ©ration des attestations Ã  l'unitÃ© au format PDF..."), None)
             wx.Yield()
             try :
                 index = 0
@@ -315,7 +315,7 @@ class Dialog(wx.Dialog):
                     nomFichier = _("Attestation %d - %s") % (IDattestation, nomTitulaires)
                     cheminFichier = "%s/%s.pdf" % (repertoire, nomFichier)
                     dictComptesTemp = {IDcompte_payeur : dictCompte}
-                    self.EcritStatusbar(_("Génération de l'attestation %d/%d : %s") % (index, len(dictComptes), nomFichier))
+                    self.EcritStatusbar(_("GÃ©nÃ©ration de l'attestation %d/%d : %s") % (index, len(dictComptes), nomFichier))
                     UTILS_Impression_facture.Impression(dictComptesTemp, dictOptions, IDmodele=dictOptions["IDmodele"], mode="attestation", ouverture=False, nomFichier=cheminFichier)
                     index += 1
                 self.EcritStatusbar("")
@@ -323,15 +323,15 @@ class Dialog(wx.Dialog):
             except Exception as err:
                 del dlgAttente
                 traceback.print_exc(file=sys.stdout)
-                dlg = wx.MessageDialog(self, _("Désolé, le problème suivant a été rencontré dans la génération des attestations : \n\n%s") % err, _("Erreur"), wx.OK | wx.ICON_ERROR)
+                dlg = wx.MessageDialog(self, _("DÃ©solÃ©, le problÃ¨me suivant a Ã©tÃ© rencontrÃ© dans la gÃ©nÃ©ration des attestations : \n\n%s") % err, _("Erreur"), wx.OK | wx.ICON_ERROR)
                 dlg.ShowModal()
                 dlg.Destroy()
                 return False
 
         # Fabrication du PDF global
-        dlgAttente = wx.BusyInfo(_(u"Génération du lot d'attestations au format PDF..."), None)
+        dlgAttente = wx.BusyInfo(_(u"GÃ©nÃ©ration du lot d'attestations au format PDF..."), None)
         wx.Yield()
-        self.EcritStatusbar(_(u"Génération du lot d'attestations de rappel en cours... veuillez patienter..."))
+        self.EcritStatusbar(_(u"GÃ©nÃ©ration du lot d'attestations de rappel en cours... veuillez patienter..."))
         try :
             UTILS_Impression_facture.Impression(dictComptes, dictOptions, IDmodele=dictOptions["IDmodele"], mode="attestation")
             self.EcritStatusbar("")
@@ -339,7 +339,7 @@ class Dialog(wx.Dialog):
         except Exception as err:
             del dlgAttente
             traceback.print_exc(file=sys.stdout)
-            dlg = wx.MessageDialog(self, _("Désolé, le problème suivant a été rencontré dans la génération des attestations : \n\n%s") % err, _("Erreur"), wx.OK | wx.ICON_ERROR)
+            dlg = wx.MessageDialog(self, _("DÃ©solÃ©, le problÃ¨me suivant a Ã©tÃ© rencontrÃ© dans la gÃ©nÃ©ration des attestations : \n\n%s") % err, _("Erreur"), wx.OK | wx.ICON_ERROR)
             dlg.ShowModal()
             dlg.Destroy()
             return False
@@ -350,7 +350,7 @@ class Dialog(wx.Dialog):
     def Sauvegarder(self):
         """ Sauvegarde des attestations """
         # Demande la confirmation de sauvegarde
-        dlg = wx.MessageDialog(self, _("Souhaitez-vous mémoriser les attestations ?\n\n(Cliquez NON si c'était juste un test sinon cliquez OUI)"),
+        dlg = wx.MessageDialog(self, _("Souhaitez-vous mÃ©moriser les attestations ?\n\n(Cliquez NON si c'Ã©tait juste un test sinon cliquez OUI)"),
                                _("Sauvegarde"), wx.YES_NO|wx.YES_DEFAULT|wx.CANCEL|wx.ICON_INFORMATION)
         reponse = dlg.ShowModal() 
         dlg.Destroy()
@@ -372,7 +372,7 @@ class Dialog(wx.Dialog):
                     regle = dictCompte["ventilation"] 
                     solde = total - regle
 
-                    # Liste des activités
+                    # Liste des activitÃ©s
                     texteActivites = ""
                     for IDactivite in self.listeActivites :
                         texteActivites += "%d;" % IDactivite
@@ -404,11 +404,11 @@ class Dialog(wx.Dialog):
 
                     IDattestation = DB.ReqInsert("attestations", listeDonnees)
                                         
-                    # Mémorisation de l'action dans l'historique
+                    # MÃ©morisation de l'action dans l'historique
                     UTILS_Historique.InsertActions([{
                             "IDfamille" : IDfamille,
                             "IDcategorie" : 27, 
-                            "action" : _("Edition d'une attestation de présence pour la période du %s au %s pour un total de %.02f ¤ et un solde de %.02f ¤") % (DateEngFr(str(self.date_debut)), DateEngFr(str(self.date_fin)), total, solde),
+                            "action" : _("Edition d'une attestation de prÃ©sence pour la pÃ©riode du %s au %s pour un total de %.02f â‚¬ et un solde de %.02f â‚¬") % (DateEngFr(str(self.date_debut)), DateEngFr(str(self.date_fin)), total, solde),
                             },])
 
             DB.Close() 
@@ -418,12 +418,12 @@ class Dialog(wx.Dialog):
             DB.Close() 
             del dlgAttente
             traceback.print_exc(file=sys.stdout)
-            dlg = wx.MessageDialog(self, _("Désolé, le problème suivant a été rencontré dans la sauvegarde des attestations : \n\n%s") % err, _("Erreur"), wx.OK | wx.ICON_ERROR)
+            dlg = wx.MessageDialog(self, _("DÃ©solÃ©, le problÃ¨me suivant a Ã©tÃ© rencontrÃ© dans la sauvegarde des attestations : \n\n%s") % err, _("Erreur"), wx.OK | wx.ICON_ERROR)
             dlg.ShowModal()
             dlg.Destroy()
             return False
 
-        # Mémorisation des paramètres
+        # MÃ©morisation des paramÃ¨tres
         self.ctrl_parametres.MemoriserParametres() 
     
 

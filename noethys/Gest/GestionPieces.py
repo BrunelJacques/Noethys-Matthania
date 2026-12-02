@@ -1,5 +1,4 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
 #-----------------------------------------------------------
 # Derive de DLG_Appliquer_forfait.py class Forfaits
 # pour gerer l'enregistrement des inscriptions
@@ -40,7 +39,7 @@ def Supprime_accent(self, texte):
     liste = [("/", " "), ("\\", " "),(":", " "),(".", " "),(",", " "),("<", " "),(">", " "),("*", " "),("?", " ")]
     for a, b in liste :
         texte = texte.replace(a, b)
-    liste = [ ("�", "e"), ("�", "e"), ("�", "e"), ("�", "e"), ("�", "a"), ("�", "a"), ("�", "u"), ("�", "o"), ("�", "c"), ("�", "i"), ("�", "i")]
+    liste = [ ("Ã©", "e"), ("Ãš", "e"), ("Ãª", "e"), ("Ã«", "e"), ("Ã€", "a"), ("Ã ", "a"), ("Ã»", "u"), ("ÃŽ", "o"), ("Ã§", "c"), ("Ã®", "i"), ("Ã¯", "i")]
     for a, b in liste :
         texte = texte.replace(a, b)
         texte = texte.replace(a.upper(), b.upper())
@@ -53,7 +52,7 @@ def DateSQLenFR(dateSQL):
     jj = dateSQL[8:10]
     return "%s/%s/%s"%(jj,mm,aa)
 
-# Forfaits dans le sens de definition des consommations forfaitis�es par un prix de camp
+# Forfaits dans le sens de definition des consommations forfaitisÃ©es par un prix de camp
 class Forfaits():
     def __init__(self,parent,DB=None):
         self.parent = parent
@@ -76,7 +75,7 @@ class Forfaits():
         if dblocal: DB.Close()
 
     def GetListePiecesEnCours(self,db,IDfamille):
-        # r�cup des pieces non factur�es ou avoirs
+        # rÃ©cup des pieces non facturÃ©es ou avoirs
         condition = """
                 ((matPieces.pieIDfamille = %d) 
                     AND (matPieces.pieNature in ('DEV','RES','COM')))"""%IDfamille
@@ -87,11 +86,11 @@ class Forfaits():
                                          )
 
     def AjoutInscription(self,dictDonnees) :
-        # anomalie de perte d'inscription � recreer � partir de pi�ce
+        # anomalie de perte d'inscription Ã  recreer Ã  partir de piÃšce
         self.listeDonneesInscriptions = []
         IDactivite = dictDonnees["IDactivite"]
         IDgroupe = dictDonnees["IDgroupe"]
-        # R�cup�ration des inscriptions � cr�er
+        # RÃ©cupÃ©ration des inscriptions Ã  crÃ©er
         listeInscriptions = []
         # Sauvegarde des inscriptions
         DB = self.DB
@@ -109,7 +108,7 @@ class Forfaits():
             ("date_inscription",  str(dictDonnees["dateCreation"])),
             ("parti", 0)
             ]
-        # Insertion des donn�es
+        # Insertion des donnÃ©es
         DB.ReqInsert("inscriptions", listeDonnees,retourID=True, MsgBox="AjoutInscription")
         IDinscription = DB.newID
         if dblocal: DB.Close()
@@ -117,7 +116,7 @@ class Forfaits():
         #fin AjoutInscription
 
     def CoherenceParrainages(self,IDfamille,forcerGestion=False,DB=None):
-        # recherche des parrainages acquis dans les pi�ces de la famille, forcer passe en mode muet
+        # recherche des parrainages acquis dans les piÃšces de la famille, forcer passe en mode muet
         self.forcerGestion = forcerGestion
         req = """
             SELECT  matPieces.pieIDinscription, min(matPieces.pieDateCreation), min(matPieces.pieIDfamille),
@@ -145,7 +144,7 @@ class Forfaits():
         lstInscr = [x for x in dicInscriptions.keys()]
 
 
-        # recherche des parrainages imput�s dans les lignes de pi�ces
+        # recherche des parrainages imputÃ©s dans les lignes de piÃšces
         req = """
             SELECT  matPiecesLignes.ligIDnumLigne,matPieces.pieIDfamille,matPieces.pieIDnumPiece,
                     matPieces.pieDateCreation, matPieces.pieDateFacturation, matPieces.pieNature, 
@@ -167,7 +166,7 @@ class Forfaits():
             for ID,dic in dicLignes.items():
                 if not dic["date"]:
                     dic["date"] = dic["dteInsc"]
-        # recherche de lettrages des inscriptions des pi�ces parrain�es dans matParrainages
+        # recherche de lettrages des inscriptions des piÃšces parrainÃ©es dans matParrainages
         lstLignes = [str(x) for x in list(dicLignes.keys())]
         req = """
             SELECT matParrainages.parIDinscription, matParrainages.parIDligneParr, matParrainages.parSolde
@@ -187,11 +186,11 @@ class Forfaits():
                     dicLettrages[IDinscription] = []
                 dicLettrages[IDinscription].append((IDligne,solde))
                 lstLignes.append(IDligne)
-        #-------------- fin de l'acquisition des donn�es, d�but ctrl ----------
+        #-------------- fin de l'acquisition des donnÃ©es, dÃ©but ctrl ----------
 
         def annuleLigne(IDligne,dLigne):
-            # Supprime une ligne de param�trage indue si non factur�e
-            mess = "Suppression de ligne\n\n%s\nde la pi�ce '%d' client '%d'"%(
+            # Supprime une ligne de paramÃ©trage indue si non facturÃ©e
+            mess = "Suppression de ligne\n\n%s\nde la piÃšce '%d' client '%d'"%(
                 dLigne['libelle'],dLigne['IDpiece'],dLigne['IDparrain'])
             date = dLigne['dteInsc']
             retDelLigne = None
@@ -206,9 +205,9 @@ class Forfaits():
                 date = dLigne['dteInsc']
                 if dLigne['date'] and len(dLigne['date']) > 0:
                     date = dLigne['date']
-                mess = "Parrainage indument d�duit\n\n"
-                mess += "Dans la pi�ce en date du %s avec le libell� ci-dessous.\n"%DateSQLenFR(date)
-                mess += ("'%s'\nCe parrainage n'a plus lieu d'�tre.\n\n")%dLigne['libelle']
+                mess = "Parrainage indument dÃ©duit\n\n"
+                mess += "Dans la piÃšce en date du %s avec le libellÃ© ci-dessous.\n"%DateSQLenFR(date)
+                mess += ("'%s'\nCe parrainage n'a plus lieu d'Ãªtre.\n\n")%dLigne['libelle']
                 mess += "Pour supprimer ce message, refacturez et relettrez les parrainages."
                 wx.MessageBox(mess,'A Faire',style=wx.ICON_EXCLAMATION)
                 return
@@ -230,33 +229,33 @@ class Forfaits():
                     del dicLettrages[dPiece['pieIDinscription']]
             del dicLignes[IDligne]
 
-        # Liste des parrainages correctement affect�s
+        # Liste des parrainages correctement affectÃ©s
         lstInscrOK = []
         lstLigneOK = []
-        # v�rif si des inscriptions ont �t� annul�es
+        # vÃ©rif si des inscriptions ont Ã©tÃ© annulÃ©es
         for IDinscription, lstParr in dicLettrages.items():
             for IDligne, user in lstParr:
-                if IDinscription == 0 and user >= 70000: # ent�rieurement forc� par agent
+                if IDinscription == 0 and user >= 70000: # entÃšrieurement forcÃ© par agent
                     continue
                 if not IDinscription in dicInscriptions:
                     annuleLigne(IDligne,dicLignes[IDligne])
-        # V�rif des inscriptions parrain�es
+        # VÃ©rif des inscriptions parrainÃ©es
         for IDinscription in list(dicInscriptions.keys()):
             if IDinscription in list(dicLettrages.keys()):
                 #inscription dans lettrage
                 for (IDnumLigne,solde) in dicLettrages[IDinscription]:
                     if IDnumLigne == None or IDnumLigne == 0:
-                        # inscription non encore affect�e
+                        # inscription non encore affectÃ©e
                         lstInscrOK.append(IDinscription)
                     elif IDnumLigne in list(dicLignes.keys()):
-                        # inscription affect�e dans une ligne pr�sente
+                        # inscription affectÃ©e dans une ligne prÃ©sente
                         if not IDnumLigne in lstLigneOK :
                             lstLigneOK.append(IDnumLigne)
                         lstInscrOK.append(IDinscription)
         lstInscrKO = [x for x in list(dicInscriptions.keys()) if (x not in lstInscrOK)]
         lstLigneKO = [x for x in list(dicLignes.keys()) if (x not in lstLignes)]
 
-        # lettrages manquants rapprochement automatique par les radicaux des prenoms, compl�te matParrainages
+        # lettrages manquants rapprochement automatique par les radicaux des prenoms, complÃšte matParrainages
         newLettres = []
         if len(lstInscrKO) + len(lstLigneKO) >0:
             for IDinscription in dicInscriptions.keys():
@@ -271,7 +270,7 @@ class Forfaits():
                         if dLigne['date'] and len(dLigne['date']) > 0:
                             date = dLigne['date']
                         if mot in dLigne['libelle'].upper() and dicInscr['date'] <= date:
-                            # l'affectation est post�rieure et contient le pr�nom
+                            # l'affectation est postÃ©rieure et contient le prÃ©nom
                             newLettres.append((IDinscription,IDnumLigne))
                             if not IDinscription in list(dicLettrages.keys()):
                                 dicLettrages[IDinscription] = []
@@ -295,12 +294,12 @@ class Forfaits():
                                             ('parIDinscription', IDinscription),
                                             ('parSolde', 999)],
                                 retourID=False,
-                                MsgBox='Insert matParrainages cl�: %d - %d ' %(IDinscription, IDnumLigne))
+                                MsgBox='Insert matParrainages clÃ©: %d - %d ' %(IDinscription, IDnumLigne))
             if ret == "ok" : k =+ 1
 
-        if k>0 : mess1 += ",\n\nLettrages automatiques ajout�s : %d"%k
+        if k>0 : mess1 += ",\n\nLettrages automatiques ajoutÃ©s : %d"%k
 
-        #purge des lignes de parrainages orphelines de lignes piece cens�es �tre imput�es
+        #purge des lignes de parrainages orphelines de lignes piece censÃ©es Ãªtre imputÃ©es
         k=0
         for IDinscription, lstLigneSolde in dicLettrages.items():
             for IDnumLigne,solde in lstLigneSolde:
@@ -309,7 +308,7 @@ class Forfaits():
                               WHERE parIDinscription  = %d AND parIDligneParr = %d;"""%(IDinscription,IDnumLigne)
                     ret = DB.ExecuterReq(req, MsgBox="GestionPiece.CoherenceParrainages4")
                     if ret == "ok": k+=1
-        if k >0 : mess1 += "\n\nLettrages erron�s supprim�s : %d"%k
+        if k >0 : mess1 += "\n\nLettrages erronÃ©s supprimÃ©s : %d"%k
 
         if len(lstLigneKO) >0:
             mess1 += "\n\nREDUCTIONS ORPHELINES d'un parrainage :"
@@ -320,8 +319,8 @@ class Forfaits():
         if mess1 != "" and not self.forcerGestion:
             mess1 += '\n\nVoulez-vous voir les parrainages et les lettrages?'
             mess = GestionDB.Messages()
-            ret = mess.Box("Coh�rence parrainages",mess1,YesNo=True)
-        # Gestion des parrainages � l'�cran
+            ret = mess.Box("CohÃ©rence parrainages",mess1,YesNo=True)
+        # Gestion des parrainages Ã  l'Ã©cran
         lstLettrages = []
         for IDinscription, lstLigneSolde in dicLettrages.items():
             for IDligne, solde in lstLigneSolde:
@@ -329,8 +328,8 @@ class Forfaits():
         # appel du programme de lettrage
         if ret == wx.ID_OK or self.forcerGestion:
             # Action de lettrage manuel
-            intro = "Le d�lettrage dissocie des d�bits et cr�dits qui n'auraient pas d� l'�tre, "
-            intro += "le lettrage permet de classer les lignes qui n'appara�tront plus apr�s facturation des r�ductions."
+            intro = "Le dÃ©lettrage dissocie des dÃ©bits et crÃ©dits qui n'auraient pas dÃ» l'Ãªtre, "
+            intro += "le lettrage permet de classer les lignes qui n'apparaÃ®tront plus aprÃšs facturation des rÃ©ductions."
             dlg = CTRL_ChoixListe.DialogLettrage(self,
                                                  dicInscriptions, lstChampsInscr[-5:],
                                                  dicLignes, lstChampsLigne[-5:],
@@ -341,25 +340,25 @@ class Forfaits():
 
             ret = dlg.ShowModal()
 
-            # interventions sur les donn�es
+            # interventions sur les donnÃ©es
             if ret != wx.ID_OK and  not self.forcerGestion:
                 dlg.Destroy()
                 return
             lstLettragesNew = dlg.GetLettrage()
-            # Suppression des anciennes associations inscription%r�duction
+            # Suppression des anciennes associations inscription%rÃ©duction
             for lettre in lstLettrages :
                 if lettre in lstLettragesNew:
                     lstLettragesNew.remove(lettre)
                 else:
                     self.DissocieParrainage(DB,IDnumLigne)
-            # Ajout des parrainages associ�s par lettrage
+            # Ajout des parrainages associÃ©s par lettrage
             for IDinscription, IDnumLigne, affecte in lstLettragesNew :
                 self.AssocieParrainage(DB,IDinscription, IDnumLigne, affecte)
             dlg.Destroy()
         #fin coherenceParrainages
 
     def AssocieParrainage(self,DB,IDinscription,IDnumLigne, affecte):
-        # Utilis� en remise en coh�rence
+        # UtilisÃ© en remise en cohÃ©rence
         if not IDnumLigne: IDnumLigne = 0
         if not IDinscription: IDinscription = 0
         lstDonnees = [('parIDinscription', IDinscription),
@@ -367,20 +366,20 @@ class Forfaits():
                       ('parSolde', affecte ),]
         ret = DB.ReqInsert('matParrainages', lstDonnees, retourID=False)
         if ret != "ok":
-            mess = "Erreur d'�criture dans matParrainages!\n\n"
+            mess = "Erreur d'Ã©criture dans matParrainages!\n\n"
             mess += str(ret)
             wx.MessageBox(message=mess)
 
     def DissocieParrainage(self,DB,IDnumLigne=None):
-        # suppression des associations propre � l'inscription
+        # suppression des associations propre Ã  l'inscription
         if IDnumLigne:
-            # cas o� la ligne de la r�duc parrainage est connue
+            # cas oÃ¹ la ligne de la rÃ©duc parrainage est connue
             req = """   DELETE FROM matParrainages
                         WHERE parIDligneParr = %d
                         ;""" % (IDnumLigne)
             DB.ExecuterReq(req, MsgBox="GestionPiece.DissocieParrainage1")
         else:
-            # cas g�n�ral les inscriptions parrain�es doivent �tre dans au moins une pi�ce
+            # cas gÃ©nÃ©ral les inscriptions parrainÃ©es doivent Ãªtre dans au moins une piÃšce
             req = """
                 SELECT matParrainages.parIDinscription
                 FROM matParrainages LEFT JOIN matPieces ON matParrainages.parIDinscription = matPieces.pieIDinscription
@@ -403,7 +402,7 @@ class Forfaits():
         return
 
     def GenereAvoir(self,dictDonnees):
-        # Cr�ation d'une facture d'avoir sur la pi�ce factur�e
+        # CrÃ©ation d'une facture d'avoir sur la piÃšce facturÃ©e
         end = wx.ID_OK
         delConsos = True
         # Calcul des champs de la table facture
@@ -472,7 +471,7 @@ class Forfaits():
         commentaire = "%s Generation Avoir Piece\n%s" %(datetime.date.today().strftime("%d/%m/%y : "), commentaire)
         dictDonnees["commentaire"] = commentaire
 
-        # Ecriture du num�ro d'avoir dans la piece, pas dans la prestation
+        # Ecriture du numÃ©ro d'avoir dans la piece, pas dans la prestation
         self.MajNoAvoir(self,dictDonnees)
 
         #generation d'une prestation avoir
@@ -489,7 +488,7 @@ class Forfaits():
                 GestionDB.MessageBox(self,retour)
             retour = DB.ResultatReq()
             lstDictPrest = GestionInscription.RecordsToListeDict(lstChamps,retour)
-            #RecordsToListeDict retourne une liste de tuples, o� [0] est le premier champ de la table (l'ID) et [1] le dictionnaire de tous les champs
+            #RecordsToListeDict retourne une liste de tuples, oÃ¹ [0] est le premier champ de la table (l'ID) et [1] le dictionnaire de tous les champs
             if len(lstDictPrest) >0:
                 DictPrest = lstDictPrest[0][1]
                 DictPrest["date"] = dictDonnees["dateAvoir"]
@@ -503,7 +502,7 @@ class Forfaits():
                 listeDonnees = GestionInscription.DictToListeTuples(lstChamps,DictPrest)
                 ret = DB.ReqInsert("prestations",listeDonnees,retourID=True,)
             else:
-                GestionDB.MessageBox(self,"La Prestation associ�e � la pi�ce est introuvable,\n impossible de g�n�rer la prestation d'avoir")
+                GestionDB.MessageBox(self,"La Prestation associÃ©e Ã  la piÃšce est introuvable,\n impossible de gÃ©nÃ©rer la prestation d'avoir")
         # Suppression ventilations
         DB.ReqDEL("deductions", "IDprestation", IDprestation)
         DB.ReqDEL("ventilation", "IDprestation", IDprestation)
@@ -517,19 +516,19 @@ class Forfaits():
         sens = None
         if dictDonnees["IDtranspAller"] > 0:
             sens = "aller"
-            txt = "un transport Aller pr�c�dent"
+            txt = "un transport Aller prÃ©cÃ©dent"
         if dictDonnees["IDtranspRetour"] > 0:
             if sens == None:
                 sens = "retour"
-                txt = "un transport Retour pr�c�dent"
+                txt = "un transport Retour prÃ©cÃ©dent"
             else:
                 sens = "deux"
-                txt = "deux transports pr�c�dents"
+                txt = "deux transports prÃ©cÃ©dents"
 
         if sens != None:
             listeTuples=[(1,"Supprimer %s" % txt)]
-            listeTuples.append((2,"Conserver %s,\n     non factur�s mais toujours pr�sents dans les listes" % txt))
-            ret = GestionDB.Messages().Choix(listeTuples=listeTuples, titre = ("Cet individu �tait dans les listes de transport"), intro = "Double clic pour choisir  !")
+            listeTuples.append((2,"Conserver %s,\n     non facturÃ©s mais toujours prÃ©sents dans les listes" % txt))
+            ret = GestionDB.Messages().Choix(listeTuples=listeTuples, titre = ("Cet individu Ã©tait dans les listes de transport"), intro = "Double clic pour choisir  !")
             ixChoix = ret[0]
             if  ixChoix != None:
                 if ixChoix == 1:
@@ -581,7 +580,7 @@ class Forfaits():
         if not DB or not DB.IsConnected():
             DB = GestionDB.DB()
             dblocal = True
-        # ctrl de pr�sence d'autre pieces pointant la m�me facture
+        # ctrl de prÃ©sence d'autre pieces pointant la mÃªme facture
         req = """SELECT Count(pieIDnumPiece)
             FROM matPieces
             WHERE (pieIDnumPiece <> %s) AND ((pieNoFacture= %s) OR (pieNoAvoir) <> %s );
@@ -639,11 +638,11 @@ class Forfaits():
                 DB.ReqDEL('factures','numero',numero,MsgBox="GestionPieces.ReduitFactureSupprime")
         else :
             if i > 1 :
-                texte =  " n'est pas unique \nUne analyse est n�cessaire \n"
+                texte =  " n'est pas unique \nUne analyse est nÃ©cessaire \n"
             else:
-                texte =  " n'est pas trouv� \nUne analyse est n�cessaire \n"
+                texte =  " n'est pas trouvÃ© \nUne analyse est nÃ©cessaire \n"
             mess = GestionDB.Messages()
-            mess.Box(titre = "Probl�me de coh�rence", message= "\n La facture de num�ro " + str(numero) + texte)
+            mess.Box(titre = "ProblÃšme de cohÃ©rence", message= "\n La facture de numÃ©ro " + str(numero) + texte)
         if dblocal: DB.Close()
         return
         #fin ReduitFacture
@@ -651,7 +650,7 @@ class Forfaits():
     def AugmenteFacture(self,numero,montant,IDprestation):
         lstIDprestations = []
         lstIDprestations.append(IDprestation)
-        # Augmente le montant de la facture (contexte famille ajout� � un avoir sur activit� dans la facture)
+        # Augmente le montant de la facture (contexte famille ajoutÃ© Ã  un avoir sur activitÃ© dans la facture)
         DB = self.DB
         dblocal = False
         if not DB:
@@ -668,7 +667,7 @@ class Forfaits():
             self.IDfacture = IDfacture
             i += 1
             if i==1 :
-                # r�cup�ration des autres prestations associ�es au numero facture
+                # rÃ©cupÃ©ration des autres prestations associÃ©es au numero facture
                 req = """SELECT IDprestation
                     FROM prestations
                     WHERE IDfacture = %s;
@@ -701,11 +700,11 @@ class Forfaits():
                     DB.ReqMAJ('prestations',[('IDfacture',self.IDfacture),],'IDprestation',IDprestation,MsgBox = 'Modif IDfacture en prestations')
         if i != 1:
             if i > 1 :
-                texte =  " n'est pas unique \nUne analyse est n�cessaire \n"
+                texte =  " n'est pas unique \nUne analyse est nÃ©cessaire \n"
             else:
-                texte =  " n'est pas trouv� \nUne analyse est n�cessaire \n"
+                texte =  " n'est pas trouvÃ© \nUne analyse est nÃ©cessaire \n"
             mess = GestionDB.Messages()
-            mess.Box(titre = "Probl�me de coh�rence", message= "\n La facture de num�ro " + str(numero) + texte)
+            mess.Box(titre = "ProblÃšme de cohÃ©rence", message= "\n La facture de numÃ©ro " + str(numero) + texte)
         if dblocal: DB.Close()
         return
         #fin Augmente Facture
@@ -717,7 +716,7 @@ class Forfaits():
             DB = GestionDB.DB()
             dblocal = True
         retFin = False
-        # ctrl d'unicit� du numero facture entre tiers diff�rents
+        # ctrl d'unicitÃ© du numero facture entre tiers diffÃ©rents
         req = """SELECT Count(factures.IDfacture)
             FROM factures
             WHERE (factures.numero= %s) AND (factures.IDcompte_payeur) <> %s ;
@@ -726,7 +725,7 @@ class Forfaits():
         recordset = DB.ResultatReq()
         nbre = Nz(recordset[0][0])
         if nbre > 0:
-            GestionDB.MessageBox(self.parent,"\n LE NUMERO DE FACTURE " + str(numero) + " EST UTILISE PAR UN AUTRE TIERS \nUne analyse est n�cessaire avant de corriger \n")
+            GestionDB.MessageBox(self.parent,"\n LE NUMERO DE FACTURE " + str(numero) + " EST UTILISE PAR UN AUTRE TIERS \nUne analyse est nÃ©cessaire avant de corriger \n")
         else:
             retour = DB.ReqDEL("factures","numero",numero,MsgBox = "GestionPieces.DestroyFacture")
             if retour == "ok":
@@ -736,7 +735,7 @@ class Forfaits():
         #fin DestroyFacture
 
     def CreeFacture(self,IDcomptePayeur,lstIDpieces,IDuser,DB=None,preExiste=False, retourID=False):
-        # Cr�ation d'une facture avec toutes les pi�ces de la liste
+        # CrÃ©ation d'une facture avec toutes les piÃšces de la liste
         DB = self.DB
         dblocal = False
         if not DB:
@@ -758,11 +757,11 @@ class Forfaits():
         dateFacturation = wx.ID_ABORT
         retour = False
 
-        # analyse pr�alable
+        # analyse prÃ©alable
         for IDpiece in lstIDpieces:
             self.fGest.GetPieceModif(self,None,None,IDnumPiece=IDpiece,DB=DB)
             dictDonnees = self.fGest.dictPiece
-            # constitution de la liste des donn�es sous forme dictionnaire
+            # constitution de la liste des donnÃ©es sous forme dictionnaire
             listDictDon.append(dictDonnees)
             ligne = OL_FacturationPieces.Track(dictDonnees)
             if ligne.IDactivite > 0:
@@ -782,7 +781,7 @@ class Forfaits():
             if (exercice == (None, None)) or exercice == False :
                 # l'exercice n'est pas encore ouvert pour cette ligne
                 ret = GestionDB.Messages().Box(titre="Exercices comptables",
-                                         message="Pr�sence d'une pi�ce se rapportant � un exercice non ouvert\nSa facturation n'est pas possible")
+                                         message="PrÃ©sence d'une piÃšce se rapportant Ã  un exercice non ouvert\nSa facturation n'est pas possible")
                 lstSuppr.append(dictDonnees)
                 lstSupprID.append(IDpiece)
                 return False
@@ -815,11 +814,11 @@ class Forfaits():
                 retour = False
             for date in datesFacture:
                 if date != datetime.date.today() and date != None:
-                    listeChoix.append((ix, "Date d'activit� : " + str(date)))
+                    listeChoix.append((ix, "Date d'activitÃ© : " + str(date)))
                     listeDates.append(date)
                     ix += 1
             retour = GestionDB.Messages().Choix(listeChoix,
-                                                "Cet ensemble de pi�ces, est cens� �tre factur� � des dates diff�rentes\nQuel est votre choix?")
+                                                "Cet ensemble de piÃšces, est censÃ© Ãªtre facturÃ© Ã  des dates diffÃ©rentes\nQuel est votre choix?")
             if retour[0] == None:
                 retour = False
             else:
@@ -843,13 +842,13 @@ class Forfaits():
             if dblocal: DB.Close()
             return False
 
-        # d�but des modifs
+        # dÃ©but des modifs
         for IDpiece in lstIDpieces:
             dictDonnees = listDictDon[lstIDpieces.index(IDpiece)]
-            #les devis n'avaient pas enregistr� les consommations
+            #les devis n'avaient pas enregistrÃ© les consommations
             if dictDonnees["nature"] == "DEV" and dictDonnees["IDactivite"] > 0 :
                 self.fGest.AjoutConsommations(self.parent,dictDonnees,force=True)
-            # ajout des prestations non encore enregistr�es
+            # ajout des prestations non encore enregistrÃ©es
             if dictDonnees["nature"] in ("RES","DEV"):
                 dictDonnees["exnature"] = dictDonnees["nature"]
                 dictDonnees["nature"] = 'FAC'
@@ -877,7 +876,7 @@ class Forfaits():
         else:
             numero, date = GestionInscription.GetNoFactureMin()
 
-        # test des ventilations de r�glement sur les prestations
+        # test des ventilations de rÃ©glement sur les prestations
         # Composition de l'enregistrement facture
         listeDonnees = [
             ("numero",numero ),
@@ -904,7 +903,7 @@ class Forfaits():
             retour = True
         else:
             IDfacture = DB.newID
-            # Ecriture du num�ro de facture dans les pieces, ecrire l'IDfacture dans les prestations.
+            # Ecriture du numÃ©ro de facture dans les pieces, ecrire l'IDfacture dans les prestations.
             for dictDonnees in listDictDon:
                 retour = self.MajNoFact(self.parent,dictDonnees,listeDonnees,IDfacture)
         if dblocal: DB.Close()
@@ -917,18 +916,18 @@ class Forfaits():
         #fin CreeFacture
 
     def ReparAvoir(self,IDcomptePayeur,lstIDpieces,IDuser):
-        # cr�ation automatique d'un avoir pour corriger incoh�rence
+        # crÃ©ation automatique d'un avoir pour corriger incohÃ©rence
         DB = self.DB
         dblocal = False
         if not DB:
             DB = GestionDB.DB()
             dblocal = True
-        # Cr�ation d'un avoir avec toutes les pi�ces de la liste
+        # CrÃ©ation d'un avoir avec toutes les piÃšces de la liste
         listDictDon = []
         for IDpiece in lstIDpieces:
             self.fGest.GetPieceModif(self,None,None,IDnumPiece=IDpiece)
             dictDonnees = self.fGest.dictPiece
-            # constitution de la liste des donn�es sous forme dictionnaire
+            # constitution de la liste des donnÃ©es sous forme dictionnaire
             listDictDon.append(dictDonnees)
         # Calcul des champs de la table facture
         activites = []
@@ -984,7 +983,7 @@ class Forfaits():
                 GestionDB.MessageBox(self.parent,retour)
                 return None
             dictDonnees["IDnumAvoir"] = DB.newID
-            # Ecriture du num�ro de facture dans les pieces, ecrire l'IDfacture dans les prestations.
+            # Ecriture du numÃ©ro de facture dans les pieces, ecrire l'IDfacture dans les prestations.
             retour = self.MajNoAvoir(self.parent,dictDonnees,prest=True)
         if dblocal: DB.Close()
         return True
@@ -997,7 +996,7 @@ class Forfaits():
             DB = GestionDB.DB()
             dblocal = True
 
-        # Cromplete un avoir au numero existant avec la pi�ce (cas d'un correctif niveau famille)
+        # Cromplete un avoir au numero existant avec la piÃšce (cas d'un correctif niveau famille)
         #table factures
         req = """
             SELECT IDfacture,total, solde
@@ -1026,7 +1025,7 @@ class Forfaits():
         etat = dictDonnees['etat'][:3]+"1" + dictDonnees['etat'][4:]
         commentaire = Decod(dictDonnees["commentaire"])
         if commentaire == None: commentaire = " -\n"
-        ajout = " Factur� %s " % dictDonnees['exnature']
+        ajout = " FacturÃ© %s " % dictDonnees['exnature']
         commentaire = datetime.date.today().strftime("%d/%m/%y : ") + ajout + "\n" + commentaire
 
         listeDonnees = [
@@ -1050,17 +1049,17 @@ class Forfaits():
         if not DB:
             DB = GestionDB.DB()
             dblocal = True
-        #Apr�s la cr�ation d'une facture mise � niveau des correspondances prestation piece
+        #AprÃšs la crÃ©ation d'une facture mise Ã  niveau des correspondances prestation piece
         listeChampsFacture = []
         listeValeursFacture = []
         for champ, valeur in listeDonneesFacture:
             listeChampsFacture.append(champ)
             listeValeursFacture.append(valeur)
         dictFacture = GestionInscription.DictTrack(listeChampsFacture,listeValeursFacture,"xxx")
-        # modif de la pi�ce factur�e
+        # modif de la piÃšce facturÃ©e
         etat = dictPiece['etat'][:3]+"1" + dictPiece['etat'][4:]
         commentaire = Decod(dictPiece["commentaire"])
-        ajout = " Factur� %s " % dictPiece['nature']
+        ajout = " FacturÃ© %s " % dictPiece['nature']
         commentaire = GestionInscription.AjoutCom(commentaire,ajout)
         dateFacture = dictFacture["date_edition"]
         listeDonnees = [
@@ -1079,10 +1078,10 @@ class Forfaits():
             DB.Close()
             return None
         self.fGest.Historise(dictPiece['IDindividu'],dictPiece['IDfamille'],'Facturation',ajout)
-        # Modif de la prestation associ�e � la piece
+        # Modif de la prestation associÃ©e Ã  la piece
         if dictPiece['IDprestation'] == None:
             if not dictPiece['nature'] in ("DEV","RES"):
-                GestionDB.MessageBox(parent,"la piece %d est sans prestation associ�e" % dictPiece['IDnumPiece'])
+                GestionDB.MessageBox(parent,"la piece %d est sans prestation associÃ©e" % dictPiece['IDnumPiece'])
             DB.Close()
             return None
         listeDonnees = [
@@ -1106,9 +1105,9 @@ class Forfaits():
         if not DB:
             DB = GestionDB.DB()
             dblocal = True
-        #Apr�s la cr�ation d'un avoir mise � niveau des correspondances prestation piece
+        #AprÃšs la crÃ©ation d'un avoir mise Ã  niveau des correspondances prestation piece
         etat = dictDonnees['etat'][:4]+"1" + dictDonnees['etat'][5:]
-        ajout = " Factur� %s " % dictDonnees['nature']
+        ajout = " FacturÃ© %s " % dictDonnees['nature']
         commentaire = GestionInscription.AjoutCom(Decod(dictDonnees["commentaire"]),ajout)
         listeDonnees = [
             ("pieDateModif",str(datetime.date.today())),
@@ -1127,10 +1126,10 @@ class Forfaits():
             return None
         #//self.fGest.Historise(dictDonnees['IDindividu'],dictDonnees['IDfamille'],'Facturation',ajout)
         if prest:
-            # Modif de la prestation associ�e � la piece
+            # Modif de la prestation associÃ©e Ã  la piece
             if dictDonnees['IDprestation'] == None:
                 if not dictDonnees['nature'] in ("DEV","RES"):
-                    GestionDB.MessageBox(parent,"la piece %d est sans prestation associ�e" % dictDonnees['IDnumPiece'])
+                    GestionDB.MessageBox(parent,"la piece %d est sans prestation associÃ©e" % dictDonnees['IDnumPiece'])
                 DB.Close()
                 return None
             listeDonnees = [

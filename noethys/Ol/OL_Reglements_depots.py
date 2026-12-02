@@ -1,7 +1,7 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
-# Application :    Noethys, gestion multi-activités
+# Application :    Noethys, gestion multi-activitÃ©s
 # Site internet :  www.noethys.com
 # Auteur:           Ivan LUCAS
 # Copyright:       (c) 2010-11 Ivan LUCAS
@@ -24,16 +24,16 @@ from Utils.UTILS_Dates import DateEngEnDateDD
 from Ctrl.CTRL_ObjectListView import (FastObjectListView, ColumnDefn, PanelAvecFooter)
 import Olv.Filter as Filter
 
-SYMBOLE = UTILS_Config.GetParametre("monnaie_symbole", "¤")
+SYMBOLE = UTILS_Config.GetParametre("monnaie_symbole", "â‚¬")
 
 def DateEngFr(textDate):
     text = str(textDate[8:10]) + "/" + str(textDate[5:7]) + "/" + str(textDate[:4])
     return text
 
 def DateComplete(dateDD):
-    """ Transforme une date DD en date complète : Ex : lundi 15 janvier 2008 """
+    """ Transforme une date DD en date complÃ¨te : Ex : lundi 15 janvier 2008 """
     listeJours = (_("Lundi"), _("Mardi"), _("Mercredi"), _("Jeudi"), _("Vendredi"), _("Samedi"), _("Dimanche"))
-    listeMois = (_("janvier"), _("février"), _("mars"), _("avril"), _("mai"), _("juin"), _("juillet"), _("août"), _("septembre"), _("octobre"), _("novembre"), _("décembre"))
+    listeMois = (_("janvier"), _("fÃ©vrier"), _("mars"), _("avril"), _("mai"), _("juin"), _("juillet"), _("aoÃ»t"), _("septembre"), _("octobre"), _("novembre"), _("dÃ©cembre"))
     dateComplete = listeJours[dateDD.weekday()] + " " + str(dateDD.day) + " " + listeMois[dateDD.month-1] + " " + str(dateDD.year)
     return dateComplete
 
@@ -41,7 +41,7 @@ def DateComplete(dateDD):
 
 class Track(object):
     def __init__(self, donnees):
-        self.IDpiece = donnees[-1] # numero de ligne dans le dépôt
+        self.IDpiece = donnees[-1] # numero de ligne dans le dÃ©pÃ´t
         self.IDreglement = donnees[0]
         self.compte_payeur = donnees[1]
         self.date = DateEngEnDateDD(donnees[2])
@@ -91,12 +91,12 @@ class Track(object):
 # ---------------------------------------------------------------------------------------------------------------------------------------
 
 class ListView(FastObjectListView):
-    # instancié par divers programmes et plusieurs fois dans DLG_Saisie_depot_ajouter
+    # instanciÃ© par divers programmes et plusieurs fois dans DLG_Saisie_depot_ajouter
     """ self.GetGrandParent().GetName()
         peut prendre les valeurs  "DLG_Saisie_depot" ou "DLG_Saisie_depot_ajouter"
     """
     def __init__(self, *args, **kwds):
-        # Récupération des paramètres perso
+        # RÃ©cupÃ©ration des paramÃ¨tres perso
         self.inclus = kwds.pop("inclus", True)
         self.selectionPossible = kwds.pop("selectionPossible", True)
         self.selectionID = None
@@ -135,7 +135,7 @@ class ListView(FastObjectListView):
         self.Bind(wx.EVT_CONTEXT_MENU, self.OnContextMenu)
 
     def GetTracks(self, IDdepot=None, IDreglement=None):
-        """ Récupération des données """
+        """ RÃ©cupÃ©ration des donnÃ©es """
         if IDdepot == None:
             IDdepot = 0
 
@@ -214,9 +214,9 @@ class ListView(FastObjectListView):
     def Deplacer(self):
         if len(self.Selection()) == 0 :
             if self.inclus == True :
-                message = _("Vous devez d'abord sélectionner un règlement à retirer du dépôt !")
+                message = _("Vous devez d'abord sÃ©lectionner un rÃ¨glement Ã  retirer du dÃ©pÃ´t !")
             else:
-                message = _("Vous devez d'abord sélectionner un règlement disponible à ajouter au dépôt !")
+                message = _("Vous devez d'abord sÃ©lectionner un rÃ¨glement disponible Ã  ajouter au dÃ©pÃ´t !")
             dlg = wx.MessageDialog(self, message, _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
@@ -268,8 +268,8 @@ class ListView(FastObjectListView):
                 listeTracks.append(track)
         self.donnees = listeTracks
     
-    def GetLabelListe(self, texte=_("règlements")):
-        """ Récupère le nombre de règlements et le montant total de la liste """
+    def GetLabelListe(self, texte=_("rÃ¨glements")):
+        """ RÃ©cupÃ¨re le nombre de rÃ¨glements et le montant total de la liste """
         nbre = 0
         montant = 0.0
         for track in self.donnees :
@@ -280,7 +280,7 @@ class ListView(FastObjectListView):
         return label          
 
     def GetImagefromBuffer(self, buffer=None, taille=None):
-        """ Récupère une image mode ou émetteur depuis un buffer """            
+        """ RÃ©cupÃ¨re une image mode ou Ã©metteur depuis un buffer """            
         # Recherche de l'image
         if buffer != None :
             iobuff = io.BytesIO(buffer)
@@ -289,7 +289,7 @@ class ListView(FastObjectListView):
             bmp = bmp.ConvertToBitmap()
             return bmp
         else:
-            # Si aucune image est trouvée, on prend l'image par défaut
+            # Si aucune image est trouvÃ©e, on prend l'image par dÃ©faut
             if os.path.isfile(self.imageDefaut):
                 bmp = wx.Bitmap(self.imageDefaut, wx.BITMAP_TYPE_ANY)
                 bmp = bmp.ConvertToImage()
@@ -319,7 +319,7 @@ class ListView(FastObjectListView):
         self.evenRowsBackColor = wx.Colour(255, 255, 255)
         self.useExpansionColumn = True
         
-        # Règle la taille des images
+        # RÃ¨gle la taille des images
         self.afficheImages = UTILS_Config.GetParametre("depots_afficher_images", defaut=True)
         if self.afficheImages == True :
             taille = self.tailleImagesMaxi
@@ -363,7 +363,7 @@ class ListView(FastObjectListView):
 
         self.SetImageLists(imageList, imageList)
 
-        # Flèches tri
+        # FlÃ¨ches tri
         bmp_haut = self.ConvertTailleImage(wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Fleche_haut_2.png"), wx.BITMAP_TYPE_PNG), taille)
         bmp_bas = self.ConvertTailleImage(wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Fleche_bas_2.png"), wx.BITMAP_TYPE_PNG), taille)
         self.RegisterSortIndicators(bmp_haut, bmp_bas)
@@ -446,7 +446,7 @@ class ListView(FastObjectListView):
             # Si en attente
             if track.encaissement_attente == True :
                 listItem.SetTextColour((255, 0, 0))
-            # Si date différé est supérieure à la date d'aujourd'hui
+            # Si date diffÃ©rÃ© est supÃ©rieure Ã  la date d'aujourd'hui
             if track.date_differe != None :
                 if track.date_differe > datetime.date.today() :
                     listItem.SetTextColour((255, 0, 0))
@@ -456,14 +456,14 @@ class ListView(FastObjectListView):
             ColumnDefn(_("ID"), "left", 70, "IDreglement", typeDonnee="entier"),
             ColumnDefn(_("Date"), 'left', 75, "date", typeDonnee="date", stringConverter=FormateDateCourt),
             ColumnDefn(_("Mode"), 'left', 95, "nom_mode", typeDonnee="texte", imageGetter=GetImageMode),
-            ColumnDefn(_("Numéro"), 'left', 65, "numero_piece", typeDonnee="texte"),
+            ColumnDefn(_("NumÃ©ro"), 'left', 65, "numero_piece", typeDonnee="texte"),
             ColumnDefn(_("Emetteur"), 'left', 110, "nom_emetteur", typeDonnee="texte", imageGetter=GetImageEmetteur),
             ColumnDefn(_("IDfamille"), 'left', 50, "IDfamille", typeDonnee="entier"),
             ColumnDefn(_("Famille"), 'left', 160, "adresse_intitule", typeDonnee="texte"),
             ColumnDefn(_("Payeur"), 'left', 130, "nom_payeur", typeDonnee="texte"),
             ColumnDefn(_("Montant"), 'right', 75, "montant", typeDonnee="montant", stringConverter=FormateMontant),
             ColumnDefn(_("Compte"), 'left', 100, "nom_compte", typeDonnee="texte"),
-            ColumnDefn(_("Différé"), 'left', 75, "date_differe", typeDonnee="date", stringConverter=FormateDateCourt), #, imageGetter=GetImageDiffere),
+            ColumnDefn(_("DiffÃ©rÃ©"), 'left', 75, "date_differe", typeDonnee="date", stringConverter=FormateDateCourt), #, imageGetter=GetImageDiffere),
             #ColumnDefn(_("Attente"), 'left', 65, "encaissement_attente", typeDonnee="texte", stringConverter=FormateAttente), #, imageGetter=GetImageAttente),
             #ColumnDefn(_("Quittancier"), 'left', 75, "numero_quittancier", typeDonnee="texte"),
             ColumnDefn(_("Observations"), 'left', 160, "observations", typeDonnee="texte"),
@@ -473,9 +473,9 @@ class ListView(FastObjectListView):
         self.rowFormatter = rowFormatter
         self.SetColumns(liste_Colonnes)
         if self.inclus == True :
-            self.SetEmptyListMsg(_("Aucun règlement dans ce dépôt"))
+            self.SetEmptyListMsg(_("Aucun rÃ¨glement dans ce dÃ©pÃ´t"))
         else:
-            self.SetEmptyListMsg(_("Aucun règlement disponible"))
+            self.SetEmptyListMsg(_("Aucun rÃ¨glement disponible"))
         self.SetEmptyListMsgFont(wx.FFont(11, wx.DEFAULT, False, "Tekton"))
         #self.SortBy(self.numColonneTri, ascending=self.ordreAscendant)
         self.SetObjects(self.donnees)
@@ -485,7 +485,7 @@ class ListView(FastObjectListView):
         # Save sorting
         self.InitModel(tracks, IDcompte, IDmode, date)
         self.InitObjectListView()
-        # Sélection d'un item
+        # SÃ©lection d'un item
         if selectionTrack != None :
             self.SelectObjects(selectionTrack, deselectOthers=True)
             if self.GetSelectedObject() == None :
@@ -501,11 +501,11 @@ class ListView(FastObjectListView):
         else:
             noSelection = False
 
-        # Création du menu contextuel
+        # CrÃ©ation du menu contextuel
         menuPop = UTILS_Adaptations.Menu()
 
         # Item Modifier
-        item = wx.MenuItem(menuPop, 20, _("Modifier le règlement"))
+        item = wx.MenuItem(menuPop, 20, _("Modifier le rÃ¨glement"))
         bmp = wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Modifier.png"),
                         wx.BITMAP_TYPE_PNG)
         item.SetBitmap(bmp)
@@ -513,7 +513,7 @@ class ListView(FastObjectListView):
         self.Bind(wx.EVT_MENU, self.Modifier, id=20)
         if noSelection == True: item.Enable(False)
 
-        # Génération automatique des fonctions standards
+        # GÃ©nÃ©ration automatique des fonctions standards
         self.GenerationContextMenu(menuPop, dictParametres=self.GetParametresImpression())
 
         self.PopupMenu(menuPop)
@@ -524,14 +524,14 @@ class ListView(FastObjectListView):
             intro = self.grandParent.GetLabelParametres()
         else :
             intro = ""
-        # Récupère le total
+        # RÃ©cupÃ¨re le total
         total = 0.0
         for track in self.donnees :
             total += track.montant
         total = self.GetDetailReglements()
 
         dictParametres = {
-            "titre" : _("Liste des règlements"),
+            "titre" : _("Liste des rÃ¨glements"),
             "intro" : intro,
             "total" : total,
             "orientation" : wx.LANDSCAPE,
@@ -539,7 +539,7 @@ class ListView(FastObjectListView):
         return dictParametres
 
     def GetDetailReglements(self):
-        # Récupération des chiffres
+        # RÃ©cupÃ©ration des chiffres
         nbreTotal = 0
         montantTotal = 0.0
         dictDetails = {}
@@ -549,16 +549,16 @@ class ListView(FastObjectListView):
                 nbreTotal += 1
                 # Nbre total
                 montantTotal += track.montant
-                # Détail
+                # DÃ©tail
                 if (track.IDmode in dictDetails) == False :
                     dictDetails[track.IDmode] = { "label" : track.nom_mode, "nbre" : 0, "montant" : 0.0}
                 dictDetails[track.IDmode]["nbre"] += 1
                 dictDetails[track.IDmode]["montant"] += track.montant
-        # Création du texte
+        # CrÃ©ation du texte
         listeDetails = []
-        texte = _("%d règlements (%.2f ¤)") % (nbreTotal, montantTotal)
+        texte = _("%d rÃ¨glements (%.2f â‚¬)") % (nbreTotal, montantTotal)
         for IDmode, dictDetail in dictDetails.items() :
-            texteDetail = "%d %s (%.2f ¤)" % (dictDetail["nbre"], dictDetail["label"], dictDetail["montant"])
+            texteDetail = "%d %s (%.2f â‚¬)" % (dictDetail["nbre"], dictDetail["label"], dictDetail["montant"])
             listeDetails.append(texteDetail)
         if len(listeDetails) > 0 :
             texte += " : "
@@ -567,7 +567,7 @@ class ListView(FastObjectListView):
 
     def Modifier(self, event):
         if len(self.Selection()) == 0 :
-            dlg = wx.MessageDialog(self, _("Vous n'avez sélectionné aucun règlement à modifier dans la liste !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Vous n'avez sÃ©lectionnÃ© aucun rÃ¨glement Ã  modifier dans la liste !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return
@@ -586,12 +586,12 @@ class ListView(FastObjectListView):
 
     def Supprimer(self, event):
         if len(self.Selection()) == 0 :
-            dlg = wx.MessageDialog(self, _("Vous n'avez sélectionné aucun règlement à supprimer dans la liste"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Vous n'avez sÃ©lectionnÃ© aucun rÃ¨glement Ã  supprimer dans la liste"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return
         IDreglement = self.Selection()[0].IDreglement
-        dlg = wx.MessageDialog(self, _("Souhaitez-vous vraiment supprimer ce règlement ?"), _("Suppression"), wx.YES_NO|wx.NO_DEFAULT|wx.CANCEL|wx.ICON_INFORMATION)
+        dlg = wx.MessageDialog(self, _("Souhaitez-vous vraiment supprimer ce rÃ¨glement ?"), _("Suppression"), wx.YES_NO|wx.NO_DEFAULT|wx.CANCEL|wx.ICON_INFORMATION)
         if dlg.ShowModal() == wx.ID_YES :
             DB = GestionDB.DB()
             DB.ReqDEL("reglements", "IDreglement", IDreglement)
@@ -614,7 +614,7 @@ class BarreRecherche(wx.SearchCtrl):
         self.parent = parent
         self.rechercheEnCours = False
         
-        self.SetDescriptiveText(_("Rechercher un règlement..."))
+        self.SetDescriptiveText(_("Rechercher un rÃ¨glement..."))
         self.ShowSearchButton(True)
         
         self.listView = self.parent.ctrl_reglements
@@ -652,7 +652,7 @@ class BarreRecherche(wx.SearchCtrl):
 class ListviewAvecFooter(PanelAvecFooter):
     def __init__(self, parent, kwargs={}):
         dictColonnes = {
-            "nom_mode" : {"mode" : "nombre", "singulier" : _("règlement"), "pluriel" : _("règlements"), "alignement" : wx.ALIGN_CENTER},
+            "nom_mode" : {"mode" : "nombre", "singulier" : _("rÃ¨glement"), "pluriel" : _("rÃ¨glements"), "alignement" : wx.ALIGN_CENTER},
             "montant" : {"mode" : "total"},
             }
         PanelAvecFooter.__init__(self, parent, ListView, kwargs, dictColonnes)

@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
 # Application :    Noethys, Matthania
 # Site internet :  www.noethys.com
@@ -18,7 +18,7 @@ from Dlg import DLG_Noedoc
 from Utils import UTILS_Dates
 from Utils import UTILS_Fichiers
 from Utils import UTILS_Config
-SYMBOLE = UTILS_Config.GetParametre("monnaie_symbole", "§")
+SYMBOLE = UTILS_Config.GetParametre("monnaie_symbole", "‚Ç¨")
 
 from reportlab.platypus.doctemplate import PageTemplate, BaseDocTemplate
 from reportlab.platypus import Paragraph, Spacer, Table, TableStyle, PageBreak
@@ -54,7 +54,7 @@ class MyCanvas(Canvas):
         self.setPageSize(TAILLE_PAGE)
 
 def Template(canvas, doc):
-    """ PremiËre page de l'attestation """
+    """ Premi√®re page de l'attestation """
     doc.modeleDoc.DessineFond(canvas) 
     doc.modeleDoc.DessineFormes(canvas) 
 
@@ -63,7 +63,7 @@ class MyPageTemplate(PageTemplate):
         self.pageWidth = pageSize[0]
         self.pageHeight = pageSize[1]
         
-        # RÈcupËre les coordonnÈes du cadre principal
+        # R√©cup√®re les coordonn√©es du cadre principal
         cadre_principal = doc.modeleDoc.FindObjet("cadre_principal")
         if cadre_principal:
             x, y, l, h = doc.modeleDoc.GetCoordsObjet(cadre_principal)
@@ -84,7 +84,7 @@ class MyPageTemplate(PageTemplate):
         canvas.restoreState()
 
 def Template_PagesSuivantes(canvas, doc):
-    """ PremiËre page de l'attestation """
+    """ Premi√®re page de l'attestation """
     canvas.saveState()
 
     canvas.setFont('Times-Roman', 12)
@@ -128,22 +128,22 @@ class Impression():
 
         doc = BaseDocTemplate(nomDoc, pagesize=TAILLE_PAGE, showBoundary=False)
 
-        # MÈmorise le ID du modËle
+        # M√©morise le ID du mod√®le
         modeleDoc = DLG_Noedoc.ModeleDoc(IDmodele=IDmodele)
         doc.modeleDoc = modeleDoc
 
-        # VÈrifie qu'un cadre principal existe bien dans le document
+        # V√©rifie qu'un cadre principal existe bien dans le document
         if doc.modeleDoc.FindObjet("cadre_principal") == None :
-            mess = "Votre modËle de document doit obligatoirement comporter un cadre principal.\n"
-            mess += "Retournez dans l'Èditeur de document et utilisez pour votre modËle la commande:\n"
-            mess += "'InsÈrer un objet spÈcial > InsÈrer le cadre principal'."
+            mess = "Votre mod√®le de document doit obligatoirement comporter un cadre principal.\n"
+            mess += "Retournez dans l'√©diteur de document et utilisez pour votre mod√®le la commande:\n"
+            mess += "'Ins√©rer un objet sp√©cial > Ins√©rer le cadre principal'."
             wx.MessageBox(mess)
 
-        # MÈmorise le ID du modËle
+        # M√©morise le ID du mod√®le
         modeleDoc = DLG_Noedoc.ModeleDoc(IDmodele=IDmodele)
         doc.modeleDoc = modeleDoc
         
-        # Importe le template de la premiËre page
+        # Importe le template de la premi√®re page
         doc.addPageTemplates(MyPageTemplate(pageSize=TAILLE_PAGE, doc=doc))
         
         story = []
@@ -173,7 +173,7 @@ class Impression():
             largeursColonnes = [ TAILLE_CADRE_CONTENU[2], ]
             dataTableau.append((dictOptions["titre"],))
             texteDateReference = UTILS_Dates.DateEngFr(str(datetime.date.today()))
-            dataTableau.append((_("PÈriode du %s au %s") % (UTILS_Dates.DateDDEnFr(dictOptions["date_debut"]), UTILS_Dates.DateDDEnFr(dictOptions["date_fin"])),))
+            dataTableau.append((_("P√©riode du %s au %s") % (UTILS_Dates.DateDDEnFr(dictOptions["date_debut"]), UTILS_Dates.DateDDEnFr(dictOptions["date_fin"])),))
             style = TableStyle([
                     ('VALIGN', (0,0), (-1,-1), 'MIDDLE'), 
                     ('FONT',(0,0),(0,0), "Helvetica-Bold", 19), 
@@ -212,7 +212,7 @@ class Impression():
                 
                 story.append(Spacer(0, 25))
             # DETAIL par enfant
-            dataTableau = [(_("Nom et prÈnom"), _("Date de naissance"), _("Montant")),]
+            dataTableau = [(_("Nom et pr√©nom"), _("Date de naissance"), _("Montant")),]
             largeursColonnes = [ 220, 80, 80]
             
             paraStyle = ParagraphStyle(name="detail",

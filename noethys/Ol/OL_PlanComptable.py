@@ -1,9 +1,9 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
 # Application :    Noethys, Matthania
 # Auteur:           Ivan LUCAS, JB, Jacques Brunel
-# Gestion de la table Plan comptable dÈfinissant le regroupement compta
+# Gestion de la table Plan comptable d√©finissant le regroupement compta
 #------------------------------------------------------------------------
 
 from Utils.UTILS_Traduction import _
@@ -31,7 +31,7 @@ class ListView(FastObjectListView):
         self.parent.EndModal(wx.ID_OK)
                 
     def InitModel(self):
-        """ RÈcupÈration des donnÈes """
+        """ R√©cup√©ration des donn√©es """
         DB = GestionDB.DB()
         req = """SELECT pctCodeComptable,pctLibelle,pctCompte
         FROM matPlanComptable ORDER BY pctCodeComptable; """
@@ -52,7 +52,7 @@ class ListView(FastObjectListView):
             ColumnDefn(_("Compta"), 'left', 80, 2, typeDonnee="texte"),
             ]
         self.SetColumns(liste_Colonnes)
-        self.SetEmptyListMsg(_("Aucun bloc dÈfini"))
+        self.SetEmptyListMsg(_("Aucun bloc d√©fini"))
         self.SetEmptyListMsgFont(wx.FFont(11, wx.DEFAULT, faceName="Tekton"))
         self.SetSortColumn(self.columns[0])
         self.SetObjects(self.donnees)
@@ -71,7 +71,7 @@ class ListView(FastObjectListView):
         else:
             noSelection = False
             ID = self.Selection()[0].Code
-        # CrÈation du menu contextuel
+        # Cr√©ation du menu contextuel
         menuPop = wx.Menu()
 
         # Item Modifier
@@ -102,7 +102,7 @@ class ListView(FastObjectListView):
         menuPop.AppendSeparator()
     
         # Item Apercu avant impression
-        item = wx.MenuItem(menuPop, 40, _("AperÁu avant impression"))
+        item = wx.MenuItem(menuPop, 40, _("Aper√ßu avant impression"))
         bmp = wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Apercu.png"), wx.BITMAP_TYPE_PNG)
         item.SetBitmap(bmp)
         menuPop.Append(item)
@@ -130,7 +130,7 @@ class ListView(FastObjectListView):
 
     def PrepareEnreg(self, listeDonnees, mode):
         if UTILS_Utilisateurs.VerificationDroitsUtilisateurActuel("parametrage_activites", "creer") == False :
-            GestionDB.MessageBox(self,"Vous n'avez pas les droits de paramÈtrage activitÈ")
+            GestionDB.MessageBox(self,"Vous n'avez pas les droits de param√©trage activit√©")
         else :
             from Dlg import DLG_SaisiePlanComptable
             dlg = DLG_SaisiePlanComptable.Dialog(self,mode)
@@ -158,7 +158,7 @@ class ListView(FastObjectListView):
 
     def Modifier(self, event):
         if len(self.Selection()) == 0 :
-            GestionDB.MessageBox(self, "Vous n'avez sÈlectionnÈ aucun bloc dans la liste")
+            GestionDB.MessageBox(self, "Vous n'avez s√©lectionn√© aucun bloc dans la liste")
             return
         listeDonnees = self.PrepareEnreg(self.Selection()[0],"modif")
         if len(listeDonnees)== 0 :return
@@ -174,12 +174,12 @@ class ListView(FastObjectListView):
     def Supprimer(self, event):
         if UTILS_Utilisateurs.VerificationDroitsUtilisateurActuel("parametrage_activites", "supprimer") == False : return
         if len(self.Selection()) == 0 :
-            dlg = wx.MessageDialog(self, _("Vous n'avez sÈlectionnÈ aucun bloc dans la liste"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Vous n'avez s√©lectionn√© aucun bloc dans la liste"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return
         bloc = self.Selection()[0]
-        # VÈrifie que ce compte de bloc n'a pas dÈj‡ ÈtÈ utilisÈ
+        # V√©rifie que ce compte de bloc n'a pas d√©j√† √©t√© utilis√©
         DB = GestionDB.DB()
         req = """SELECT COUNT (artCodeArticle)
         FROM matArticles
@@ -189,7 +189,7 @@ class ListView(FastObjectListView):
         resultat = DB.ResultatReq()
         if resultat != [] :
             nbreBlocs = len(resultat)
-            dlg = wx.MessageDialog(self, _("Ce compte a dÈj‡ ÈtÈ attribuÈ %d fois.\n\nVous ne pouvez donc pas le supprimer !") % nbreBlocs, _("Suppression impossible"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Ce compte a d√©j√† √©t√© attribu√© %d fois.\n\nVous ne pouvez donc pas le supprimer !") % nbreBlocs, _("Suppression impossible"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return

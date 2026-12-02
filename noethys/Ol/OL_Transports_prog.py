@@ -1,7 +1,7 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
-# Application :    Noethys, gestion multi-activités
+# Application :    Noethys, gestion multi-activitÃ©s
 # Site internet :  www.noethys.com
 # Auteur:           Ivan LUCAS
 # Copyright:       (c) 2010-11 Ivan LUCAS
@@ -62,7 +62,7 @@ class Track(object):
             self.individu_prenom = ""
         self.individu_nom_complet = "%s %s" % (self.individu_nom, self.individu_prenom)
 
-        # Analyse du départ
+        # Analyse du dÃ©part
         self.depart_nom = ""
         if self.depart_IDarret != None and self.depart_IDarret in DICT_ARRETS :
             self.depart_nom = DICT_ARRETS[self.depart_IDarret]
@@ -71,7 +71,7 @@ class Track(object):
         if self.depart_localisation != None :
             self.depart_nom = self.AnalyseLocalisation(self.depart_localisation)
 
-        # Analyse de l'arrivée
+        # Analyse de l'arrivÃ©e
         self.arrivee_nom = ""
         if self.arrivee_IDarret != None and self.arrivee_IDarret in DICT_ARRETS :
             self.arrivee_nom = DICT_ARRETS[self.arrivee_IDarret]
@@ -101,7 +101,7 @@ class Track(object):
     
 class ListView(FastObjectListView):
     def __init__(self, *args, **kwds):
-        # Récupération des paramètres perso
+        # RÃ©cupÃ©ration des paramÃ¨tres perso
         self.IDindividu = kwds.pop("IDindividu", None)
         self.selectionID = None
         self.selectionTrack = None
@@ -127,7 +127,7 @@ class ListView(FastObjectListView):
         global DICT_ARRETS, DICT_LIEUX, DICT_ACTIVITES, DICT_ECOLES
         DB = GestionDB.DB()
         
-        # Arrêts
+        # ArrÃªts
         req = """SELECT IDarret, nom FROM transports_arrets;"""
         DB.ExecuterReq(req,MsgBox="ExecuterReq")
         listeDonnees = DB.ResultatReq()
@@ -143,7 +143,7 @@ class ListView(FastObjectListView):
         for IDlieu, nom in listeDonnees :
             DICT_LIEUX[IDlieu] = nom
         
-        # Activités
+        # ActivitÃ©s
         req = """SELECT IDactivite, nom FROM activites;"""
         DB.ExecuterReq(req,MsgBox="ExecuterReq")
         listeDonnees = DB.ResultatReq()
@@ -162,7 +162,7 @@ class ListView(FastObjectListView):
         DB.Close()
 
     def GetTracks(self):
-        """ Récupération des données """
+        """ RÃ©cupÃ©ration des donnÃ©es """
         if self.IDindividu != None :
             condition = "AND individus.IDindividu=%d" % self.IDindividu
         else :
@@ -230,9 +230,9 @@ class ListView(FastObjectListView):
             ColumnDefn(_("Transport"), "left", 70, "categorie", typeDonnee="texte", stringConverter=FormateCategorie,  imageGetter=GetImageCategorie),
             ColumnDefn(u"Du", 'left', 80, "date_debut", typeDonnee="date", stringConverter=FormateDateCourt),
             ColumnDefn(_("Au"), 'left', 80, "date_fin", typeDonnee="date", stringConverter=FormateDateCourt),
-            ColumnDefn(_("Départ"), 'center', 50, "depart_heure", typeDonnee="texte", stringConverter=FormateHeure),
+            ColumnDefn(_("DÃ©part"), 'center', 50, "depart_heure", typeDonnee="texte", stringConverter=FormateHeure),
             ColumnDefn(_("Origine"), 'left', 110, "depart_nom", typeDonnee="texte"),
-            ColumnDefn(_("Arrivée"), 'center', 50, "arrivee_heure", typeDonnee="texte", stringConverter=FormateHeure),
+            ColumnDefn(_("ArrivÃ©e"), 'center', 50, "arrivee_heure", typeDonnee="texte", stringConverter=FormateHeure),
             ColumnDefn(_("Destination"), 'left', 110, "arrivee_nom", typeDonnee="texte"),
             ]
 
@@ -241,7 +241,7 @@ class ListView(FastObjectListView):
 
         self.rowFormatter = rowFormatter
         self.SetColumns(liste_Colonnes)
-        self.SetEmptyListMsg(_("Aucun transport programmé"))
+        self.SetEmptyListMsg(_("Aucun transport programmÃ©"))
         self.SetEmptyListMsgFont(wx.FFont(11, wx.DEFAULT, False, "Tekton"))
         self.SetSortColumn(self.columns[2])
         self.SetObjects(self.donnees)
@@ -255,7 +255,7 @@ class ListView(FastObjectListView):
             self.selectionTrack = None
         self.InitModel()
         self.InitObjectListView()
-        # Sélection d'un item
+        # SÃ©lection d'un item
         if self.selectionTrack != None :
             self.SelectObject(self.selectionTrack, deselectOthers=True, ensureVisible=True)
         self.selectionID = None
@@ -275,7 +275,7 @@ class ListView(FastObjectListView):
             noSelection = False
             ID = self.Selection()[0].IDtransport
                 
-        # Création du menu contextuel
+        # CrÃ©ation du menu contextuel
         menuPop = UTILS_Adaptations.Menu()
 
         # Item Ajouter
@@ -307,7 +307,7 @@ class ListView(FastObjectListView):
         menuPop.AppendSeparator()
 
         # Item Apercu avant impression
-        item = wx.MenuItem(menuPop, 40, _("Aperçu avant impression"))
+        item = wx.MenuItem(menuPop, 40, _("AperÃ§u avant impression"))
         bmp = wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Apercu.png"), wx.BITMAP_TYPE_PNG)
         item.SetBitmap(bmp)
         menuPop.AppendItem(item)
@@ -341,12 +341,12 @@ class ListView(FastObjectListView):
 
     def Impression(self, mode="preview"):
         if self.donnees == None or len(self.donnees) == 0 :
-            dlg = wx.MessageDialog(self, _("Il n'y a aucune donnée à imprimer !"), _("Erreur"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Il n'y a aucune donnÃ©e Ã  imprimer !"), _("Erreur"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return
         from Utils import UTILS_Printer
-        prt = UTILS_Printer.ObjectListViewPrinter(self, titre=_("Liste des transports programmés"), format="A", orientation=wx.PORTRAIT)
+        prt = UTILS_Printer.ObjectListViewPrinter(self, titre=_("Liste des transports programmÃ©s"), format="A", orientation=wx.PORTRAIT)
         if mode == "preview" :
             prt.Preview()
         else:
@@ -360,11 +360,11 @@ class ListView(FastObjectListView):
 
     def ExportTexte(self, event):
         from Utils import UTILS_Export
-        UTILS_Export.ExportTexte(self, titre=_("Liste des transports programmés"))
+        UTILS_Export.ExportTexte(self, titre=_("Liste des transports programmÃ©s"))
         
     def ExportExcel(self, event):
         from Utils import UTILS_Export
-        UTILS_Export.ExportExcel(self, titre=_("Liste des transports programmés"))
+        UTILS_Export.ExportExcel(self, titre=_("Liste des transports programmÃ©s"))
 
     def Ajouter(self, event):
         if UTILS_Utilisateurs.VerificationDroitsUtilisateurActuel("individus_prog_transports", "creer") == False : return
@@ -377,7 +377,7 @@ class ListView(FastObjectListView):
     def Modifier(self, event):
         if UTILS_Utilisateurs.VerificationDroitsUtilisateurActuel("individus_prog_transports", "modifier") == False : return
         if len(self.Selection()) == 0 :
-            dlg = wx.MessageDialog(self, _("Vous n'avez sélectionné aucun transport à modifier dans la liste !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Vous n'avez sÃ©lectionnÃ© aucun transport Ã  modifier dans la liste !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return
@@ -391,12 +391,12 @@ class ListView(FastObjectListView):
     def Supprimer(self, event):
         if UTILS_Utilisateurs.VerificationDroitsUtilisateurActuel("individus_prog_transports", "supprimer") == False : return
         if len(self.Selection()) == 0 :
-            dlg = wx.MessageDialog(self, _("Vous n'avez sélectionné aucun transport à supprimer dans la liste !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Vous n'avez sÃ©lectionnÃ© aucun transport Ã  supprimer dans la liste !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return
         track = self.Selection()[0]
-        dlg = wx.MessageDialog(self, _("Souhaitez-vous vraiment supprimer ce transport programmé ?"), _("Suppression"), wx.YES_NO|wx.NO_DEFAULT|wx.CANCEL|wx.ICON_INFORMATION)
+        dlg = wx.MessageDialog(self, _("Souhaitez-vous vraiment supprimer ce transport programmÃ© ?"), _("Suppression"), wx.YES_NO|wx.NO_DEFAULT|wx.CANCEL|wx.ICON_INFORMATION)
         if dlg.ShowModal() == wx.ID_YES :
             DB = GestionDB.DB()
             DB.ReqDEL("transports", "IDtransport", track.IDtransport)

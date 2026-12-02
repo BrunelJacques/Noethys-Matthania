@@ -1,7 +1,7 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #-----------------------------------------------------------
-# Application :    Noethys, gestion multi-activitÈs
+# Application :    Noethys, gestion multi-activit√©s
 # Site internet :  www.noethys.com
 # Auteur:          Ivan LUCAS
 # Copyright:       (c) 2010-17 Ivan LUCAS
@@ -47,7 +47,7 @@ class Track(object):
         self.item = None
         self.itemParent = None
         
-        # ContrÙles
+        # Contr√¥les
         self.ctrl_affichage = None
         
     def ReinitAffichage(self):
@@ -68,7 +68,7 @@ class CTRL_Affichage(wx.Choice):
             self.SetItems([_("Toujours afficher"), _("Ne jamais afficher"), _("Afficher si ouvert")])
         else:
             self.SetItems([_("Toujours afficher"), _("Ne jamais afficher")])
-        self.SetToolTip(wx.ToolTip(_("SÈlectionnez un type d'affichage pour cette unitÈ")))
+        self.SetToolTip(wx.ToolTip(_("S√©lectionnez un type d'affichage pour cette unit√©")))
         # Defaut
         self.SetDefaut() 
         # Bind
@@ -101,13 +101,13 @@ class CTRL(HTL.HyperTreeList):
         self.dictParametres = {}
         self.listeActivites = []
 
-        # Importation des donnÈes
+        # Importation des donn√©es
         self.Importation()
                 
-        # CrÈation des colonnes
+        # Cr√©ation des colonnes
         listeColonnes = [
-            ( _("ActivitÈ / UnitÈ"), 180, wx.ALIGN_LEFT),
-            ( _("AbrÈgÈ"), 50, wx.ALIGN_LEFT),
+            ( _("Activit√© / Unit√©"), 180, wx.ALIGN_LEFT),
+            ( _("Abr√©g√©"), 50, wx.ALIGN_LEFT),
             ( _("Type"), 100, wx.ALIGN_LEFT),
             ( _("Affichage"), LARGEUR_COLONNE_AFFICHAGE, wx.ALIGN_LEFT),
 ##            ( _("Ordre"), 40, wx.ALIGN_CENTER),
@@ -130,10 +130,10 @@ class CTRL(HTL.HyperTreeList):
         self.EnableSelectionVista(True)
                     
     def Importation(self):
-        """ Importation des unitÈs de conso et de remplissage """
+        """ Importation des unit√©s de conso et de remplissage """
         DB = GestionDB.DB()
 
-        # Importation des unitÈs de consommations
+        # Importation des unit√©s de consommations
         type = "conso"
         req = """SELECT 
         unites.IDunite, unites.IDactivite, unites.nom, unites.abrege, unites.ordre,
@@ -151,7 +151,7 @@ class CTRL(HTL.HyperTreeList):
             self.listeTracks.append(track)
             self.dictActivites[track.IDactivite] = track.nomActivite
 
-        # Importation des unitÈs de remplissage
+        # Importation des unit√©s de remplissage
         type="remplissage"
         req = """SELECT 
         unites_remplissage.IDunite_remplissage, unites_remplissage.IDactivite, 
@@ -169,7 +169,7 @@ class CTRL(HTL.HyperTreeList):
 
         DB.Close() 
 
-        # Met les tracks de la base de donnÈes dans un dict
+        # Met les tracks de la base de donn√©es dans un dict
         self.dictTracksInitial = {}
         for track in self.listeTracks :
             if (track.IDactivite in self.dictTracksInitial) == False:
@@ -183,7 +183,7 @@ class CTRL(HTL.HyperTreeList):
         self.MAJ() 
         
     def MAJ(self, selectionItem=None):
-        """ Met ‡ jour (redessine) tout le contrÙle """
+        """ Met √† jour (redessine) tout le contr√¥le """
         self.Freeze()
         self.DeleteAllItems()
         self.root = self.AddRoot(_("Racine"))
@@ -201,18 +201,18 @@ class CTRL(HTL.HyperTreeList):
                 listeKeys.append(key)
         listeKeys.sort()
         
-        # CrÈation des branches
+        # Cr√©ation des branches
         for nomActivite, IDactivite in listeKeys :
             
             if IDactivite in self.listeActivites :
             
-                # Niveau Nom de l'activitÈ
+                # Niveau Nom de l'activit√©
                 brancheActivite = self.AppendItem(self.root, nomActivite)
                 self.SetPyData(brancheActivite, IDactivite)
                 self.SetItemBold(brancheActivite, True)
                 self.SetItemBackgroundColour(brancheActivite, COULEUR_FOND_REGROUPEMENT)
 
-                # Niveau UnitÈs de consommation ou de remplissage
+                # Niveau Unit√©s de consommation ou de remplissage
                 index = 0
                 for track in self.dictTracksFinal[IDactivite] :
                     
@@ -221,7 +221,7 @@ class CTRL(HTL.HyperTreeList):
                         brancheUnite = self.AppendItem(brancheActivite, track.nomUnite)
                         self.SetPyData(brancheUnite, track) # track.IDunite
                         
-                        # MÈmorisation des items dans le track
+                        # M√©morisation des items dans le track
                         track.item = brancheUnite
                         track.itemParent = brancheActivite
                         
@@ -241,18 +241,18 @@ class CTRL(HTL.HyperTreeList):
                         track.position = index
                         index += 1
                         
-                        # SÈlection d'un item
+                        # S√©lection d'un item
                         if selectionItem == track :
                             self.SelectItem(brancheUnite, True)
                             self.ScrollTo(brancheUnite)
                                                 
         self.ExpandAllChildren(self.root)
         
-        # Pour Èviter le bus de positionnement des contrÙles
+        # Pour √©viter le bus de positionnement des contr√¥les
         self.GetMainWindow().CalculatePositions() 
 
     def GetDonnees(self):
-        """ RÈcupËre les rÈsultats des donnÈes saisies """
+        """ R√©cup√®re les r√©sultats des donn√©es saisies """
         dictDonnees = {}
         for IDactivite, listeTracks in self.dictTracksFinal.items() :
             for track in listeTracks :
@@ -271,7 +271,7 @@ class CTRL(HTL.HyperTreeList):
         if "unites" in dictParametres :
             self.dictParametres = dictParametres["unites"]
 
-        # Recherche les paramËtres dans le profil de config
+        # Recherche les param√®tres dans le profil de config
         self.dictTracksFinal = {}
         listeTracksTemp = self.listeTracks[:]
         for IDactivite, listeUnites in self.dictParametres.items():
@@ -279,14 +279,14 @@ class CTRL(HTL.HyperTreeList):
                 self.dictTracksFinal[IDactivite] = []
             for type, IDunite, affichage in listeUnites:
                 if IDactivite in self.dictTracksInitial:
-                    # Recherche si le track existe dans la liste initiale. Si oui, le rÈcupËre et le copie dans la liste finale
+                    # Recherche si le track existe dans la liste initiale. Si oui, le r√©cup√®re et le copie dans la liste finale
                     for track in self.dictTracksInitial[IDactivite] :
                         if track.type == type and track.IDunite == IDunite :
                             track.affichage = affichage
                             self.dictTracksFinal[IDactivite].append(copy.deepcopy(track))
                             listeTracksTemp.remove(track)
 
-        # Rajoute les tracks n'apparaissant pas dans le dict des paramËtres
+        # Rajoute les tracks n'apparaissant pas dans le dict des param√®tres
         for track in listeTracksTemp:
             IDactivite = track.IDactivite
             if (IDactivite in self.dictTracksFinal) == False:
@@ -302,7 +302,7 @@ class CTRL(HTL.HyperTreeList):
         item = self.GetSelection()
         dictItem = self.GetMainWindow().GetItemPyData(item)
         
-        # CrÈation du menu contextuel
+        # Cr√©ation du menu contextuel
         menuPop = UTILS_Adaptations.Menu()
 
         # Item Monter
@@ -322,7 +322,7 @@ class CTRL(HTL.HyperTreeList):
         menuPop.AppendSeparator()
         
         # Item Descendre
-        item = wx.MenuItem(menuPop, 30, _("RÈinitialiser"))
+        item = wx.MenuItem(menuPop, 30, _("R√©initialiser"))
         bmp = wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Actualiser.png"), wx.BITMAP_TYPE_PNG)
         item.SetBitmap(bmp)
         menuPop.AppendItem(item)
@@ -344,12 +344,12 @@ class CTRL(HTL.HyperTreeList):
         item = self.GetSelection()
         track = self.GetMainWindow().GetItemPyData(item)
         if track == None or type(track) == int :
-            dlg = wx.MessageDialog(self, _("Nous n'avez sÈlectionnÈ aucune unitÈ ‡ dÈplacer !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Nous n'avez s√©lectionn√© aucune unit√© √† d√©placer !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return
         if track.position == 0 :
-            dlg = wx.MessageDialog(self, _("Cette unitÈ est dÈj‡ en premiËre position !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Cette unit√© est d√©j√† en premi√®re position !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return
@@ -363,12 +363,12 @@ class CTRL(HTL.HyperTreeList):
         item = self.GetSelection()
         track = self.GetMainWindow().GetItemPyData(item)
         if track == None or type(track) == int :
-            dlg = wx.MessageDialog(self, _("Nous n'avez sÈlectionnÈ aucune unitÈ ‡ dÈplacer !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Nous n'avez s√©lectionn√© aucune unit√© √† d√©placer !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return
         if track.position == len(self.dictTracksFinal[track.IDactivite])-1 :
-            dlg = wx.MessageDialog(self, _("Cette unitÈ est dÈj‡ en derniËre position !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Cette unit√© est d√©j√† en derni√®re position !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return
@@ -379,7 +379,7 @@ class CTRL(HTL.HyperTreeList):
         self.MAJ(track) 
     
     def Reinit(self, event):
-        dlg = wx.MessageDialog(self, _("Souhaitez-vous vraiment rÈinitialiser la liste des unitÈs ?"), _("RÈinitialisation"), wx.YES_NO|wx.NO_DEFAULT|wx.CANCEL|wx.ICON_QUESTION)
+        dlg = wx.MessageDialog(self, _("Souhaitez-vous vraiment r√©initialiser la liste des unit√©s ?"), _("R√©initialisation"), wx.YES_NO|wx.NO_DEFAULT|wx.CANCEL|wx.ICON_QUESTION)
         if dlg.ShowModal() == wx.ID_YES :
             self.dictTracksFinal = copy.deepcopy(self.dictTracksInitial)
             self.MAJ() 

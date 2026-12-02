@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #-----------------------------------------------------------
 # Application :    Noethys branche Matthania
 # Site internet :  www.noethys.com
@@ -25,7 +25,7 @@ class Tel(wx.TextCtrl):
         wx.TextCtrl.__init__(self, parent, -1, "", style=wx.TE_CENTRE)
         self.parent = parent
         self.SetMinSize((125, -1))
-        self.SetToolTip(wx.ToolTip(_("Saisissez un numéro de %s") % intitule))
+        self.SetToolTip(wx.ToolTip(_("Saisissez un numÃ©ro de %s") % intitule))
         self.Bind(wx.EVT_KILL_FOCUS, self.OnKillFocus)
     
     def OnKillFocus(self, event):
@@ -36,10 +36,10 @@ class Tel(wx.TextCtrl):
     
     def Validation(self):
         text = self.GetValue()
-        # Vérifie si Tél vide
+        # VÃ©rifie si TÃ©l vide
         if text.strip() == "" :
             return True, None
-        # filatrage des séparateurs obsolètes
+        # filatrage des sÃ©parateurs obsolÃ¨tes
         text = text.replace("."," ").strip()
         # insertion d'espaces s'il n'y en a pas
         if not " " in text and len(text) == 10:
@@ -47,12 +47,12 @@ class Tel(wx.TextCtrl):
         if not " " in text and len(text) > 10:
             text = text[:3]+" "+text[3:6]+" "+text[6:9]+" "+text[9:12]+" "+text[12:]
 
-        # reécrit le nombre reformaté
+        # reÃ©crit le nombre reformatÃ©
         self.SetNumero(text)
 
         message = None
-        if not text[0] in "+0": message = "Un numéro de téléphone commence par '0' ou '+'"
-        # présence de 10 chiffres pour la france 7 pour l'étranger
+        if not text[0] in "+0": message = "Un numÃ©ro de tÃ©lÃ©phone commence par '0' ou '+'"
+        # prÃ©sence de 10 chiffres pour la france 7 pour l'Ã©tranger
         if text[0] == "0": lgon = 10
         elif text[:3]== "+33": lgon = 11
         else: lgon = 7

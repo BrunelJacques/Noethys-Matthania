@@ -1,7 +1,7 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #-----------------------------------------------------------
-# Application :    Noethys branche Matthania, modifs pour gestion des prÈsences absence en forfaits datÈs
+# Application :    Noethys branche Matthania, modifs pour gestion des pr√©sences absence en forfaits dat√©s
 # Site internet :  www.noethys.com
 # Auteur:           Ivan LUCAS, JB, Jacques Brunel
 # Copyright:       (c) 2010-13 Ivan LUCAS, JB
@@ -33,7 +33,7 @@ class CTRL_Couleur(wx.Choice):
         wx.Choice.__init__(self, parent, -1)
         self.parent = parent
         self.couleurs = [
-            {"code": None, "label": _("Noir (par dÈfaut)")},
+            {"code": None, "label": _("Noir (par d√©faut)")},
             {"code": "red", "label": _("Rouge")},
             {"code": "blue", "label": _("Bleu")},
             {"code": "green", "label": _("Vert")},
@@ -89,18 +89,18 @@ class DLG_Saisie_memo(wx.Dialog):
         self.Bind(wx.EVT_BUTTON, self.OnBoutonAnnuler, self.bouton_annuler)
         self.ctrl_texte.Bind(wx.EVT_KEY_DOWN, self.OnKey)
 
-        # Init contrÙles
+        # Init contr√¥les
         if texte:
-            self.SetTitle(_("Modification d'un mÈmo journalier"))
+            self.SetTitle(_("Modification d'un m√©mo journalier"))
             self.ctrl_texte.SetValue(texte)
             self.ctrl_couleur.SetCode(couleur)
         else:
-            self.SetTitle(_("Saisie d'un mÈmo journalier"))
+            self.SetTitle(_("Saisie d'un m√©mo journalier"))
         self.ctrl_texte.SetFocus()
 
     def __set_properties(self):
-        self.ctrl_texte.SetToolTip(wx.ToolTip(_("Saisissez le texte du mÈmo")))
-        self.ctrl_couleur.SetToolTip(wx.ToolTip(_("SÈlectionnez une couleur (Noir par dÈfaut). Cette couleur sera utilisÈe dans l'Èdition de la liste des consommations au format PDF).")))
+        self.ctrl_texte.SetToolTip(wx.ToolTip(_("Saisissez le texte du m√©mo")))
+        self.ctrl_couleur.SetToolTip(wx.ToolTip(_("S√©lectionnez une couleur (Noir par d√©faut). Cette couleur sera utilis√©e dans l'√©dition de la liste des consommations au format PDF).")))
         self.bouton_ok.SetToolTip(wx.ToolTip(_("Cliquez ici pour valider")))
         self.bouton_annuler.SetToolTip(wx.ToolTip(_("Cliquez ici pour annuler")))
 
@@ -176,9 +176,9 @@ class CaseSeparationActivite():
                 if IDactivite in grid.dictActivites :
                     labelActivite = grid.dictActivites[IDactivite]["nom"]
                 else :
-                    labelActivite = _("ActivitÈ inconnue")
+                    labelActivite = _("Activit√© inconnue")
             else:
-                labelActivite = _("ActivitÈ ID%d") % IDactivite
+                labelActivite = _("Activit√© ID%d") % IDactivite
         if estMemo == True :
             labelActivite = _("Informations")
         grid.SetCellValue(numLigne, numColonne, labelActivite)
@@ -232,7 +232,7 @@ class CaseMemo():
     
     def MemoriseValeurs(self):
         texte = self.grid.GetCellValue(self.numLigne, self.numColonne)
-        # CrÈation
+        # Cr√©ation
         if texte != "" and self.IDmemo == None : self.statut = "ajout"
         # Modification
         if texte != "" and self.IDmemo != None : self.statut = "modification"
@@ -261,19 +261,19 @@ class CaseMemo():
             listeLignes = textwrap.wrap(self.texte, 45)
             texte = '\n'.join(listeLignes) + "\n\n"
         else :
-            texte = _("Aucun mÈmo\n\n")
+            texte = _("Aucun m√©mo\n\n")
             
-        dictDonnees["titre"] = _("MÈmo journalier")
+        dictDonnees["titre"] = _("M√©mo journalier")
         dictDonnees["texte"] = texte
         dictDonnees["pied"] = _("Double-cliquez sur la case pour modifier")
         dictDonnees["bmp"] = wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Modifier.png"), wx.BITMAP_TYPE_ANY)
         return dictDonnees
     
     def OnDoubleClick(self):
-        # RÈcupÈration du mÈmo
+        # R√©cup√©ration du m√©mo
         texte = self.grid.GetCellValue(self.numLigne, self.numColonne)
         
-        # BoÓte de dialogue pour modification du mÈmo
+        # Bo√Æte de dialogue pour modification du m√©mo
         dlg = DLG_Saisie_memo(None, texte=texte, couleur=self.couleur)
         if dlg.ShowModal() == wx.ID_OK:
             self.texte = dlg.texte
@@ -282,15 +282,15 @@ class CaseMemo():
         else:
             dlg.Destroy()
 
-        # MÈmorisation du mÈmo
+        # M√©morisation du m√©mo
         self.grid.SetCellValue(self.numLigne, self.numColonne, self.texte)
         self.MemoriseValeurs()
         
     def GetStatutTexte(self, x, y):
-        return _("Double-cliquez sur la case 'MÈmo' pour ajouter, modifier ou supprimer un mÈmo")
+        return _("Double-cliquez sur la case 'M√©mo' pour ajouter, modifier ou supprimer un m√©mo")
     
     def SetTexte(self, texte=""):
-        """ Modification manuelle du mÈmo """
+        """ Modification manuelle du m√©mo """
         self.grid.SetCellValue(self.numLigne, self.numColonne, texte)
         self.MemoriseValeurs()
 
@@ -324,7 +324,7 @@ class CaseTransports():
         self.grid.Refresh()
     
     def OnClick(self):
-        # RÈcupËre la liste des IDtransport actuels
+        # R√©cup√®re la liste des IDtransport actuels
         listeIDinitiale = list(self.dictTransports.keys())
         
         # Label de la ligne
@@ -374,7 +374,7 @@ class CaseTransports():
             categorie = dictTemp["categorie"]
             labelCategorie = DICT_CATEGORIES_TRANSPORTS[categorie]["label"]
                 
-            # Analyse du dÈpart
+            # Analyse du d√©part
             depart_nom = ""
             if dictTemp["depart_IDarret"] != None and dictTemp["depart_IDarret"] in CTRL_Grille.DICT_ARRETS :
                 depart_nom = CTRL_Grille.DICT_ARRETS[dictTemp["depart_IDarret"]]
@@ -387,7 +387,7 @@ class CaseTransports():
             if dictTemp["depart_heure"] != None :
                 depart_heure = dictTemp["depart_heure"].replace(":", "h")
 
-            # Analyse de l'arrivÈe
+            # Analyse de l'arriv√©e
             arrivee_nom = ""
             if dictTemp["arrivee_IDarret"] != None and dictTemp["arrivee_IDarret"] in CTRL_Grille.DICT_ARRETS :
                 arrivee_nom = CTRL_Grille.DICT_ARRETS[dictTemp["arrivee_IDarret"]]
@@ -400,7 +400,7 @@ class CaseTransports():
             if dictTemp["arrivee_heure"] != None :
                 arrivee_heure = dictTemp["arrivee_heure"].replace(":", "h")
                 
-            # CrÈation du label du schedule
+            # Cr√©ation du label du schedule
             label = "%s %s > %s %s" % (depart_heure, depart_nom, arrivee_heure, arrivee_nom)
             
             if (labelCategorie in dictTransports) == False :
@@ -459,7 +459,7 @@ class Case():
         self.badgeage_debut = None
         self.badgeage_fin = None
 
-        # RÈcupÈration du groupe en mode INDIVIDU
+        # R√©cup√©ration du groupe en mode INDIVIDU
         if self.IDindividu in grid.dictInfosInscriptions :
             if self.IDactivite in grid.dictInfosInscriptions[self.IDindividu] :
                 if self.grid.mode == "individu" :
@@ -467,10 +467,10 @@ class Case():
                 if self.IDgroupe == None :
                     self.IDgroupe = grid.dictInfosInscriptions[self.IDindividu][self.IDactivite]["IDgroupe"]
 
-        # Recherche si l'activitÈ est ouverte
+        # Recherche si l'activit√© est ouverte
         self.ouvert = self.EstOuvert()
 
-        # RÈcupÈration des infos sur l'inscription
+        # R√©cup√©ration des infos sur l'inscription
         self.dictInfosInscriptions = self.GetInscription() 
         if self.dictInfosInscriptions != None :
             self.IDcategorie_tarif = self.dictInfosInscriptions["IDcategorie_tarif"]
@@ -480,7 +480,7 @@ class Case():
         return self.grid.dictUnites[self.IDunite]["type"]
 
     def EstOuvert(self):
-        """ Recherche si l'unitÈ est ouverte ‡ cette date """
+        """ Recherche si l'unit√© est ouverte √† cette date """
         ouvert = False
         if self.date in self.grid.dictOuvertures:
             if self.IDgroupe in self.grid.dictOuvertures[self.date]:
@@ -499,7 +499,7 @@ class Case():
     def MAJ_facturation(self, modeSilencieux=False, evenement=None, action="saisie"):
         return # JB
 
-        # VÈrifie la pÈriode de gestion
+        # V√©rifie la p√©riode de gestion
         if self.grid.gestion.Verification("consommations", self.date) == False : return False
 
         listeEtiquettes = []
@@ -520,7 +520,7 @@ class Case():
                         prenom = "?"
                     nomCase = _("%s du %s pour %s %s") % (nomUnite, dateComplete, nom, prenom)
                     if modeSilencieux == False :
-                        dlg = wx.MessageDialog(self.grid, _("La prestation correspondant ‡ cette consommation apparaÓt dÈj‡ sur une facture.\n\nIl est donc impossible de la modifier ou de la supprimer."), nomCase, wx.OK | wx.ICON_ERROR)
+                        dlg = wx.MessageDialog(self.grid, _("La prestation correspondant √† cette consommation appara√Æt d√©j√† sur une facture.\n\nIl est donc impossible de la modifier ou de la supprimer."), nomCase, wx.OK | wx.ICON_ERROR)
                         dlg.ShowModal()
                         dlg.Destroy()
                     return False
@@ -551,9 +551,9 @@ class Case():
             nbreEtiquettes = len(conso.etiquettes)
             if nbreEtiquettes > 0 :
                 if nbreEtiquettes == 1 :
-                    texte += _("1 Ètiquette : \n")
+                    texte += _("1 √©tiquette : \n")
                 else :
-                    texte += _("%d Ètiquettes : \n" % nbreEtiquettes)
+                    texte += _("%d √©tiquettes : \n" % nbreEtiquettes)
                 for IDetiquette in conso.etiquettes :
                     if IDetiquette in self.grid.dictEtiquettes :
                         dictEtiquette = self.grid.dictEtiquettes[IDetiquette]
@@ -563,21 +563,21 @@ class Case():
             # Heures de la consommation
             if conso.etat in ("reservation", "attente", "present") :
                 if conso.heure_debut == None or conso.heure_fin == None :
-                    texte += _("Horaire de la consommation non spÈcifiÈ\n")
+                    texte += _("Horaire de la consommation non sp√©cifi√©\n")
                 else:
-                    texte += _("De %s ‡ %s\n") % (conso.heure_debut.replace(":","h"), conso.heure_fin.replace(":","h"))
+                    texte += _("De %s √† %s\n") % (conso.heure_debut.replace(":","h"), conso.heure_fin.replace(":","h"))
                 if conso.IDgroupe in self.grid.dictGroupes :
                     texte += _("Sur le groupe %s \n") % self.grid.dictGroupes[conso.IDgroupe]["nom"]
                 else:
-                    texte += _("Groupe non spÈcifiÈ\n")
+                    texte += _("Groupe non sp√©cifi√©\n")
             
-            # QuantitÈ
+            # Quantit√©
             if conso.quantite != None :
-                texte += _("QuantitÈ : %d\n") % conso.quantite
+                texte += _("Quantit√© : %d\n") % conso.quantite
         
         texte += "\n" 
         
-        # Si unitÈ fermÈe
+        # Si unit√© ferm√©e
         if self.ouvert == False :
             return None
 
@@ -596,7 +596,7 @@ class Case():
 
 
                 if hasHoraires == True :
-                    # Version pour unitÈs de remplissage AVEC horaires :
+                    # Version pour unit√©s de remplissage AVEC horaires :
                     nbrePlacesRestantes = None
                     for IDunite_remplissage, nom, heure_min, heure_max in listeUnitesRemplissage :
 
@@ -607,7 +607,7 @@ class Case():
                         seuil_alerte = dictInfosPlaces[IDunite_remplissage]["seuil_alerte"]
 
                         if str(heure_min) not in ("None", "00:00:00") and str(heure_max) not in ("None", "00:00:00") :
-                            texte += _("%s (de %s ‡ %s) : \n") % (nom, UTILS_Dates.DatetimeTimeEnStr(heure_min), UTILS_Dates.DatetimeTimeEnStr(heure_max))
+                            texte += _("%s (de %s √† %s) : \n") % (nom, UTILS_Dates.DatetimeTimeEnStr(heure_min), UTILS_Dates.DatetimeTimeEnStr(heure_max))
                         else :
                             texte += "%s : \n" % nom
                         if nbrePlacesInitial not in (None, 0) :
@@ -621,7 +621,7 @@ class Case():
                         texte += _("   - Nbre d'individus sur liste d'attente : %d \n") % nbreAttente
 
                 if hasHoraires == False :
-                    # Version pour unitÈs de remplissage SANS horaires :
+                    # Version pour unit√©s de remplissage SANS horaires :
                     nbrePlacesRestantes = None
                     for IDunite_remplissage, nom, heure_min, heure_max in listeUnitesRemplissage :
                         if nbrePlacesRestantes == None or dictInfosPlaces[IDunite_remplissage]["nbrePlacesRestantes"] < nbrePlacesRestantes :
@@ -649,9 +649,9 @@ class Case():
         texte += "\n"
         if conso != None and conso.etat in ("reservation", "attente", "refus", "present") :
             date_saisie_FR = UTILS_Dates.DateComplete(conso.date_saisie)
-            if conso.etat == "reservation" or conso.etat == "present" : texte += _("Consommation rÈservÈe le %s\n") % date_saisie_FR
+            if conso.etat == "reservation" or conso.etat == "present" : texte += _("Consommation r√©serv√©e le %s\n") % date_saisie_FR
             if conso.etat == "attente" : texte += _("Consommation mise en attente le %s\n") % date_saisie_FR
-            if conso.etat == "refus" : texte += _("Consommation refusÈe le %s\n") % date_saisie_FR
+            if conso.etat == "refus" : texte += _("Consommation refus√©e le %s\n") % date_saisie_FR
             if conso.IDutilisateur != None :
                 dictUtilisateur = UTILS_Identification.GetAutreDictUtilisateur(conso.IDutilisateur)
                 if dictUtilisateur != None :
@@ -680,17 +680,17 @@ class Case():
         nom_categorie_tarif = self.dictInfosInscriptions["nom_categorie_tarif"]
         if conso != None and conso.etat in ("reservation", "absenti", "absentj", "present") :
             texte += "\n"
-            texte += _("CatÈgorie de tarif : '%s'\n") % nom_categorie_tarif
-        # DÈductions
+            texte += _("Cat√©gorie de tarif : '%s'\n") % nom_categorie_tarif
+        # D√©ductions
         if conso != None :
             if conso.IDprestation in self.grid.dictDeductions :
                 listeDeductions = self.grid.dictDeductions[conso.IDprestation]
                 if len(listeDeductions) == 1 :
-                    texte += _("1 dÈduction sur la prestation :\n")
+                    texte += _("1 d√©duction sur la prestation :\n")
                 else:
-                    texte += _("%d dÈductions sur la prestation :\n") % len(listeDeductions)
+                    texte += _("%d d√©ductions sur la prestation :\n") % len(listeDeductions)
                 for dictDeduction in listeDeductions :
-                    texte += "   > %.2f § (%s)\n" % (dictDeduction["montant"], dictDeduction["label"])
+                    texte += "   > %.2f ‚Ç¨ (%s)\n" % (dictDeduction["montant"], dictDeduction["label"])
         
         if texte.endswith("\n") : 
             texte = texte[:-1]
@@ -711,7 +711,7 @@ class Case():
         if self.ouvert == False :
             return
         
-        # CrÈation du menu contextuel
+        # Cr√©ation du menu contextuel
         menuPop = wx.Menu()
 
         # Item IDENTIFICATION DE LA CASE
@@ -722,11 +722,11 @@ class Case():
         menuPop.Append(item)
         item.Enable(False)
 
-        # Commandes spÈcifiques
+        # Commandes sp√©cifiques
         if self.grid.tarifsForfaitsCreditsPresents == True :
             menuPop.AppendSeparator()
 
-            item = wx.MenuItem(menuPop, 200, _("Appliquer un forfait crÈdit"))
+            item = wx.MenuItem(menuPop, 200, _("Appliquer un forfait cr√©dit"))
             item.SetBitmap(wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Forfait.png"), wx.BITMAP_TYPE_PNG))
             menuPop.Append(item)
             self.grid.Bind(wx.EVT_MENU, self.AppliquerForfaitCredit, id=200)            
@@ -735,7 +735,7 @@ class Case():
         if conso != None and conso.etat != None :
             menuPop.AppendSeparator()
             
-            item = wx.MenuItem(menuPop, 300, _("SÈlectionner des Ètiquettes"))
+            item = wx.MenuItem(menuPop, 300, _("S√©lectionner des √©tiquettes"))
             item.SetBitmap(wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Etiquette.png"), wx.BITMAP_TYPE_PNG))
             menuPop.Append(item)
             self.grid.Bind(wx.EVT_MENU, self.SelectionnerEtiquettes, id=300)            
@@ -771,24 +771,24 @@ class Case():
             if conso.etat == "reservation" : item.Check(True)
             self.grid.Bind(wx.EVT_MENU, self.SetEtat, id=60)
             
-            item = wx.MenuItem(menuPop, 70, _("PrÈsent"), kind=wx.ITEM_RADIO)
+            item = wx.MenuItem(menuPop, 70, _("Pr√©sent"), kind=wx.ITEM_RADIO)
             menuPop.Append(item)
             if conso.etat == "present" : item.Check(True)
             self.grid.Bind(wx.EVT_MENU, self.SetEtat, id=70)
             
-            item = wx.MenuItem(menuPop, 80, _("Absence justifiÈe"), kind=wx.ITEM_RADIO)
+            item = wx.MenuItem(menuPop, 80, _("Absence justifi√©e"), kind=wx.ITEM_RADIO)
             menuPop.Append(item)
             if conso.etat == "absentj" : item.Check(True)
             self.grid.Bind(wx.EVT_MENU, self.SetEtat, id=80)
             
-            item = wx.MenuItem(menuPop, 90, _("Absence injustifÈe"), kind=wx.ITEM_RADIO)
+            item = wx.MenuItem(menuPop, 90, _("Absence injustif√©e"), kind=wx.ITEM_RADIO)
             menuPop.Append(item)
             if conso.etat == "absenti" : item.Check(True)
             self.grid.Bind(wx.EVT_MENU, self.SetEtat, id=90)
         
         if conso != None and conso.etat in ("reservation", "attente", "refus") and conso.forfait == None :
             menuPop.AppendSeparator()
-            item = wx.MenuItem(menuPop, 30, _("RÈservation"), kind=wx.ITEM_RADIO)
+            item = wx.MenuItem(menuPop, 30, _("R√©servation"), kind=wx.ITEM_RADIO)
             menuPop.Append(item)
             if conso.etat == "reservation" : item.Check(True)
             self.grid.Bind(wx.EVT_MENU, self.SetEtat, id=30)
@@ -816,7 +816,7 @@ class Case():
                 if conso.IDgroupe == IDgroupe : item.Check(True)
                 self.grid.Bind(wx.EVT_MENU, self.SetGroupe, id=IDitem)
                 
-        # DÈtail de la consommation
+        # D√©tail de la consommation
         if conso != None and conso.etat in ("reservation", "present", "absenti", "absentj", "attente", "refus") :
             menuPop.AppendSeparator()
             
@@ -826,7 +826,7 @@ class Case():
             menuPop.Append(item)
             self.grid.Bind(wx.EVT_MENU, self.MAJ_facturation_menu, id=100)            
             
-            item = wx.MenuItem(menuPop, 20, _("DÈtail de la consommation"))
+            item = wx.MenuItem(menuPop, 20, _("D√©tail de la consommation"))
             bmp = wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Calendrier_zoom.png"), wx.BITMAP_TYPE_PNG)
             item.SetBitmap(bmp)
             menuPop.Append(item)
@@ -859,14 +859,14 @@ class Case():
             
             etiquettesRemplissage = self.grid.dictRemplissage[IDunite_remplissage]["etiquettes"]
             
-            # RÈcupËre le nombre de places restantes pour le groupe
+            # R√©cup√®re le nombre de places restantes pour le groupe
             nbrePlacesInitial = 0
             try :
                 nbrePlacesInitial = self.grid.dictRemplissage[IDunite_remplissage][self.date][self.IDgroupe]
             except :
                 nbrePlacesInitial = 0
             
-            # Filtre Ètiquettes
+            # Filtre √©tiquettes
             if len(etiquettesRemplissage) > 0 :
                 etiquettesCommunes = set(etiquettesRemplissage) & set(etiquettesCoches)
                 if len(etiquettesCommunes) == 0 :
@@ -887,7 +887,7 @@ class Case():
             if nbrePlacesPrises == None : nbrePlacesPrises = 0
             nbrePlacesRestantes = nbrePlacesInitial - nbrePlacesPrises
             
-            # RÈcupËre le nombre de places restantes pour l'ensemble des groupes
+            # R√©cup√®re le nombre de places restantes pour l'ensemble des groupes
             nbrePlacesInitialTousGroupes = 0
             try :
                 nbrePlacesInitialTousGroupes = self.grid.dictRemplissage[IDunite_remplissage][self.date][None]
@@ -909,12 +909,12 @@ class Case():
                     nbrePlacesPrises = nbrePlacesPrisesTousGroupes
                     nbrePlacesRestantes = nbrePlacesRestantesTousGroupes
                     
-            # RÈcupËre le seuil_alerte
+            # R√©cup√®re le seuil_alerte
             seuil_alerte = self.grid.dictRemplissage[IDunite_remplissage]["seuil_alerte"]
             if seuil_alerte == None :
                 seuil_alerte = 0
                         
-            # CrÈation d'un dictionnaire de rÈponses
+            # Cr√©ation d'un dictionnaire de r√©ponses
             dictInfosPlaces[IDunite_remplissage] = {
                 "nbrePlacesInitial" : nbrePlacesInitial, 
                 "nbrePlacesPrises" : nbrePlacesPrises, 
@@ -942,9 +942,9 @@ class Case():
             self.grid.MAJcouleurCases(saufLigne=None)
             self.grid.GetGrandParent().MAJ_totaux_contenu()
         else:
-            #self.ligne.MAJcouleurCases(saufCase=self) # Cette ligne ne mettait pas ‡ jour si fraterie affichÈe
+            #self.ligne.MAJcouleurCases(saufCase=self) # Cette ligne ne mettait pas √† jour si fraterie affich√©e
 
-            # Met ‡ jour l'affichage de toutes les lignes de la mÍme date (pour prendre en charge les frateries)
+            # Met √† jour l'affichage de toutes les lignes de la m√™me date (pour prendre en charge les frateries)
             for numLigne, ligne in self.grid.dictLignes.items() :
                 if ligne.estSeparation == False and ligne.date == self.date :
                     ligne.MAJcouleurCases()
@@ -960,59 +960,59 @@ class Case():
                         return IDunite
         return None
 
-    #JB gestion des conso indÈpendante des factures
+    #JB gestion des conso ind√©pendante des factures
     def ProtectionsModifSuppr(self, conso=None, modeSilencieux=False):
         """ Protections anti modif et suppression de conso """
         # Si la conso est dans une facture, on annule la suppression
         if conso.IDfacture != None :
-            dlg = wx.MessageDialog(self.grid, _("Cette consommation apparaÓt sur une facture dÈj‡ ÈditÈe.\nIl est donc impossible de la supprimer !\n\n(Suppression forÁÈe)"), _("Consommation verrouillÈe"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self.grid, _("Cette consommation appara√Æt sur une facture d√©j√† √©dit√©e.\nIl est donc impossible de la supprimer !\n\n(Suppression for√ß√©e)"), _("Consommation verrouill√©e"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return True
         
         # Si la conso est dans un forfait non supprimable
         if conso.forfait == 2 :
-            dlg = wx.MessageDialog(self.grid, _("Cette consommation fait partie d'un forfait!\n\n(Suppression forÁÈe)"), _("Consommation verrouillÈe"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self.grid, _("Cette consommation fait partie d'un forfait!\n\n(Suppression for√ß√©e)"), _("Consommation verrouill√©e"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return True
 
-        # Si la conso est verrouillÈe, on annule l'action
+        # Si la conso est verrouill√©e, on annule l'action
         if conso.verrouillage == 1 and modeSilencieux == False :
-            dlg = wx.MessageDialog(self.grid, _("Consommation vÈrouillÈe, Suppression forÁÈe !"), _("Consommation verrouillÈe"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self.grid, _("Consommation v√©rouill√©e, Suppression for√ß√©e !"), _("Consommation verrouill√©e"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return True
         
         # Si la conso est "present", on annule l'action
         if conso.etat == "present" and modeSilencieux == False :
-            dlg = wx.MessageDialog(self.grid, _("Vous ne pouvez pas modifier une consommation pointÈe 'prÈsent' !"), _("Consommation verrouillÈe"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self.grid, _("Vous ne pouvez pas modifier une consommation point√©e 'pr√©sent' !"), _("Consommation verrouill√©e"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return False
         
         # Si la conso est "absent", on annule l'action
         if (conso.etat == "absenti" or conso.etat == "absentj") and modeSilencieux == False :
-            dlg = wx.MessageDialog(self.grid, _("Vous ne pouvez pas supprimer une consommation pointÈe 'absent' !"), _("Consommation verrouillÈe"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self.grid, _("Vous ne pouvez pas supprimer une consommation point√©e 'absent' !"), _("Consommation verrouill√©e"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return False
 
-        # Regarde si la prestation apparaÓt dÈj‡ sur une facture
+        # Regarde si la prestation appara√Æt d√©j√† sur une facture
         if conso.IDprestation in self.grid.dictPrestations :
             IDfacture = self.grid.dictPrestations[conso.IDprestation]["IDfacture"]
             if IDfacture != None :
-                dlg = wx.MessageDialog(self.grid, _("La prestation correspondant ‡ cette consommation apparaÓt dÈj‡ sur une facture.\n\nSuppression forÁÈe"), _("Consommation verrouillÈe"), wx.OK | wx.ICON_ERROR)
+                dlg = wx.MessageDialog(self.grid, _("La prestation correspondant √† cette consommation appara√Æt d√©j√† sur une facture.\n\nSuppression for√ß√©e"), _("Consommation verrouill√©e"), wx.OK | wx.ICON_ERROR)
                 dlg.ShowModal()
                 dlg.Destroy()
                 return True
 
-        # Regarde si la prestation correspondante est dÈja payÈe
+        # Regarde si la prestation correspondante est d√©ja pay√©e
         if conso.IDprestation in self.grid.dictPrestations and modeSilencieux == False :
             montantPrestation = self.grid.dictPrestations[conso.IDprestation]["montant"]
             montantVentilation = self.grid.dictPrestations[conso.IDprestation]["montantVentilation"]
             if montantVentilation > 0.0 :
-                message = _("La prestation correspondant ‡ cette consommation a dÈj‡ ÈtÈ ventilÈe sur un rËglement. \n\n(Suppression forÁÈe)")
+                message = _("La prestation correspondant √† cette consommation a d√©j√† √©t√© ventil√©e sur un r√®glement. \n\n(Suppression for√ß√©e)")
                 dlg = wx.MessageDialog(self.grid, message, _("Suppression"), wx.OK|wx.ICON_EXCLAMATION)
                 reponse = dlg.ShowModal() 
                 dlg.Destroy()
@@ -1023,7 +1023,7 @@ class Case():
         for code, IDunite in self.grid.listeTouchesRaccourcis :
             if IDunite != self.IDunite :
                 if wx.GetKeyState(Touches.DICT_TOUCHES[code][1]) == True :
-                    # CrÈation d'une conso supp
+                    # Cr√©ation d'une conso supp
                     for numColonne, case in self.ligne.dictCases.items() :
                         if case.typeCase == "consommation" :
                             if case.IDunite == IDunite :
@@ -1100,7 +1100,7 @@ class CaseStandard(Case):
         # Recherche s'il y a des conso pour cette case
         self.conso = self.GetConso() 
 
-        # Importation des donnÈes de la conso
+        # Importation des donn√©es de la conso
         if self.conso != None :
             self.IDconso = self.conso.IDconso
             self.heure_debut = self.conso.heure_debut
@@ -1150,20 +1150,20 @@ class CaseStandard(Case):
         """ Lors d'un clic sur la case """
         if UTILS_Utilisateurs.VerificationDroitsUtilisateurActuel("consommations_conso", "modifier", IDactivite=self.IDactivite) == False : return
 
-        # RÈcupÈration du mode de saisie
+        # R√©cup√©ration du mode de saisie
         mode = self.grid.GetGrandParent().panel_grille.GetMode()
         
-        # RÈcupÈration des Ètiquettes
+        # R√©cup√©ration des √©tiquettes
         if etiquettes != None :
             self.etiquettes = etiquettes
         else :
             self.etiquettes = self.grid.GetGrandParent().panel_etiquettes.GetCoches(self.IDactivite)
         
-        # Si l'unitÈ est fermÈe
+        # Si l'unit√© est ferm√©e
         if self.ouvert == False : 
             return
         
-        # QuantitÈ actuelle
+        # Quantit√© actuelle
         if self.quantite != None :
             quantiteTemp = self.quantite
         else:
@@ -1175,17 +1175,17 @@ class CaseStandard(Case):
             if self.etat in ("present", "absenti", "absentj") :
                 self.ModifieEtat(etat="reservation")
             return
-        if wx.GetKeyState(112) == True : # Touche "p" pour PrÈsent
+        if wx.GetKeyState(112) == True : # Touche "p" pour Pr√©sent
             if UTILS_Utilisateurs.VerificationDroitsUtilisateurActuel("consommations_conso", "modifier", IDactivite=self.IDactivite) == False : return
             if self.etat in ("reservation", "absenti", "absentj") :
                 self.ModifieEtat(etat="present")
             return
-        if wx.GetKeyState(105) == True : # Touche "i" pour Absence injustifÈe
+        if wx.GetKeyState(105) == True : # Touche "i" pour Absence injustif√©e
             if UTILS_Utilisateurs.VerificationDroitsUtilisateurActuel("consommations_conso", "modifier", IDactivite=self.IDactivite) == False : return
             if self.etat in ("reservation", "present", "absentj") :
                 self.ModifieEtat(etat="absenti")
             return
-        if wx.GetKeyState(106) == True : # Touche "j" pour Absence justifiÈe
+        if wx.GetKeyState(106) == True : # Touche "j" pour Absence justifi√©e
             if UTILS_Utilisateurs.VerificationDroitsUtilisateurActuel("consommations_conso", "modifier", IDactivite=self.IDactivite) == False : return
             if self.etat in ("reservation", "present", "absenti") :
                 self.ModifieEtat(etat="absentj")
@@ -1201,16 +1201,16 @@ class CaseStandard(Case):
         else :
             self.ModifieEtat(etat="present")
 
-        # Sauvegarde des donnÈes dans le dictConsoIndividus
+        # Sauvegarde des donn√©es dans le dictConsoIndividus
         self.MemoriseValeurs()
 
         # Change l'apparence de la case
         self.Refresh()
 
-        # MAJ DonnÈes remplissage
+        # MAJ Donn√©es remplissage
         self.MAJremplissage()
 
-        # AutogÈnÈration
+        # Autog√©n√©ration
         self.grid.Autogeneration(ligne=self.ligne, IDactivite=self.IDactivite, IDunite=self.IDunite)
         
         
@@ -1314,7 +1314,7 @@ class CaseStandard(Case):
     def ModifieEtat(self, conso=None, etat="reservation"):
         ancienEtat = self.etat
 
-        # VÈrifie si prestation correspondante dÈj‡ facturÈe
+        # V√©rifie si prestation correspondante d√©j√† factur√©e
         if self.IDprestation in self.grid.dictPrestations :
             IDfacture = self.grid.dictPrestations[self.IDprestation]["IDfacture"]
             if IDfacture != None :
@@ -1324,12 +1324,12 @@ class CaseStandard(Case):
                 if etat in (None, "attente", "refus", "absentj") and ancienEtat in ("reservation", "present", "absenti") : 
                     changementPossible = False
                 if changementPossible == False :
-                    dlg = wx.MessageDialog(self.grid, _("La prestation correspondant ‡ cette consommation apparaÓt dÈj‡ sur une facture.\n\nIl est donc impossible de la modifier ou de la supprimer."), _("Consommation verrouillÈe"), wx.OK | wx.ICON_ERROR)
+                    dlg = wx.MessageDialog(self.grid, _("La prestation correspondant √† cette consommation appara√Æt d√©j√† sur une facture.\n\nIl est donc impossible de la modifier ou de la supprimer."), _("Consommation verrouill√©e"), wx.OK | wx.ICON_ERROR)
                     dlg.ShowModal()
                     dlg.Destroy()
                     return False
         
-        # Modifier Ètat
+        # Modifier √©tat
         self.etat = etat
         self.MemoriseValeurs()
 
@@ -1338,7 +1338,7 @@ class CaseStandard(Case):
         
         self.Refresh()
         self.MAJremplissage() 
-        self.grid.listeHistorique.append((self.IDindividu, self.date, self.IDunite, _("Modification de l'Ètat d'une consommation")))
+        self.grid.listeHistorique.append((self.IDindividu, self.date, self.IDunite, _("Modification de l'√©tat d'une consommation")))
         self.grid.Autogeneration(ligne=self.ligne, IDactivite=self.IDactivite, IDunite=self.IDunite)
 
     def Verrouillage(self, event):
@@ -1357,17 +1357,17 @@ class CaseStandard(Case):
         self.OnClick()
         
     def Modifier(self, event=None):
-        """ Modifier la consommation sÈlectionnÈe """
+        """ Modifier la consommation s√©lectionn√©e """
         self.OnClick()
     
     def Supprimer(self, event=None):
-        """ Supprimer la consommation sÈlectionnÈe """
+        """ Supprimer la consommation s√©lectionn√©e """
         for conso in self.GetListeConso() :
             if conso.etat != None :
                 self.OnClick()
 
     def IsCaseDisponible(self, heure_debut=None, heure_fin=None):
-        """ Regarde si conso existe dÈj‡ sur ce crÈneau """
+        """ Regarde si conso existe d√©j√† sur ce cr√©neau """
         for conso in self.GetListeConso() :
             if conso.etat == None :
                 return True
@@ -1433,13 +1433,13 @@ class Barre():
 
     def UpdateRect(self):
         rectCase = self.case.GetRect()
-        # vÈrifie que les heures sont ok
+        # v√©rifie que les heures sont ok
         self.heure_debut = UTILS_Dates.HeureStrEnTime(self.conso.heure_debut)
         self.heure_fin = UTILS_Dates.HeureStrEnTime(self.conso.heure_fin)
         # Recherche des positions
         posG = self.case.HeureEnPos(self.heure_debut)
         posD = self.case.HeureEnPos(self.heure_fin)
-        # CrÈation du wx.rect
+        # Cr√©ation du wx.rect
         x = CTRL_Grille_renderers.PADDING_MULTIHORAIRES["horizontal"] + posG
         largeur = posD - posG
         y = CTRL_Grille_renderers.PADDING_MULTIHORAIRES["vertical"]
@@ -1448,8 +1448,8 @@ class Barre():
 
     def GetRect(self, mode="case"):
         """ Modes : 
-        case = les coordonnÈes dans la case
-        grid = les coordonnÈes dans la grid
+        case = les coordonn√©es dans la case
+        grid = les coordonn√©es dans la grid
         """
         if self.rectBarre == None :
             return None
@@ -1509,7 +1509,7 @@ class CaseMultihoraires(Case):
         self.grid.SetCellRenderer(self.numLigne, self.numColonne, self.renderer)
         self.grid.SetReadOnly(self.numLigne, self.numColonne, True)
         
-        # CrÈation des barres
+        # Cr√©ation des barres
         self.listeBarres = self.GetListeBarres()
         
     def GetListeConso(self):
@@ -1539,7 +1539,7 @@ class CaseMultihoraires(Case):
         return self.GetRect().GetWidth() - CTRL_Grille_renderers.PADDING_MULTIHORAIRES["horizontal"] * 2
         
     def ContraintesCalque(self, barreCible, heure_debut, heure_fin):
-        """ VÈrifie si un calque ne se superpose sur un autre du mÍme calque """
+        """ V√©rifie si un calque ne se superpose sur un autre du m√™me calque """
         numCalque = barreCible.calque 
         for barre in self.listeBarres :
             if barre.calque == numCalque and barre != barreCible :
@@ -1589,7 +1589,7 @@ class CaseMultihoraires(Case):
             if readOnlyInclus == True or (readOnlyInclus == False and barre.readOnly == False) :
                 rectBarre = barre.GetRect("grid")
                 if rectBarre != None and rectBarre.ContainsXY(x, y) :
-                    # RÈgion
+                    # R√©gion
                     if x < rectBarre.width / 4.0 + rectBarre.x :
                         region = "gauche"
                         ecart = x - rectBarre.x
@@ -1630,7 +1630,7 @@ class CaseMultihoraires(Case):
     def ModifieEtat(self, conso=None, etat="reservation"):
         ancienEtat = conso.etat
 
-        # VÈrifie si prestation correspondante dÈj‡ facturÈe
+        # V√©rifie si prestation correspondante d√©j√† factur√©e
         if conso.IDprestation in self.grid.dictPrestations :
             IDfacture = self.grid.dictPrestations[conso.IDprestation]["IDfacture"]
             if IDfacture != None :
@@ -1640,7 +1640,7 @@ class CaseMultihoraires(Case):
                 if etat in (None, "attente", "refus", "absentj") and ancienEtat in ("reservation", "present", "absenti") : 
                     changementPossible = False
                 if changementPossible == False :
-                    dlg = wx.MessageDialog(self.grid, _("La prestation correspondant ‡ cette consommation apparaÓt dÈj‡ sur une facture.\n\nIl est donc impossible de la modifier ou de la supprimer."), _("Consommation verrouillÈe"), wx.OK | wx.ICON_ERROR)
+                    dlg = wx.MessageDialog(self.grid, _("La prestation correspondant √† cette consommation appara√Æt d√©j√† sur une facture.\n\nIl est donc impossible de la modifier ou de la supprimer."), _("Consommation verrouill√©e"), wx.OK | wx.ICON_ERROR)
                     dlg.ShowModal()
                     dlg.Destroy()
                     return False
@@ -1657,7 +1657,7 @@ class CaseMultihoraires(Case):
             
         barre.Refresh()
         self.MAJremplissage() 
-        self.grid.listeHistorique.append((self.IDindividu, self.date, self.IDunite, _("Modification de l'Ètat d'une consommation multihoraires")))
+        self.grid.listeHistorique.append((self.IDindividu, self.date, self.IDunite, _("Modification de l'√©tat d'une consommation multihoraires")))
         
     def Verrouillage(self, event):
         pass
@@ -1674,31 +1674,31 @@ class CaseMultihoraires(Case):
 ##        self.renderer.MAJ()
 
     def SaisieBarre(self, heure_debut=None, heure_fin=None, modeSilencieux=False, TouchesRaccourciActives=True, etiquettes=None):
-        """ CrÈation d'une barre + conso """        
-        # VÈrifie d'abord qu'il n'y a aucune incompatibilitÈs entre unitÈs
+        """ Cr√©ation d'une barre + conso """        
+        # V√©rifie d'abord qu'il n'y a aucune incompatibilit√©s entre unit√©s
         incompatibilite = self.VerifieCompatibilitesUnites()
         if incompatibilite != None :
             nomUniteCase = self.grid.dictUnites[self.IDunite]["nom"]
             nomUniteIncompatible = self.grid.dictUnites[incompatibilite]["nom"]
-            dlg = wx.MessageDialog(self.grid, _("L'unitÈ %s est incompatible avec l'unitÈ %s dÈj‡ sÈlectionnÈe !") % (nomUniteCase, nomUniteIncompatible), _("IncompatibilitÈs d'unitÈs"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self.grid, _("L'unit√© %s est incompatible avec l'unit√© %s d√©j√† s√©lectionn√©e !") % (nomUniteCase, nomUniteIncompatible), _("Incompatibilit√©s d'unit√©s"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return
 
-        # VÈrifie que la case n'est pas dÈj‡ occupÈe
+        # V√©rifie que la case n'est pas d√©j√† occup√©e
         if self.IsCaseDisponible(heure_debut, heure_fin) == False :
             if modeSilencieux == True : 
                 return False
-            dlg = wx.MessageDialog(None, _("Une consommation existe dÈj‡ sur ce crÈneau horaire !"), _("Erreur"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(None, _("Une consommation existe d√©j√† sur ce cr√©neau horaire !"), _("Erreur"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return
         
-        # VÈrifie qu'il y a de la place
+        # V√©rifie qu'il y a de la place
         if self.grid.blocageSiComplet == True and self.HasPlaceDisponible(heure_debut, heure_fin) == False :
             if modeSilencieux == True : 
                 return False
-            dlg = wx.MessageDialog(None, _("Il n'y a plus de places disponibles sur cette tranche horaire.\n\nSouhaitez-vous quand mÍme saisir une consommation ?"), _("Complet !"), wx.YES_NO|wx.NO_DEFAULT|wx.CANCEL|wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(None, _("Il n'y a plus de places disponibles sur cette tranche horaire.\n\nSouhaitez-vous quand m√™me saisir une consommation ?"), _("Complet !"), wx.YES_NO|wx.NO_DEFAULT|wx.CANCEL|wx.ICON_EXCLAMATION)
             reponse = dlg.ShowModal() 
             dlg.Destroy()
             if reponse != wx.ID_YES : 
@@ -1708,7 +1708,7 @@ class CaseMultihoraires(Case):
         if TouchesRaccourciActives == True :
             self.OnTouchesRaccourcisPerso() 
         
-        # CrÈation d'une conso
+        # Cr√©ation d'une conso
         conso = CTRL_Grille.Conso() 
         conso.IDconso = None
         conso.IDactivite = self.IDactivite
@@ -1720,13 +1720,13 @@ class CaseMultihoraires(Case):
         # Mode de saisie
         conso.etat = self.grid.GetGrandParent().panel_grille.GetMode()
 
-        # RÈcupÈration des Ètiquettes
+        # R√©cup√©ration des √©tiquettes
         if etiquettes != None :
             conso.etiquettes = etiquettes
         else :
             conso.etiquettes = self.grid.GetGrandParent().panel_etiquettes.GetCoches(self.IDactivite)
         
-        # Autres paramËtres
+        # Autres param√®tres
         conso.verrouillage = 0
         conso.IDfamille = self.IDfamille
         conso.IDcompte_payeur = self.dictInfosInscriptions["IDcompte_payeur"]
@@ -1761,11 +1761,11 @@ class CaseMultihoraires(Case):
         
         self.grid.listeHistorique.append((self.IDindividu, self.date, self.IDunite, _("Ajout d'une consommation multihoraires")))        
         
-        # Si les heures saisies dÈpassent les heures min et max, on Èlargit la colonne Multihoraires
+        # Si les heures saisies d√©passent les heures min et max, on √©largit la colonne Multihoraires
         if (heure_debut < self.heure_min) or (heure_fin > self.heure_max) : 
             self.grid.MAJ_affichage()
 
-        # AutogÈnÈration
+        # Autog√©n√©ration
         self.grid.Autogeneration(ligne=self.ligne, IDactivite=self.IDactivite, IDunite=self.IDunite)
 
         return barre
@@ -1774,7 +1774,7 @@ class CaseMultihoraires(Case):
         """ Ajouter une barre """
         if UTILS_Utilisateurs.VerificationDroitsUtilisateurActuel("consommations_conso", "creer", IDactivite=self.IDactivite) == False : return
 
-        # Recherche des horaires ‡ appliquer
+        # Recherche des horaires √† appliquer
         heure_cliquee = self.PosEnHeure(position[0], arrondir=True)
         
         # Recherche d'un emplacement disponible dans la case
@@ -1787,7 +1787,7 @@ class CaseMultihoraires(Case):
             if heure_cliquee < barre.heure_debut and heure_cliquee < barre.heure_fin :
                 heure_fin = barre.heure_debut
 
-        # Copie de la conso prÈcÈdemment saisie
+        # Copie de la conso pr√©c√©demment saisie
         if wx.GetKeyState(99) == True : 
             if self.IDunite in self.grid.memoireHoraires :
                 heure_debut = UTILS_Dates.HeureStrEnTime(self.grid.memoireHoraires[self.IDunite]["heure_debut"])
@@ -1817,12 +1817,12 @@ class CaseMultihoraires(Case):
             self.SaisieBarre(heure_debut, heure_fin)
 
     def Modifier(self, event=None):
-        """ Modifier la consommation sÈlectionnÈe """
+        """ Modifier la consommation s√©lectionn√©e """
         if UTILS_Utilisateurs.VerificationDroitsUtilisateurActuel("consommations_conso", "modifier", IDactivite=self.IDactivite) == False : return
         self.ModifierBarre(self.barreContextMenu)
     
     def Supprimer(self, event=None):
-        """ Supprimer la consommation sÈlectionnÈe """
+        """ Supprimer la consommation s√©lectionn√©e """
         if UTILS_Utilisateurs.VerificationDroitsUtilisateurActuel("consommations_conso", "supprimer", IDactivite=self.IDactivite) == False : return
         self.SupprimerBarre(self.barreContextMenu)
 
@@ -1863,11 +1863,11 @@ class CaseMultihoraires(Case):
             barre.Refresh()
             self.grid.listeHistorique.append((self.IDindividu, self.date, self.IDunite, _("Modification d'une consommation multihoraires")))
 
-            # Si les heures saisies dÈpassent les heures min et max, on Èlargit la colonne Multihoraires
+            # Si les heures saisies d√©passent les heures min et max, on √©largit la colonne Multihoraires
             if (heure_debut < str(self.heure_min)) or (heure_fin > str(self.heure_max)) : 
                 self.grid.MAJ_affichage()
 
-            # AutogÈnÈration
+            # Autog√©n√©ration
             self.grid.Autogeneration(ligne=self.ligne, IDactivite=self.IDactivite, IDunite=self.IDunite)
 
         elif reponse == 3 :
@@ -1886,7 +1886,7 @@ class CaseMultihoraires(Case):
         # -Suppression d'un forfait supprimable
         if barre.conso.etat != None and barre.conso.forfait == 1 :
             # Demande la confirmation de la suppression du forfait
-            dlg = wx.MessageDialog(self.grid, _("Cette consommation fait partie d'un forfait supprimable.\n\nSouhaitez-vous supprimer le forfait et toutes les consommations rattachÈes ?"), _("Suppression"), wx.YES_NO|wx.YES_DEFAULT|wx.CANCEL|wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self.grid, _("Cette consommation fait partie d'un forfait supprimable.\n\nSouhaitez-vous supprimer le forfait et toutes les consommations rattach√©es ?"), _("Suppression"), wx.YES_NO|wx.YES_DEFAULT|wx.CANCEL|wx.ICON_EXCLAMATION)
             reponse = dlg.ShowModal()
             dlg.Destroy()
             if reponse == wx.ID_YES :
@@ -1911,27 +1911,27 @@ class CaseMultihoraires(Case):
         self.Refresh() 
         self.grid.listeHistorique.append((self.IDindividu, self.date, self.IDunite, _("Suppression d'une consommation multihoraires")))   
 
-        # AutogÈnÈration
+        # Autog√©n√©ration
         self.grid.Autogeneration(ligne=self.ligne, IDactivite=self.IDactivite, IDunite=self.IDunite)
 
     def ToucheRaccourci(self, barre):
-        """ Applique une touche raccourci ‡ une barre """
+        """ Applique une touche raccourci √† une barre """
         if wx.GetKeyState(97) == True : # Touche "a" pour Pointage en attente...
             if UTILS_Utilisateurs.VerificationDroitsUtilisateurActuel("consommations_conso", "modifier", IDactivite=self.IDactivite) == False : return
             if barre.conso.etat in ("present", "absenti", "absentj") :
                 self.ModifieEtat(barre.conso, "reservation")
                 
-        if wx.GetKeyState(112) == True : # Touche "p" pour PrÈsent
+        if wx.GetKeyState(112) == True : # Touche "p" pour Pr√©sent
             if UTILS_Utilisateurs.VerificationDroitsUtilisateurActuel("consommations_conso", "modifier", IDactivite=self.IDactivite) == False : return
             if barre.conso.etat in ("reservation", "absenti", "absentj") :
                 self.ModifieEtat(barre.conso, "present")
                 
-        if wx.GetKeyState(105) == True : # Touche "i" pour Absence injustifÈe
+        if wx.GetKeyState(105) == True : # Touche "i" pour Absence injustif√©e
             if UTILS_Utilisateurs.VerificationDroitsUtilisateurActuel("consommations_conso", "modifier", IDactivite=self.IDactivite) == False : return
             if barre.conso.etat in ("reservation", "present", "absentj") :
                 self.ModifieEtat(barre.conso, "absenti")
                 
-        if wx.GetKeyState(106) == True : # Touche "j" pour Absence justifiÈe
+        if wx.GetKeyState(106) == True : # Touche "j" pour Absence justifi√©e
             if UTILS_Utilisateurs.VerificationDroitsUtilisateurActuel("consommations_conso", "modifier", IDactivite=self.IDactivite) == False : return
             if barre.conso.etat in ("reservation", "present", "absenti") :
                 self.ModifieEtat(barre.conso, "absentj")
@@ -1942,7 +1942,7 @@ class CaseMultihoraires(Case):
             
 
     def IsCaseDisponible(self, heure_debut=None, heure_fin=None):
-        """ Regarde si conso existe dÈj‡ sur ce crÈneau """
+        """ Regarde si conso existe d√©j√† sur ce cr√©neau """
         self.listeBarres.sort(key=operator.attrgetter("conso.heure_debut"))
         if type(heure_debut) == datetime.time : heure_debut = UTILS_Dates.DatetimeTimeEnStr(heure_debut, ":")
         if type(heure_fin) == datetime.time : heure_fin = UTILS_Dates.DatetimeTimeEnStr(heure_fin, ":")

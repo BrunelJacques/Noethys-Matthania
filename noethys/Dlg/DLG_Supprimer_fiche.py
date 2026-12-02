@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
 # Application :    Noethys, Matthania
 # Site internet :  www.noethys.com
@@ -34,7 +34,7 @@ class Dialog(wx.Dialog):
         self.IDindividu = IDindividu
         self.IDfamille = IDfamille
         self.stb = wx.StaticBox(self, -1, "")
-        self.label_intro = wx.StaticText(self.stb, -1, _("Souhaitez-vous détacher ou supprimer cette fiche ?"))
+        self.label_intro = wx.StaticText(self.stb, -1, _("Souhaitez-vous dÃ©tacher ou supprimer cette fiche ?"))
         
         self.bouton_detacher = wx.BitmapButton(self.stb, ID_BOUTON_DETACHER, wx.Bitmap(Chemins.GetStaticPath("Images/BoutonsImages/Detacher_fiche.png"), wx.BITMAP_TYPE_ANY))
         self.bouton_supprimer = wx.BitmapButton(self.stb, ID_BOUTON_SUPPRIMER, wx.Bitmap(Chemins.GetStaticPath("Images/BoutonsImages/Supprimer_fiche.png"), wx.BITMAP_TYPE_ANY))
@@ -54,7 +54,7 @@ class Dialog(wx.Dialog):
         
     def __set_properties(self):
         self.SetTitle(_("Supprimer une fiche"))
-        self.bouton_detacher.SetToolTip(wx.ToolTip(_("Cliquez ici pour détacher la fiche")))
+        self.bouton_detacher.SetToolTip(wx.ToolTip(_("Cliquez ici pour dÃ©tacher la fiche")))
         self.bouton_supprimer.SetToolTip(wx.ToolTip(_("Cliquez ici pour supprimer la fiche")))
         self.bouton_aide.SetToolTip(wx.ToolTip(_("Cliquez ici pour obtenir de l'aide")))
         self.bouton_annuler.SetToolTip(wx.ToolTip(_("Cliquez ici pour annuler")))
@@ -96,10 +96,10 @@ class Dialog(wx.Dialog):
         if resultat == "famille" : self.EndModal(ID_SUPPRIMER_FAMILLE)
     
     def Detacher(self):
-        """ Processus de détachement d'une fiche individuelle """
+        """ Processus de dÃ©tachement d'une fiche individuelle """
         DB = GestionDB.DB()
 
-        # Vérifie si son adresse n'est pas utilisée comme correspondant de la famille
+        # VÃ©rifie si son adresse n'est pas utilisÃ©e comme correspondant de la famille
         req = """   SELECT familles.IDfamille, Count(rattachements.IDrattachement)
                     FROM familles  
                     INNER JOIN rattachements ON familles.IDfamille = rattachements.IDfamille
@@ -111,16 +111,16 @@ class Dialog(wx.Dialog):
         if len(listeDonnees) > 0 :
             (IDfamille, nbreRattachements) = listeDonnees[0]
             if nbreRattachements > 1:
-                dlg = wx.MessageDialog(self, "L'adresse du détaché sert pour la correspondance de la famille,"+
+                dlg = wx.MessageDialog(self, "L'adresse du dÃ©tachÃ© sert pour la correspondance de la famille,"+
                                              "\n\nchoisissez un autre correspondant !",
-                                       _("Détachement impossible"), wx.OK | wx.ICON_ERROR)
+                                       _("DÃ©tachement impossible"), wx.OK | wx.ICON_ERROR)
                 dlg.ShowModal()
                 dlg.Destroy()
                 DB.Close()
                 return False
 
 
-        # Vérifie si son adresse n'est pas utilisée dans la famille
+        # VÃ©rifie si son adresse n'est pas utilisÃ©e dans la famille
         req = """   SELECT individus.IDindividu,individus.nom, individus.prenom
                     FROM individus INNER JOIN rattachements ON individus.IDindividu = rattachements.IDindividu
                     WHERE ((rattachements.IDfamille = %d) AND (individus.adresse_auto = %d));
@@ -131,13 +131,13 @@ class Dialog(wx.Dialog):
             strNoms = ""
             for ID,nom,prenom in listeDonnees:
                 strNoms +=  "\n" + prenom + " " + nom
-            dlg = wx.MessageDialog(self, "L'adresse du détaché sert à d'autres membres, corrigez : %s"%(strNoms), _("Détachement impossible"), wx.OK | wx.ICON_ERROR)
+            dlg = wx.MessageDialog(self, "L'adresse du dÃ©tachÃ© sert Ã  d'autres membres, corrigez : %s"%(strNoms), _("DÃ©tachement impossible"), wx.OK | wx.ICON_ERROR)
             dlg.ShowModal()
             dlg.Destroy()
             DB.Close()
             return False
 
-        # Recherche si cet individu n'est pas rattaché à une autre famille
+        # Recherche si cet individu n'est pas rattachÃ© Ã  une autre famille
         req = """
         SELECT IDfamille
         FROM rattachements
@@ -152,7 +152,7 @@ class Dialog(wx.Dialog):
             newFamille = listeDonnees[0][0]
 
 
-        # Compte le nbre d'individus présents dans la fiche
+        # Compte le nbre d'individus prÃ©sents dans la fiche
         req = """
         SELECT IDrattachement, IDindividu
         FROM rattachements
@@ -162,7 +162,7 @@ class Dialog(wx.Dialog):
         listeDonnees = DB.ResultatReq()
         nbreAutresIndividus = len(listeDonnees)
         
-        # Vérifie qu'il ne s'agit pas du dernier titulaire
+        # VÃ©rifie qu'il ne s'agit pas du dernier titulaire
         req = """
         SELECT IDrattachement, IDindividu
         FROM rattachements
@@ -178,31 +178,31 @@ class Dialog(wx.Dialog):
         if dernierTitulaire == True :
             if nbreAutresIndividus > 0 :
                 # S'il s'agit du dernier titulaire mais qu'il y a d'autres membres dans la fiche famille
-                dlg = wx.MessageDialog(self, _("Il s'agit du dernier titulaire du dossier, vous ne pouvez donc pas le détacher !\n\n(Si vous souhaitez supprimer la fiche famille, commencez pas détacher ou supprimer tous les autres membres de cette fiche)"), _("Détachement impossible"), wx.OK | wx.ICON_ERROR)
+                dlg = wx.MessageDialog(self, _("Il s'agit du dernier titulaire du dossier, vous ne pouvez donc pas le dÃ©tacher !\n\n(Si vous souhaitez supprimer la fiche famille, commencez pas dÃ©tacher ou supprimer tous les autres membres de cette fiche)"), _("DÃ©tachement impossible"), wx.OK | wx.ICON_ERROR)
                 dlg.ShowModal()
                 dlg.Destroy()
                 DB.Close()
                 return False
             else:
                 # S'il s'agit du dernier membre de la famille
-                dlg = wx.MessageDialog(self, _("Il s'agit du dernier membre de cette famille.\n\nSouhaitez-vous détacher la fiche individuelle et supprimer la fiche famille ?"),
+                dlg = wx.MessageDialog(self, _("Il s'agit du dernier membre de cette famille.\n\nSouhaitez-vous dÃ©tacher la fiche individuelle et supprimer la fiche famille ?"),
                                        _("Confirmation"), wx.YES_NO|wx.NO_DEFAULT|wx.CANCEL|wx.ICON_EXCLAMATION)
                 reponse = dlg.ShowModal()
                 dlg.Destroy()
                 if reponse !=  wx.ID_YES :
-                    dlg = wx.MessageDialog(self, _("Vous ne pouvez pas détacher le dernier membre d'une famille sans supprimer la fiche famille !"), _("Détachement impossible"), wx.OK | wx.ICON_ERROR)
+                    dlg = wx.MessageDialog(self, _("Vous ne pouvez pas dÃ©tacher le dernier membre d'une famille sans supprimer la fiche famille !"), _("DÃ©tachement impossible"), wx.OK | wx.ICON_ERROR)
                     dlg.ShowModal()
                     dlg.Destroy()
                     DB.Close()
                     return False
                 
-                # Vérifie qu'il est possible de supprimer la fiche famille
+                # VÃ©rifie qu'il est possible de supprimer la fiche famille
 
                 req = """SELECT IDcotisation, IDfamille FROM cotisations WHERE IDfamille=%d""" % self.IDfamille
                 DB.ExecuterReq(req)
                 listeDonnees = DB.ResultatReq()
                 if len(listeDonnees) >0 :
-                    dlg = wx.MessageDialog(self, _("Vous ne pouvez pas supprimer la fiche famille car il y a déjà %d cotisation(s) enregistrée(s) dans cette fiche.") % len(listeDonnees), _("Détachement impossible"), wx.OK | wx.ICON_ERROR)
+                    dlg = wx.MessageDialog(self, _("Vous ne pouvez pas supprimer la fiche famille car il y a dÃ©jÃ  %d cotisation(s) enregistrÃ©e(s) dans cette fiche.") % len(listeDonnees), _("DÃ©tachement impossible"), wx.OK | wx.ICON_ERROR)
                     dlg.ShowModal()
                     dlg.Destroy()
                     DB.Close()
@@ -214,7 +214,7 @@ class Dialog(wx.Dialog):
                 DB.ExecuterReq(req,MsgBox="DLG_Supprimer_fiche")
                 listeDonnees = DB.ResultatReq()
                 if len(listeDonnees) >0 :
-                    dlg = wx.MessageDialog(self, _("Vous ne pouvez pas supprimer la fiche famille car il y a déjà %d règlement(s) enregistré(s) dans cette fiche.") % len(listeDonnees), _("Détachement impossible"), wx.OK | wx.ICON_ERROR)
+                    dlg = wx.MessageDialog(self, _("Vous ne pouvez pas supprimer la fiche famille car il y a dÃ©jÃ  %d rÃ¨glement(s) enregistrÃ©(s) dans cette fiche.") % len(listeDonnees), _("DÃ©tachement impossible"), wx.OK | wx.ICON_ERROR)
                     dlg.ShowModal()
                     dlg.Destroy()
                     DB.Close()
@@ -224,11 +224,11 @@ class Dialog(wx.Dialog):
                 self.dlgFamille.SupprimerFicheFamille(IDfamille=self.IDfamille)
                 self.familleDeleted = True
 
-        # confirmation du détachement
+        # confirmation du dÃ©tachement
         if existRattach:
-            # détachement sans création
-            mess = "Cet individu va être détaché de la famille %d, Il restera rattaché à la famille %d! confirmez!..."%(self.IDfamille,newFamille)
-            mess += "\n\nVérifiez ensuite si l'adresse actuelle convient toujours!"
+            # dÃ©tachement sans crÃ©ation
+            mess = "Cet individu va Ãªtre dÃ©tachÃ© de la famille %d, Il restera rattachÃ© Ã  la famille %d! confirmez!..."%(self.IDfamille,newFamille)
+            mess += "\n\nVÃ©rifiez ensuite si l'adresse actuelle convient toujours!"
             dlg = wx.MessageDialog(self, _(mess),
                                    _("Confirmation"), wx.YES_NO|wx.NO_DEFAULT|wx.CANCEL|wx.ICON_QUESTION)
             reponse = dlg.ShowModal()
@@ -237,8 +237,8 @@ class Dialog(wx.Dialog):
                 DB.Close()
                 return False
         else:
-            # détachement avant proposition création d'une nouvelle famille plus loin
-            dlg = wx.MessageDialog(self, _("Cet individu va être détaché de cette famille\n\nConfirmez!"), _("Confirmation"),
+            # dÃ©tachement avant proposition crÃ©ation d'une nouvelle famille plus loin
+            dlg = wx.MessageDialog(self, _("Cet individu va Ãªtre dÃ©tachÃ© de cette famille\n\nConfirmez!"), _("Confirmation"),
                                    wx.YES_NO|wx.NO_DEFAULT|wx.CANCEL|wx.ICON_QUESTION)
             reponse = dlg.ShowModal()
             dlg.Destroy()
@@ -247,14 +247,14 @@ class Dialog(wx.Dialog):
                 return False
 
 
-        # Détachement de la fiche individu
+        # DÃ©tachement de la fiche individu
         req = "DELETE FROM rattachements WHERE IDfamille=%d AND IDindividu=%d;" % (self.IDfamille, self.IDindividu)
         DB.ExecuterReq(req)
         DB.Commit()
 
         self.AjouteMemo(DB)
 
-       # Vérifie si son adresse était de type auto pour la dupliquer
+       # VÃ©rifie si son adresse Ã©tait de type auto pour la dupliquer
         req = """   
                 SELECT individus_1.rue_resid, individus_1.cp_resid, individus_1.ville_resid, 
                 individus.IDindividu, individus.nom, individus.prenom,individus.cp_resid
@@ -268,7 +268,7 @@ class Dialog(wx.Dialog):
         for rue_1, cp_1,ville_1,IDindividu,nom,prenom,cp in lstDonnees:
             dictIndividus[IDindividu] = f"{IDindividu}-{prenom} {nom}"
             if cp_1 and not cp:
-                # l'adresse était auto et pas de perso, on la duplique en perso
+                # l'adresse Ã©tait auto et pas de perso, on la duplique en perso
                 lstDonnees = [('rue_resid', rue_1),
                               ('cp_resid', cp_1),
                               ('ville_resid',ville_1),
@@ -276,20 +276,20 @@ class Dialog(wx.Dialog):
                 DB.ReqMAJ("individus",lstDonnees,"IDindividu",self.IDindividu)
 
         if not existRattach:
-            # création et rattachement à une nouvelle famille après proposition
-            dlg = wx.MessageDialog(self, _("Voulez-vous créer une nouvelle famille pour ce détaché ?"), _("Confirmation"),
+            # crÃ©ation et rattachement Ã  une nouvelle famille aprÃ¨s proposition
+            dlg = wx.MessageDialog(self, _("Voulez-vous crÃ©er une nouvelle famille pour ce dÃ©tachÃ© ?"), _("Confirmation"),
                                    wx.YES_NO|wx.NO_DEFAULT|wx.CANCEL|wx.ICON_QUESTION)
             reponse = dlg.ShowModal()
             dlg.Destroy()
             if reponse ==  wx.ID_YES :
-                # crétion d'une nouvelle famille
+                # crÃ©tion d'une nouvelle famille
                 if dictIndividus and self.IDindividu in dictIndividus:
                     lblIndividu = dictIndividus[self.IDindividu]
-                else: # ne devrait pas se produire vérifier dans table 'historique'
+                else: # ne devrait pas se produire vÃ©rifier dans table 'historique'
                     lblIndividu = "Inconnu encore!"
                 self.dlgFamille.CreateIDfamille(DB,lblIndividu)
                 IDfamilleNew = self.dlgFamille.IDfamille
-                # composition désignation de la famille
+                # composition dÃ©signation de la famille
                 dicIndividu = UTILS_Titulaires.GetIndividus([self.IDindividu,])[self.IDindividu]
                 designation = "%s %s"%(dicIndividu["civiliteAbrege"],dicIndividu["nom_complet"])
                 correspondant = self.IDindividu
@@ -303,7 +303,7 @@ class Dialog(wx.Dialog):
         return True
 
     def NewRattachement(self,DB,IDfamille, IDindividu):
-        """ Rattacher un individu suite à un détachement il devient titulaire"""
+        """ Rattacher un individu suite Ã  un dÃ©tachement il devient titulaire"""
         listeDonnees = [
             ("IDindividu", IDindividu),
             ("IDfamille", IDfamille),
@@ -313,7 +313,7 @@ class Dialog(wx.Dialog):
         ret = DB.ReqInsert("rattachements", listeDonnees,retourID=None,
                             MsgBox = "DLG_Supprimer_fiche.Detacher newRattachement")
         if ret == 'ok':
-            action = f"Ratachement individu {IDindividu} à la famille {IDfamille}"
+            action = f"Ratachement individu {IDindividu} Ã  la famille {IDfamille}"
         else:
             action = f"Echec ratachement individu {IDindividu} famille {IDfamille}, {ret}"
         UTILS_Historique.InsertActions([{
@@ -325,7 +325,7 @@ class Dialog(wx.Dialog):
 
     def AjouteMemo(self,DB):
         # ajoute dans le memo de la fiche client
-        action = _("Détaché de la famille ID %d le %s" ) % (self.IDfamille,str(datetime.date.today()))
+        action = _("DÃ©tachÃ© de la famille ID %d le %s" ) % (self.IDfamille,str(datetime.date.today()))
         req = """
         SELECT nom, prenom, memo
         FROM individus
@@ -345,7 +345,7 @@ class Dialog(wx.Dialog):
         memo += action
         DB.ReqMAJ("individus",[("memo",memo),("deces", 1),("annee_deces",datetime.date.today().year)],"IDindividu",self.IDindividu,MsgBox="DLG_Supprimer_fiche MAJ")
 
-        # message dans la famille quittée
+        # message dans la famille quittÃ©e
         if not self.familleDeleted:
             message = sortant + " est sorti le %s " % datetime.date.today()
             from Dlg import DLG_Saisie_message
@@ -353,11 +353,11 @@ class Dialog(wx.Dialog):
             dlg.MessageDirect(mess = message)
             dlg.Destroy()
 
-        # Mémorise l'action dans l'historique.
+        # MÃ©morise l'action dans l'historique.
         if self.familleDeleted:
-            action = _("Détachement individu ID%d et suppression famille ID%d") % (self.IDindividu, self.IDfamille)
+            action = _("DÃ©tachement individu ID%d et suppression famille ID%d") % (self.IDindividu, self.IDfamille)
         else:
-            action = _("Détachement de la fiche individuelle ID%d de la famille ID %d") % (self.IDindividu, self.IDfamille)
+            action = _("DÃ©tachement de la fiche individuelle ID%d de la famille ID %d") % (self.IDindividu, self.IDfamille)
         UTILS_Historique.InsertActions([{
                 "IDfamille" : self.IDfamille,
                 "IDindividu" : self.IDindividu,
@@ -378,7 +378,7 @@ class Dialog(wx.Dialog):
         """ Processus de suppression d'une fiche individuelle """
         DB = GestionDB.DB()
 
-        # Vérifie si cet individu n'est pas correspondant de la famille
+        # VÃ©rifie si cet individu n'est pas correspondant de la famille
         req = """   SELECT familles.IDfamille, count(rattachements.IDindividu)
                     FROM familles
                     LEFT JOIN rattachements ON familles.IDfamille = rattachements.IDfamille 
@@ -396,7 +396,7 @@ class Dialog(wx.Dialog):
             DB.Close()
             return False
 
-        # Vérifie si cet individu n'est pas rattaché à une autre famille
+        # VÃ©rifie si cet individu n'est pas rattachÃ© Ã  une autre famille
         req = """
         SELECT IDrattachement, IDfamille
         FROM rattachements
@@ -405,13 +405,13 @@ class Dialog(wx.Dialog):
         DB.ExecuterReq(req,MsgBox="DLG_Supprimer_fiche")
         listeDonnees = DB.ResultatReq()
         if len(listeDonnees) > 0 :
-            dlg = wx.MessageDialog(self, _("Vous ne pouvez pas supprimer cette fiche car elle est également rattachée à %d autre(s) famille(s).\n\nSi vous souhaitez vraiment la supprimer, veuillez la détacher de l'autre famille !") % len(listeDonnees), _("Suppression impossible"), wx.OK | wx.ICON_ERROR)
+            dlg = wx.MessageDialog(self, _("Vous ne pouvez pas supprimer cette fiche car elle est Ã©galement rattachÃ©e Ã  %d autre(s) famille(s).\n\nSi vous souhaitez vraiment la supprimer, veuillez la dÃ©tacher de l'autre famille !") % len(listeDonnees), _("Suppression impossible"), wx.OK | wx.ICON_ERROR)
             dlg.ShowModal()
             dlg.Destroy()
             DB.Close()
             return False
         
-        # Vérifie si des pièces n'existent pas
+        # VÃ©rifie si des piÃ¨ces n'existent pas
         req = """
         SELECT IDpiece, IDtype_piece
         FROM pieces
@@ -420,13 +420,13 @@ class Dialog(wx.Dialog):
         DB.ExecuterReq(req,MsgBox="DLG_Supprimer_fiche")
         listeDonnees = DB.ResultatReq()
         if len(listeDonnees) > 0 :
-            dlg = wx.MessageDialog(self, _("Vous ne pouvez pas supprimer cette fiche car %d pièce(s) existent déjà pour cet individu sur cette fiche famille !") % len(listeDonnees), _("Suppression impossible"), wx.OK | wx.ICON_ERROR)
+            dlg = wx.MessageDialog(self, _("Vous ne pouvez pas supprimer cette fiche car %d piÃ¨ce(s) existent dÃ©jÃ  pour cet individu sur cette fiche famille !") % len(listeDonnees), _("Suppression impossible"), wx.OK | wx.ICON_ERROR)
             dlg.ShowModal()
             dlg.Destroy()
             DB.Close()
             return False
 
-        # Vérifie si des inscriptions n'existent pas
+        # VÃ©rifie si des inscriptions n'existent pas
         req = """
         SELECT IDinscription, IDactivite
         FROM inscriptions
@@ -435,13 +435,13 @@ class Dialog(wx.Dialog):
         DB.ExecuterReq(req,MsgBox="DLG_Supprimer_fiche")
         listeDonnees = DB.ResultatReq()
         if len(listeDonnees) > 0 :
-            dlg = wx.MessageDialog(self, _("Vous ne pouvez pas supprimer cette fiche car cet individu est déjà inscrit à %d activité(s) sur cette fiche famille !") % len(listeDonnees), _("Suppression impossible"), wx.OK | wx.ICON_ERROR)
+            dlg = wx.MessageDialog(self, _("Vous ne pouvez pas supprimer cette fiche car cet individu est dÃ©jÃ  inscrit Ã  %d activitÃ©(s) sur cette fiche famille !") % len(listeDonnees), _("Suppression impossible"), wx.OK | wx.ICON_ERROR)
             dlg.ShowModal()
             dlg.Destroy()
             DB.Close()
             return False
         
-        # Vérifie si des consommations n'existent pas
+        # VÃ©rifie si des consommations n'existent pas
         req = """
         SELECT IDconso, IDactivite
         FROM consommations
@@ -451,13 +451,13 @@ class Dialog(wx.Dialog):
         DB.ExecuterReq(req,MsgBox="DLG_Supprimer_fiche")
         listeDonnees = DB.ResultatReq()
         if len(listeDonnees) > 0 :
-            dlg = wx.MessageDialog(self, _("Vous ne pouvez pas supprimer cette fiche car %d consommation(s) ont déjà été enregistrée(s) pour cet individu sur cette fiche famille !") % len(listeDonnees), _("Suppression impossible"), wx.OK | wx.ICON_ERROR)
+            dlg = wx.MessageDialog(self, _("Vous ne pouvez pas supprimer cette fiche car %d consommation(s) ont dÃ©jÃ  Ã©tÃ© enregistrÃ©e(s) pour cet individu sur cette fiche famille !") % len(listeDonnees), _("Suppression impossible"), wx.OK | wx.ICON_ERROR)
             dlg.ShowModal()
             dlg.Destroy()
             DB.Close()
             return False
 
-        # Vérifie si des prestations n'existent pas
+        # VÃ©rifie si des prestations n'existent pas
         req = """
         SELECT IDprestation, label
         FROM prestations
@@ -466,13 +466,13 @@ class Dialog(wx.Dialog):
         DB.ExecuterReq(req,MsgBox="DLG_Supprimer_fiche")
         listeDonnees = DB.ResultatReq()
         if len(listeDonnees) > 0 :
-            dlg = wx.MessageDialog(self, _("Vous ne pouvez pas supprimer cette fiche car %d prestations(s) ont déjà été enregistrée(s) pour cet individu sur cette fiche famille !") % len(listeDonnees), _("Suppression impossible"), wx.OK | wx.ICON_ERROR)
+            dlg = wx.MessageDialog(self, _("Vous ne pouvez pas supprimer cette fiche car %d prestations(s) ont dÃ©jÃ  Ã©tÃ© enregistrÃ©e(s) pour cet individu sur cette fiche famille !") % len(listeDonnees), _("Suppression impossible"), wx.OK | wx.ICON_ERROR)
             dlg.ShowModal()
             dlg.Destroy()
             DB.Close()
             return False
 
-        # Vérifie si des messages n'existent pas
+        # VÃ©rifie si des messages n'existent pas
         req = """
         SELECT IDmessage, type
         FROM messages
@@ -481,13 +481,13 @@ class Dialog(wx.Dialog):
         DB.ExecuterReq(req,MsgBox="DLG_Supprimer_fiche")
         listeDonnees = DB.ResultatReq()
         if len(listeDonnees) > 0 :
-            dlg = wx.MessageDialog(self, _("Vous ne pouvez pas supprimer cette fiche car %d message(s) ont déjà été enregistré(s) pour cet individu sur cette fiche famille !") % len(listeDonnees), _("Suppression impossible"), wx.OK | wx.ICON_ERROR)
+            dlg = wx.MessageDialog(self, _("Vous ne pouvez pas supprimer cette fiche car %d message(s) ont dÃ©jÃ  Ã©tÃ© enregistrÃ©(s) pour cet individu sur cette fiche famille !") % len(listeDonnees), _("Suppression impossible"), wx.OK | wx.ICON_ERROR)
             dlg.ShowModal()
             dlg.Destroy()
             DB.Close()
             return False
         
-        # Compte le nbre d'individus présents dans la fiche
+        # Compte le nbre d'individus prÃ©sents dans la fiche
         req = """
         SELECT IDrattachement, IDindividu
         FROM rattachements
@@ -497,7 +497,7 @@ class Dialog(wx.Dialog):
         listeDonnees = DB.ResultatReq()
         nbreAutresIndividus = len(listeDonnees)
         
-        # Vérifie qu'il ne s'agit pas du dernier titulaire
+        # VÃ©rifie qu'il ne s'agit pas du dernier titulaire
         req = """
         SELECT IDrattachement, IDindividu
         FROM rattachements
@@ -512,7 +512,7 @@ class Dialog(wx.Dialog):
         if dernierTitulaire == True :
             if nbreAutresIndividus > 0 :
                 # S'il s'agit du dernier titulaire mais qu'il y a d'autres membres dans la fiche famille
-                dlg = wx.MessageDialog(self, _("Il s'agit du dernier titulaire du dossier, vous ne pouvez donc pas le supprimer !\n\n(Si vous souhaitez supprimer la fiche famille, commencez pas détacher ou supprimer tous les autres membres de cette fiche)"), _("Suppression impossible"), wx.OK | wx.ICON_ERROR)
+                dlg = wx.MessageDialog(self, _("Il s'agit du dernier titulaire du dossier, vous ne pouvez donc pas le supprimer !\n\n(Si vous souhaitez supprimer la fiche famille, commencez pas dÃ©tacher ou supprimer tous les autres membres de cette fiche)"), _("Suppression impossible"), wx.OK | wx.ICON_ERROR)
                 dlg.ShowModal()
                 dlg.Destroy()
                 DB.Close()
@@ -529,12 +529,12 @@ class Dialog(wx.Dialog):
                     DB.Close()
                     return False
                 
-                # Vérifie qu'il est possible de supprimer la fiche famille
+                # VÃ©rifie qu'il est possible de supprimer la fiche famille
                 req = """SELECT IDaide, nom FROM aides WHERE IDfamille=%d""" % self.IDfamille
                 DB.ExecuterReq(req,MsgBox="DLG_Supprimer_fiche")
                 listeDonnees = DB.ResultatReq()
                 if len(listeDonnees) >0 :
-                    dlg = wx.MessageDialog(self, _("Vous ne pouvez pas supprimer la fiche famille car il y a déjà %d aide(s) journalière(s) enregistrée(s) dans cette fiche.") % len(listeDonnees), _("Suppression impossible"), wx.OK | wx.ICON_ERROR)
+                    dlg = wx.MessageDialog(self, _("Vous ne pouvez pas supprimer la fiche famille car il y a dÃ©jÃ  %d aide(s) journaliÃ¨re(s) enregistrÃ©e(s) dans cette fiche.") % len(listeDonnees), _("Suppression impossible"), wx.OK | wx.ICON_ERROR)
                     dlg.ShowModal()
                     dlg.Destroy()
                     DB.Close()
@@ -544,7 +544,7 @@ class Dialog(wx.Dialog):
                 DB.ExecuterReq(req,MsgBox="DLG_Supprimer_fiche")
                 listeDonnees = DB.ResultatReq()
                 if len(listeDonnees) >0 :
-                    dlg = wx.MessageDialog(self, _("Vous ne pouvez pas supprimer la fiche famille car il y a déjà %d cotisation(s) enregistrée(s) dans cette fiche.") % len(listeDonnees), _("Suppression impossible"), wx.OK | wx.ICON_ERROR)
+                    dlg = wx.MessageDialog(self, _("Vous ne pouvez pas supprimer la fiche famille car il y a dÃ©jÃ  %d cotisation(s) enregistrÃ©e(s) dans cette fiche.") % len(listeDonnees), _("Suppression impossible"), wx.OK | wx.ICON_ERROR)
                     dlg.ShowModal()
                     dlg.Destroy()
                     DB.Close()
@@ -556,7 +556,7 @@ class Dialog(wx.Dialog):
                 DB.ExecuterReq(req,MsgBox="DLG_Supprimer_fiche")
                 listeDonnees = DB.ResultatReq()
                 if len(listeDonnees) >0 :
-                    dlg = wx.MessageDialog(self, _("Vous ne pouvez pas supprimer la fiche famille car il y a déjà %d règlement(s) enregistré(s) dans cette fiche.") % len(listeDonnees), _("Suppression impossible"), wx.OK | wx.ICON_ERROR)
+                    dlg = wx.MessageDialog(self, _("Vous ne pouvez pas supprimer la fiche famille car il y a dÃ©jÃ  %d rÃ¨glement(s) enregistrÃ©(s) dans cette fiche.") % len(listeDonnees), _("Suppression impossible"), wx.OK | wx.ICON_ERROR)
                     dlg.ShowModal()
                     dlg.Destroy()
                     DB.Close()
@@ -574,7 +574,7 @@ class Dialog(wx.Dialog):
                 return "famille"
         else :
             # Suppression de la fiche individuelle
-            dlg = wx.MessageDialog(self, _("Etes-vous sûr de vouloir supprimer cette fiche ?"), _("Confirmation"), wx.YES_NO|wx.NO_DEFAULT|wx.CANCEL|wx.ICON_INFORMATION)
+            dlg = wx.MessageDialog(self, _("Etes-vous sÃ»r de vouloir supprimer cette fiche ?"), _("Confirmation"), wx.YES_NO|wx.NO_DEFAULT|wx.CANCEL|wx.ICON_INFORMATION)
             reponse = dlg.ShowModal()
             dlg.Destroy()
             if reponse !=  wx.ID_YES :

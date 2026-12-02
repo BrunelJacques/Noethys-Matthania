@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
 # Application :    Noethys branche Matthania
 # Site internet :  www.noethys.com
@@ -26,7 +26,7 @@ class Dialog(wx.Dialog):
         self.SetTitle("DLG_Villes")
         titre = _("Gestion villes et codes postaux")
         if modeImportation == True :
-            intro = _("Vous pouvez ici rechercher une ville ou un code postal gr‚ce ‡ la barre de recherche. Cliquez sur 'Choisir' pour importer la ville saisie ou sÈlectionnÈe.")
+            intro = _("Vous pouvez ici rechercher une ville ou un code postal gr√¢ce √† la barre de recherche. Cliquez sur 'Choisir' pour importer la ville saisie ou s√©lectionn√©e.")
         else:
             intro =_("Vous pouvez ici rechercher une ville ou un code postal. La barre de recherche vous permet d'effectuer une recherche sur une partie du nom ou du code postal.")
         self.ctrl_bandeau = CTRL_Bandeau.Bandeau(self, titre=titre, texte=intro, hauteurHtml=30, nomImage="Images/32x32/Carte.png")
@@ -35,7 +35,7 @@ class Dialog(wx.Dialog):
 
         self.ctrl_barreRecherche = OL_Villes.CTRL_Outils(self, listview=self.ctrl_villes)
 
-        self.stbSaisie = wx.StaticBox(self.panel_saisie, -1, _("Forcer une ville dans l'Adresse sans sauvegarde en modËle"))
+        self.stbSaisie = wx.StaticBox(self.panel_saisie, -1, _("Forcer une ville dans l'Adresse sans sauvegarde en mod√®le"))
         self.label_cp = wx.StaticText(self.stbSaisie, -1, "Code postal :")
         self.ctrl_cp = wx.TextCtrl(self.stbSaisie, -1, "")
         self.label_ville = wx.StaticText(self.stbSaisie, -1, "Ville :")
@@ -68,10 +68,10 @@ class Dialog(wx.Dialog):
         self.ctrl_cp.SetToolTip(wx.ToolTip(_("Saisissez ici un code postal")))
         self.ctrl_ville.SetToolTip(wx.ToolTip(_("Saisissez ici le nom d'une ville")))
         self.bouton_ajouter.SetToolTip(wx.ToolTip(_("Cliquez ici pour ajouter une ville")))
-        self.bouton_modifier.SetToolTip(wx.ToolTip(_("Cliquez ici pour modifier la ville sÈlectionnÈe dans la liste")))
-        self.bouton_supprimer.SetToolTip(wx.ToolTip(_("Cliquez ici pour supprimer la ville sÈlectionnÈe dans la liste")))
+        self.bouton_modifier.SetToolTip(wx.ToolTip(_("Cliquez ici pour modifier la ville s√©lectionn√©e dans la liste")))
+        self.bouton_supprimer.SetToolTip(wx.ToolTip(_("Cliquez ici pour supprimer la ville s√©lectionn√©e dans la liste")))
         self.bouton_aide.SetToolTip(wx.ToolTip(_("Cliquez ici pour obtenir de l'aide")))
-        self.bouton_importer.SetToolTip(wx.ToolTip(_("Cliquez ici pour importer la ville saisie manuellement ou sÈlectionnÈe dans la liste")))
+        self.bouton_importer.SetToolTip(wx.ToolTip(_("Cliquez ici pour importer la ville saisie manuellement ou s√©lectionn√©e dans la liste")))
         self.bouton_annuler.SetToolTip(wx.ToolTip(_("Cliquez ici pour fermer")))
         self.SetMinSize((480, 600))
 
@@ -150,7 +150,7 @@ class Dialog(wx.Dialog):
         saisie_cp = self.ctrl_cp.GetValue()
         saisie_ville = self.ctrl_ville.GetValue()
         if saisie_ville == "" and saisie_cp == "" and len(selectionListe) == 0 :
-            dlg = wx.MessageDialog(self, _("Vous n'avez effectuÈ aucune saisie manuelle ou sÈlection dans la liste !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Vous n'avez effectu√© aucune saisie manuelle ou s√©lection dans la liste !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return

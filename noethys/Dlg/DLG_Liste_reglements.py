@@ -1,7 +1,7 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
-# Application :    Noethys, gestion multi-activités
+# Application :    Noethys, gestion multi-activitÃ©s
 # Site internet :  www.noethys.com
 # Auteur:           Ivan LUCAS
 # Copyright:       (c) 2010-11 Ivan LUCAS
@@ -166,14 +166,14 @@ class Dialog(wx.Dialog):
         wx.Dialog.__init__(self, parent, -1, style=wx.DEFAULT_DIALOG_STYLE|wx.RESIZE_BORDER|wx.MAXIMIZE_BOX|wx.MINIMIZE_BOX)
         self.parent = parent
         
-        intro = _("Vous pouvez ici consulter la liste complète des règlements saisis dans le logiciel.")
-        titre = _("Liste des règlements")
+        intro = _("Vous pouvez ici consulter la liste complÃ¨te des rÃ¨glements saisis dans le logiciel.")
+        titre = _("Liste des rÃ¨glements")
         self.ctrl_bandeau = CTRL_Bandeau.Bandeau(self, titre=titre, texte=intro, hauteurHtml=30, nomImage="Images/32x32/Reglement.png")
 
-        # Paramètres
+        # ParamÃ¨tres
         self.staticbox_options_staticbox = wx.StaticBox(self, -1, _("Filtres"))
 
-        self.label_annee = wx.StaticText(self, -1, _("Année :"))
+        self.label_annee = wx.StaticText(self, -1, _("AnnÃ©e :"))
         self.ctrl_annee = CTRL_Annee(self)
         self.ctrl_annee.SetMinSize((60, -1))
         
@@ -186,7 +186,7 @@ class Dialog(wx.Dialog):
         self.ctrl_mode.SetMinSize((120, -1))
 
         self.label_tri = wx.StaticText(self, -1, _("Tri :"))
-        self.ctrl_tri = wx.Choice(self, -1, choices = (_("Ordre de saisie"), _("Date"), _("Mode de règlement"), _("Emetteur"), _("Numéro de pièce"), _("Famille"), _("Nom de payeur"), "Montant"))
+        self.ctrl_tri = wx.Choice(self, -1, choices = (_("Ordre de saisie"), _("Date"), _("Mode de rÃ¨glement"), _("Emetteur"), _("NumÃ©ro de piÃ¨ce"), _("Famille"), _("Nom de payeur"), "Montant"))
         self.ctrl_tri.Select(1) 
         
         self.label_ordre = wx.StaticText(self, -1, _("Ordre :"))
@@ -227,19 +227,19 @@ class Dialog(wx.Dialog):
         self.Bind(wx.EVT_CHOICE, self.OnParametre, self.ctrl_tri)
         self.Bind(wx.EVT_CHOICE, self.OnParametre, self.ctrl_ordre)
         
-        # Init contrôles
+        # Init contrÃ´les
         self.OnParametre()
         
 
     def __set_properties(self):
-        self.SetTitle(_("Liste des règlements"))
-        self.ctrl_compte.SetToolTip(wx.ToolTip(_("Sélectionnez un filtre de compte")))
-        self.ctrl_mode.SetToolTip(wx.ToolTip(_("Sélectionnez un filtre de mode de règlement")))
-        self.ctrl_tri.SetToolTip(wx.ToolTip(_("Sélectionnez le critère de tri")))
-        self.ctrl_ordre.SetToolTip(wx.ToolTip(_("Sélectionnez l'ordre de tri")))
-        self.bouton_modifier.SetToolTip(wx.ToolTip(_("Cliquez ici pour modifier le règlement sélectionné dans la liste")))
-        self.bouton_supprimer.SetToolTip(wx.ToolTip(_("Cliquez ici pour supprimer le règlement sélectionné dans la liste")))
-        self.bouton_apercu.SetToolTip(wx.ToolTip(_("Cliquez ici pour créer un aperçu de la liste")))
+        self.SetTitle(_("Liste des rÃ¨glements"))
+        self.ctrl_compte.SetToolTip(wx.ToolTip(_("SÃ©lectionnez un filtre de compte")))
+        self.ctrl_mode.SetToolTip(wx.ToolTip(_("SÃ©lectionnez un filtre de mode de rÃ¨glement")))
+        self.ctrl_tri.SetToolTip(wx.ToolTip(_("SÃ©lectionnez le critÃ¨re de tri")))
+        self.ctrl_ordre.SetToolTip(wx.ToolTip(_("SÃ©lectionnez l'ordre de tri")))
+        self.bouton_modifier.SetToolTip(wx.ToolTip(_("Cliquez ici pour modifier le rÃ¨glement sÃ©lectionnÃ© dans la liste")))
+        self.bouton_supprimer.SetToolTip(wx.ToolTip(_("Cliquez ici pour supprimer le rÃ¨glement sÃ©lectionnÃ© dans la liste")))
+        self.bouton_apercu.SetToolTip(wx.ToolTip(_("Cliquez ici pour crÃ©er un aperÃ§u de la liste")))
         self.bouton_imprimer.SetToolTip(wx.ToolTip(_("Cliquez ici pour imprimer la liste")))
         self.bouton_texte.SetToolTip(wx.ToolTip(_("Cliquez ici pour exporter la liste au format Texte")))
         self.bouton_excel.SetToolTip(wx.ToolTip(_("Cliquez ici pour exporter la liste au format Excel")))
@@ -251,7 +251,7 @@ class Dialog(wx.Dialog):
         grid_sizer_base = wx.FlexGridSizer(rows=4, cols=1, vgap=10, hgap=10)
         grid_sizer_base.Add(self.ctrl_bandeau, 0, wx.EXPAND, 0)
         
-        # Paramètres
+        # ParamÃ¨tres
         staticbox_options = wx.StaticBoxSizer(self.staticbox_options_staticbox, wx.VERTICAL)
         
         grid_sizer_options = wx.FlexGridSizer(rows=1, cols=16, vgap=5, hgap=5)
@@ -321,7 +321,7 @@ class Dialog(wx.Dialog):
     def OnParametre(self, event=None):
         listeFiltres = []
         
-        # Année
+        # AnnÃ©e
         annee = self.ctrl_annee.GetID() 
         if annee != None :
             listeFiltres.append("reglements.date>='%d-01-01' and reglements.date<='%d-12-31' " % (annee, annee))
@@ -354,7 +354,7 @@ class Dialog(wx.Dialog):
         else :
             ordreAscendant = False
         
-        # Envoi des paramètres au listview
+        # Envoi des paramÃ¨tres au listview
         self.ctrl_reglements.numColonneTri = numColonneTri
         self.ctrl_reglements.ordreAscendant = ordreAscendant
         self.ctrl_reglements.listeFiltres = listeFiltres

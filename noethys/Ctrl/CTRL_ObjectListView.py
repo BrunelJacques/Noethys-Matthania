@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
 # Application :    Noethys branche Matthania
 # Site internet :  www.noethys.com
@@ -33,7 +33,7 @@ class Track():
 
 class ObjectListView(OLV.ObjectListView):
     def __init__(self, *args, **kwargs):
-        # Variables spÈciales
+        # Variables sp√©ciales
         self.listeColonnes = []
         self.listeFiltresColonnes = []
         self.nomListe = None
@@ -79,7 +79,7 @@ class ObjectListView(OLV.ObjectListView):
             self.RepopulateList()
 
     def AddColumnDefn(self, defn):
-        # EnlËve l'espace gauche sur tous les headers du listctrl sous Phoenix en ajoutant une image transparente
+        # Enl√®ve l'espace gauche sur tous les headers du listctrl sous Phoenix en ajoutant une image transparente
         # if 'phoenix' in wx.PlatformInfo:
         #     if defn.headerImage == -1 :
         #         smallImage = wx.Bitmap(16, 16)
@@ -163,7 +163,7 @@ class ObjectListView(OLV.ObjectListView):
         except :
             self.stEmptyListMsg.SetDimensions(0, sz.GetHeight() / proportion, sz.GetWidth(), sz.GetHeight())  # J'ai mis 2 a la place de 3
 
-        # Masque le texte "Aucun" si version phoenix (‡ cause des colonnes bleues)
+        # Masque le texte "Aucun" si version phoenix (√† cause des colonnes bleues)
         self.stEmptyListMsg.Hide()
 
         # Pour un centrage du texte
@@ -205,7 +205,7 @@ class ObjectListView(OLV.ObjectListView):
         # exception than it is to test for the class
         def _getSortValue(x):
             primary = sortColumn.GetValue(x)
-            # pour des tris numÈriques on garde le type d'origine de primary
+            # pour des tris num√©riques on garde le type d'origine de primary
             isNum = isinstance(primary,(float,decimal.Decimal,int,bool))
             if hasattr(sortColumn,'typeDonnee'):
                 if sortColumn.typeDonnee in ("texte",):
@@ -216,7 +216,7 @@ class ObjectListView(OLV.ObjectListView):
                 if not isinstance(primary,(float,int,decimal.Decimal)):
                     primary = 0.0
             else:
-                # Ramener a des comparaisons texte, pour cas gÈnÈral
+                # Ramener a des comparaisons texte, pour cas g√©n√©ral
                 if primary == None:
                     primary = ""
                 primary = str(primary)
@@ -241,7 +241,7 @@ class ObjectListView(OLV.ObjectListView):
         self.objectToIndexMap = None
 
     def SetColumns2(self, colonnes=[], nomListe=None):
-        """ Pour une liste avec possibilitÈs de configuration """
+        """ Pour une liste avec possibilit√©s de configuration """
         self.nomListe = nomListe
         if self.listeColonnes == [] :
             from Dlg import DLG_Configuration_listes
@@ -251,7 +251,7 @@ class ObjectListView(OLV.ObjectListView):
         self.SetColumns(self.listeColonnes)
 
     def AjouterCommandesMenuContext(self, menu=None):
-        # SÈparation
+        # S√©paration
         menu.AppendSeparator()
         
         # Item Configurer la liste
@@ -261,7 +261,7 @@ class ObjectListView(OLV.ObjectListView):
         menu.Append(item)
         self.Bind(wx.EVT_MENU, self.MenuConfigurerListe, id=8601)
 
-        # SÈparation
+        # S√©paration
         menu.AppendSeparator()
         
         # Statistiques de la liste
@@ -282,20 +282,20 @@ class ObjectListView(OLV.ObjectListView):
         colonnes_dispo = []
         for col in self.listeColonnesDefaut:
             if hasattr(col, "visible"):
-                # MÈmorise colonne disponible
+                # M√©morise colonne disponible
                 nom = col.title
                 if nom == "":
                     nom = col.valueGetter
                 colonnes_dispo.append({"nom" : nom, "code" : col.valueGetter, "col" : col})
 
-        # MÈmorise sÈlection actuelle
+        # M√©morise s√©lection actuelle
         colonnes_selection = []
         for col in self.listeColonnes :
             if hasattr(col, "visible"):
                 if col.visible == True :
                     colonnes_selection.append(col.valueGetter)
 
-        # Recherche les colonnes par dÈfaut
+        # Recherche les colonnes par d√©faut
         colonnes_defaut = copy.copy(self.listeCodesDefaut)
 
         # DLG de la configuration de listes
@@ -312,7 +312,7 @@ class ObjectListView(OLV.ObjectListView):
             dlg.Destroy()
             return
 
-        # Analyse des rÈsultats
+        # Analyse des r√©sultats
         self.listeColonnes = []
         for dictColonne in listeColonnesSelection :
             col = dictColonne["col"]
@@ -322,12 +322,12 @@ class ObjectListView(OLV.ObjectListView):
         # Sauvegarde
         self.SauvegardeConfiguration()
 
-        # Annule le regroupement Èventuel
+        # Annule le regroupement √©ventuel
         if hasattr(self, "SetShowGroups"):
             self.SetShowGroups(False)
         self.useExpansionColumn = False
 
-        # Mise ‡ jour de la liste
+        # Mise √† jour de la liste
         attente = wx.BusyInfo(u"Configuration de la liste en cours...", self)
         self.OnConfigurationListe()
         self.InitModel()
@@ -346,7 +346,7 @@ class ObjectListView(OLV.ObjectListView):
     
         
     def AjouteLigneTotal(self, listeNomsColonnes=[]):
-        # RÈcupÈration des totaux des colonnes souhaitÈes
+        # R√©cup√©ration des totaux des colonnes souhait√©es
         dictTotaux = {}
         nbreLignes = 0
         for track in self.modelObjects :
@@ -418,7 +418,7 @@ class ObjectListView(OLV.ObjectListView):
                 andor = " and "
             else: andor = " or "
             texteFiltre = andor.join(filtres_colonnes)
-            # Pour dÈbug voir les paramÈtrages => def formatageFiltres(
+            # Pour d√©bug voir les param√©trages => def formatageFiltres(
             filtre = Filter.Predicate(lambda track: eval(texteFiltre))
             listeFiltres.append(filtre)
         self.SetFilter(Filter.Chain(self.filtrerAndNotOr,*listeFiltres))
@@ -442,7 +442,7 @@ class ObjectListView(OLV.ObjectListView):
             criteres = dictFiltre["criteres"]
             typeDonnee = dictFiltre["typeDonnee"]
 
-            # Filtre librement composÈ comme une condition de if
+            # Filtre librement compos√© comme une condition de if
             if typeDonnee == "libre" :
                 filtre = criteres
 
@@ -572,14 +572,14 @@ class ObjectListView(OLV.ObjectListView):
                 if choix == "PRESENTS" :
                     filtre = "track.ID%s in %s" % (code, self.GetInscrits(mode=code, choix=choix, criteres=criteres))
                     
-            # MÈmorisation
+            # M√©morisation
             if filtre:
                 listeFiltresFinale.append(filtre)
         
         return listeFiltresFinale
 
     def GetInscrits(self, mode="individu", choix="", criteres={}):
-        """ RÈcupÈration de la liste des individus inscrits et prÈsents """
+        """ R√©cup√©ration de la liste des individus inscrits et pr√©sents """
         listeActivites = criteres["listeActivites"]
         listeGroupes = criteres["listeGroupes"]
         if choix == "PRESENTS":
@@ -607,7 +607,7 @@ class ObjectListView(OLV.ObjectListView):
             if periode != None :
                 conditionGroupes = conditionGroupes.replace("inscriptions", "consommations")
                 
-        # Conditions PrÈsents
+        # Conditions Pr√©sents
         conditionPresents = ""
         jointurePresents = ""
         if periode != None :
@@ -697,7 +697,7 @@ class ObjectListView(OLV.ObjectListView):
             if "total" in dictParametres: total = dictParametres["total"]
             if "orientation" in dictParametres: orientation = dictParametres["orientation"]
 
-        # Met ‡ jour le titre de la liste si besoin
+        # Met √† jour le titre de la liste si besoin
         if titre != None :
             self.titre = titre
 
@@ -716,9 +716,9 @@ class ObjectListView(OLV.ObjectListView):
             menu.Append(item)
             self.Bind(wx.EVT_MENU, self.CocheListeTout, id=id)
 
-            # Item Tout dÈcocher
+            # Item Tout d√©cocher
             id = wx.Window.NewControlId()
-            item = wx.MenuItem(menu, id, "Tout dÈcocher")
+            item = wx.MenuItem(menu, id, "Tout d√©cocher")
             item.SetBitmap(wx.Bitmap(
                 Chemins.GetStaticPath("Images/16x16/Decocher.png"), wx.BITMAP_TYPE_PNG))
             menu.Append(item)
@@ -728,7 +728,7 @@ class ObjectListView(OLV.ObjectListView):
 
         # Apercu avant impression
         id = wx.Window.NewControlId()
-        item = wx.MenuItem(menu, id, "AperÁu avant impression")
+        item = wx.MenuItem(menu, id, "Aper√ßu avant impression")
         item.SetBitmap(wx.Bitmap(
             Chemins.GetStaticPath("Images/16x16/Apercu.png"), wx.BITMAP_TYPE_PNG))
         menu.Append(item)
@@ -959,7 +959,7 @@ class PanelAvecFooter(wx.Panel):
     def __init__(self, parent, listview=None, kwargs={}, dictColonnes={}, style=wx.SUNKEN_BORDER|wx.TAB_TRAVERSAL):
         wx.Panel.__init__(self, parent, id=-1, style=style)
         
-        # ContrÙles
+        # Contr√¥les
         kwargs["parent"] = self
         if ("id" in kwargs) == False : kwargs["id"] = -1
         if ("style" in kwargs) == False : kwargs["style"] = wx.LC_REPORT|wx.NO_BORDER|wx.LC_SINGLE_SEL|wx.LC_HRULES|wx.LC_VRULES
@@ -1094,10 +1094,10 @@ class CTRL_Outils(wx.Panel):
         self.listview = listview
         self.afficherRegroupement = afficherRegroupement
 
-        # ContrÙles
+        # Contr√¥les
         self.barreRecherche = BarreRecherche(self, listview=listview,
                                              texteDefaut=texteDefaut)
-        ##        self.bouton_filtrage = wx.Button(self, -1, "Filtrage avancÈ", size=(-1, 20))
+        ##        self.bouton_filtrage = wx.Button(self, -1, "Filtrage avanc√©", size=(-1, 20))
         ##        self.bouton_filtrage = wx.BitmapButton(self, -1, wx.Bitmap(Chemins.GetStaticPath("Images/BoutonsImages/Filtrer_liste_2.png"), wx.BITMAP_TYPE_ANY))
 
         import wx.lib.platebtn as platebtn
@@ -1112,7 +1112,7 @@ class CTRL_Outils(wx.Panel):
         menu = wx.Menu()
         item = wx.MenuItem(menu, 10,
                            "Ajouter, modifier ou supprimer des filtres",
-                           "Cliquez ici pour accÈder ‡ la gestion des filtres de listes")
+                           "Cliquez ici pour acc√©der √† la gestion des filtres de listes")
         item.SetBitmap(wx.Bitmap(
             Chemins.GetStaticPath("Images/16x16/Filtre.png"),
             wx.BITMAP_TYPE_ANY))
@@ -1134,24 +1134,24 @@ class CTRL_Outils(wx.Panel):
                                                           Chemins.GetStaticPath("Images/16x16/Cocher.png"),
                                                           wx.BITMAP_TYPE_ANY))
             self.bouton_cocher.SetToolTip(wx.ToolTip(
-                "Cliquez ici pour cocher ou dÈcocher rapidement tous les ÈlÈments de cette liste"))
+                "Cliquez ici pour cocher ou d√©cocher rapidement tous les √©l√©ments de cette liste"))
 
             menu = wx.Menu()
             item = wx.MenuItem(menu, 20, "Tout cocher",
-                               "Cliquez ici pour cocher tous les ÈlÈments de la liste")
+                               "Cliquez ici pour cocher tous les √©l√©ments de la liste")
             item.SetBitmap(wx.Bitmap(
                 Chemins.GetStaticPath("Images/16x16/Cocher.png"),
                 wx.BITMAP_TYPE_ANY))
             menu.Append(item)
-            item = wx.MenuItem(menu, 21, "Tout dÈcocher",
-                               "Cliquez ici pour dÈcocher tous les ÈlÈments de la liste")
+            item = wx.MenuItem(menu, 21, "Tout d√©cocher",
+                               "Cliquez ici pour d√©cocher tous les √©l√©ments de la liste")
             item.SetBitmap(wx.Bitmap(
                 Chemins.GetStaticPath("Images/16x16/Decocher.png"),
                 wx.BITMAP_TYPE_ANY))
             menu.Append(item)
 
-            item = wx.MenuItem(menu, 22, "Inverser jusqu'‡ Selection",
-                               "Cliquez ici pour inverser les coches jusqu'‡ la selection")
+            item = wx.MenuItem(menu, 22, "Inverser jusqu'√† Selection",
+                               "Cliquez ici pour inverser les coches jusqu'√† la selection")
             item.SetBitmap(wx.Bitmap(
                 Chemins.GetStaticPath("Images/16x16/Decocher.png"),
                 wx.BITMAP_TYPE_ANY))
@@ -1189,10 +1189,10 @@ class CTRL_Outils(wx.Panel):
         event.Skip()
 
     def MAJ_ctrl_filtrer(self):
-        """ Met ‡ jour l'image du bouton Filtrage """
+        """ Met √† jour l'image du bouton Filtrage """
         nbreFiltres = len(self.listview.listeFiltresColonnes)
 
-        # Modifie l'image selon le nbre de filtres activÈs
+        # Modifie l'image selon le nbre de filtres activ√©s
         if nbreFiltres == 0:
             nomImage = "Filtre"
         elif nbreFiltres < 10:
@@ -1204,14 +1204,14 @@ class CTRL_Outils(wx.Panel):
             wx.BITMAP_TYPE_ANY))
         self.bouton_filtrer.Refresh()
 
-        # Modifie le tip en fonction des filtres activÈs
+        # Modifie le tip en fonction des filtres activ√©s
         if nbreFiltres == 0:
             texte = "Cliquez ici pour filtrer cette liste"
         else:
             if nbreFiltres == 1:
-                texte = "Cliquez ici pour filtrer cette liste\n> 1 filtre activÈ"
+                texte = "Cliquez ici pour filtrer cette liste\n> 1 filtre activ√©"
             else:
-                texte = "Cliquez ici pour filtrer cette liste\n> %d filtres activÈs" % nbreFiltres
+                texte = "Cliquez ici pour filtrer cette liste\n> %d filtres activ√©s" % nbreFiltres
         self.bouton_filtrer.SetToolTip(wx.ToolTip(texte))
 
     def OnBoutonFiltrer(self, event):
@@ -1234,7 +1234,7 @@ class CTRL_Outils(wx.Panel):
 
     def OnMenu(self, event):
         ID = event.GetId()
-        # AccÈder ‡ la gestion des filtres
+        # Acc√©der √† la gestion des filtres
         if ID == 10:
             self.OnBoutonFiltrer(None)
         # Supprimer tous les filtres
@@ -1245,7 +1245,7 @@ class CTRL_Outils(wx.Panel):
             # Tout cocher
         if ID == 20:
             self.listview.CocheListeTout()
-        # Tout dÈcocher
+        # Tout d√©cocher
         if ID == 21:
             self.listview.CocheListeRien()
         # Tout inversion coches

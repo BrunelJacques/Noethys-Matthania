@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
 # Application :    Noethys branche Matthania
 # Site internet :  www.noethys.com
@@ -22,7 +22,7 @@ DICT_CATEGORIES = {
     "navette" : {"singulier":_("ligne de navettes"), "pluriel":_("lignes de navettes"), "image":"Bus"},
     "bateau" : {"singulier":_("ligne maritime"), "pluriel":_("lignes maritimes"), "image":"Bateau"},
     "train" : {"singulier":_("ligne de train"), "pluriel":_("lignes de trains"), "image":"Train"},
-    "pedibus" : {"singulier":_("ligne de pédibus"), "pluriel":_("lignes de pédibus"), "image":"Pedibus"},
+    "pedibus" : {"singulier":_("ligne de pÃ©dibus"), "pluriel":_("lignes de pÃ©dibus"), "image":"Pedibus"},
     }
 
 class Dialog(wx.Dialog):
@@ -33,7 +33,7 @@ class Dialog(wx.Dialog):
         self.categorie = categorie
 
         if self.categorie in DICT_CATEGORIES:
-            # Recherche les caractéristiques de la catégorie
+            # Recherche les caractÃ©ristiques de la catÃ©gorie
             self.categorieSingulier = DICT_CATEGORIES[self.categorie]["singulier"]
             self.categoriePluriel = DICT_CATEGORIES[self.categorie]["pluriel"]
             self.nomImage = DICT_CATEGORIES[self.categorie]["image"]
@@ -42,8 +42,8 @@ class Dialog(wx.Dialog):
         
         # Affichage des textes d'intro
         if self.mode == "selection" :
-            intro = _("Vous pouvez ici sélectionner une %s. Double-cliquez sur une ligne pour effectuer rapidement la sélection.") % self.categorieSingulier
-            titre = _("Sélection d'une %s") % self.categorieSingulier
+            intro = _("Vous pouvez ici sÃ©lectionner une %s. Double-cliquez sur une ligne pour effectuer rapidement la sÃ©lection.") % self.categorieSingulier
+            titre = _("SÃ©lection d'une %s") % self.categorieSingulier
             
         else:
             intro = _("Vous pouvez ici saisir, modifier ou supprimer des %s.") % self.categoriePluriel
@@ -80,8 +80,8 @@ class Dialog(wx.Dialog):
 
     def __set_properties(self):
         self.bouton_ajouter.SetToolTip(_("Cliquez ici pour ajouter une %s") % self.categorieSingulier)
-        self.bouton_modifier.SetToolTip(_("Cliquez ici pour modifier la %s sélectionnée dans la liste") % self.categorieSingulier)
-        self.bouton_supprimer.SetToolTip(_("Cliquez ici pour supprimer la %s sélectionnée dans la liste") % self.categorieSingulier)
+        self.bouton_modifier.SetToolTip(_("Cliquez ici pour modifier la %s sÃ©lectionnÃ©e dans la liste") % self.categorieSingulier)
+        self.bouton_supprimer.SetToolTip(_("Cliquez ici pour supprimer la %s sÃ©lectionnÃ©e dans la liste") % self.categorieSingulier)
         self.bouton_aide.SetToolTip(_("Cliquez ici pour obtenir de l'aide"))
         self.bouton_fermer.SetToolTip(_("Cliquez ici pour fermer"))
         self.bouton_ok.SetToolTip(_("Cliquez ici pour valider et fermer"))
@@ -142,11 +142,11 @@ class Dialog(wx.Dialog):
     def OnBouton_ok(self, event):
         IDligne = self.GetIDligne()
         if IDligne == None :
-            dlg = wx.MessageDialog(self, _("Vous n'avez sélectionné aucune ligne dans la liste"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Vous n'avez sÃ©lectionnÃ© aucune ligne dans la liste"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return
-        # Fermeture de la fenêtre
+        # Fermeture de la fenÃªtre
         self.EndModal(wx.ID_OK)
 
 if __name__ == "__main__":

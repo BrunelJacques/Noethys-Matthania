@@ -1,7 +1,7 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
-# Application :    Noethys, gestion multi-activités
+# Application :    Noethys, gestion multi-activitÃ©s
 # Site internet :  www.noethys.com
 # Auteur:           Ivan LUCAS
 # Copyright:       (c) 2010-11 Ivan LUCAS
@@ -36,12 +36,12 @@ class Calendrier(wx.ScrolledWindow):
         
         self.SetMinSize((100, 140))
         
-        # Variables à ne surtout pas changer
+        # Variables Ã  ne surtout pas changer
         self.caseSurvol = None
         self.multiSelect = None
         self.onLeave = True
         
-        # Variables qui peuvent être changées
+        # Variables qui peuvent Ãªtre changÃ©es
         self.listeSelections = []
         
         self.ecartCases = 2                      # Ecart en pixels entre les cases jours d'un mois
@@ -50,12 +50,12 @@ class Calendrier(wx.ScrolledWindow):
         self.couleurFond = (255, 255, 255) #(255, 255, 255)       # Couleur du fond du calendrier
         self.couleurNormal = (255, 255, 255) #(214, 223, 247) #(175, 225, 251)     # Couleur d'un jour normal du lundi au vendredi
         self.couleurWE = (231, 245, 252)  #(171, 249, 150)         # Couleur des samedis et dimanche
-        self.couleurSelect = (55, 228, 9)        # Couleur du fond de la case si celle-ci est sélectionnée
-        self.couleurSurvol = (0, 0, 0)       # Couleur du bord de la case si celle-ci est survolée
+        self.couleurSelect = (55, 228, 9)        # Couleur du fond de la case si celle-ci est sÃ©lectionnÃ©e
+        self.couleurSurvol = (0, 0, 0)       # Couleur du bord de la case si celle-ci est survolÃ©e
         self.couleurFontJours = (0, 0, 0)
         self.couleurVacances = (255, 255, 255)    # Couleur des cases dates d'ouverture de la structure
         self.couleurFontJoursAvecPresents = (255, 0, 0)
-        self.couleurFerie = (180, 180, 180) # couleur des jours fériés
+        self.couleurFerie = (180, 180, 180) # couleur des jours fÃ©riÃ©s
 
         self.headerMois = True
         self.headerJours = True
@@ -64,7 +64,7 @@ class Calendrier(wx.ScrolledWindow):
         self.moisCalendrier = 2
         self.anneeCalendrier = 2008
 
-        self.selectExclureWE = True # Inclure les WE quand une période de vacs est sélectionnée dans le menu contextuel
+        self.selectExclureWE = True # Inclure les WE quand une pÃ©riode de vacs est sÃ©lectionnÃ©e dans le menu contextuel
 
 
         # Pour statusBar :
@@ -169,12 +169,12 @@ class Calendrier(wx.ScrolledWindow):
         annee = self.anneeCalendrier
 
         if self.typeCalendrier == "mensuel" :
-            # Création d'un calendrier mensuel
+            # CrÃ©ation d'un calendrier mensuel
             mois = self.moisCalendrier
             self.listeJoursAvecPresents = self.Importation_JoursAvecPresents(annee=annee, mois=mois)
             self.DrawMonth(dc,mois, annee, 0, 0, largeur, hauteur)
         else:
-            # Création d'un calendrier annuel
+            # CrÃ©ation d'un calendrier annuel
             largeurMois = largeur / 4.0
             hauteurMois = hauteur / 3.0
             numMois = 1
@@ -205,7 +205,7 @@ class Calendrier(wx.ScrolledWindow):
         event.Skip()
         
     def VerifKeyStates(self):
-        """ est utilisé pour être sûr que le programme a bien remarqué les touches pressées """
+        """ est utilisÃ© pour Ãªtre sÃ»r que le programme a bien remarquÃ© les touches pressÃ©es """
         etat_Control = wx.GetKeyState(wx.WXK_CONTROL)
         etat_Shift = wx.GetKeyState(wx.WXK_SHIFT) 
         etat_Alt = wx.GetKeyState(wx.WXK_ALT) 
@@ -220,7 +220,7 @@ class Calendrier(wx.ScrolledWindow):
             self.multiSelectWE = False
 
     def OnLeftDown(self, event):
-        """ Sélection de la case cliquée """  
+        """ SÃ©lection de la case cliquÃ©e """  
         self.VerifKeyStates()   
         if self.multiSelections == False :
             self.multiSelect = None
@@ -240,7 +240,7 @@ class Calendrier(wx.ScrolledWindow):
             
                 # CASES DATES -----------------------------------------------------------------------        
                 
-                # Si la case est déjà sélectionnée, on la supprime de la liste des sélections
+                # Si la case est dÃ©jÃ  sÃ©lectionnÃ©e, on la supprime de la liste des sÃ©lections
                 if len(self.listeSelections) != 0 :
                     if date in self.listeSelections :
                         self.listeSelections.remove(date)
@@ -248,7 +248,7 @@ class Calendrier(wx.ScrolledWindow):
                         self.SendDates() 
                         return
                                         
-                # Ajout de la case à la liste des sélections
+                # Ajout de la case Ã  la liste des sÃ©lections
                 if self.multiSelect == "CONTROL" :
                     # MultiSelections avec la touche CTRL
                     self.listeSelections.append(date)
@@ -265,7 +265,7 @@ class Calendrier(wx.ScrolledWindow):
                     jourDebut = previousDate
                     jourFin = date
 
-                    # Si sélection inverse
+                    # Si sÃ©lection inverse
                     if jourDebut > jourFin:
                         jourDebut = date
                         jourFin = previousDate
@@ -281,7 +281,7 @@ class Calendrier(wx.ScrolledWindow):
                             if dateEnCours.isoweekday() == 6 or dateEnCours.isoweekday() == 7:
                                 continue
 
-                        # Mémorisation de la date
+                        # MÃ©morisation de la date
                         if not dateEnCours in self.listeSelections :
                             self.listeSelections.append(dateEnCours)
 
@@ -296,7 +296,7 @@ class Calendrier(wx.ScrolledWindow):
                     self.SendDates() 
                     
                 else:
-                    # Sélection Unique
+                    # SÃ©lection Unique
                     self.listeSelections = []
                     self.listeSelections.append(date)
                     self.MAJAffichage()
@@ -312,7 +312,7 @@ class Calendrier(wx.ScrolledWindow):
             for caseJour in self.listeCasesJours :
                 if (caseJour[0] <= x <= (caseJour[0]+caseJour[2])) and (caseJour[1] <= y <= (caseJour[1]+caseJour[3])) :
                     
-                    # Sélection par colonne
+                    # SÃ©lection par colonne
                     if self.multiSelect == "CONTROL" or self.multiSelect == "SHIFT":
                         deselect = []
                         nbreSemaines = 0
@@ -329,13 +329,13 @@ class Calendrier(wx.ScrolledWindow):
                                 else:
                                     deselect.append(dateTemp)
 
-                        # Si tous les jours ont déjà été sélectionnés, c'est que l'on doit désélectionner tout le mois :
+                        # Si tous les jours ont dÃ©jÃ  Ã©tÃ© sÃ©lectionnÃ©s, c'est que l'on doit dÃ©sÃ©lectionner tout le mois :
                         if len(deselect) == nbreSemaines:
                             for date in deselect:
                                 self.listeSelections.remove(date)                            
                         
                     else:
-                        # Sélection Unique
+                        # SÃ©lection Unique
                         tempSelections = []
                         deselect = []
                         nbreSemaines = 0
@@ -351,11 +351,11 @@ class Calendrier(wx.ScrolledWindow):
                                 else:
                                     deselect.append(dateTemp)
 
-                        # Si tous les jours ont déjà été sélectionnés, c'est que l'on doit désélectionner tout le mois :
+                        # Si tous les jours ont dÃ©jÃ  Ã©tÃ© sÃ©lectionnÃ©s, c'est que l'on doit dÃ©sÃ©lectionner tout le mois :
                         if len(deselect) == nbreSemaines:
                             self.listeSelections = []
                         else:
-                            # Sélection de tout le mois
+                            # SÃ©lection de tout le mois
                             self.listeSelections = []
                             for date in tempSelections:
                                 self.listeSelections.append(date)
@@ -368,7 +368,7 @@ class Calendrier(wx.ScrolledWindow):
         event.Skip()
     
     def SendDates(self):
-        """ Envoie la liste des dates sélectionnées """
+        """ Envoie la liste des dates sÃ©lectionnÃ©es """
         event = SelectDatesEvent(selections=self.listeSelections)
         wx.PostEvent(self.GetParent(), event)
 
@@ -384,7 +384,7 @@ class Calendrier(wx.ScrolledWindow):
         event.Skip()
         
     def OnEnter(self, event):
-        txt = _("Restez appuyer sur les touches CONTROL, SHIFT ou ALT pour sélectionner plusieurs jours à la fois.")
+        txt = _("Restez appuyer sur les touches CONTROL, SHIFT ou ALT pour sÃ©lectionner plusieurs jours Ã  la fois.")
         try : wx.GetApp().GetTopWindow().SetStatusText(txt, 1)
         except : pass
         event.Skip()
@@ -398,7 +398,7 @@ class Calendrier(wx.ScrolledWindow):
         # Redessine la case
         caractCase = self.dictCases[IDobjet]
         self.DrawCase(dc, caractCase[4], caractCase[0], caractCase[1], caractCase[2], caractCase[3], survol=survol)
-        # Redessine uniquement la zone modifiée
+        # Redessine uniquement la zone modifiÃ©e
         r = dc.GetIdBounds(IDobjet)
         self.OffsetRect(r)
         self.RefreshRect(r, False)
@@ -410,11 +410,11 @@ class Calendrier(wx.ScrolledWindow):
         IDobjet = 0
         if len(listeObjets) != 0 :
             IDobjet = listeObjets[0]
-            # Si cette case est déjà actuellement survolée, on passe...
+            # Si cette case est dÃ©jÃ  actuellement survolÃ©e, on passe...
             if self.caseSurvol != None:
                 if self.caseSurvol == IDobjet : return
-            # Activation de la case sélectionnée        
-            # Si une case a déjà été survolée avant, on l'annule
+            # Activation de la case sÃ©lectionnÃ©e        
+            # Si une case a dÃ©jÃ  Ã©tÃ© survolÃ©e avant, on l'annule
             if self.caseSurvol != None :
                 self.RedrawCase(self.caseSurvol, survol=False)
             # Redessine la nouvelle case
@@ -424,7 +424,7 @@ class Calendrier(wx.ScrolledWindow):
             # Ecriture d'un texte dans la statutBar
             date = self.IDobjetEnDate(IDobjet)
             listeJours = ("Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi", "Dimanche")
-            listeMois = (_("janvier"), _("février"), _("mars"), _("avril"), _("mai"), _("juin"), _("juillet"), _("août"), _("septembre"), _("octobre"), _("novembre"), _("décembre"))
+            listeMois = (_("janvier"), _("fÃ©vrier"), _("mars"), _("avril"), _("mai"), _("juin"), _("juillet"), _("aoÃ»t"), _("septembre"), _("octobre"), _("novembre"), _("dÃ©cembre"))
             dateStr = listeJours[date.weekday()] + " " + str(date.day) + " " + listeMois[date.month-1] + " " + str(date.year)
             texteStatusBar = dateStr
             
@@ -432,12 +432,12 @@ class Calendrier(wx.ScrolledWindow):
             if date in self.joursVacances:
                 texteStatusBar += _(" | Jour de vacances")
                 
-            # Si c'est un jour férié
+            # Si c'est un jour fÃ©riÃ©
             if (date.day, date.month) in self.listeFeriesFixes :
-                texteStatusBar += _(" | Jour férié")
+                texteStatusBar += _(" | Jour fÃ©riÃ©")
             else:
                 if date in self.listeFeriesVariables :
-                    texteStatusBar += _(" | Jour férié")
+                    texteStatusBar += _(" | Jour fÃ©riÃ©")
             
             # Actualisation la statusBar
             try : wx.GetApp().GetTopWindow().SetStatusText(texteStatusBar,0)
@@ -446,7 +446,7 @@ class Calendrier(wx.ScrolledWindow):
             
             return
         
-        # Si on ne survole aucune case : Désactivation de la case précédemment sélectionnée
+        # Si on ne survole aucune case : DÃ©sactivation de la case prÃ©cÃ©demment sÃ©lectionnÃ©e
         if self.caseSurvol != None :
             self.RedrawCase(self.caseSurvol, survol=False)
             self.caseSurvol = None
@@ -460,11 +460,11 @@ class Calendrier(wx.ScrolledWindow):
         datesMois = calendar.monthcalendar(annee, mois)
         nbreSemaines = len(datesMois)
 
-        # Création de l'entete avec le nom du mois
+        # CrÃ©ation de l'entete avec le nom du mois
         if self.headerMois == True :
             hautMois, yMois = self.DrawHeaderMois(dc, nbreSemaines, mois, annee, xMois, yMois, largMois, hautMois)
         
-        # Création de l'entete avec les noms des jours
+        # CrÃ©ation de l'entete avec les noms des jours
         if self.headerJours == True :
             hautMois, yMois = self.DrawHeaderJours(dc, nbreSemaines, mois, annee, xMois, yMois, largMois, hautMois)
 
@@ -472,21 +472,21 @@ class Calendrier(wx.ScrolledWindow):
         largCase = (largMois / 7.0)
         hautCase = (hautMois / float(nbreSemaines))
 
-        # Créée les cases jours
+        # CrÃ©Ã©e les cases jours
         for numSemaine in range(nbreSemaines):
             for numJour in range(7):
 
                 jour = datesMois[numSemaine][numJour]
                 
                 if jour != 0:
-                    # Crée les données de la case
+                    # CrÃ©e les donnÃ©es de la case
                     x = int(xMois+(largCase*numJour))
                     y = int(yMois+(hautCase*numSemaine))
                     l = int(largCase - self.ecartCases)
                     h = int(hautCase - self.ecartCases)
                     texteDate = datetime.date(annee, mois, jour)
 
-                    # Enregistrement des données dans une liste     
+                    # Enregistrement des donnÃ©es dans une liste     
                     caractCase = (x, y, l, h, texteDate)
                     IDcase = self.DateEnIDobjet(texteDate)
                     self.dictCases[IDcase] = caractCase
@@ -518,7 +518,7 @@ class Calendrier(wx.ScrolledWindow):
         listeJours = ("Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi", "Dimanche")
         largCase = (largMois / 7.0)
         hautCase = (hautMois / float(nbreSemaines))
-        # Réglage de la police
+        # RÃ©glage de la police
         dc.SetTextForeground(self.couleurFontJours)
         taille = self.tailleFont(largCase, hautCase)
         font = wx.Font(taille, wx.FONTFAMILY_DEFAULT, wx.FONTSTYLE_NORMAL, wx.FONTWEIGHT_NORMAL)
@@ -528,7 +528,7 @@ class Calendrier(wx.ScrolledWindow):
         for jour in range(7):
             texte = listeJours[jour]
             texteComplet = (jour, mois, annee)
-            # Réglage du format du texte en fonction de la taille de la case
+            # RÃ©glage du format du texte en fonction de la taille de la case
             if largCase < 50 :
                 texte = texte[:3]
             if largCase < 25 :
@@ -537,7 +537,7 @@ class Calendrier(wx.ScrolledWindow):
             coordX = int(xMois+x+(largCase/2)-(largTexte/2))
             coordY = int(yMois+(hautHeader/2)-(hautTexte/2))
             dc.DrawText(texte, coordX, coordY)
-            # Mémorisation des jours et de leurs coordonnées
+            # MÃ©morisation des jours et de leurs coordonnÃ©es
             self.listeCasesJours.append((coordX, coordY, largTexte, hautTexte, texteComplet))
             x += largCase
             
@@ -545,10 +545,10 @@ class Calendrier(wx.ScrolledWindow):
 
     def DrawHeaderMois(self, dc, nbreSemaines, mois, annee, xMois, yMois, largMois, hautMois):
         """ Dessine un header comportant le nom du mois """
-        listeMois = (_("Janvier"), _("Février"),_("Mars"), _("Avril"), _("Mai"), _("Juin"), _("Juillet"), _("Août"), _("Septembre"), _("Octobre"), _("Novembre"), _("Décembre"))
+        listeMois = (_("Janvier"), _("FÃ©vrier"),_("Mars"), _("Avril"), _("Mai"), _("Juin"), _("Juillet"), _("AoÃ»t"), _("Septembre"), _("Octobre"), _("Novembre"), _("DÃ©cembre"))
         largCase = (largMois / 7.0)
         hautCase = (hautMois / float(nbreSemaines))
-        # Réglage de la police
+        # RÃ©glage de la police
         dc.SetTextForeground(self.couleurFontJours)
         taille = self.tailleFont(largCase, hautCase)        
         font = wx.Font(taille, wx.FONTFAMILY_DEFAULT, wx.FONTSTYLE_NORMAL, wx.FONTWEIGHT_BOLD)
@@ -583,19 +583,19 @@ class Calendrier(wx.ScrolledWindow):
         if jourSemaine == 6 or jourSemaine == 7:
             dc.SetBrush(wx.Brush(self.couleurWE))
             
-        # Si c'est un jour férié
+        # Si c'est un jour fÃ©riÃ©
         if (texteDate.day, texteDate.month) in self.listeFeriesFixes :
             dc.SetBrush(wx.Brush(self.couleurFerie))
         else:
             if texteDate in self.listeFeriesVariables :
                 dc.SetBrush(wx.Brush(self.couleurFerie))
           
-        # Si c'est une case survolée
+        # Si c'est une case survolÃ©e
         if survol == True :
             #dc.SetBrush(wx.Brush('black', wx.TRANSPARENT))
             dc.SetPen(wx.Pen(self.couleurSurvol, 1))
             
-        # Dessine d'une case sélectionnée
+        # Dessine d'une case sÃ©lectionnÃ©e
         if len(self.listeSelections) != 0 :
             if texteDate in self.listeSelections:
                 dc.SetBrush(wx.Brush(self.couleurSelect))
@@ -631,12 +631,12 @@ class Calendrier(wx.ScrolledWindow):
         
     def tailleFont(self, l, h):
 
-        # On prend le côté le plus petit
+        # On prend le cÃ´tÃ© le plus petit
         if l > h :
             cote = h
         else:
             cote = l
-        # On définit des ordres de grandeur
+        # On dÃ©finit des ordres de grandeur
         if cote <= 14: return 6
         if cote <= 20: return 7
         if cote <= 40: return 7
@@ -683,11 +683,11 @@ class Calendrier(wx.ScrolledWindow):
             listeVacances2.append(datedebut)
             listeTemp = []
             for x in range((datefin-datedebut).days) :
-                # Ajout à la liste des jours de vacances (qui sert au coloriage de la case)
+                # Ajout Ã  la liste des jours de vacances (qui sert au coloriage de la case)
                 datedebut = datedebut + datetime.timedelta(days=1)        
                 listeVacances2.append(datedebut)
                 listeTemp.append(datedebut)
-            # Ajout au dictionnaire des vacances (qui sert à sélectionner une période de vacs dans le calendrier)
+            # Ajout au dictionnaire des vacances (qui sert Ã  sÃ©lectionner une pÃ©riode de vacs dans le calendrier)
             listePeriodesVacs.append( (annee, nom, tuple(listeTemp)) )
 
         return listeVacances2, listePeriodesVacs
@@ -725,7 +725,7 @@ class Calendrier(wx.ScrolledWindow):
             dateDebut = str(annee) + "-" + strMois + "-01"
             dateFin = str(annee) + "-" + strMois + "-31"
         
-        """ Importation des dates ou il y a des présents """
+        """ Importation des dates ou il y a des prÃ©sents """
         DB = GestionDB.DB()
         req = """
         SELECT date
@@ -754,24 +754,24 @@ class Calendrier(wx.ScrolledWindow):
         if self.selectionInterdite == True :
             return
         
-        # Création du menu
+        # CrÃ©ation du menu
         menu = UTILS_Adaptations.Menu()
         
         if self.multiSelections == True :
             
-            # Si une date a bien été cliquée :
+            # Si une date a bien Ã©tÃ© cliquÃ©e :
             if texteDate != None :
-                # Vérifie si date déjà sélectionnée
+                # VÃ©rifie si date dÃ©jÃ  sÃ©lectionnÃ©e
                 if texteDate in self.listeSelections:
                     select = True
                 else :
                     select = False
-                # Sélection/déselection du jour cliqué
+                # SÃ©lection/dÃ©selection du jour cliquÃ©
                 self.popupID1 = wx.Window.NewControlId()
                 if select == False :
-                    texte = _("Sélectionner le %02d/%02d/%04d") % (texteDate.day, texteDate.month, texteDate.year)
+                    texte = _("SÃ©lectionner le %02d/%02d/%04d") % (texteDate.day, texteDate.month, texteDate.year)
                 else:
-                    texte = _("Désélectionner le %02d/%02d/%04d") % (texteDate.day, texteDate.month, texteDate.year)
+                    texte = _("DÃ©sÃ©lectionner le %02d/%02d/%04d") % (texteDate.day, texteDate.month, texteDate.year)
                 menu.Append(self.popupID1, texte)
                 self.Bind(wx.EVT_MENU, self.OnPopup1, id=self.popupID1)
                 
@@ -779,39 +779,39 @@ class Calendrier(wx.ScrolledWindow):
         
         # Choisir la date d'aujourd'hui
         self.popupID4 = wx.Window.NewControlId()
-        menu.Append(self.popupID4, _("Sélectionner aujourd'hui"))
+        menu.Append(self.popupID4, _("SÃ©lectionner aujourd'hui"))
         self.Bind(wx.EVT_MENU, self.OnPopup4, id=self.popupID4)
         
         if self.multiSelections == True :
             
             # Choisir tout le mois
             self.popupID5 = wx.Window.NewControlId()
-            menu.Append(self.popupID5, _("Sélectionner tout le mois"))
+            menu.Append(self.popupID5, _("SÃ©lectionner tout le mois"))
             self.Bind(wx.EVT_MENU, self.OnPopup5, id=self.popupID5)
             
-            # Choisir une période de vacances
+            # Choisir une pÃ©riode de vacances
             self.popupID3 = wx.Window.NewControlId()
             if len(self.listePeriodesVacs) != 0 :
                 sm = UTILS_Adaptations.Menu()
                 index = 0
                 self.listePeriodesVacs.reverse()
-                # Seules les 20 dernières périodes sont retenues
+                # Seules les 20 derniÃ¨res pÃ©riodes sont retenues
                 for annee, nomPeriode, listeJours in self.listePeriodesVacs[:20] :
                     id = 1000 + index
                     sm.Append(id, nomPeriode + " " + str(annee))
                     self.Bind(wx.EVT_MENU, self.OnPopup3, id=id)
                     index += 1
                 # Inclus le sous-menu dans le menu
-                menu.AppendMenu(self.popupID3, _("Sélectionner une période de vacances"), sm)
+                menu.AppendMenu(self.popupID3, _("SÃ©lectionner une pÃ©riode de vacances"), sm)
         
-            # Tout désélectionner
+            # Tout dÃ©sÃ©lectionner
             self.popupID7 = wx.Window.NewControlId()
-            menu.Append(self.popupID7, _("Tout désélectionner"))
+            menu.Append(self.popupID7, _("Tout dÃ©sÃ©lectionner"))
             self.Bind(wx.EVT_MENU, self.OnPopup7, id=self.popupID7)
             
-            # Exclure les jours de week-end dans les sélections
+            # Exclure les jours de week-end dans les sÃ©lections
             self.popupID6 = wx.Window.NewControlId()
-            menu.Append(self.popupID6, _("Exclure les week-ends des sélections"), _("Exclure les week-ends de la sélection"), wx.ITEM_CHECK)
+            menu.Append(self.popupID6, _("Exclure les week-ends des sÃ©lections"), _("Exclure les week-ends de la sÃ©lection"), wx.ITEM_CHECK)
             if self.selectExclureWE == True :
                 menu.Check(self.popupID6, True)
             self.Bind(wx.EVT_MENU, self.OnPopup6, id=self.popupID6)
@@ -836,23 +836,23 @@ class Calendrier(wx.ScrolledWindow):
 
 
     def OnPopup1(self, event):
-        """ Sélection ou désélection """       
+        """ SÃ©lection ou dÃ©sÃ©lection """       
         texteDate = self.IDobjetEnDate(self.caseSurvol)
 
-        # Vérifie si date déjà sélectionnée
+        # VÃ©rifie si date dÃ©jÃ  sÃ©lectionnÃ©e
         if texteDate in self.listeSelections:
             select = True
         else :
             select = False
 
-        # Désélection de la date
+        # DÃ©sÃ©lection de la date
         if select == True :
             self.listeSelections.remove(texteDate)
             self.SelectJours(self.listeSelections)
 ##            self.RedrawCase(self.caseSurvol, survol=True)
             return
 
-        # Sélection de la date
+        # SÃ©lection de la date
         else:
             self.listeSelections.append(texteDate)
             self.SelectJours(self.listeSelections)
@@ -867,12 +867,12 @@ class Calendrier(wx.ScrolledWindow):
 
 
     def OnPopup3(self, event):
-        """ Sélection d'une période de vacances """
+        """ SÃ©lection d'une pÃ©riode de vacances """
         index = event.GetId()-1000
         nomPeriode, annee, listeJours = self.listePeriodesVacs[index]
-        # Mets les jours de vacances dans la liste de sélections
+        # Mets les jours de vacances dans la liste de sÃ©lections
 
-        # Enleve les week-ends si nécessaires :
+        # Enleve les week-ends si nÃ©cessaires :
         if self.selectExclureWE == True :
             listeJoursTmp = []
             for jour in listeJours :
@@ -885,7 +885,7 @@ class Calendrier(wx.ScrolledWindow):
         
 
     def OnPopup6(self, event):
-        """ Inclure ou non les week-ends dans la sélection """
+        """ Inclure ou non les week-ends dans la sÃ©lection """
         self.selectExclureWE = event.IsChecked()
 
     def OnPopup4(self, event):
@@ -909,21 +909,21 @@ class Calendrier(wx.ScrolledWindow):
         self.SelectJours(listeJours)
       
     def OnPopup7(self, event):
-        """ Tout désélectionner """
+        """ Tout dÃ©sÃ©lectionner """
         self.SelectJours( listeJours=[] )
       
     def SelectJours(self, listeJours=[]):
-        """ Met à jour l'affichage du calendrier et le planning en fonction des sélections """
+        """ Met Ã  jour l'affichage du calendrier et le planning en fonction des sÃ©lections """
         self.listeSelections = listeJours
         if len(listeJours) != 0 :
-            # Se place sur le mois ou l'année du premier jour de la période de vacances sélectionnée
+            # Se place sur le mois ou l'annÃ©e du premier jour de la pÃ©riode de vacances sÃ©lectionnÃ©e
             moisDebut, anneeDebut = listeJours[0].month, listeJours[0].year
             self.moisCalendrier = moisDebut
             self.anneeCalendrier = anneeDebut
         # Actualisation de l'affichage
         self.SendDates()
         self.MAJAffichage()
-        # Met à jour l'affichage des contrôles de navigation du calendrier
+        # Met Ã  jour l'affichage des contrÃ´les de navigation du calendrier
         try : self.GetParent().MAJcontrolesNavigation(self.moisCalendrier, self.anneeCalendrier)
         except : pass
 
@@ -952,7 +952,7 @@ class CTRL(wx.Panel):
         self.selectionInterdite = selectionInterdite
         self.typeCalendrier = typeCalendrier
         
-        # Création du contrôle calendrier
+        # CrÃ©ation du contrÃ´le calendrier
         self.calendrier = Calendrier(self, -1, multiSelections=multiSelections, selectionInterdite=selectionInterdite, typeCalendrier=typeCalendrier)
         
         # Attribution des couleurs au calendrier
@@ -964,10 +964,10 @@ class CTRL(wx.Panel):
         self.calendrier.couleurSelect = (255, 162, 0)
         self.calendrier.couleurVacances = (255, 255, 187)
         
-        # Création des autres widgets
-        self.listeMois = [_("Janvier"), _("Février"), _("Mars"), _("Avril"), _("Mai"), _("Juin"), _("Juillet"), _("Août"), _("Septembre"), _("Octobre"), _("Novembre"), _("Décembre")]
+        # CrÃ©ation des autres widgets
+        self.listeMois = [_("Janvier"), _("FÃ©vrier"), _("Mars"), _("Avril"), _("Mai"), _("Juin"), _("Juillet"), _("AoÃ»t"), _("Septembre"), _("Octobre"), _("Novembre"), _("DÃ©cembre")]
         if "linux" in sys.platform :
-            self.listeMois = [_("Janv."), _("Fév."), _("Mars"), _("Avril"), _("Mai"), _("Juin"), _("Juil."), _("Août"), _("Sept."), _("Oct."), _("Nov."), _("Déc.")]
+            self.listeMois = [_("Janv."), _("FÃ©v."), _("Mars"), _("Avril"), _("Mai"), _("Juin"), _("Juil."), _("AoÃ»t"), _("Sept."), _("Oct."), _("Nov."), _("DÃ©c.")]
         self.combo_mois = wx.ComboBox(self, -1, "" , (-1, -1) , (70, -1), self.listeMois , wx.CB_READONLY)
         
         self.spin = wx.SpinButton(self, -1, size=(17, 20),  style=wx.SP_VERTICAL)
@@ -989,7 +989,7 @@ class CTRL(wx.Panel):
         
         self.MAJPeriodeCalendrier()
         
-        # Sélection de Aujourdh'ui
+        # SÃ©lection de Aujourdh'ui
         if afficheAujourdhui == True and self.selectionInterdite == False :
             self.calendrier.SelectJours( [datetime.date.today(),] )
             
@@ -1057,7 +1057,7 @@ class CTRL(wx.Panel):
         self.calendrier.SelectJours(listeDates) 
         
     def MAJselectionDates(self, listeDates) :
-        """ Envoie les dates sélectionnée au module Presences """
+        """ Envoie les dates sÃ©lectionnÃ©e au module Presences """
         self.SetSelectionDates(listeDates)
         self.GetGrandParent().GetParent().MAJpanelPlanning()
         self.GetGrandParent().GetParent().panelPersonnes.listCtrlPersonnes.CreateCouleurs()
@@ -1078,7 +1078,7 @@ class CTRL(wx.Panel):
             self.combo_mois.SetSelection(mois-1)
             self.combo_annee.SetValue(annee)
         else:
-            # Changement de l'année uniquement
+            # Changement de l'annÃ©e uniquement
             annee = int(self.combo_annee.GetValue()) + x
             self.combo_annee.SetValue(annee)
         self.spin.SetValue(0)

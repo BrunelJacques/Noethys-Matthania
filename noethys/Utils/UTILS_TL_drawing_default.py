@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 
 # Copyright (C) 2009  Rickard Lindberg, Roger Lindberg
 #
@@ -54,8 +54,8 @@ DATA_INDICATOR_SIZE = 10
 
 LISTE_JOURS = (_("Lundi"), _("Mardi"), _("Mercredi"), _("Jeudi"), _("Vendredi"), _("Samedi"), _("Dimanche"))
 LISTE_JOURS_ABREGE = (_("Lun"), _("Mar"), _("Mer"), _("Jeu"), _("Ven"), _("Sam"), _("Dim"))
-LISTE_MOIS = (_("Janvier"), _("Février"), _("Mars"), _("Avril"), _("Mai"), _("Juin"), _("Juillet"), _("Août"), _("Septembre"), _("Octobre"), _("Novembre"), _("Décembre"))
-LISTE_MOIS_ABREGE = (_("Jan."), _("Fév."), _("Mars"), _("Avr."), _("Mai"), _("Juin"), _("Juil."), _("Août"), _("Sept."), _("Oct."), _("Nov."), _("Déc."))
+LISTE_MOIS = (_("Janvier"), _("FÃ©vrier"), _("Mars"), _("Avril"), _("Mai"), _("Juin"), _("Juillet"), _("AoÃ»t"), _("Septembre"), _("Octobre"), _("Novembre"), _("DÃ©cembre"))
+LISTE_MOIS_ABREGE = (_("Jan."), _("FÃ©v."), _("Mars"), _("Avr."), _("Mai"), _("Juin"), _("Juil."), _("AoÃ»t"), _("Sept."), _("Oct."), _("Nov."), _("DÃ©c."))
 
 
 class Strip(object):

@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #-----------------------------------------------------------
 # Application :    Noethys, Matthania
 # Auteur:          Ivan LUCAS, JB, Jacques Brunel
@@ -52,12 +52,12 @@ class Track(object):
         self.date_fin = donnees[12]
 
         # Nom des titulaires de famille
-        self.nomTitulaires = _("IDfamille n°%d") % self.IDfamille
+        self.nomTitulaires = _("IDfamille nÂ°%d") % self.IDfamille
         if parent.dictFamillesRattachees != None :
             if self.IDfamille in parent.dictFamillesRattachees : 
                 self.nomTitulaires = parent.dictFamillesRattachees[self.IDfamille]["nomsTitulaires"]
 
-        # Validité de la pièce
+        # ValiditÃ© de la piÃ¨ce
         if str(datetime.date.today()) <= self.date_fin and self.parti != 1 :
             self.valide = True
         else:
@@ -66,7 +66,7 @@ class Track(object):
 
 class ListView(FastObjectListView):
     def __init__(self,parent, *args, **kwds):
-        # Récupération des paramètres perso
+        # RÃ©cupÃ©ration des paramÃ¨tres perso
         #(IDindividu=IDindividu, dictFamillesRattachees=self.dictFamillesRattachees)
         self.module="OL_IndividuInscriptions.ListView"
         self.IDindividu = kwds.pop("IDindividu", None)
@@ -89,7 +89,7 @@ class ListView(FastObjectListView):
         #fGest = GestionInscription.Forfaits(self)
         self.GetTracks()
         self.InitObjectListView()
-        # Recherche si l'individu est rattaché à d'autres familles
+        # Recherche si l'individu est rattachÃ© Ã  d'autres familles
         self.listeNoms = []
         self.listeFamille = []
         for IDfamille, dictFamille in self.dictFamillesRattachees.items() :
@@ -105,9 +105,9 @@ class ListView(FastObjectListView):
     def InitModel(self):
         self.donnees = self.GetTracks()
 
-    # groupé avec def InitModel(self):
+    # groupÃ© avec def InitModel(self):
     def GetTracks(self):
-        """ Récupération des données """
+        """ RÃ©cupÃ©ration des donnÃ©es """
         listeID = None
         DB = GestionDB.DB()
         req = """SELECT IDinscription, IDindividu, IDfamille,
@@ -163,23 +163,23 @@ class ListView(FastObjectListView):
             liste_Colonnes = [
                 ColumnDefn(_("ID"), "left", 0, "IDinscription", typeDonnee="entier"),
                 ColumnDefn(_("Date"), 'center', 70, "date_inscription", typeDonnee="date", stringConverter=DateEngFr),
-                ColumnDefn(_("Nom de l'activité"), 'left', 110, "nom_activite", typeDonnee="texte", isSpaceFilling=True),
+                ColumnDefn(_("Nom de l'activitÃ©"), 'left', 110, "nom_activite", typeDonnee="texte", isSpaceFilling=True),
                 ColumnDefn(_("Groupe"), 'left', 80, "nom_groupe", typeDonnee="texte"),
-                ColumnDefn(_("Catégorie de tarifs"), 'left', 110, "nom_categorie_tarif", typeDonnee="texte"),
+                ColumnDefn(_("CatÃ©gorie de tarifs"), 'left', 110, "nom_categorie_tarif", typeDonnee="texte"),
                 ColumnDefn(_("Famille"), 'left', 110, "nomTitulaires", typeDonnee="texte"),
                 ]
         else:
             liste_Colonnes = [
                 ColumnDefn(_("ID"), "left", 0, "IDinscription", typeDonnee="entier"),
                 ColumnDefn(_("Date"), 'center', 70, "date_inscription", typeDonnee="date", stringConverter=DateEngFr),
-                ColumnDefn(_("Nom de l'activité"), 'left', 160, "nom_activite", typeDonnee="texte", isSpaceFilling=True),
+                ColumnDefn(_("Nom de l'activitÃ©"), 'left', 160, "nom_activite", typeDonnee="texte", isSpaceFilling=True),
                 ColumnDefn(_("Groupe"), 'left', 100, "nom_groupe", typeDonnee="texte"),
-                ColumnDefn(_("Catégorie de tarifs"), 'left', 100, "nom_categorie_tarif", typeDonnee="texte"),
+                ColumnDefn(_("CatÃ©gorie de tarifs"), 'left', 100, "nom_categorie_tarif", typeDonnee="texte"),
                 ]
 
         self.rowFormatter = rowFormatter
         self.SetColumns(liste_Colonnes)
-        self.SetEmptyListMsg(_("Aucune activité"))
+        self.SetEmptyListMsg(_("Aucune activitÃ©"))
         self.SetEmptyListMsgFont(wx.FFont(11, wx.DEFAULT, faceName="Tekton"))
         self.SetSortColumn(self.columns[1],ascending=False)
         self.SetObjects(self.listeListeView)
@@ -203,7 +203,7 @@ class ListView(FastObjectListView):
         self.selectionTrack = None
         self.GetTracks()
         self.InitObjectListView()
-        # Sélection d'un item
+        # SÃ©lection d'un item
         if self.selectionTrack != None :
             self.SelectObject(self.selectionTrack, deselectOthers=True, ensureVisible=True)
         self.selectionID = None
@@ -221,7 +221,7 @@ class ListView(FastObjectListView):
             noSelection = False
             ID = self.Selection()[0].IDinscription
                 
-        # Création du menu contextuel
+        # CrÃ©ation du menu contextuel
         menuPop = wx.Menu()
 
         # Item Modifier
@@ -260,7 +260,7 @@ class ListView(FastObjectListView):
         menuPop.AppendSeparator()
 
         # Item Apercu avant impression
-        item = wx.MenuItem(menuPop, 40, _("Aperçu avant impression"))
+        item = wx.MenuItem(menuPop, 40, _("AperÃ§u avant impression"))
         bmp = wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Apercu.png"), wx.BITMAP_TYPE_PNG)
         item.SetBitmap(bmp)
         menuPop.Append(item)
@@ -311,8 +311,8 @@ class ListView(FastObjectListView):
         UTILS_Export.ExportExcel(self, titre=_("Liste des inscriptions"))
 
     def GetListeActivites(self):
-        """ Retourne la liste des activités sur lesquelles l'individu est inscrit """
-        """ Sert pour le ctrl DLG_Individu_inscriptions (saisir d'un forfait daté) """
+        """ Retourne la liste des activitÃ©s sur lesquelles l'individu est inscrit """
+        """ Sert pour le ctrl DLG_Individu_inscriptions (saisir d'un forfait datÃ©) """
         listeActivites = []
         for track in self.listeListeView:
             listeActivites.append(track.IDactivite)
@@ -321,7 +321,7 @@ class ListView(FastObjectListView):
 
     def EditerConfirmation(self, event):
         if len(self.Selection()) == 0 :
-            dlg = wx.MessageDialog(self, _("Vous n'avez sélectionné aucune inscription dans la liste !"), _("Erreur"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Vous n'avez sÃ©lectionnÃ© aucune inscription dans la liste !"), _("Erreur"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return

@@ -1,7 +1,7 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
-# Application :    Noethys, gestion multi-activités
+# Application :    Noethys, gestion multi-activitÃ©s
 # Site internet :  www.noethys.com
 # Auteur:           Ivan LUCAS
 # Copyright:       (c) 2010-11 Ivan LUCAS
@@ -75,16 +75,16 @@ class BarreOutils(wx.ToolBar):
         ID_ALIGNER_DROIT = wx.Window.NewControlId()
 
         # Boutons
-        AddTool(self, ID_ALIGNER_GAUCHE, "Images/Teamword/aligner_gauche.png", kind=wx.ITEM_CHECK, label=_("Aligner à gauche"), handler=self.parent.OnAlignLeft, updateUI=self.parent.OnUpdateAlignLeft)
+        AddTool(self, ID_ALIGNER_GAUCHE, "Images/Teamword/aligner_gauche.png", kind=wx.ITEM_CHECK, label=_("Aligner Ã  gauche"), handler=self.parent.OnAlignLeft, updateUI=self.parent.OnUpdateAlignLeft)
         AddTool(self, ID_ALIGNER_CENTRE, "Images/Teamword/aligner_centre.png", kind=wx.ITEM_CHECK, label=_("Centrer"), handler=self.parent.OnAlignCenter, updateUI=self.parent.OnUpdateAlignCenter)
-        AddTool(self, ID_ALIGNER_DROIT, "Images/Teamword/aligner_droit.png", kind=wx.ITEM_CHECK, label=_("Aligner à droite"), handler=self.parent.OnAlignRight, updateUI=self.parent.OnUpdateAlignRight)
+        AddTool(self, ID_ALIGNER_DROIT, "Images/Teamword/aligner_droit.png", kind=wx.ITEM_CHECK, label=_("Aligner Ã  droite"), handler=self.parent.OnAlignRight, updateUI=self.parent.OnUpdateAlignRight)
         self.AddSeparator()
         AddTool(self, ID_GRAS, "Images/Teamword/gras.png", kind=wx.ITEM_CHECK, label=_("Gras"), handler=self.parent.OnBold, updateUI=self.parent.OnUpdateBold)
         AddTool(self, ID_ITALIQUE, "Images/Teamword/italique.png", kind=wx.ITEM_CHECK, label=_("Italique"), handler=self.parent.OnItalic, updateUI=self.parent.OnUpdateItalic)
-        AddTool(self, ID_SOULIGNE, "Images/Teamword/souligne.png", kind=wx.ITEM_CHECK, label=_("Souligné"), handler=self.parent.OnUnderline, updateUI=self.parent.OnUpdateUnderline)
+        AddTool(self, ID_SOULIGNE, "Images/Teamword/souligne.png", kind=wx.ITEM_CHECK, label=_("SoulignÃ©"), handler=self.parent.OnUnderline, updateUI=self.parent.OnUpdateUnderline)
         self.AddSeparator()
         AddTool(self, wx.ID_UNDO, "Images/Teamword/annuler.png", label=_("Annuler"), handler=self.parent.ForwardEvent, updateUI=self.parent.ForwardEvent)
-        AddTool(self, wx.ID_REDO, "Images/Teamword/repeter.png", label=_("Répéter"), handler=self.parent.ForwardEvent, updateUI=self.parent.ForwardEvent)
+        AddTool(self, wx.ID_REDO, "Images/Teamword/repeter.png", label=_("RÃ©pÃ©ter"), handler=self.parent.ForwardEvent, updateUI=self.parent.ForwardEvent)
         self.AddSeparator()
         AddTool(self, wx.ID_CUT, "Images/Teamword/couper.png", label=_("Couper"), handler=self.parent.ForwardEvent, updateUI=self.parent.ForwardEvent)
         AddTool(self, wx.ID_COPY, "Images/Teamword/copier.png", label=_("Copier"), handler=self.parent.ForwardEvent, updateUI=self.parent.ForwardEvent)
@@ -111,7 +111,7 @@ class Dialog(wx.Dialog):
         for motCle, code in MOTSCLES :
             self.listeMotsCles.append(motCle)
         
-        self.staticbox_generalites_staticbox = wx.StaticBox(self, -1, _("Généralites"))
+        self.staticbox_generalites_staticbox = wx.StaticBox(self, -1, _("GÃ©nÃ©ralites"))
         
         # Nom
         self.label_nom = wx.StaticText(self, -1, _("Nom :"))
@@ -123,13 +123,13 @@ class Dialog(wx.Dialog):
         
         # Attribution
         self.ctrl_attribution = wx.CheckBox(self, -1, "")
-        self.label_attribution_1 = wx.StaticText(self, -1, _("Attribuer par défaut lorsque le nombre de jours de retard est entre"))
+        self.label_attribution_1 = wx.StaticText(self, -1, _("Attribuer par dÃ©faut lorsque le nombre de jours de retard est entre"))
         self.ctrl_retard_min = wx.SpinCtrl(self, -1, "", min=0, max=9000)
         self.label_attribution_2 = wx.StaticText(self, -1, _("et"))
         self.ctrl_retard_max = wx.SpinCtrl(self, -1, "", min=0, max=9000)
         
-        # Mots-clés
-        self.staticbox_motscles_staticbox = wx.StaticBox(self, -1, _("Mots-clés disponibles"))
+        # Mots-clÃ©s
+        self.staticbox_motscles_staticbox = wx.StaticBox(self, -1, _("Mots-clÃ©s disponibles"))
         self.ctrl_motscles = wx.ListBox(self, -1, choices=self.listeMotsCles, style=wx.SIMPLE_BORDER)
         self.ctrl_motscles.SetBackgroundColour("#F0FBED")
         
@@ -164,17 +164,17 @@ class Dialog(wx.Dialog):
         else:
             self.SetTitle(_("Saisie d'un texte de rappel"))
         
-        # Init contrôles
+        # Init contrÃ´les
         self.OnCheckAttribution(None)
 
     def __set_properties(self):
         self.ctrl_nom.SetToolTip(wx.ToolTip(_("Saisissez un nom pour ce texte")))
-        self.ctrl_titre.SetToolTip(wx.ToolTip(_("Saisissez le titre qui apparaîtra en entête du document")))
-        self.ctrl_couleur.SetToolTip(wx.ToolTip(_("Sélectionnez une couleur")))
-        self.ctrl_attribution.SetToolTip(wx.ToolTip(_("Cochez cette case pour que ce texte soit automatiquement attribué en fonction du nombre de jours de retard du paiement")))
+        self.ctrl_titre.SetToolTip(wx.ToolTip(_("Saisissez le titre qui apparaÃ®tra en entÃªte du document")))
+        self.ctrl_couleur.SetToolTip(wx.ToolTip(_("SÃ©lectionnez une couleur")))
+        self.ctrl_attribution.SetToolTip(wx.ToolTip(_("Cochez cette case pour que ce texte soit automatiquement attribuÃ© en fonction du nombre de jours de retard du paiement")))
         self.ctrl_retard_min.SetMinSize((60, -1))
         self.ctrl_retard_max.SetMinSize((60, -1))
-        self.ctrl_motscles.SetToolTip(wx.ToolTip(_("Double-cliquez sur un mot-clé pour l'insérer dans le texte\nou recopiez-le directement (avec ses accolades).")))
+        self.ctrl_motscles.SetToolTip(wx.ToolTip(_("Double-cliquez sur un mot-clÃ© pour l'insÃ©rer dans le texte\nou recopiez-le directement (avec ses accolades).")))
         self.bouton_aide.SetToolTip(wx.ToolTip(_("Cliquez ici pour obtenir de l'aide")))
         self.bouton_ok.SetToolTip(wx.ToolTip(_("Cliquez ici pour valider")))
         self.bouton_annuler.SetToolTip(wx.ToolTip(_("Cliquez ici pour annuler")))
@@ -380,7 +380,7 @@ class Dialog(wx.Dialog):
 
     def OnFont(self, evt):
         if not self.ctrl_texte.HasSelection():
-            dlg = wx.MessageDialog(self, _("Vous devez d'abord sélectionner un texte."), _("Police"), wx.OK | wx.ICON_INFORMATION)
+            dlg = wx.MessageDialog(self, _("Vous devez d'abord sÃ©lectionner un texte."), _("Police"), wx.OK | wx.ICON_INFORMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return
@@ -470,7 +470,7 @@ class Dialog(wx.Dialog):
         wx.FileSystem.AddHandler(wx.MemoryFSHandler())
 
     def GetHtmlText(self, imagesIncluses=False):
-        # Récupération de la source HTML
+        # RÃ©cupÃ©ration de la source HTML
         handler = rt.RichTextHTMLHandler()
         if imagesIncluses == True : 
             handler.SetFlags(rt.RICHTEXT_HANDLER_SAVE_IMAGES_TO_BASE64)
@@ -529,7 +529,7 @@ class Dialog(wx.Dialog):
         # Change la balise <p> en <para>
         source = source.replace("<p", "<para")
         source = source.replace("</p>", "</para>")
-        # Supprime des sauts à la ligne
+        # Supprime des sauts Ã  la ligne
         source = source.replace("<br>", "")
         source = source.replace("\r", "")
         source = source.replace("\n", "")
@@ -542,7 +542,7 @@ class Dialog(wx.Dialog):
         return source
 
     def OnBoutonOk(self, event):     
-        # Vérification des données
+        # VÃ©rification des donnÃ©es
         label = self.ctrl_nom.GetValue()
         if label == "" :
             dlg = wx.MessageDialog(self, _("Vous devez obligatoirement saisir un nom !"), "Erreur de saisie", wx.OK | wx.ICON_EXCLAMATION)
@@ -552,7 +552,7 @@ class Dialog(wx.Dialog):
             return        
         
         if self.couleur == (255, 255, 255):
-            dlg = wx.MessageDialog(self, _("Vous devez obligatoirement sélectionner une couleur en cliquant sur le bouton couleur !"), "Erreur de saisie", wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Vous devez obligatoirement sÃ©lectionner une couleur en cliquant sur le bouton couleur !"), "Erreur de saisie", wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             self.ctrl_couleur.SetFocus()
@@ -563,7 +563,7 @@ class Dialog(wx.Dialog):
             retard_min = self.ctrl_retard_min.GetValue()
             retard_max = self.ctrl_retard_max.GetValue()
             if retard_min >= retard_max :
-                dlg = wx.MessageDialog(self, _("Les conditions d'attribution par défaut semblent erronées !"), "Erreur de saisie", wx.OK | wx.ICON_EXCLAMATION)
+                dlg = wx.MessageDialog(self, _("Les conditions d'attribution par dÃ©faut semblent erronÃ©es !"), "Erreur de saisie", wx.OK | wx.ICON_EXCLAMATION)
                 dlg.ShowModal()
                 dlg.Destroy()
                 return   
@@ -579,7 +579,7 @@ class Dialog(wx.Dialog):
             self.ctrl_titre.SetFocus()
             return        
         
-        # Récupération du texte
+        # RÃ©cupÃ©ration du texte
         texteStr = self.ctrl_texte.GetValue() 
         texteXML = self.SaveTexte()
         textePDF = self.HtmlEnReportlab(self.GetHtmlText())
@@ -590,7 +590,7 @@ class Dialog(wx.Dialog):
             self.ctrl_texte.SetFocus()
             return     
         
-        # Pour éviter bug de la police segoe UI
+        # Pour Ã©viter bug de la police segoe UI
         texteXML = texteXML.replace("Segoe UI", "Arial")
         textePDF = textePDF.replace("Segoe UI", "Arial")
         
@@ -611,7 +611,7 @@ class Dialog(wx.Dialog):
             DB.ReqMAJ("textes_rappels", listeDonnees, "IDtexte", self.IDtexte)
         DB.Close()
 
-        # Fermeture fenêtre
+        # Fermeture fenÃªtre
         self.EndModal(wx.ID_OK)
     
     def GetIDtexte(self):
@@ -642,7 +642,7 @@ class Dialog(wx.Dialog):
     def ImpressionTEST(self):
         texte = self.HtmlEnReportlab(self.GetHtmlText())
         
-        # Création du PDF
+        # CrÃ©ation du PDF
         from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle, PageBreak
         from reportlab.platypus.flowables import ParagraphAndImage, Image
         from reportlab.rl_config import defaultPageSize

@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #-----------------------------------------------------------
 # Application :    Noethys? Matthania
 # Site internet :  www.noethys.com
@@ -39,15 +39,15 @@ class ToolBar(wx.ToolBar):
 
         # Boutons
         liste_boutons = [
-            {"ID" : ID_CREER_FAMILLE, "label" : _("Ajouter"), "image" : "Images/32x32/Famille_ajouter.png", "tooltip" : _("Créer une nouvelle famille")},
+            {"ID" : ID_CREER_FAMILLE, "label" : _("Ajouter"), "image" : "Images/32x32/Famille_ajouter.png", "tooltip" : _("CrÃ©er une nouvelle famille")},
             None,
-            {"ID": ID_MODIFIER_FAMILLE, "label": _("Modifier"), "image": "Images/32x32/Famille_modifier.png", "tooltip": _("Modifier la fiche famille de l'individu sélectionné")},
-            {"ID": ID_SUPPRIMER_FAMILLE, "label": _("Supprimer"), "image": "Images/32x32/Famille_supprimer.png", "tooltip": _("Supprimer ou détacher l'individu sélectionné")},
+            {"ID": ID_MODIFIER_FAMILLE, "label": _("Modifier"), "image": "Images/32x32/Famille_modifier.png", "tooltip": _("Modifier la fiche famille de l'individu sÃ©lectionnÃ©")},
+            {"ID": ID_SUPPRIMER_FAMILLE, "label": _("Supprimer"), "image": "Images/32x32/Famille_supprimer.png", "tooltip": _("Supprimer ou dÃ©tacher l'individu sÃ©lectionnÃ©")},
             None,
-            {"ID": ID_OUVRIR_GRILLE, "label": _("Calendrier"), "image": "Images/32x32/Calendrier.png", "tooltip": _("Ouvrir la grille des consommations de l'individu sélectionné\n(ou double-clic sur la ligne + touche CTRL enfoncée)")},
-            {"ID": ID_OUVRIR_FICHE_IND, "label": _("Fiche ind."), "image": "Images/32x32/Personnes.png", "tooltip": _("Ouvrir la fiche individuelle de l'individu sélectionné\n(ou double-clic sur la ligne + touche SHIFT enfoncée)")},
+            {"ID": ID_OUVRIR_GRILLE, "label": _("Calendrier"), "image": "Images/32x32/Calendrier.png", "tooltip": _("Ouvrir la grille des consommations de l'individu sÃ©lectionnÃ©\n(ou double-clic sur la ligne + touche CTRL enfoncÃ©e)")},
+            {"ID": ID_OUVRIR_FICHE_IND, "label": _("Fiche ind."), "image": "Images/32x32/Personnes.png", "tooltip": _("Ouvrir la fiche individuelle de l'individu sÃ©lectionnÃ©\n(ou double-clic sur la ligne + touche SHIFT enfoncÃ©e)")},
             None,
-            {"ID": ID_PARAMETRES, "label": _("Paramètres"), "image": "Images/32x32/Configuration2.png", "type": wx.ITEM_NORMAL, "tooltip": _("Sélectionner les paramètres d'affichage")},
+            {"ID": ID_PARAMETRES, "label": _("ParamÃ¨tres"), "image": "Images/32x32/Configuration2.png", "type": wx.ITEM_NORMAL, "tooltip": _("SÃ©lectionner les paramÃ¨tres d'affichage")},
             {"ID": ID_OUTILS, "label": _("Outils"), "image": "Images/32x32/Configuration.png", "tooltip": _("Outils")},
             ]
         for bouton in liste_boutons :
@@ -100,15 +100,15 @@ class ToolBar(wx.ToolBar):
         self.GetParent().ctrl_listview.MAJ(forceActualisation=True)
         
     def MenuOutils(self, event):
-        # Création du menu Outils
+        # CrÃ©ation du menu Outils
         menuPop = wx.Menu()
             
-        item = wx.MenuItem(menuPop, ID_APERCU, _("Aperçu avant impression"), _("Imprimer la liste des effectifs affichée"))
+        item = wx.MenuItem(menuPop, ID_APERCU, _("AperÃ§u avant impression"), _("Imprimer la liste des effectifs affichÃ©e"))
         item.SetBitmap(wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Apercu.png"), wx.BITMAP_TYPE_PNG))
         menuPop.Append(item)
         self.Bind(wx.EVT_MENU, self.Apercu, id=ID_APERCU)
         
-        item = wx.MenuItem(menuPop, ID_IMPRIMER, _("Imprimer"), _("Imprimer la liste des effectifs affichée"))
+        item = wx.MenuItem(menuPop, ID_IMPRIMER, _("Imprimer"), _("Imprimer la liste des effectifs affichÃ©e"))
         item.SetBitmap(wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Imprimante.png"), wx.BITMAP_TYPE_PNG))
         menuPop.Append(item)
         self.Bind(wx.EVT_MENU, self.Imprimer, id=ID_IMPRIMER)
@@ -166,11 +166,11 @@ class Panel(wx.Panel):
         self.__set_properties()
         self.__do_layout()
         
-        # Recherche paramètres d'affichage de la liste des individus
+        # Recherche paramÃ¨tres d'affichage de la liste des individus
         self.ActualiseParametresAffichage()
 
     def __set_properties(self):
-        mess = "Permet de chercher ausi dans les payeurs ou les noms d'épouse"
+        mess = "Permet de chercher ausi dans les payeurs ou les noms d'Ã©pouse"
         self.coche_inPayeurs.SetToolTip(mess)
         self.coche_inPayeurs.SetValue(wx.CHK_UNCHECKED)
         self.coche_inPayeurs.Bind(wx.EVT_CHECKBOX, self.MAJ)

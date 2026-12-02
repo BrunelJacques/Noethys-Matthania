@@ -1,7 +1,7 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
-# Application :    Noethys, gestion multi-activités
+# Application :    Noethys, gestion multi-activitÃ©s
 # Site internet :  www.noethys.com
 # Auteur:           Ivan LUCAS
 # Copyright:       (c) 2010-11 Ivan LUCAS
@@ -21,9 +21,9 @@ import webbrowser
 LISTE_CATEGORIES = [
     ("facture", _("Facture")),
     ("rappel", _("Rappel")),
-    ("attestation", _("Attestation de présence")),
+    ("attestation", _("Attestation de prÃ©sence")),
     ("attestation_fiscale", _("Attestation fiscale")),
-    ("reglement", _("Règlement")),
+    ("reglement", _("RÃ¨glement")),
     ("individu", _("Individu")),
     ("famille", _("Famille")),
     ("inscription", _("Inscription")),
@@ -100,8 +100,8 @@ class Dialog(wx.Dialog):
         self.parent = parent
         
         # Bandeau
-        titre = _("Modèles de documents")
-        intro = _("Vous pouvez ici paramétrer les modèles de documents PDF. Noethys dispose d'un outil de mise en page qui vous permet de créer rapidement et facilement des documents assortis à la charte graphique de votre établissement.")
+        titre = _("ModÃ¨les de documents")
+        intro = _("Vous pouvez ici paramÃ©trer les modÃ¨les de documents PDF. Noethys dispose d'un outil de mise en page qui vous permet de crÃ©er rapidement et facilement des documents assortis Ã  la charte graphique de votre Ã©tablissement.")
 
         if parent and parent.Name: parentName = parent.Name
         else: parentName = "Test"
@@ -109,15 +109,15 @@ class Dialog(wx.Dialog):
 
         self.ctrl_bandeau = CTRL_Bandeau.Bandeau(self, titre=titre, texte=intro, hauteurHtml=30, nomImage="Images/32x32/Document.png")
         
-        # Catégorie
-        self.stbCategorie = wx.StaticBox(self, -1, _("Catégorie"))
-        self.label_categorie = wx.StaticText(self.stbCategorie, -1, _("Catégorie :"))
+        # CatÃ©gorie
+        self.stbCategorie = wx.StaticBox(self, -1, _("CatÃ©gorie"))
+        self.label_categorie = wx.StaticText(self.stbCategorie, -1, _("CatÃ©gorie :"))
         self.ctrl_categorie = CTRL_Categorie(self.stbCategorie)
         if categorie != None :
             self.ctrl_categorie.SetCategorie(categorie)
         
-        # Modèles
-        self.stbModeles = wx.StaticBox(self, -1, _("Modèles disponibles"))
+        # ModÃ¨les
+        self.stbModeles = wx.StaticBox(self, -1, _("ModÃ¨les disponibles"))
         self.ctrl_modeles = OL_Modeles_docs.ListView(self.stbModeles, id=-1, style=wx.LC_REPORT|wx.SUNKEN_BORDER|wx.LC_SINGLE_SEL|wx.LC_HRULES|wx.LC_VRULES)
         
         self.bouton_ajouter = wx.BitmapButton(self.stbModeles, -1, wx.Bitmap(Chemins.GetStaticPath(u"Images/16x16/Ajouter.png"), wx.BITMAP_TYPE_ANY))
@@ -128,9 +128,9 @@ class Dialog(wx.Dialog):
         self.bouton_importer = wx.BitmapButton(self.stbModeles, -1, wx.Bitmap(Chemins.GetStaticPath(u"Images/16x16/Document_import.png"), wx.BITMAP_TYPE_ANY))
         self.bouton_exporter = wx.BitmapButton(self.stbModeles, -1, wx.Bitmap(Chemins.GetStaticPath(u"Images/16x16/Document_export.png"), wx.BITMAP_TYPE_ANY))
         
-        self.hyper_telecharger = Hyperlien(self.stbModeles, label=_("Télécharger de nouveaux modèles"), infobulle=_("Cliquez ici pour télécharger de nouveaux modèles de documents sur internet"), URL="telecharger")
+        self.hyper_telecharger = Hyperlien(self.stbModeles, label=_("TÃ©lÃ©charger de nouveaux modÃ¨les"), infobulle=_("Cliquez ici pour tÃ©lÃ©charger de nouveaux modÃ¨les de documents sur internet"), URL="telecharger")
         self.label_separation = wx.StaticText(self.stbModeles, -1, "|")
-        self.hyper_proposer = Hyperlien(self.stbModeles, label=_("Proposer un modèle"), infobulle=_("Cliquez ici pour proposer un modèle à la communauté"), URL="proposer")
+        self.hyper_proposer = Hyperlien(self.stbModeles, label=_("Proposer un modÃ¨le"), infobulle=_("Cliquez ici pour proposer un modÃ¨le Ã  la communautÃ©"), URL="proposer")
         
         # Boutons
         self.bouton_aide = CTRL_Bouton_image.CTRL(self, texte=_("Aide"), cheminImage="Images/32x32/Aide.png")
@@ -152,20 +152,20 @@ class Dialog(wx.Dialog):
         self.Bind(wx.EVT_BUTTON, self.OnBoutonFonds, self.bouton_fonds)
         self.Bind(wx.EVT_BUTTON, self.OnBoutonFermer, self.bouton_fermer)
         
-        # Init contrôle
+        # Init contrÃ´le
         self.OnChoixCategorie(None)
 
     def __set_properties(self):
-        self.ctrl_categorie.SetToolTip(wx.ToolTip(_("Sélectionnez ici une catégorie")))
-        self.bouton_ajouter.SetToolTip(wx.ToolTip(_("Cliquez ici pour créer un nouveau modèle")))
-        self.bouton_modifier.SetToolTip(wx.ToolTip(_("Cliquez ici pour modifier le modèle sélectionné dans la liste")))
-        self.bouton_supprimer.SetToolTip(wx.ToolTip(_("Cliquez ici pour supprimer le modèle sélectionné dans la liste")))
-        self.bouton_dupliquer.SetToolTip(wx.ToolTip(_("Cliquez ici pour dupliquer le modèle sélectionné dans la liste")))
-        self.bouton_importer.SetToolTip(wx.ToolTip(_("Cliquez ici pour importer un modèle de document (.ndc)")))
-        self.bouton_exporter.SetToolTip(wx.ToolTip(_("Cliquez ici pour exporter le modèle sélectionné dans la liste (.ndc)")))
-        self.bouton_defaut.SetToolTip(wx.ToolTip(_("Cliquez ici pour définir ce modèle par défaut pour cette catégorie")))
+        self.ctrl_categorie.SetToolTip(wx.ToolTip(_("SÃ©lectionnez ici une catÃ©gorie")))
+        self.bouton_ajouter.SetToolTip(wx.ToolTip(_("Cliquez ici pour crÃ©er un nouveau modÃ¨le")))
+        self.bouton_modifier.SetToolTip(wx.ToolTip(_("Cliquez ici pour modifier le modÃ¨le sÃ©lectionnÃ© dans la liste")))
+        self.bouton_supprimer.SetToolTip(wx.ToolTip(_("Cliquez ici pour supprimer le modÃ¨le sÃ©lectionnÃ© dans la liste")))
+        self.bouton_dupliquer.SetToolTip(wx.ToolTip(_("Cliquez ici pour dupliquer le modÃ¨le sÃ©lectionnÃ© dans la liste")))
+        self.bouton_importer.SetToolTip(wx.ToolTip(_("Cliquez ici pour importer un modÃ¨le de document (.ndc)")))
+        self.bouton_exporter.SetToolTip(wx.ToolTip(_("Cliquez ici pour exporter le modÃ¨le sÃ©lectionnÃ© dans la liste (.ndc)")))
+        self.bouton_defaut.SetToolTip(wx.ToolTip(_("Cliquez ici pour dÃ©finir ce modÃ¨le par dÃ©faut pour cette catÃ©gorie")))
         self.bouton_aide.SetToolTip(wx.ToolTip(_("Cliquez ici pour obtenir de l'aide")))
-        self.bouton_fonds.SetToolTip(wx.ToolTip(_("Cliquez ici pour accéder au paramétrage des fonds de page")))
+        self.bouton_fonds.SetToolTip(wx.ToolTip(_("Cliquez ici pour accÃ©der au paramÃ©trage des fonds de page")))
         self.bouton_fermer.SetToolTip(wx.ToolTip(_("Cliquez ici pour fermer")))
         self.SetMinSize((650, 560))
 
@@ -173,7 +173,7 @@ class Dialog(wx.Dialog):
         grid_sizer_base = wx.FlexGridSizer(rows=4, cols=1, vgap=10, hgap=10)
         grid_sizer_base.Add(self.ctrl_bandeau, 0, wx.EXPAND, 0)
         
-        # Catégorie
+        # CatÃ©gorie
         staticbox_categorie = wx.StaticBoxSizer(self.stbCategorie, wx.VERTICAL)
         grid_sizer_categorie = wx.FlexGridSizer(rows=1, cols=2, vgap=10, hgap=10)
         grid_sizer_categorie.Add(self.label_categorie, 0, wx.ALIGN_RIGHT|wx.ALIGN_CENTER_VERTICAL, 0)
@@ -182,7 +182,7 @@ class Dialog(wx.Dialog):
         staticbox_categorie.Add(grid_sizer_categorie, 1, wx.ALL|wx.EXPAND, 10)
         grid_sizer_base.Add(staticbox_categorie, 1, wx.LEFT|wx.RIGHT|wx.EXPAND, 10)
         
-        # Modèles
+        # ModÃ¨les
         staticbox_modeles = wx.StaticBoxSizer(self.stbModeles, wx.VERTICAL)
         grid_sizer_modeles = wx.FlexGridSizer(rows=2, cols=2, vgap=5, hgap=5)
         grid_sizer_modeles.Add(self.ctrl_modeles, 1, wx.EXPAND, 0)

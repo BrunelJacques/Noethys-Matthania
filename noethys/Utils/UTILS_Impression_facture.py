@@ -1,8 +1,8 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
 # Application :    Noethys, Matthania
-# Module : Génération du pdf à partir du DictValeurs venant d'UTILS_Facturation
+# Module : GÃ©nÃ©ration du pdf Ã  partir du DictValeurs venant d'UTILS_Facturation
 # Auteur:           Ivan LUCAS, JB
 # Copyright:       (c) 2010-11 Ivan LUCAS, JB
 # Licence:         Licence GNU GPL
@@ -31,7 +31,7 @@ from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
 import reportlab.graphics.barcode.code39 as code39
 from reportlab.platypus.flowables import DocAssign, Flowable
 
-SYMBOLE = UTILS_Config.GetParametre("monnaie_symbole", "¤")
+SYMBOLE = UTILS_Config.GetParametre("monnaie_symbole", "â‚¬")
 TAILLE_PAGE = A4
 LARGEUR_PAGE = TAILLE_PAGE[0]
 HAUTEUR_PAGE = TAILLE_PAGE[1]
@@ -41,7 +41,7 @@ DICT_VALEURS = {}
 DICT_OPTIONS = {} 
 
 def TakeFirst(lst):
-    # fonction pour tri sur premier élément de liste ou tuple
+    # fonction pour tri sur premier Ã©lÃ©ment de liste ou tuple
     return lst[0]
 
 def DateEngFr(textDate):
@@ -51,7 +51,7 @@ def DateEngFr(textDate):
     return text
 
 def PeriodeComplete(mois, annee):
-    listeMois = (_("Janvier"), _("Février"), _("Mars"), _("Avril"), _("Mai"), _("Juin"), _("Juillet"), _("Août"), _("Septembre"), _("Octobre"), _("Novembre"), _("Décembre"))
+    listeMois = (_("Janvier"), _("FÃ©vrier"), _("Mars"), _("Avril"), _("Mai"), _("Juin"), _("Juillet"), _("AoÃ»t"), _("Septembre"), _("Octobre"), _("Novembre"), _("DÃ©cembre"))
     periodeComplete = "%02d/%d" % (mois, annee)
     return periodeComplete
 
@@ -62,7 +62,7 @@ def ConvertCouleurPDFpourWX(couleurpdf=(0, 0, 0)):
     return (couleurpdf[0]*255.0, couleurpdf[1]*255.0, couleurpdf[2]*255.0)
 
 def Template(canvas, doc):
-    """ Première page de l'attestation """
+    """ PremiÃ¨re page de l'attestation """
     doc.modeleDoc.DessineFond(canvas) 
     doc.modeleDoc.DessineFormes(canvas)
 
@@ -71,7 +71,7 @@ class MyPageTemplate(PageTemplate):
         self.pageWidth = pageSize[0]
         self.pageHeight = pageSize[1]
         
-        # Récupère les coordonnées du cadre principal
+        # RÃ©cupÃ¨re les coordonnÃ©es du cadre principal
         cadre_principal = doc.modeleDoc.FindObjet("cadre_principal")
         x, y, l, h = doc.modeleDoc.GetCoordsObjet(cadre_principal)
         global CADRE_CONTENU
@@ -84,7 +84,7 @@ class MyPageTemplate(PageTemplate):
         IDcompte = doc._nameSpace["IDcompte"]
         dictValeur = DICT_VALEURS[IDcompte]
         
-        # Dessin du coupon-réponse vertical
+        # Dessin du coupon-rÃ©ponse vertical
         coupon_vertical = doc.modeleDoc.FindObjet("coupon_vertical")
         if "afficher_coupon_reponse" in DICT_OPTIONS and DICT_OPTIONS["afficher_coupon_reponse"] == True and coupon_vertical != None :
             x, y, largeur, hauteur = doc.modeleDoc.GetCoordsObjet(coupon_vertical)
@@ -104,7 +104,7 @@ class MyPageTemplate(PageTemplate):
             nom = dictValeur["nomSansCivilite"]
             canvas.rotate(90)
             canvas.setFont("Helvetica", 8)
-            canvas.drawString(y+2*mm, -x-4*mm, _("Merci de joindre ce coupon à votre règlement "))
+            canvas.drawString(y+2*mm, -x-4*mm, _("Merci de joindre ce coupon Ã  votre rÃ¨glement "))
             canvas.setFont("Helvetica", 7)
             canvas.drawString(y+2*mm, -x-7*mm, "%s - %.02f %s" % ("Montant : ", soldeCR, SYMBOLE))
             canvas.drawString(y+2*mm, -x-10*mm, "%s / %d " % (numero,dictValeur["IDfamille"] ))
@@ -115,7 +115,7 @@ class MyPageTemplate(PageTemplate):
                 barcode.drawOn(canvas, y+46*mm, -x-13*mm)
             canvas.restoreState()
 
-        # Dessin du coupon-réponse horizontal
+        # Dessin du coupon-rÃ©ponse horizontal
         coupon_horizontal = doc.modeleDoc.FindObjet("coupon_horizontal")
         if "afficher_coupon_reponse" in DICT_OPTIONS and DICT_OPTIONS["afficher_coupon_reponse"] == True and coupon_horizontal != None :
             x, y, largeur, hauteur = doc.modeleDoc.GetCoordsObjet(coupon_horizontal)
@@ -127,7 +127,7 @@ class MyPageTemplate(PageTemplate):
             canvas.rect(x, y, largeur, hauteur, fill=0)
             # Textes
             canvas.setFont("Helvetica", 8)
-            canvas.drawString(x+2*mm, y+hauteur-4*mm, _("Merci de joindre ce coupon à votre règlement"))
+            canvas.drawString(x+2*mm, y+hauteur-4*mm, _("Merci de joindre ce coupon Ã  votre rÃ¨glement"))
             canvas.setFont("Helvetica", 7)
             soldeCR = dictValeur["montant"] - dictValeur["ventilation"]
             if DICT_OPTIONS["integrer_impayes"] == True :
@@ -158,7 +158,7 @@ class MyPageTemplate(PageTemplate):
         canvas.restoreState()
 
 def Template_PagesSuivantes(canvas, doc):
-    """ Première page de l'attestation """
+    """ PremiÃ¨re page de l'attestation """
     canvas.saveState()
 
     canvas.setFont('Times-Roman', 12)
@@ -191,15 +191,15 @@ def GetParagraph(texte, paraStyle):
         return Paragraph(texte,paraStyle)
     except:
         message = "Erreur d'impression\n\n"
-        message += "Le texte ci-dessous contient des caractères mal gérés:\n"
+        message += "Le texte ci-dessous contient des caractÃ¨res mal gÃ©rÃ©s:\n"
         message += "%s"%texte
-        wx.MessageBox(message,"Texte remplacé",wx.CANCEL)
+        wx.MessageBox(message,"Texte remplacÃ©",wx.CANCEL)
         return Paragraph("xxxxxxxxxxxxxxxxxxxxx",paraStyle)
 
 def ComposeLigneReglement(key,dicRegl):
-    # key est la date augmentée d'un indice de sous ligne pour autres affect
+    # key est la date augmentÃ©e d'un indice de sous ligne pour autres affect
     if key[-2:] == "00":
-        # ligne du règlement proprement dit
+        # ligne du rÃ¨glement proprement dit
         montantReglement = "%.02f%s" % (dicRegl["montant"], SYMBOLE)
         montantVentilation = "%.02f%s" % (dicRegl["ventilation"], SYMBOLE)
         if dicRegl["ventilation"] != dicRegl["montant"]:
@@ -219,7 +219,7 @@ def ComposeLigneReglement(key,dicRegl):
         texte = "%s/%s %s%s de %s (%s)" % (mois, an, dicRegl["mode"][:3], emetteur,
                                            dicRegl["payeur"], texteMontant)
     else:
-        # sous ligne des autres affectations du règlement
+        # sous ligne des autres affectations du rÃ¨glement
         texte = "%s"%dicRegl["autreAffect"]
     return texte
 
@@ -250,15 +250,15 @@ class Impression():
 
         doc = BaseDocTemplate(nomDoc, pagesize=TAILLE_PAGE, showBoundary=False)
         
-        # Mémorise le ID du modèle
+        # MÃ©morise le ID du modÃ¨le
         modeleDoc = DLG_Noedoc.ModeleDoc(IDmodele=IDmodele)
         doc.modeleDoc = modeleDoc
 
-        # Vérifie qu'un cadre principal existe bien dans le document
+        # VÃ©rifie qu'un cadre principal existe bien dans le document
         if doc.modeleDoc.FindObjet("cadre_principal") == None :
-            raise Exception("Votre modèle de document doit obligatoirement comporter un cadre principal. Retournez dans l'éditeur de document et utilisez pour votre modèle la commande 'Insérer un objet spécial > Insérer le cadre principal'.")
+            raise Exception("Votre modÃ¨le de document doit obligatoirement comporter un cadre principal. Retournez dans l'Ã©diteur de document et utilisez pour votre modÃ¨le la commande 'InsÃ©rer un objet spÃ©cial > InsÃ©rer le cadre principal'.")
         
-        # Importe le template de la première page
+        # Importe le template de la premiÃ¨re page
         doc.addPageTemplates(MyPageTemplate(pageSize=TAILLE_PAGE,doc=doc))
         
         story = []
@@ -276,7 +276,7 @@ class Impression():
             dictValeur = dictValeurs[IDcompte]
             listeNomsSansCivilite.append((IDcompte, dictValeur["nomSansCivilite"]))
 
-        # déroulé des pages (comptes)
+        # dÃ©roulÃ© des pages (comptes)
         kw = {"parent":None, "title":"Veuillez patienter...",
               "icon":wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Logo.png"), wx.BITMAP_TYPE_ANY)}
         for IDcompte, nomSansCivilite in listeNomsSansCivilite :
@@ -301,7 +301,7 @@ class Impression():
                     texteDateDebut = DateEngFr(str(dictValeur["date_debut"]))
                     texteDateFin = DateEngFr(str(dictValeur["date_fin"]))
                     if dictOptions["afficher_periode"] == True :
-                        dataTableau.append((_("Période du %s au %s") % (texteDateDebut, texteDateFin),))
+                        dataTableau.append((_("PÃ©riode du %s au %s") % (texteDateDebut, texteDateFin),))
                     styles = [
                             ('VALIGN', (0,0), (-1,-1), 'MIDDLE'), 
                             ('FONT',(0,0),(0,0), "Helvetica-Bold", dictOptions["taille_texte_titre"]), 
@@ -349,7 +349,7 @@ class Impression():
                 montantPeriode = FloatToDecimal(0.0)
                 montantVentilation = FloatToDecimal(0.0)
 
-                # Recherche si TVA utilisée
+                # Recherche si TVA utilisÃ©e
                 activeTVA = False
                 for IDindividu, dictIndividus in dictValeur["individus"].items() :
                     for IDactivite, dictActivites in dictIndividus["activites"].items() :
@@ -403,7 +403,7 @@ class Impression():
                     tableau.setStyle(TableStyle(listeStyles))
                     story.append(tableau)
 
-                    # Insertion du nom de l'activité
+                    # Insertion du nom de l'activitÃ©
                     listeIDactivite = []
                     for IDactivite, dictActivites in dictIndividus["activites"].items() :
                         listeIDactivite.append((dictActivites["texte"], IDactivite, dictActivites))
@@ -473,7 +473,7 @@ class Impression():
 
                             lignes = dictDates["unites"]
 
-                            # Insertion des unités de présence
+                            # Insertion des unitÃ©s de prÃ©sence
                             listeIntitules = []
                             listeMontantsHT = []
                             listeTVA = []
@@ -530,7 +530,7 @@ class Impression():
                                     param = "<para align='right'>%.02f %s</para>" % (montant, SYMBOLE)
                                     listeMontantsTTC.append(GetParagraph(param, paraStyle))
 
-                                # Déductions
+                                # DÃ©ductions
                                 if len(deductions) > 0 :
                                     for dictDeduction in deductions :
                                         listeIntitules.append(GetParagraph("<para align='left'><font size=5 color='#939393'>- %.02f %s : %s</font></para>" % (dictDeduction["montant"], SYMBOLE, dictDeduction["label"]), paraStyle))
@@ -590,13 +590,13 @@ class Impression():
                             ('BOTTOMPADDING', (0, 0), (-1, -1), 3),
                             ]
 
-                    # Création du tableau
+                    # CrÃ©ation du tableau
                     tableau = Table(dataTableau, largeursColonnes)
                     tableau.setStyle(TableStyle(listeStyles))
                     story.append(tableau)
                     story.append(Spacer(0, 10))
                 
-                # Intégration des messages, des reports et des qf
+                # IntÃ©gration des messages, des reports et des qf
                 listeMessages = []
                 paraStyle = ParagraphStyle(name="message",
                                           fontName="Helvetica",
@@ -606,7 +606,7 @@ class Impression():
                                           spaceAfter=1,
                                         )
                 
-                # Date d'échéance
+                # Date d'Ã©chÃ©ance
 ##                if dictOptions["echeance"] != None :
 ##                    listeMessages.append(GetParagraph(dictOptions["echeance"], paraStyle))
 
@@ -619,7 +619,7 @@ class Impression():
                         for dates in listeDates :
                             qf = dictQfdates[dates]
 ##                            texteQf = _("--- Votre QF %s : <b>%s</b> ---") % (dates, qf)
-                            texteQf = _("<b>Votre quotient familial : </b>Votre QF est de %s sur la période %s.") % (qf, dates)
+                            texteQf = _("<b>Votre quotient familial : </b>Votre QF est de %s sur la pÃ©riode %s.") % (qf, dates)
                             listeMessages.append(GetParagraph(texteQf, paraStyle))
 
                 # Reports
@@ -633,12 +633,12 @@ class Impression():
                         texteReport = ""
                         texteAffecter = ""
                         if dictOptions["integrer_impayes"] == True :
-                            texteTitre = _("<b>Détail %s : </b>") %dictValeur["{LIB_REPORTS}"]
+                            texteTitre = _("<b>DÃ©tail %s : </b>") %dictValeur["{LIB_REPORTS}"]
                         else :
                             if dictValeur["solde_du"] > 0:
-                                texteTitre = _("<b>Impayés : </b>Merci de régler également le solde des autres prestations : ")
+                                texteTitre = _("<b>ImpayÃ©s : </b>Merci de rÃ©gler Ã©galement le solde des autres prestations : ")
                             else :
-                                texteTitre = _("<b>Crédits : </b>Valant règlement pour autres prestations : ")
+                                texteTitre = _("<b>CrÃ©dits : </b>Valant rÃ¨glement pour autres prestations : ")
 
                         for periode in listePeriodes :
                             nomPeriode = str(periode)
@@ -661,24 +661,24 @@ class Impression():
                             if txt != "":
                                 txt = txt[:-2]+ "."
                                 listeMessages.append(GetParagraph(txt, paraStyle))
-                # Règlements
+                # RÃ¨glements
                 if ("afficher_reglements" in dictOptions) and dictOptions["afficher_reglements"] :
                     dictReglements = dictValeur["reglements"]
                     if len(dictReglements) > 0 :
                         listeTextesReglements = []
                         lstReglements = [(x,dictReglements[x]) for x in dictReglements.keys()]
-                        # il faut forcer sur l'ordre des clé
+                        # il faut forcer sur l'ordre des clÃ©
                         lstReglements.sort(key=TakeFirst)
                         for key,dictReglement in lstReglements:
                             texte = ComposeLigneReglement(key,dictReglement)
                             listeTextesReglements.append(texte)
 
                         if dictValeur["solde"] > FloatToDecimal(0.0) :
-                            intro = "Partiellement réglé"
+                            intro = "Partiellement rÃ©glÃ©"
                         else :
-                            intro = "Réglé en intégralité"
+                            intro = "RÃ©glÃ© en intÃ©gralitÃ©"
                             
-                        texteReglements = _("<b>Règlements : </b> %s") % (intro)
+                        texteReglements = _("<b>RÃ¨glements : </b> %s") % (intro)
                         listeMessages.append(GetParagraph(texteReglements, paraStyle))
                         for ligne in listeTextesReglements:
                             listeMessages.append(GetParagraph(ligne, paraStyle))
@@ -705,13 +705,13 @@ class Impression():
                 largeursColonnes = [ CADRE_CONTENU[2] - largeurColonneMontantTTC - largeurColonneLabel, largeurColonneLabel, largeurColonneMontantTTC]
 
                 if not "{LIB_MONTANT}" in dictValeur:
-                    dictValeur["{LIB_MONTANT}"] = "Total activité :"
+                    dictValeur["{LIB_MONTANT}"] = "Total activitÃ© :"
                 libTotal = dictValeur["{LIB_MONTANT}"]
                 if not "{LIB_SOLDE}" in dictValeur:
-                    dictValeur["{LIB_SOLDE}"] = "Reste à régler :"
+                    dictValeur["{LIB_SOLDE}"] = "Reste Ã  rÃ©gler :"
                 dataTableau.append((listeMessages, libTotal, "%.02f %s" % (dictValeur["montant"], SYMBOLE)))
                 if dictValeur["ventilation"] != 0 :
-                    dataTableau.append(("", "Règlements affectés :", "%.02f %s" % (dictValeur["ventilation"], SYMBOLE)))
+                    dataTableau.append(("", "RÃ¨glements affectÃ©s :", "%.02f %s" % (dictValeur["ventilation"], SYMBOLE)))
                     dataTableau.append(("", dictValeur["{LIB_SOLDE}"], "%.02f %s" % (dictValeur["solde"], SYMBOLE)))
                 #gestion reports
                 if ("total_reports" in dictValeur) and  dictValeur["total_reports"] != 0 \
@@ -727,11 +727,11 @@ class Impression():
 ##                        ('FONT', (1, 0), (1, -1), "Helvetica", 7),#dictOptions["taille_texte_labels_totaux"]), 
 ##                        ('FONT', (2, 0), (2, -1), "Helvetica-Bold", 7),#dictOptions["taille_texte_montants_totaux"]), 
                         
-                        # Lignes Période, avoir, impayés
+                        # Lignes PÃ©riode, avoir, impayÃ©s
                         ('FONT', (1, 0), (1, -2), "Helvetica", 8),#dictOptions["taille_texte_labels_totaux"]), 
                         ('FONT', (2, 0), (2, -2), "Helvetica-Bold", 8),#dictOptions["taille_texte_montants_totaux"]), 
                         
-                        # Ligne Reste à régler
+                        # Ligne Reste Ã  rÃ©gler
                         ('FONT', (1, -1), (1, -1), "Helvetica-Bold", dictOptions["taille_texte_labels_totaux"]), 
                         ('FONT', (2, -1), (2, -1), "Helvetica-Bold", dictOptions["taille_texte_montants_totaux"]), 
                         
@@ -849,5 +849,5 @@ if __name__ == "__main__":
                    'largeur_colonne_montant_ttc': 70, 'style_texte_introduction': 0, 'style_texte_conclusion': 0,
                    'repertoire_copie': ''}
     Impression(dictDonnees, dictOptions,IDmodele=dictOptions["IDmodele"])
-    # mettre un point d'arrêt pour voir le pdf
+    # mettre un point d'arrÃªt pour voir le pdf
     print("Fin")

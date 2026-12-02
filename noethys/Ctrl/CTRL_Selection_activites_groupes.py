@@ -1,7 +1,7 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #-----------------------------------------------------------
-# Application :    Noethys, gestion multi-activités
+# Application :    Noethys, gestion multi-activitÃ©s
 # Site internet :  www.noethys.com
 # Auteur:           Ivan LUCAS
 # Copyright:       (c) 2010-11 Ivan LUCAS
@@ -145,7 +145,7 @@ class CTRL_Groupes_activites(wx.CheckListBox):
         self.parent.OnCheckGrpAct()
     
     def GetLabelsGroupes(self):
-        """ Renvoie les labels des groupes d'activités sélectionnés """
+        """ Renvoie les labels des groupes d'activitÃ©s sÃ©lectionnÃ©s """
         listeLabels = []
         index = 0
         for nomGroupe, IDtype_groupe_activite in self.lstDonnees :
@@ -185,9 +185,9 @@ class CTRL_Activites(CT.CustomTreeCtrl):
             return
         oldCoches = self.GetGroupes()
         self.DeleteAllItems()
-        self.root = self.AddRoot(_("Données"))
+        self.root = self.AddRoot(_("DonnÃ©es"))
         self.dictItems = {}
-        # Préparation des données
+        # PrÃ©paration des donnÃ©es
         dictDonnees = {}
         for IDgroupe, nomGroupe, ordreGroupe, IDactivite, nomActivite, dateFinActivite in self.lstDonnees:
             if (IDactivite in dictDonnees) == False:
@@ -198,7 +198,7 @@ class CTRL_Activites(CT.CustomTreeCtrl):
             self.dictActivites[IDactivite] = nomActivite
             self.dictGroupes[IDgroupe] = {"nom":nomGroupe,"IDactivite":IDactivite}
 
-        # Tri des noms des activités par ordre alpha
+        # Tri des noms des activitÃ©s par ordre alpha
         lstActivites = []
         for IDactivite, dictActivite in dictDonnees.items():
             lstActivites.append((dictActivite["dateFinActivite"], IDactivite))
@@ -206,10 +206,10 @@ class CTRL_Activites(CT.CustomTreeCtrl):
 
         # Remplissage
         for dateFinActivite, IDactivite in lstActivites:
-            # Branche activité
+            # Branche activitÃ©
             dictActivite = dictDonnees[IDactivite]
             nomActivite = dictActivite["nom"]
-            if nomActivite == None: nomActivite = "Activité inconnue"
+            if nomActivite == None: nomActivite = "ActivitÃ© inconnue"
             brancheActivite = self.AppendItem(self.root, nomActivite, ct_type=1)
             dictData = {"type": "activite", "IDactivite": IDactivite, "nom": nomActivite}
             self.SetPyData(brancheActivite, dictData)
@@ -287,7 +287,7 @@ class CTRL_Activites(CT.CustomTreeCtrl):
 
     def Coche(self, item=None, etat=None):
         self.works = True
-        """ Coche ou décoche un item """
+        """ Coche ou dÃ©coche un item """
         dictData = self.GetItemPyData(item)
         itemParent = self.GetItemParent(item)
 
@@ -314,7 +314,7 @@ class CTRL_Activites(CT.CustomTreeCtrl):
         self.OnCheck()
 
     def GetCochesItem(self, item=None):
-        """ Renvoie la liste des sous items cochés d'un item parent """
+        """ Renvoie la liste des sous items cochÃ©s d'un item parent """
         listeItems = []
         itemTemp, cookie = self.GetFirstChild(item)
         for index in range(0, self.GetChildrenCount(item, recursively=False)):
@@ -325,11 +325,11 @@ class CTRL_Activites(CT.CustomTreeCtrl):
         return listeItems
 
     def GetToutesActivites(self):
-        """ Renvoie la liste des activites affichées """
+        """ Renvoie la liste des activites affichÃ©es """
         return self.lstActivites
 
     def GetActivites(self):
-        """ Renvoie la liste des activites cochés """
+        """ Renvoie la liste des activites cochÃ©s """
         lstActivites = []
         for item, dictData in self.dictItems.items():
             if self.IsItemEnabled(item) and self.IsItemChecked(item) and dictData[
@@ -339,7 +339,7 @@ class CTRL_Activites(CT.CustomTreeCtrl):
         return lstActivites
 
     def GetGroupes(self):
-        """ Renvoie la liste des groupes cochés """
+        """ Renvoie la liste des groupes cochÃ©s """
         listeGroupes = []
         for item, dictData in self.dictItems.items():
             if self.IsItemEnabled(item) and self.IsItemChecked(item) and dictData[
@@ -356,7 +356,7 @@ class CTRL_Activites(CT.CustomTreeCtrl):
     def SetCochesGroupes(self, listeGroupes=[]):
         if listeGroupes == []:
             return
-        """ Coche les groupes donnés """
+        """ Coche les groupes donnÃ©s """
         self.works = True
         for item, dictData in self.dictItems.items():
             if dictData["type"] == "groupe":
@@ -367,7 +367,7 @@ class CTRL_Activites(CT.CustomTreeCtrl):
         self.works = False
 
     def SetCochesActivites(self, lstActivites=[]):
-        """ Coche les activités """
+        """ Coche les activitÃ©s """
         for item, dictData in self.dictItems.items():
             if dictData["type"] == "activite":
                 if dictData["IDactivite"] in lstActivites:
@@ -387,7 +387,7 @@ class CTRL_Tarifs(wx.CheckListBox):
         self.lstActivites = []
 
     def MAJ(self):
-        # génère self.dict_tarifs_groupes
+        # gÃ©nÃ¨re self.dict_tarifs_groupes
         lstIDcoches = self.GetIDcoches()
         self.lstDonnees = self.Importation()
         self.Clear()
@@ -418,7 +418,7 @@ class CTRL_Tarifs(wx.CheckListBox):
         where = whereDate + "AND (activites.IDactivite IN (%s))"%str(self.lstActivites)[1:-1]
 
         DB = GestionDB.DB()
-        # Récupère tous les ID groupes associés à un nom de catégorie tarif sur période
+        # RÃ©cupÃ¨re tous les ID groupes associÃ©s Ã  un nom de catÃ©gorie tarif sur pÃ©riode
         req = """
             SELECT categories_tarifs.nom, matTarifs.trfIDcategorie_tarif, matTarifs.trfIDgroupe
             FROM (activites 
@@ -494,17 +494,17 @@ class CTRL(wx.Panel):
     def __init__(self, parent, modeGroupes=True,
                  periode=(date.today(),date.today())):
         wx.Panel.__init__(self, parent, id=-1, style=wx.TAB_TRAVERSAL)
-        # Le mode groupe se limite à l'apparition ou non du filtre tarif
+        # Le mode groupe se limite Ã  l'apparition ou non du filtre tarif
         self.parent = parent
         self.modeGroupes = modeGroupes
         self.periode = periode
 
-        # Contrôles
-        self.stbTypes = wx.StaticBox(self, -1, _("Types d'activités"))
+        # ContrÃ´les
+        self.stbTypes = wx.StaticBox(self, -1, _("Types d'activitÃ©s"))
         self.ctrl_groupes_activites = CTRL_Groupes_activites(self.stbTypes)
         self.ctrl_groupes_activites.SetMinSize((100, 30))
 
-        self.stbActivites = wx.StaticBox(self, -1, _("Activités et groupes"))
+        self.stbActivites = wx.StaticBox(self, -1, _("ActivitÃ©s et groupes"))
         self.ctrl_activites = CTRL_Activites(self.stbActivites)
         self.ctrl_activites.SetMinSize((100, 60))
 
@@ -540,13 +540,13 @@ class CTRL(wx.Panel):
         self.SetSizer(grid_sizer_base)
         grid_sizer_base.Fit(self)
 
-        # Init Contrôles
+        # Init ContrÃ´les
         self.SetPeriode(self.periode)
 
     def Validation(self):
-        """ Vérifie que des données ont été sélectionnées """
+        """ VÃ©rifie que des donnÃ©es ont Ã©tÃ© sÃ©lectionnÃ©es """
         if len(self.GetActivites()) == 0 :
-            dlg = wx.MessageDialog(self, "Vous n'avez sélectionné aucune activité !",
+            dlg = wx.MessageDialog(self, "Vous n'avez sÃ©lectionnÃ© aucune activitÃ© !",
                                    "Erreur de saisie", wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
@@ -568,8 +568,8 @@ class CTRL(wx.Panel):
             self.ctrl_tarifs.SetActivites(lstActivites)
 
     def GetActivites(self):
-        """ Retourne la liste des IDactivité sélectionnés """
-        # Vérifie les activités sélectionnées
+        """ Retourne la liste des IDactivitÃ© sÃ©lectionnÃ©s """
+        # VÃ©rifie les activitÃ©s sÃ©lectionnÃ©es
         lstActivites = self.ctrl_activites.GetActivites()
         return lstActivites
 
@@ -592,7 +592,7 @@ class CTRL(wx.Panel):
         return dictGroupes
 
     def OnCheckGrpAct(self):
-        # déclenche une MAJ en cascade
+        # dÃ©clenche une MAJ en cascade
         self.ctrl_activites.SetGrpAct(self.ctrl_groupes_activites.GetIDcoches())
 
     def OnCheckActivite(self):
@@ -609,9 +609,9 @@ class CTRL(wx.Panel):
             self.ctrl_tarifs.SetActivites(self.ctrl_activites.GetToutesActivites())
         
     def GetLabelActivites(self):
-        """ Renvoie les labels des groupes ou activités sélectionnées """
+        """ Renvoie les labels des groupes ou activitÃ©s sÃ©lectionnÃ©es """
 
-        # Activités
+        # ActivitÃ©s
         listeTemp = []
         dictActivites = self.GetDictActivites()
         for IDactivite in self.GetActivites()  :
@@ -619,7 +619,7 @@ class CTRL(wx.Panel):
         return listeTemp
 
     def GetValeurs(self):
-        """ Retourne les valeurs sélectionnées """
+        """ Retourne les valeurs sÃ©lectionnÃ©es """
         listeID = self.ctrl_activites.GetIDcoches()
         return "activites", listeID
     

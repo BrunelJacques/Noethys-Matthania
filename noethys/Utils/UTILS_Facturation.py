@@ -1,12 +1,12 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
-# Application :    Noethys, Matthania gestion multi-activités
-# Module:          Génération du fichier pour UTILS_Impression_facture
+# Application :    Noethys, Matthania gestion multi-activitÃ©s
+# Module:          GÃ©nÃ©ration du fichier pour UTILS_Impression_facture
 # Auteur:          Jacques BRUNEL refonte du module 02/2022
 # Licence:         Licence GNU GPL
-# gére l'édition proforma à partir des pièces regroupées sur numero de facture
-# et prend les lignes pièces au lieu des prestations
+# gÃ©re l'Ã©dition proforma Ã  partir des piÃ¨ces regroupÃ©es sur numero de facture
+# et prend les lignes piÃ¨ces au lieu des prestations
 #------------------------------------------------------------------------
 
 from Utils.UTILS_Traduction import _
@@ -33,7 +33,7 @@ from Ctrl import CTRL_Saisie_transport
 from Utils.UTILS_Decimal import FloatToDecimal as FloatToDecimal
 from Utils.UTILS_Dates import DateEngEnDateDD, DateEngFr
 
-SYMBOLE = UTILS_Config.GetParametre("monnaie_symbole", "¤")
+SYMBOLE = UTILS_Config.GetParametre("monnaie_symbole", "â‚¬")
 MONNAIE_SINGULIER = UTILS_Config.GetParametre("monnaie_singulier", _("Euro"))
 MONNAIE_DIVISION = UTILS_Config.GetParametre("monnaie_division", _("Centime"))
 DICT_CIVILITES = Civilites.GetDictCivilites()
@@ -47,24 +47,24 @@ def Supprime_accent(texte):
              (">", " "),("*", " "),("?", " ")]
     for a, b in liste :
         texte = texte.replace(a, b)
-    liste = [ ("é", "e"), ("è", "e"), ("ê", "e"), ("ë", "e"), ("ä", "a"),
-              ("à", "a"), ("û", "u"), ("ô", "o"), ("ç", "c"), ("î", "i"), ("ï", "i")]
+    liste = [ ("Ã©", "e"), ("Ã¨", "e"), ("Ãª", "e"), ("Ã«", "e"), ("Ã¤", "a"),
+              ("Ã ", "a"), ("Ã»", "u"), ("Ã´", "o"), ("Ã§", "c"), ("Ã®", "i"), ("Ã¯", "i")]
     for a, b in liste :
         texte = texte.replace(a, b)
         texte = texte.replace(a.upper(), b.upper())
     return texte
 
 def ComposeLibelles(dictCompte,dictOptions):
-    # personnalisation des libellés de soldes
+    # personnalisation des libellÃ©s de soldes
     nature = dictCompte["nature"]
     libMontant = "Montant :"
     # premier mot de la nature mis en minuscule
     motNature = dictCompte["{NATURE}"].split(" ")[0]
     libSolde = "Solde sur %s :"% motNature
-    libReports = "Autres impayés :"
-    libSoldeDu = "Reste à payer :"
+    libReports = "Autres impayÃ©s :"
+    libSoldeDu = "Reste Ã  payer :"
 
-    signe = +1 # en cas d'avoir les dus sont négatifs
+    signe = +1 # en cas d'avoir les dus sont nÃ©gatifs
     if nature == "AVO":
         libMontant = _("Montant AVOIR :")
         signe = -1
@@ -75,20 +75,20 @@ def ComposeLibelles(dictCompte,dictOptions):
     elif nature in ["DEV","RES"] :
         libMontant = _("Total Devis :")
 
-    # solde pièce positif
+    # solde piÃ¨ce positif
     if round(dictCompte["solde"] ,1) <= 0.1 and nature != "AVO":
-        libSolde = "%s acquittée :"% motNature
+        libSolde = "%s acquittÃ©e :"% motNature
     elif round(dictCompte["solde"] + dictCompte["total_reports"],1) == 0.0:
-        libSolde = "%s acquittée :" % motNature
+        libSolde = "%s acquittÃ©e :" % motNature
     #gestion des soldes globalement positifs
     if round(dictCompte["solde_du"],1) == FloatToDecimal(0.0) and nature != "AVO":
-        libSoldeDu = "%s acquittée :"% motNature
+        libSoldeDu = "%s acquittÃ©e :"% motNature
     elif round(dictCompte["solde_du"],1) * signe  < 0:
-        libSoldeDu = "Reporté à votre crédit:"
+        libSoldeDu = "ReportÃ© Ã  votre crÃ©dit:"
         dictCompte["solde_du"] = abs(dictCompte["solde_du"])
 
     if round(dictCompte["total_reports"],1) * signe  < 0:
-        libReports = "Règlements :"
+        libReports = "RÃ¨glements :"
 
     if nature in ["DEV", "RES"]:
         # total du : cas de devis
@@ -119,11 +119,11 @@ def RecordsetToListe(recordset):
 def Tronque(emetteur,payeur, lgMax=35):
     def TronqueMots(mots, nbmax):
         lstMots = mots.split(" ")
-        # enlève les espaces doubles entre mots
+        # enlÃ¨ve les espaces doubles entre mots
         lstMots = [ "%s"% x for x in lstMots if len(x)>0]
-        # nbre d'espaces à prévoir
+        # nbre d'espaces Ã  prÃ©voir
         nbsp = len(lstMots) - 1
-        # longeur max moyenne mais on garde un minimum de 3caractères par mot
+        # longeur max moyenne mais on garde un minimum de 3caractÃ¨res par mot
         nbmoy = max(int((nbmax - nbsp) / len(lstMots)),3)
         newLst = []
         for mot in lstMots[:-1]:
@@ -152,15 +152,15 @@ def Tronque(emetteur,payeur, lgMax=35):
     return emetteur,payeur
 
 def ContrepartieReglement(lettreOrigine,IDreglement,recordset):
-    # retourne le libellé de la contrepartie
+    # retourne le libellÃ© de la contrepartie
     lstMatch = []
     def testLettre(letA,letB):
         test = False
-        # la correspondance des lettres peut être inversée
+        # la correspondance des lettres peut Ãªtre inversÃ©e
         lstParts = lettreOrigine
         if "_" in lettreOrigine:
             lstParts = letA.split("_")
-        # test soit 1e et dernière lettre soit les deux parties séparées par '_'
+        # test soit 1e et derniÃ¨re lettre soit les deux parties sÃ©parÃ©es par '_'
         if (lstParts[0] in letB) and lstParts[-1] in letB:
             test = True
         return test
@@ -174,7 +174,7 @@ def ContrepartieReglement(lettreOrigine,IDreglement,recordset):
             return mode
         return None
 
-    # reprend la liste des champs du recordset cf requête originale
+    # reprend la liste des champs du recordset cf requÃªte originale
     if lettreOrigine:
         for record in recordset:
             if record[0] == IDreglement:
@@ -189,7 +189,7 @@ def ContrepartieReglement(lettreOrigine,IDreglement,recordset):
 
 class Facturation():
     def __init__(self):
-        #préparation des conteneurs d'initialisation
+        #prÃ©paration des conteneurs d'initialisation
         self.dictIndividus = {}
         self.dictMessageFamiliaux = {}
         self.dictOrganisme = {}
@@ -198,7 +198,7 @@ class Facturation():
         self.reportInclus = False
         self.dictChampsFusion = {}
         self.fourni = ''
-        # " Récupération des questionnaires"
+        # " RÃ©cupÃ©ration des questionnaires"
         self.Questionnaires = None
         # "fin __init__"
 
@@ -237,7 +237,7 @@ class Facturation():
                 texte = texte.replace(key, valeur)
         return texte
 
-    # gestion d'une activité correspondant à une pièce pour ce IDpage
+    # gestion d'une activitÃ© correspondant Ã  une piÃ¨ce pour ce IDpage
     def GetActivite(self,**kw):
         IDactivite = kw["IDactivite"]
         IDindividu = kw["IDindividu"]
@@ -254,12 +254,12 @@ class Facturation():
             dateDebut = " "
         else:
             dateDebut = DateEngFr(str(dateDebut))
-        # Ajout de l'activité
+        # Ajout de l'activitÃ©
         nomActivite = None
         if IDactivite > 0:
             nomActivite = self.dictActivites[IDactivite]["nom"]
         if nomActivite == None :
-            nomActivite = "calculées sur l'année "
+            nomActivite = "calculÃ©es sur l'annÃ©e "
         if IDgroupe :
             nomGroupe = self.dictGroupes[IDgroupe]["nom"]
         else: nomGroupe = " "
@@ -272,21 +272,21 @@ class Facturation():
             agrement = self.RechercheAgrement(IDactivite, "")
         else: agrement = None
         if agrement != None :
-            texteActivite += _(" - n° agrément : %s") % agrement
+            texteActivite += _(" - nÂ° agrÃ©ment : %s") % agrement
 
-        # création dictToActivite
+        # crÃ©ation dictToActivite
         dictToActivite = { "texte": texteActivite,
                         "presences": {dateDebut: {"unites" : [],
                                                   "montant" : FloatToDecimal(0.0)}}}
         
-        # Recherche des déductions
+        # Recherche des dÃ©ductions
         deductions = []
 
-        # Mémorisation des déductions pour total
+        # MÃ©morisation des dÃ©ductions pour total
         for dictDeduction in deductions :
             dictToPage["listeDeductions"].append(dictDeduction)
 
-        # appel des unites et lignes détail
+        # appel des unites et lignes dÃ©tail
         dictToActivite["presences"][dateDebut]["unites"] = []
         lstUnites = dictToActivite["presences"][dateDebut]["unites"]
 
@@ -300,9 +300,9 @@ class Facturation():
             dictDonIndividu["montant"] += FloatToDecimal(dicTo["montant"])
 
 
-        # déroulé des pièces de l'activité pour génération des lignes
+        # dÃ©roulÃ© des piÃ¨ces de l'activitÃ© pour gÃ©nÃ©ration des lignes
         for IDpiece in list(dictDonActivite.keys()):
-            # pointe le paquet de lignes de la pièce puis ajoute la ligne transport
+            # pointe le paquet de lignes de la piÃ¨ce puis ajoute la ligne transport
             for dictLigne in  self.dictPieces[IDpiece]["lstLignes"]:
                 ajouteLigne(dictLigne)
             if len(self.dictPieces[IDpiece]["dictTransport"]) > 0:
@@ -314,10 +314,10 @@ class Facturation():
         IDindividu = kw["IDindividu"]
         dictDonIndividu = kw["dictDonIndividu"]
 
-        # création dictToIndividu
+        # crÃ©ation dictToIndividu
         dictToIndividu = { "activites" : {}}
 
-        # appel niveau inférieur
+        # appel niveau infÃ©rieur
         for keyInscription in list(dictDonIndividu.keys()):
             if len(keyInscription) == 3:
                 (IDactivite, IDgroupe, IDtarif) = keyInscription
@@ -327,7 +327,7 @@ class Facturation():
                 kw["dictDonActivite"] = dictDonIndividu[keyInscription]
                 dictToIndividu["activites"][keyInscription] = self.GetActivite(**kw)
 
-        # données propres à l'incividu
+        # donnÃ©es propres Ã  l'incividu
         if IDindividu > 0:
             IDcivilite = self.dictIndividus[IDindividu]["IDcivilite"]
             nomIndividu = self.dictIndividus[IDindividu]["nom"]
@@ -335,15 +335,15 @@ class Facturation():
             dateNaiss = self.dictIndividus[IDindividu]["date_naiss"]
             if dateNaiss != None :
                 if DICT_CIVILITES[IDcivilite]["sexe"] == "M" :
-                    texteDateNaiss = _(", né le %s") % UTILS_Dates.DateEngFr(str(dateNaiss))
+                    texteDateNaiss = _(", nÃ© le %s") % UTILS_Dates.DateEngFr(str(dateNaiss))
                 else:
-                    texteDateNaiss = _(", née le %s") % UTILS_Dates.DateEngFr(str(dateNaiss))
+                    texteDateNaiss = _(", nÃ©e le %s") % UTILS_Dates.DateEngFr(str(dateNaiss))
             else:
                 texteDateNaiss = ""
             texteIndividu = _("<b>%s %s</b><font size=7>%s</font>") % (nomIndividu, prenomIndividu, texteDateNaiss)
             nom = "%s %s" % (nomIndividu, prenomIndividu)
         else:
-            # Si c'est pour une prestation familiale on créé un individu ID 0 :
+            # Si c'est pour une prestation familiale on crÃ©Ã© un individu ID 0 :
             nom = _("Prestations familiales")
             texteIndividu = "<b>%s</b>" % nom
         dictToIndividu["montant"] = dictDonIndividu["montant"]
@@ -353,15 +353,15 @@ class Facturation():
 
         return dictToIndividu
 
-    # Analyse et regroupement des données dans les comptes pour constituer la page pdf
+    # Analyse et regroupement des donnÃ©es dans les comptes pour constituer la page pdf
     def GetPage(self, IDfamille, IDpage, dictOptions):
-        # génération de dictToPage : racourci vers le conteneur de données pour une page
+        # gÃ©nÃ©ration de dictToPage : racourci vers le conteneur de donnÃ©es pour une page
         dictDonPage = self.dictDonnees[IDfamille][IDpage]
 
-        #  préalable: récup des données concernant la page
+        #  prÃ©alable: rÃ©cup des donnÃ©es concernant la page
         dateDebut, dateFin = "2999-12-31", "1900-01-01"
         for IDactivite in dictDonPage["lstIDactivites"]:
-            # Recherche dates de période
+            # Recherche dates de pÃ©riode
             if IDactivite > 0:
                 date_debut = self.dictActivites[IDactivite]["date_debut"]
                 date_fin = self.dictActivites[IDactivite]["date_fin"]
@@ -380,10 +380,10 @@ class Facturation():
         nature = dictDonPage["nature"]
         if nature == "FAC" : titre = _("Facture")
         elif nature == "AVO" : titre = _("Avoir")
-        elif nature == "DEV" : titre = _("Devis sans réservation")
-        elif nature == "RES" : titre = _("Devis à confirmer")
+        elif nature == "DEV" : titre = _("Devis sans rÃ©servation")
+        elif nature == "RES" : titre = _("Devis Ã  confirmer")
         elif nature == "COM" : titre = _("Inscription")
-        else : titre = _("Attestation de présence")
+        else : titre = _("Attestation de prÃ©sence")
         titrePiece = titre.split(' ')[0]
 
         dictInfosTitulaires = self.dictNomsTitulaires[IDfamille]
@@ -394,14 +394,14 @@ class Facturation():
         cp_resid = dictInfosTitulaires["adresse"]["cp"]
         ville_resid = dictInfosTitulaires["adresse"]["ville"]
         facturesNo = dictDonPage["facturesNo"]
-        # Compose un texte numéro de page et de facture
+        # Compose un texte numÃ©ro de page et de facture
         def composeNo():
             numeroInt = dictDonPage["facturesNo"]
             txtNumeroA = ""
-            if nature == "AVO" : txtNumeroA = "Avoir  N°:"
-            if nature == "FAC" : txtNumeroA = "Facture  N°:"
+            if nature == "AVO" : txtNumeroA = "Avoir  NÂ°:"
+            if nature == "FAC" : txtNumeroA = "Facture  NÂ°:"
             if nature in ("DEV","RES","COM") :
-                txtNumeroA = "Ref N°:"
+                txtNumeroA = "Ref NÂ°:"
                 numeroInt = 0
 
             if not numeroInt or numeroInt == 0: # cas des devis ou commande
@@ -414,7 +414,7 @@ class Facturation():
             return numero, numFacture
         numero, numFacture = composeNo()
 
-        # création de la page
+        # crÃ©ation de la page
         dictToPage = {
             "IDpage": IDpage,
             "IDfacture": IDfacture,
@@ -468,7 +468,7 @@ class Facturation():
             kw["dictDonIndividu"] = dictDonPage[IDindividu]
             dictToPage["individus"][IDindividu] = self.GetIndividu(**kw)
 
-        # Ajoute les réponses des questionnaires
+        # Ajoute les rÃ©ponses des questionnaires
         for dictReponse in self.Questionnaires.GetDonnees(IDfamille) :
             dictToPage[dictReponse["champ"]] = dictReponse["reponse"]
             if dictReponse["controle"] == "codebarres" :
@@ -485,7 +485,7 @@ class Facturation():
             reglements = {}
             dictReglFinal = {}
 
-            # calcul du montant des prestations et des ventilations par règlements affectés
+            # calcul du montant des prestations et des ventilations par rÃ¨glements affectÃ©s
             if len(dictDonPage["lstIDprestations"]) > 0:
                 for IDprestation in  dictDonPage["lstIDprestations"]:
                     dictPrestation = self.dictVentilations[IDfamille]["prestations"][IDprestation]
@@ -497,10 +497,10 @@ class Facturation():
                                 reglements[IDreglement]["ventilation"] += dictReglement["ventilation"]
                             else:
                                 reglements[IDreglement] = dictReglement
-                # Ajouts des affectations complémentaires des règlements
+                # Ajouts des affectations complÃ©mentaires des rÃ¨glements
                 for IDreglement, dictReglement in reglements.items():
                     ix = 0
-                    # ligne du règlement proprement dit
+                    # ligne du rÃ¨glement proprement dit
                     cle1 = "%s_%04.f"%(str(dictReglement["dateReglement"]),IDreglement)
                     cle2 = "_%02.f"%(ix)
                     dictReglFinal[cle1+cle2] = dictReglement
@@ -513,18 +513,18 @@ class Facturation():
                             texte = "______  (%9.2f%s sur %s)"%(ventile,SYMBOLE,label)
                             dictReglFinal[cle1 + cle2] = {"autreAffect":texte}
 
-            # vérif du montant des pièces qui doit égaler les prestations
+            # vÃ©rif du montant des piÃ¨ces qui doit Ã©galer les prestations
             mttPieces = dictToPage["montant"]
             # pour inversion du sens pour les avoirs
             signe = +1
             if dictToPage["nature"] == "AVO": signe = -1
             if dictToPage["nature"] in ("DEV", "RES"):
-                signe = 0 # les devis et réservation n'ont pas de prestation encore due
+                signe = 0 # les devis et rÃ©servation n'ont pas de prestation encore due
 
             if montant != (mttPieces * signe) and dictOptions["afficher_reglements"]:
                 mess = "Total Prestations: %.2f, total Pieces: %.2f, pour famille %d!"%(montant,mttPieces,IDfamille)
-                mess += "\nsur pièce : %s"%dictToPage["numero"]
-                wx.MessageBox(mess, "Incohérence dans les données")
+                mess += "\nsur piÃ¨ce : %s"%dictToPage["numero"]
+                wx.MessageBox(mess, "IncohÃ©rence dans les donnÃ©es")
                 return None
 
             # Insert les montants pour le compte
@@ -535,23 +535,23 @@ class Facturation():
         ret = cumuleDansPage()
         if not ret == "ok": return
 
-        # fonction d'ajout REPORT des impayés et des règlemments libres qui n'ont pas été imputés
+        # fonction d'ajout REPORT des impayÃ©s et des rÃ¨glemments libres qui n'ont pas Ã©tÃ© imputÃ©s
         def defReportImpayes():
-            # Déduction des reglements libres sur les impayés
+            # DÃ©duction des reglements libres sur les impayÃ©s
             dictTousImpayes = self.dictVentilations[IDfamille]["impayes"]
             dictReglLibres = self.dictVentilations[IDfamille]["reglementsLibres"]
-            #déroulement des impayes pour les mettre dans les reports
+            #dÃ©roulement des impayes pour les mettre dans les reports
             for IDprestation, dictImpayes in dictTousImpayes.items():
                 # on ignore les prestations dues dans la page en cours
                 if IDprestation in dictDonPage["lstIDprestations"]:
                     continue
                 solde = 0
-                # on déroule pour chaque autre prestation non présente dans la page pour les reporter
+                # on dÃ©roule pour chaque autre prestation non prÃ©sente dans la page pour les reporter
                 if (dictToPage["nature"] != "AVO" ):
                     for periode in dictImpayes:
                         for type in dictImpayes[periode]:
                             montant_impaye = dictImpayes[periode][type]
-                            # presence de comptes à éditer
+                            # presence de comptes Ã  Ã©diter
                             if (periode in dictToPage["reports"]) == False :
                                 dictToPage["reports"][str(periode)] = {}
                             if (type in dictToPage["reports"][str(periode)]) == False :
@@ -560,7 +560,7 @@ class Facturation():
                             dictToPage["reports"][str(periode)][type] += montant_impaye
                     dictToPage["total_reports"] += solde
 
-            # Reports: déduction des règlements toujours libres
+            # Reports: dÃ©duction des rÃ¨glements toujours libres
             mtt = FloatToDecimal(0.0)
             if len(dictReglLibres)>0:
                 for IDreglement, dictRegl in dictReglLibres.items():
@@ -585,13 +585,13 @@ class Facturation():
                 if abs(mtt) >= 0.1:
                     period = "Reprise"
                     if mtt > 0:
-                        dictToPage["reports"][period] = {"Crédit": mtt}
+                        dictToPage["reports"][period] = {"CrÃ©dit": mtt}
                     else:
-                        dictToPage["reports"][period] = {"Débit": mtt}
+                        dictToPage["reports"][period] = {"DÃ©bit": mtt}
                     dictToPage["total_reports"] -= mtt
             else:
-                dictToPage["reports"]["reprise"] = {"Crédit": 0.0}
-                dictToPage["reports"]["reprise"] = {"Débit": 0.0}
+                dictToPage["reports"]["reprise"] = {"CrÃ©dit": 0.0}
+                dictToPage["reports"]["reprise"] = {"DÃ©bit": 0.0}
                 dictToPage["total_reports"] = 0.0
 
             if abs(dictToPage["total_reports"]) < FloatToDecimal(0.1):
@@ -601,7 +601,7 @@ class Facturation():
 
         defReportImpayes()
 
-        # inversion éventuelle de la nature de la pièce
+        # inversion Ã©ventuelle de la nature de la piÃ¨ce
         negatif = (dictToPage["montant"] < 0)
         if dictOptions["inversion_solde"] and negatif :
             dictToPage["montant"] = -dictToPage["montant"]
@@ -625,12 +625,12 @@ class Facturation():
         for IDindividu, dictIndividu in dictToPage["individus"].items() :
             dictIndividu["select"] = True
 
-        # recherche des prélèvements (désactivée)
-        """# Recherche de prélèvements
+        # recherche des prÃ©lÃ¨vements (dÃ©sactivÃ©e)
+        """# Recherche de prÃ©lÃ¨vements
         dictPrelevements = self.GetPrelevements(dictDonPage["IDfacture"]
         if dictPrelevements.has_key(IDpage) :
             if datePrelevement < dictToPage["date_edition"] :
-                verbe = _("a été")
+                verbe = _("a Ã©tÃ©")
             else :
                 verbe = _("sera")
             montant = dictPrelevements[IDpage]["montant"]
@@ -639,11 +639,11 @@ class Facturation():
             rum = dictPrelevements[IDpage]["rum"]
             code_ics = dictPrelevements[IDpage]["code_ics"]
             if iban != None :
-                dictToPage["prelevement"] = _("La somme de %.2f %s %s prélevée le %s sur le compte ***%s") % (montant, SYMBOLE, verbe, UTILS_Dates.DateEngFr(str(datePrelevement)), iban[-7:])
+                dictToPage["prelevement"] = _("La somme de %.2f %s %s prÃ©levÃ©e le %s sur le compte ***%s") % (montant, SYMBOLE, verbe, UTILS_Dates.DateEngFr(str(datePrelevement)), iban[-7:])
             else :
-                dictToPage["prelevement"] = _("La somme de %.2f %s %s prélevée le %s") % (montant, SYMBOLE, verbe, UTILS_Dates.DateEngFr(str(datePrelevement)))
+                dictToPage["prelevement"] = _("La somme de %.2f %s %s prÃ©levÃ©e le %s") % (montant, SYMBOLE, verbe, UTILS_Dates.DateEngFr(str(datePrelevement)))
             if rum != None :
-                dictToPage["prelevement"] += _("<br/>Réf. mandat unique : %s / Code ICS : %s") % (rum, code_ics)
+                dictToPage["prelevement"] += _("<br/>RÃ©f. mandat unique : %s / Code ICS : %s") % (rum, code_ics)
         else :
             dictToPage["prelevement"] = None"""
 
@@ -656,25 +656,25 @@ class Facturation():
         # stockage des valeurs dates
         lstKeysTxt = ["DATE_DEBUT","DATE_FIN","DATE_ECHEANCE"]
         for keyTxt in lstKeysTxt:
-            # dates en lettre avec clé mise entre crochet
+            # dates en lettre avec clÃ© mise entre crochet
             dictChampsFusion["{%s}"% keyTxt] = UTILS_Dates.DateEngFr(str(dictToPage[keyTxt.lower()]))
 
         dictChampsFusion["{DATE_EDITION_COURT}"] = UTILS_Dates.DateEngFr(dictToPage["date_edition"])
         dictChampsFusion["{DATE_EDITION_LONG}"] = UTILS_Dates.DateComplete(dictToPage["date_edition"])
 
-        # personnalise les clés libellés de soldes
+        # personnalise les clÃ©s libellÃ©s de soldes
         dictToPage.update(ComposeLibelles(dictToPage,dictOptions))
 
-        # Gère la casse et le contenu des textes en concaténant si plusieurs factures nature diff
+        # GÃ¨re la casse et le contenu des textes en concatÃ©nant si plusieurs factures nature diff
         lstKeys = ["{TEXTE_NUMERO}","{NUM_FACTURE}","{NATURE}","{LIB_MONTANT}",
                    "{LIB_SOLDE}", "{LIB_SOLDE_DU}", "{LIB_REPORTS}"]
         for key in lstKeys:
             if (key in list(dictChampsFusion.keys())) and (key[:4] != "{LIB"):
-                # ne concatène que si élément différent
+                # ne concatÃ¨ne que si Ã©lÃ©ment diffÃ©rent
                 if len(dictToPage[key]) > 0 and not dictToPage[key].lower() in dictChampsFusion[key]:
                     dictChampsFusion[key] += "%s, "%dictToPage[key]
             else:
-                # nouvel clé ou LIB pour qui on ne garde que le dernier passage
+                # nouvel clÃ© ou LIB pour qui on ne garde que le dernier passage
                 dictChampsFusion[key] = dictToPage[key]
 
             if key[:4] != "{LIB":
@@ -684,11 +684,11 @@ class Facturation():
                                                               MONNAIE_SINGULIER,
                                                               MONNAIE_DIVISION).strip().capitalize()
 
-        # vers cumuls tts pièces "{MONTANT}","{VENTILATION}","{SOLDE},{TOTAL_REPORTS},{SOLDE_DU}"
+        # vers cumuls tts piÃ¨ces "{MONTANT}","{VENTILATION}","{SOLDE},{TOTAL_REPORTS},{SOLDE_DU}"
         lstKeys = ["montant","ventilation","solde","total_reports","solde_du"]
         for key in lstKeys:
             keyup = f"{key.upper()}"
-            # présence d'un pièce précédente on cumule dans la clé lower sauf le global
+            # prÃ©sence d'un piÃ¨ce prÃ©cÃ©dente on cumule dans la clÃ© lower sauf le global
             if not key in list(dictChampsFusion.keys()) or key in ("total_reports","solde_du"):
                 dictChampsFusion[key] = dictToPage[key]
                 dictChampsFusion["{%s}"%keyup] = "%.2f %s" % (dictToPage[key], SYMBOLE)
@@ -699,7 +699,7 @@ class Facturation():
                 dictChampsFusion["{%s}"%keyup] = "%.2f %s" % (valeur, SYMBOLE)
 
 
-        # Fusion pour textes personnalisés
+        # Fusion pour textes personnalisÃ©s
         if len(dictOptions["texte_introduction"]) > 0:
             dictToPage["texte_introduction"] = self.RemplaceMotsCles(dictOptions["texte_introduction"], dictToPage)
         if len(dictOptions["texte_conclusion"]) >0:
@@ -710,22 +710,22 @@ class Facturation():
         return dictToPage
         #fin GetPage
 
-    # constitution du fichier qui sera envoyé à l'impession PDF
+    # constitution du fichier qui sera envoyÃ© Ã  l'impession PDF
     def GetDonnees(self, dictOptions=None):
 
         dictToPdf = {}
         self.EcritStatusbar(_("Recherche des factures"))
-        # Récupération des données de facturation
+        # RÃ©cupÃ©ration des donnÃ©es de facturation
         typeLabel = 0
         if dictOptions != None and "intitules" in dictOptions :
             typeLabel = dictOptions["intitules"]
             
-        # Génération des pages :passe par le squelette l'ensemble des infos de page est appelé
+        # GÃ©nÃ©ration des pages :passe par le squelette l'ensemble des infos de page est appelÃ©
         for IDfamille in list(self.dictDonnees.keys()):
             for IDpage in list(self.dictDonnees[IDfamille].keys()):
-                # dictToPdf a pour clé: IDpage
+                # dictToPdf a pour clÃ©: IDpage
                 dictToPage = self.GetPage(IDfamille,IDpage, dictOptions)
-                # l'échec de cohérence peut avoir renvoyé None: on n'imprime pas
+                # l'Ã©chec de cohÃ©rence peut avoir renvoyÃ© None: on n'imprime pas
                 if dictToPage:
                     dictToPdf[IDpage] = dictToPage
         self.EcritStatusbar("")
@@ -734,10 +734,10 @@ class Facturation():
 
     #-------------------- Fin de la construction de dictToPdf ----------------------------
 
-    # Récupère les éléments libres d'affectation à une prestation
+    # RÃ©cupÃ¨re les Ã©lÃ©ments libres d'affectation Ã  une prestation
     def GetReglementsLibres(self):
 
-        # Get liste présumés libres : IDreglements non complètement ventilés
+        # Get liste prÃ©sumÃ©s libres : IDreglements non complÃ¨tement ventilÃ©s
         req = """
                 SELECT  reglements.IDreglement, reglements.montant, SUM(ventilation.montant)
                 FROM reglements
@@ -748,11 +748,11 @@ class Facturation():
         retour = self.DB.ExecuterReq(req, MsgBox="UTILS_Facturation.GetReglementsLibres_2")
         recordset = self.DB.ResultatReq()
         lstIDregl = [ x for (x,y,z) in recordset if (not z) or (round(y,2) != round(z,2))]
-        # Get des reglements partiellement ventilés ou sans ventilation
+        # Get des reglements partiellement ventilÃ©s ou sans ventilation
         if len(lstIDregl) == 0:
             return
 
-        # suite en appelant de l'info plus détaillée sur les présumés libres
+        # suite en appelant de l'info plus dÃ©taillÃ©e sur les prÃ©sumÃ©s libres
         req = """
             SELECT  reglements.IDreglement,reglements.Date, reglements.date_differe, modes_reglements.label, 
                     reglements.observations, emetteurs.nom, payeurs.nom, reglements.montant, 
@@ -776,7 +776,7 @@ class Facturation():
         # champs de l'info dans dictReglement
         lstChampsRegl = ["IDreglement", None, None, "mode", "observations", "emetteur",
                          "payeur", "montant", "ventilation", "IDfamille"]
-        # Prépare l'Imputation des réglemnents négatifs ou sur ventilés sur les positifs
+        # PrÃ©pare l'Imputation des rÃ©glemnents nÃ©gatifs ou sur ventilÃ©s sur les positifs
         ix = -1
         for IDreglement,dateR,differe,mode,observations,emetteur,payeur,montant,ventilation,IDfamille in recordset:
             ix +=1
@@ -789,7 +789,7 @@ class Facturation():
                 dateR = differe
             dateR = DateEngEnDateDD(dateR)
 
-            # composition du dictionnaire des champs du règlement libre
+            # composition du dictionnaire des champs du rÃ¨glement libre
             reglements[IDreglement] = {"dateReglement" : dateR }
             iy = -1
             for champ in lstChampsRegl:
@@ -802,7 +802,7 @@ class Facturation():
                 reglements[IDreglement][champ] = value
 
         lstSupprime = []
-        # Action d'imputation des réglemnents négatifs ou sur ventilés sur les positifs
+        # Action d'imputation des rÃ©glemnents nÃ©gatifs ou sur ventilÃ©s sur les positifs
         for IDreglNeg in lstReglNegatifs:
             dReglNeg = reglements[IDreglNeg]
             affectable = -dReglNeg["montant"] + dReglNeg["ventilation"]
@@ -820,11 +820,11 @@ class Facturation():
             if round(dReglNeg["montant"] - dReglNeg["ventilation"],1) == 0:
                 lstSupprime.append(dReglNeg["IDreglement"])
 
-        # purge des règlements totalement ventilés à moins d'un ¤
+        # purge des rÃ¨glements totalement ventilÃ©s Ã  moins d'un â‚¬
         for IDreglement in lstSupprime:
             del reglements[IDreglement]
 
-        # fonction d'écriture dans dictVentilations
+        # fonction d'Ã©criture dans dictVentilations
         def setReglements(reglements):
             for IDreglement, dRegl in reglements.items():
                 # pointeur de niveau IDprestation dans self.dictVentilations
@@ -834,9 +834,9 @@ class Facturation():
                 dictReglLibres[IDreglement] = dRegl
         setReglements(reglements)
 
-    # Récupération des règlements ventilés sur des prestations du lot
+    # RÃ©cupÃ©ration des rÃ¨glements ventilÃ©s sur des prestations du lot
     def GetReglementsAffectes(self):
-        # appel des règlements des familles
+        # appel des rÃ¨glements des familles
         req = """
             SELECT  reglements.IDreglement,reglements.Date, reglements.date_differe, modes_reglements.label, 
                     reglements.observations, emetteurs.nom, payeurs.nom, ventilation.montant, reglements.montant, 
@@ -854,18 +854,18 @@ class Facturation():
         retour = self.DB.ExecuterReq(req, MsgBox="UTILS_Facturation.GetReglementsAffectes")
         recordset = self.DB.ResultatReq()
 
-        #pour chaque ventilation on crée un dictVentil stocké en self.dictVentilations
+        #pour chaque ventilation on crÃ©e un dictVentil stockÃ© en self.dictVentilations
         lstChampsRegl = ["IDreglement", "mode", "observations", "emetteur",
                        "payeur", "ventilation", "montant", "IDprestation", "IDfamille"]
         lstIDreglements = []
         for IDreglement, date_reglement, differe, mode, observations, emetteur, payeur, \
                ventile, surMontant, IDprestation, IDfamille, lblPrest, dtePrest, lettre in recordset :
-            # test cohérence
+            # test cohÃ©rence
             if not IDfamille in self.dictVentilations:
-                mess = "Problème avec le règlements %d de la famille %d\n"%(IDreglement, IDfamille)
-                mess += "Il est ventilé sur la prestation '%d' d'une autre famille,\n"%IDprestation
+                mess = "ProblÃ¨me avec le rÃ¨glements %d de la famille %d\n"%(IDreglement, IDfamille)
+                mess += "Il est ventilÃ© sur la prestation '%d' d'une autre famille,\n"%IDprestation
                 mess += "refaites la ventilation!"
-                wx.MessageBox(mess,"Anomalie dans les données")
+                wx.MessageBox(mess,"Anomalie dans les donnÃ©es")
                 continue
 
             # stockage des ventil non directement pour prestations de la page, mais...
@@ -874,7 +874,7 @@ class Facturation():
             if not IDreglement in self.dictAutresAffect[IDfamille]:
                 self.dictAutresAffect[IDfamille][IDreglement] = []
 
-            # Traitement des règlements ne pointant pas une des prestations
+            # Traitement des rÃ¨glements ne pointant pas une des prestations
             if (IDprestation == 0) or IDprestation not in self.lstIDprestations:
                 # compose la ligne autre affectation
                 label = mode
@@ -888,7 +888,7 @@ class Facturation():
                 self.dictAutresAffect[IDfamille][IDreglement].append(record)
                 continue
 
-            # Traitement des règlements des prestations
+            # Traitement des rÃ¨glements des prestations
             if not IDreglement in lstIDreglements:
                 lstIDreglements.append(IDreglement)
             dictPrestations = self.dictVentilations[IDfamille]["prestations"]
@@ -899,7 +899,7 @@ class Facturation():
                 date_reglement = differe
             date = DateEngEnDateDD(date_reglement)
 
-            # dictionnaire des champs du règlement ventilé
+            # dictionnaire des champs du rÃ¨glement ventilÃ©
             dictRegl= {"dateReglement" : date}
             i=0
             for item in record :
@@ -910,15 +910,15 @@ class Facturation():
             if dictRegl["ventilation"] == None :
                 dictRegl["ventilation"] = FloatToDecimal(0.0)
 
-            #regroupement des ventilations par IDprestation et par réglement
+            #regroupement des ventilations par IDprestation et par rÃ©glement
             if IDprestation not in dictPrestations:
-                # clé censée être dans le squelette
+                # clÃ© censÃ©e Ãªtre dans le squelette
                 raise Exception("Pb logique : UTILS_Facturation.GetReglementsAffectes pour IDprestation '%d'"%IDprestation)
             #stocke la ventilation d'un reglement / IDprestation
             dictPrestations[IDprestation]["reglAffectes"][IDreglement] = dictRegl
             # doublon dictPrestations[IDprestation]["regle"] += FloatToDecimal(ventile)
 
-    # Prestations impayées : self.dictVentialations[IDfamille]["impayes"][IDprestation][periode][nature] = montantImpaye
+    # Prestations impayÃ©es : self.dictVentialations[IDfamille]["impayes"][IDprestation][periode][nature] = montantImpaye
     def GetImpayes(self):
         #appel de toutes les prestations pour toutes les familles du lot
         condition = " WHERE prestations.IDfamille in ( %s ) "% str(self.lstIDfamilles)[1:-1]
@@ -942,7 +942,7 @@ class Facturation():
         if len(lstIDprest) == 0:
             return
 
-        #appel des prestations non soldées avec plus de détail
+        #appel des prestations non soldÃ©es avec plus de dÃ©tail
         condition = " WHERE prestations.IDprestation in ( %s ) "% str(lstIDprest)[1:-1]
         req = """
             SELECT prestations.IDprestation, prestations.IDfamille, prestations.Date, 
@@ -998,7 +998,7 @@ class Facturation():
         if retour != "ok" :
             return
         recordset = self.DB.ResultatReq()
-        # constitution de dictPrestations avec clé 'réglé' à zéro
+        # constitution de dictPrestations avec clÃ© 'rÃ©glÃ©' Ã  zÃ©ro
         for IDprestation, IDcompte_payeur, date, montant,nature,dateFacture,dateAvoir in recordset :
             dictPrestations = self.dictVentilations[IDcompte_payeur]["prestations"]
             ok = True
@@ -1006,7 +1006,7 @@ class Facturation():
                 ok = False
             if nature == None : nature = 'VTE'
             if ok :
-                # détermine la date de prestation
+                # dÃ©termine la date de prestation
                 if nature == 'FAC':
                     dictPrestations[IDprestation]["date"] = dateFacture
                     nat = nature
@@ -1025,7 +1025,7 @@ class Facturation():
                 dictPrestations[IDprestation]["regle"] = FloatToDecimal(0.0)
                 dictPrestations[IDprestation]["nature"] = nat
 
-        #Appel des règlements affectés aux prestations
+        #Appel des rÃ¨glements affectÃ©s aux prestations
         condition = " WHERE ventilation.IDprestation in ( %s ) "% str(self.lstIDprestations)[1:-1]
         req = """
             SELECT ventilation.IDprestation, reglements.IDreglement, reglements.IDcompte_payeur, reglements.date, 
@@ -1037,11 +1037,11 @@ class Facturation():
             %s
             ORDER BY reglements.date
             ;""" % condition
-        retour = self.DB.ExecuterReq(req,MsgBox="UTILS_Facturation GetVentilations appel règlements 1")
+        retour = self.DB.ExecuterReq(req,MsgBox="UTILS_Facturation GetVentilations appel rÃ¨glements 1")
         if retour != "ok" :
             return
         recordset = self.DB.ResultatReq()
-        # affectation des règlements aux prestations
+        # affectation des rÃ¨glements aux prestations
         for IDprestation, IDreglement, IDcompte_payeur, date, montant, modeReglement, ventilation in recordset :
             dictPrestations = self.dictVentilations[IDcompte_payeur]["prestations"]
             dictPrestations[IDprestation]["regle"] += FloatToDecimal(ventilation)
@@ -1057,15 +1057,15 @@ class Facturation():
             dictAllReglements[IDcompte_payeur][IDreglement]["ventilation"] -= FloatToDecimal(ventilation)
             dictAllReglements[IDcompte_payeur][IDreglement]["mode"] = mode[:4]"""
             
-        # complète les ventilations par les règlements affectés aux prestations ou libres de ventilation
+        # complÃ¨te les ventilations par les rÃ¨glements affectÃ©s aux prestations ou libres de ventilation
         self.GetReglementsAffectes()
         self.GetImpayes()
         self.GetReglementsLibres()
         #fin GetVentilations
 
-    # Infos connexes necessaires à toutes les pages
+    # Infos connexes necessaires Ã  toutes les pages
     def GetInfos(self):
-        # Récupération des individus
+        # RÃ©cupÃ©ration des individus
         if len(self.lstIDindividus) == 1:
             condition = "WHERE IDindividu in (%s) " % str(self.lstIDindividus[0])
         elif len(self.lstIDindividus) == 0:
@@ -1091,14 +1091,14 @@ class Facturation():
                                               "adresse_auto":adresse_auto, "rue_resid":rue_resid, "cp_resid":cp_resid,
                                               "ville_resid":ville_resid}
 
-        # Récupération de tous les messages familiaux à afficher
+        # RÃ©cupÃ©ration de tous les messages familiaux Ã  afficher
         req = """SELECT IDmessage, IDcategorie, date_parution, priorite, IDfamille, nom, texte
         FROM messages
         WHERE afficher_facture=1 AND IDfamille IS NOT NULL;"""
         retour = self.DB.ExecuterReq(req,MsgBox="ExecuterReq")
         if retour != "ok" :
             msg = GestionDB.Messages()
-            msg.Box("Problème sql", retour)
+            msg.Box("ProblÃ¨me sql", retour)
             return
         listeMessagesFamiliaux = self.DB.ResultatReq()
         for IDmessage, IDcategorie, date_parution, priorite, IDfamille, nom, texte in listeMessagesFamiliaux :
@@ -1107,14 +1107,14 @@ class Facturation():
                 self.dictMessageFamiliaux[IDfamille] = []
             self.dictMessageFamiliaux[IDfamille].append({"IDmessage":IDmessage, "IDcategorie":IDcategorie, "date_parution":date_parution, "priorite":priorite, "nom":nom, "texte":texte})
 
-        # Récupération des infos sur l'organisme
+        # RÃ©cupÃ©ration des infos sur l'organisme
         req = """SELECT nom, rue, cp, ville, tel, fax, mail, site, num_agrement, num_siret, code_ape
         FROM organisateur
         WHERE IDorganisateur=1;"""
         retour = self.DB.ExecuterReq(req,MsgBox="ExecuterReq")
         if retour != "ok" :
             msg = GestionDB.Messages()
-            msg.Box("Problème sql", retour)
+            msg.Box("ProblÃ¨me sql", retour)
             return
         listeDonnees = self.DB.ResultatReq()
         for nom, rue, cp, ville, tel, fax, mail, site, num_agrement, num_siret, code_ape in listeDonnees :
@@ -1134,7 +1134,7 @@ class Facturation():
         # Get noms Titulaires
         self.dictNomsTitulaires = UTILS_Titulaires.GetTitulaires(self.lstIDfamilles)
 
-        # Recherche des infos activités numéros d'agréments, dates, nom
+        # Recherche des infos activitÃ©s numÃ©ros d'agrÃ©ments, dates, nom
         if len(self.lstIDactivites) > 0:
             req = """
                 SELECT activites.IDactivite, activites.nom, activites.abrege, activites.date_debut, 
@@ -1145,7 +1145,7 @@ class Facturation():
             retour = self.DB.ExecuterReq(req, MsgBox="UTILS_Facturation.GetInfos_1")
             if retour != "ok" :
                 msg = GestionDB.Messages()
-                msg.Box("Problème sql", retour)
+                msg.Box("ProblÃ¨me sql", retour)
                 return
             recordset = self.DB.ResultatReq()
             for IDactivite, nom, abrege, date_debut, date_fin, agrement in recordset:
@@ -1162,17 +1162,17 @@ class Facturation():
             retour = self.DB.ExecuterReq(req,MsgBox="ExecuterReq")
             if retour != "ok" :
                 msg = GestionDB.Messages()
-                msg.Box("Problème sql", retour)
+                msg.Box("ProblÃ¨me sql", retour)
                 return
             recordset = self.DB.ResultatReq()
             for IDgroupe, nom in recordset:
                 self.dictGroupes[IDgroupe] = {"nom": nom}
 
-    # Recherche des prestations recomposées par les lignes de toutes les pièces
+    # Recherche des prestations recomposÃ©es par les lignes de toutes les piÃ¨ces
     def GetPieces(self):
         champsLignes=["IDnumPiece","label","quantite", "prixUnit", "montant", "typeLigne"]
 
-        # prestation-piece sans le détail des lignes de pièce
+        # prestation-piece sans le dÃ©tail des lignes de piÃ¨ce
         champsPieces=["IDnumPiece","IDinscription","IDcompte_payeur","nature","noFacture","dateModif",
                       "IDactivite","IDgroupe","tarif","IDinscription","IDindividu",
                       "IDfamille","prixTranspAller","prixTranspRetour","IDtranspAller","IDtranspRetour"]
@@ -1189,13 +1189,13 @@ class Facturation():
         retour = self.DB.ExecuterReq(req,MsgBox="ExecuterReq")
         if retour != "ok" :
             msg = GestionDB.Messages()
-            msg.Box("Problème sql", retour)
+            msg.Box("ProblÃ¨me sql", retour)
             return
         recordset = self.DB.ResultatReq()
 
         lstRecordset = RecordsetToListe(recordset)
 
-        # ajoute la pièce dans self.dictPieces
+        # ajoute la piÃ¨ce dans self.dictPieces
         for piece in lstRecordset:
             IDpiece = piece[0]
             dicPiece = {"lstLignes":[],"dictTransport":{},"mttPiece": FloatToDecimal(0.0)}
@@ -1219,7 +1219,7 @@ class Facturation():
             dictAjoutTransport["tva"] = FloatToDecimal(0.0)
             dictAjoutTransport["deductions"] = []
 
-            # composition du libelle composé des transports aller et retour
+            # composition du libelle composÃ© des transports aller et retour
             ligneTransp = []
             if dictAjoutTransport["IDactivite"] != 0:
                 dateDebut = GestionArticle.DebutOuvertures(self.DB,dictAjoutTransport["IDactivite"],dictAjoutTransport["IDgroupe"])
@@ -1227,7 +1227,7 @@ class Facturation():
                 record = []
                 champsTransports = ["IDtransport","categorie","dateDepart","nomDepart","nomArrivee","arretDep","arretArr"]
                 if dictAjoutTransport['IDtranspAller'] != 0 or dictAjoutTransport['IDtranspRetour'] != 0 :
-                    #recherche par les ID stockés dans la pièce
+                    #recherche par les ID stockÃ©s dans la piÃ¨ce
                     req = """SELECT transports.IDtransport, transports.categorie, transports.depart_date, 
                             transports_lieux.nom, transports_lieux_1.nom, transports_arrets.nom, transports_arrets_1.nom
                             FROM (((transports 
@@ -1246,7 +1246,7 @@ class Facturation():
                     record = self.DB.ResultatReq()
                     if len(record) < 1:
                         #recherche par les dates car anomalie sur les ID
-                        #mais PB de between on prend tous et on filtre après!
+                        #mais PB de between on prend tous et on filtre aprÃ¨s!
                         req = """SELECT transports.IDtransport, transports.categorie, transports.depart_date, 
                                 transports_lieux.nom, transports_lieux_1.nom, transports_arrets.nom, transports_arrets_1.nom
                                 FROM (((transports 
@@ -1263,7 +1263,7 @@ class Facturation():
                             msg.Box(titre= "UTILS_Facturation.SELECT transports 2",message = retour)
                             return None
                         record2 = self.DB.ResultatReq()
-                        #élargissement de la plage de date pour récupérer les transports sans englober des trajets d'autres camps
+                        #Ã©largissement de la plage de date pour rÃ©cupÃ©rer les transports sans englober des trajets d'autres camps
                         dDebut = dateDebut - datetime.timedelta(days= 1)
                         dFin = dateFin + datetime.timedelta(days= 1)
                         for voyage in record2:
@@ -1273,7 +1273,7 @@ class Facturation():
                 #composition des labels trajets
                 ft = FloatToDecimal
                 if len(record)>0:
-                    # des enregistrements table 'transport' ont été identifiés
+                    # des enregistrements table 'transport' ont Ã©tÃ© identifiÃ©s
                     dictAjoutTransport["lprixUnit"] = Nz(dictAjoutTransport["prixTranspAller"]) + Nz(dictAjoutTransport["prixTranspRetour"])
                     dictAjoutTransport["ordre"] = 9999
                     dictAjoutTransport["IDnumLigne"] = 9999
@@ -1324,14 +1324,14 @@ class Facturation():
                     dictAjoutTransport["label"] = texte
                     dictAjoutTransport["montant"] = ft(dictAjoutTransport["prixTranspAller"]) + ft(dictAjoutTransport["prixTranspRetour"])
                 elif Nz(dictAjoutTransport["prixTranspAller"]) + Nz(dictAjoutTransport["prixTranspRetour"]) != (0.0) :
-                    #cas d'un IDtransport à zéro mais des montants
-                    dictAjoutTransport["label"] = 'Coût du transport'
+                    #cas d'un IDtransport Ã  zÃ©ro mais des montants
+                    dictAjoutTransport["label"] = 'CoÃ»t du transport'
                     dictAjoutTransport["montant"] = ft(Nz(dictAjoutTransport["prixTranspAller"]) + Nz(dictAjoutTransport["prixTranspRetour"]))
 
                 if dictAjoutTransport["montant"] < -FloatToDecimal(0.01):
                     dictAjoutTransport["label"] = 'Transport correction de prix'
 
-                #constitution de la ligne à ajouter pour le transport
+                #constitution de la ligne Ã  ajouter pour le transport
                 if not (dictAjoutTransport["label"] == ""):
                     dicPiece["dictTransport"] = dictAjoutTransport
 
@@ -1353,11 +1353,11 @@ class Facturation():
         retour = self.DB.ExecuterReq(req,MsgBox="ExecuterReq")
         if retour != "ok" :
             msg = GestionDB.Messages()
-            msg.Box("Problème sql", retour)
+            msg.Box("ProblÃ¨me sql", retour)
             return
         recordset = self.DB.ResultatReq()
 
-        # Balayage des lignes de toutes les pièces à regrouper par pièce
+        # Balayage des lignes de toutes les piÃ¨ces Ã  regrouper par piÃ¨ce
         for ligne in recordset:
             IDpiece = ligne[0]
             dictLigne = {"tva": FloatToDecimal(0.0), "deductions":[]}
@@ -1456,7 +1456,7 @@ class Facturation():
         ["reports"][str(periode)]
                             [nature] = decimal 
         ["reglements"][IDreglement] = dictReglement
-        autres clé  int: IDfamille,IDpage,noPage,noFact,select,nature,nomSansCivilite,texte_introduction,
+        autres clÃ©  int: IDfamille,IDpage,noPage,noFact,select,nature,nomSansCivilite,texte_introduction,
                     str: numero, date_echeance,nature,{LIB_MONTANT},{LIB_SOLDE},{LIB_REPORTS},{LIB_SOLDE_DU}
                     decimal: montant,ventilation,solde,total_reports,solde_du, 
                     date: date_edition,date_debut,date_fin, 
@@ -1479,17 +1479,17 @@ class Facturation():
         dIDfourniPage = {}
         dIDfourniFamille = {}
         lstNoFact = []
-        lstNoAvo = [] # stocke temporairement la liste qui permet d'étendre la recherche des pièces aux conjointes
+        lstNoAvo = [] # stocke temporairement la liste qui permet d'Ã©tendre la recherche des piÃ¨ces aux conjointes
         if len(listeFactures) + len(listePieces) == 0:
             return False
 
-        # -------- fonction qui alimente les clés dictVentilations, dictDonnees -----------
+        # -------- fonction qui alimente les clÃ©s dictVentilations, dictDonnees -----------
         def ajoutSquelette(retourReq, dIDfourniPage,dIDfourniFamille):
             ix = 0 # indice du record dans recordset
             for (IDpiece,IDfamille,IDprestation,IDindividu,IDactivite,IDgroupe,IDtarif,
                  nature,noFacture,noAvoir,noFactures,date_edition, date_echeance,
                  IDfacture) in retourReq:
-                # alimente les listes générales qui seront reprises pour alimenter les dictionnaires
+                # alimente les listes gÃ©nÃ©rales qui seront reprises pour alimenter les dictionnaires
                 listes = [self.lstIDpieces,self.lstIDfamilles,self.lstIDprestations,
                           self.lstIDindividus,self.lstIDactivites]
                 for ixx in range(len(listes)):
@@ -1501,7 +1501,7 @@ class Facturation():
                     dIDfourniFamille[IDfacture] = IDfamille
                 else:
                     dIDfourniFamille[IDpiece]=IDfamille
-                # Alimente dictVentilations eu égard à sa structure plus complexe
+                # Alimente dictVentilations eu Ã©gard Ã  sa structure plus complexe
                 if IDfamille not in self.dictVentilations:
                     self.dictVentilations[IDfamille] = {"prestations":{},"impayes":{}, "reglementsLibres":{}}
                 if IDprestation and (IDprestation not in self.dictVentilations[IDfamille]["prestations"]):
@@ -1515,7 +1515,7 @@ class Facturation():
                                                                                      "regle": FloatToDecimal(0.0),
                                                                                      "reglAffectes": {}}
                
-                #si pas de no facture on force un pseudo noFacture pour regrouper les pièces par nature
+                #si pas de no facture on force un pseudo noFacture pour regrouper les piÃ¨ces par nature
                 tplDevis = ("DEV", "RES", "COM")
                 if nature in tplDevis:
                     IDpage = tplDevis.index(nature)
@@ -1540,7 +1540,7 @@ class Facturation():
                 # niveau no facture (page)
                 def ajoutPage(IDpage):
                     if IDpage not in self.dictDonnees[IDfamille]:
-                        # création du dictDonPage
+                        # crÃ©ation du dictDonPage
                         dictDonPage = {"nature": nature,
                                        "date_edition": date_edition,
                                        "date_echeance": date_echeance,
@@ -1549,7 +1549,7 @@ class Facturation():
                         for cle in ["lstIDpieces","lstIDprestations","lstIDindividus","lstIDactivites"]:
                             dictDonPage[cle] = []
                         self.dictDonnees[IDfamille][IDpage] = dictDonPage
-                    # listes favorisant la synthèse au niveau de la page
+                    # listes favorisant la synthÃ¨se au niveau de la page
                     if IDpiece not in self.dictDonnees[IDfamille][IDpage]["lstIDpieces"]:
                         self.dictDonnees[IDfamille][IDpage]["lstIDpieces"].append(IDpiece)
                     if IDprestation and (IDprestation not in self.dictDonnees[IDfamille][IDpage]["lstIDprestations"]):
@@ -1582,7 +1582,7 @@ class Facturation():
                     if not noFactures in lstNoFact:
                         lstNoFact.append(noFactures)
 
-        # premier appel recherche des éléments de base de la piece
+        # premier appel recherche des Ã©lÃ©ments de base de la piece
         if len(listePieces) > 0:
             conditionWhere ="(matPieces.pieIDnumPiece In (%s)) "% str(listePieces)[1:-1]
             req = """
@@ -1595,7 +1595,7 @@ class Facturation():
             ;""" % conditionWhere
             self.DB.ExecuterReq(req, MsgBox="UTILS_facturation.ConstruitListe")
             retourReq = self.DB.ResultatReq()
-            # Sépare les devis des factures
+            # SÃ©pare les devis des factures
             lstDevis = []
             for record in retourReq:
                 (IDpiece,IDfamille,prestation,individu,act,grp,tar,nature,noFacture,noAvoir,
@@ -1610,20 +1610,20 @@ class Facturation():
                     if noAvoir and noAvoir > 0:
                         lstNoAvo.append(noAvoir)
                         IDpage = noAvoir
-                # avoir seulement pas facture (cas impossible à ce jour)
+                # avoir seulement pas facture (cas impossible Ã  ce jour)
                 elif noAvoir > 0:
                     lstNoAvo.append(noAvoir)
                     IDpage = noAvoir
                 else:
-                    raise Exception("pieIDnumPiece '%d' nature '%s': type facture sans numéro facture"%(IDpiece,nature))
+                    raise Exception("pieIDnumPiece '%d' nature '%s': type facture sans numÃ©ro facture"%(IDpiece,nature))
                 dIDfourniPage[IDpiece] = IDpage
 
             # ajoute les non-factures dans le squelette
             ajoutSquelette(lstDevis,dIDfourniPage,dIDfourniFamille)
 
-        # listefacture fournie contient des IDfacture : les transpose en no utilisés dans les pièces
+        # listefacture fournie contient des IDfacture : les transpose en no utilisÃ©s dans les piÃ¨ces
         if self.fourni == 'factures':
-            #recherche des éléments de base dans factures
+            #recherche des Ã©lÃ©ments de base dans factures
             req = """
                 SELECT factures.IDfacture,factures.numero 
                 FROM factures
@@ -1636,7 +1636,7 @@ class Facturation():
                     lstNoFact.append(noFacture)
                     dIDfourniPage[IDfacture] = noFacture
 
-        # étend aux pièces regroupées sous numéro correspondant aux IDfournis par la liste
+        # Ã©tend aux piÃ¨ces regroupÃ©es sous numÃ©ro correspondant aux IDfournis par la liste
         conditionWhere = ""
         if len(lstNoFact) > 0:
             conditionWhere = "(matPieces.pieNoFacture In ( %s )) "%(str(lstNoFact)[1:-1])
@@ -1672,16 +1672,16 @@ class Facturation():
 
     def Impression(self,listeFactures=[],listePieces=[],nomDoc=None,afficherDoc=True,
                    dictOptions=None, repertoireTemp=False,**kwd):
-        # Impression des factures à partir de deux listes possibles IDfacture ou IDpiece
+        # Impression des factures Ã  partir de deux listes possibles IDfacture ou IDpiece
         """
             repertoireTemp: pour les envois mail
             conservation du ou des fichiers pour pieces jointes en mail
             le retour contient les champsFusion pour mail par famille (compte),
-            les adresses fichiers dans dictCheminsPdf (liste reçue en clés ID pas numeros!
+            les adresses fichiers dans dictCheminsPdf (liste reÃ§ue en clÃ©s ID pas numeros!
         """
 
         if len(listeFactures + listePieces) == 0:
-            mess = "Aucune pièce ou facture reçue"
+            mess = "Aucune piÃ¨ce ou facture reÃ§ue"
             wx.MessageBox(mess,"UTILS_Facturation.Facturation.Impression")
             return
 
@@ -1696,11 +1696,11 @@ class Facturation():
 
         self.DB = GestionDB.DB()
 
-        # Récupération des paramètres d'affichage, si non fournis
+        # RÃ©cupÃ©ration des paramÃ¨tres d'affichage, si non fournis
         if not dictOptions :
             dlg = DLG_Apercu_facture.Dialog(None,
-                        titre=_("Sélection des paramètres de la facture"),
-                        intro=_("Sélectionnez ici les paramètres d'affichage de la facture à envoyer par Email."))
+                        titre=_("SÃ©lection des paramÃ¨tres de la facture"),
+                        intro=_("SÃ©lectionnez ici les paramÃ¨tres d'affichage de la facture Ã  envoyer par Email."))
             dlg.bouton_ok.SetImageEtTexte("Images/32x32/Valider.png", "Ok")
             if dlg.ShowModal() == wx.ID_OK:
                 dictOptions = dlg.GetParametres()
@@ -1721,7 +1721,7 @@ class Facturation():
                 table = 'factures'
                 condition = 'IDfacture in( %s )'%str(listeFactures)[1:-1]
             else:
-                return 'err: Ni IDpieces ni IDFactures à imprimer, cas non prévu'
+                return 'err: Ni IDpieces ni IDFactures Ã  imprimer, cas non prÃ©vu'
             # appel des noms de familles
             on = f'ON {table}.{champ} = familles.IDfamille'
             req = f"""
@@ -1738,24 +1738,24 @@ class Facturation():
         (lstIDfamilles,lstNomFamilles) = getFamilles()
 
         if len(lstIDfamilles) == 0:
-            return 'err: Aucune famille connue pour ce lot, cas non prévu'
+            return 'err: Aucune famille connue pour ce lot, cas non prÃ©vu'
         else:
             self.Questionnaires = ChampsEtReponses(type="famille",lstIDfamilles=lstIDfamilles)
 
-        # imprimer les factures si pièce de type AVO
+        # imprimer les factures si piÃ¨ce de type AVO
         self.impFacAvo = 1
         if "imprimer_factures" in dictOptions:
             self.impFacAvo = dictOptions["imprimer_factures"]
 
-        # Structurer les données nécessaires aux listes fournies, étendue aux factures concernées
+        # Structurer les donnÃ©es nÃ©cessaires aux listes fournies, Ã©tendue aux factures concernÃ©es
         dIDfourniPage,dIDfourniFamille = self.ConstruitSquelette(listePieces, listeFactures)
         if len(self.dictDonnees) == 0:
             return False
 
-        # alimenter le dictPieces et les autres dictionnaires complémentaires
+        # alimenter le dictPieces et les autres dictionnaires complÃ©mentaires
         kw = {"parent":None, "title":"Veuillez patienter...",
               "icon":wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Logo.png"), wx.BITMAP_TYPE_ANY)}
-        dlgAttente = PBI.PyBusyInfo(_("Recherche des pièces..."),**kw)
+        dlgAttente = PBI.PyBusyInfo(_("Recherche des piÃ¨ces..."),**kw)
         self.GetPieces()
         dlgAttente = PBI.PyBusyInfo(_("Recherche des infos..."),**kw)
         self.GetInfos()
@@ -1765,9 +1765,9 @@ class Facturation():
         if dictOptions["affichage_solde"]:
             dlgAttente = PBI.PyBusyInfo(_("Recherche des soldes..."),**kw)
             self.GetSoldes()
-        dlgAttente = PBI.PyBusyInfo(_("Agrégation des données..."),**kw)
+        dlgAttente = PBI.PyBusyInfo(_("AgrÃ©gation des donnÃ©es..."),**kw)
 
-        # Récupération des données
+        # RÃ©cupÃ©ration des donnÃ©es
         dictToPdf = self.GetDonnees(dictOptions)
         del dlgAttente
         self.DB.Close()
@@ -1775,7 +1775,7 @@ class Facturation():
             return False
         dictCheminsPdf = {}
         
-        # Recherche du répertoire pour les fichiers pdf
+        # Recherche du rÃ©pertoire pour les fichiers pdf
         repertoire = UTILS_Fichiers.GetRepTemp()
         if 'repertoire_copie' in dictOptions and dictOptions['repertoire_copie']:
             repertoire = dictOptions["repertoire_copie"]
@@ -1810,7 +1810,7 @@ class Facturation():
                 sep = SEP
             path = f"{repertoire}{sep}{nom}.pdf"
             if os.path.isfile(path) and repertoire != UTILS_Fichiers.GetRepTemp():
-                mess = "Un fichier précédent existe. Voulez-vous le conserver ?"
+                mess = "Un fichier prÃ©cÃ©dent existe. Voulez-vous le conserver ?"
                 ret = wx.MessageBox(mess, "Nom Fichier",
                                     style=wx.ICON_EXCLAMATION | wx.YES_NO)
                 if ret == wx.YES:
@@ -1825,10 +1825,10 @@ class Facturation():
                         go = False
             return path
 
-        # Création des PDF à l'unité
+        # CrÃ©ation des PDF Ã  l'unitÃ©
         def CreationPDFeclates(repertoireCible=""):
             dictCheminsPdf = {}
-            dlgAttente = PBI.PyBusyInfo("Génération pdf des factures à l'unité...",
+            dlgAttente = PBI.PyBusyInfo("GÃ©nÃ©ration pdf des factures Ã  l'unitÃ©...",
                                         **kw)
             # impression
             try :
@@ -1855,13 +1855,13 @@ class Facturation():
             except Exception as err:
                 del dlgAttente
                 traceback.print_exc(file=sys.stdout)
-                dlg = wx.MessageDialog(None, _("Désolé, le problème suivant a été rencontré dans l'édition des factures : \n\n%s") % err, _("Erreur"), wx.OK | wx.ICON_ERROR)
+                dlg = wx.MessageDialog(None, _("DÃ©solÃ©, le problÃ¨me suivant a Ã©tÃ© rencontrÃ© dans l'Ã©dition des factures : \n\n%s") % err, _("Erreur"), wx.OK | wx.ICON_ERROR)
                 dlg.ShowModal()
                 dlg.Destroy()
                 return False
             #fin CreationPDFeclates
 
-        # Répertoire TEMP (pour Emails) PDF éclatés
+        # RÃ©pertoire TEMP (pour Emails) PDF Ã©clatÃ©s
         if repertoireTemp == True :
             dictCheminsPdf = CreationPDFeclates(repertoire)
 
@@ -1869,8 +1869,8 @@ class Facturation():
         nomFichier = getNomFichier()
 
         if repertoireTemp == False :
-            dlgAttente = PBI.PyBusyInfo("Création du PDF des factures...", **kw)
-            self.EcritStatusbar(_("Création du PDF des factures en cours... veuillez patienter..."))
+            dlgAttente = PBI.PyBusyInfo("CrÃ©ation du PDF des factures...", **kw)
+            self.EcritStatusbar(_("CrÃ©ation du PDF des factures en cours... veuillez patienter..."))
             try :
                 # ------------------------------------Lancement de l'impression ----------------------------------------
                 ret = UTILS_Impression_facture.Impression(dictToPdf, dictOptions, IDmodele=dictOptions["IDmodele"],
@@ -1883,7 +1883,7 @@ class Facturation():
                 del dlgAttente
                 traceback.print_exc(file=sys.stdout)
                 err = str(err)
-                mess = "Désolé, le problème suivant a été rencontré dans l'édition des factures : \n\n%s" % err
+                mess = "DÃ©solÃ©, le problÃ¨me suivant a Ã©tÃ© rencontrÃ© dans l'Ã©dition des factures : \n\n%s" % err
                 dlg = wx.MessageDialog(None, mess, "Erreur UTILS_Facturation.Impression PDF global", wx.OK | wx.ICON_ERROR)
                 dlg.ShowModal()
                 dlg.Destroy()
@@ -1908,23 +1908,23 @@ class Facturation():
 
         # final effacement
         if repertoireTemp:
-            # cas d'envoi email le parent supprimera éventuellement les fichiers après
+            # cas d'envoi email le parent supprimera Ã©ventuellement les fichiers aprÃ¨s
             removeFile = False
         elif dictOptions['repertoire_copie']:
-            # répertoire spécifique a été demandé avec ou sans affichage
+            # rÃ©pertoire spÃ©cifique a Ã©tÃ© demandÃ© avec ou sans affichage
             removeFile = False
         elif  not afficherDoc:
-            # pas de répertoire spécifique demandé, sans affichage demandé
-            mess = f"Ci-dessous le lien du fichier créé:\n\n{nomFichier}\n\n"
+            # pas de rÃ©pertoire spÃ©cifique demandÃ©, sans affichage demandÃ©
+            mess = f"Ci-dessous le lien du fichier crÃ©Ã©:\n\n{nomFichier}\n\n"
             mess += "Voulez-vous conserver ce fichier et ouvrir son emplacement?"
-            ret = wx.MessageBox(mess,"Fin de génération",style=wx.ICON_EXCLAMATION|wx.YES_NO)
+            ret = wx.MessageBox(mess,"Fin de gÃ©nÃ©ration",style=wx.ICON_EXCLAMATION|wx.YES_NO)
             if ret == wx.YES:
                 os.startfile(repertoire)
                 removeFile = False
             else:
                 removeFile = True
         else:
-            # pas mail et pas de repertoire_copie demandé et affiché
+            # pas mail et pas de repertoire_copie demandÃ© et affichÃ©
             removeFile = True
 
         def DelFile(nomFichier):
@@ -1946,11 +1946,11 @@ class Facturation():
                     ok = True
                 elif i <= 7: # une erreur de suppression
                     time.sleep(2) # le temps de finir le lancement du pdf > nouvel essai
-                else: # après x tentatives
-                    mess = f"Fermez votre PDF, avant cette fenêtre  !\n\n"
+                else: # aprÃ¨s x tentatives
+                    mess = f"Fermez votre PDF, avant cette fenÃªtre  !\n\n"
                     mess += f"La tentative de suppression du fichier est en attente\n"
                     mess += f"Fichier: {nomFichier}\n{err}"
-                    wx.MessageBox(mess, "Attente libération PDF", style= wx.OK|wx.ICON_ERROR)
+                    wx.MessageBox(mess, "Attente libÃ©ration PDF", style= wx.OK|wx.ICON_ERROR)
                     err = remove(nomFichier) # last chance
                     if err:
                         print("Facturation.Impression DelFile:", err)
@@ -1959,20 +1959,20 @@ class Facturation():
             if os.path.isfile(nomFichier):
                 DelFile(nomFichier)
             else:
-                print(nomFichier, "fichier non trouvé")
+                print(nomFichier, "fichier non trouvÃ©")
 
-        # Réorganisation du fichier retour pour se caler sur les ID fournis pour PJ mails
+        # RÃ©organisation du fichier retour pour se caler sur les ID fournis pour PJ mails
         if repertoireTemp == True and len(listePieces + listeFactures) > 0:
             retDictCheminsPdf = {}
             lstPageVue = []
             for IDfourni, IDpage in dIDfourniPage.items():
                 if IDpage in lstPageVue:
-                    continue # Plusieurs IDpièces peuvent être groupés sur une page
+                    continue # Plusieurs IDpiÃ¨ces peuvent Ãªtre groupÃ©s sur une page
 
-                if len(lstIDfamilles) == 1: # pièces traitées en communes
+                if len(lstIDfamilles) == 1: # piÃ¨ces traitÃ©es en communes
                     retDictCheminsPdf[IDfourni] = dictCheminsPdf[IDpage]
                     lstPageVue.append(IDpage)
-                else:   # pièces traitées par mail par famille
+                else:   # piÃ¨ces traitÃ©es par mail par famille
                     IDfamille = dIDfourniFamille[IDfourni]
                     if not 'pieces' in self.dictChampsFusion[IDfamille]:
                         self.dictChampsFusion[IDfamille]['pieces'] = []
@@ -1986,7 +1986,7 @@ class Facturation():
         #fin Impression
 
 def SuppressionFacture(listeIDFactures=[]):
-    """ Suppression d'une facture façon Noethys, suppose ensuite d'entrer en facturation pour retouver de la cohérence """
+    """ Suppression d'une facture faÃ§on Noethys, suppose ensuite d'entrer en facturation pour retouver de la cohÃ©rence """
     dlgAttente = PBI.PyBusyInfo(_("Suppression des factures en cours..."), parent=None, title=_("Veuillez patienter..."), icon=wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Logo.png"), wx.BITMAP_TYPE_ANY))
     wx.Yield()
 
@@ -2032,5 +2032,5 @@ if __name__ == '__main__':
                                     repertoireTemp=False,
                                     )
     app.MainLoop()
-    # mettre un point d'arrêt pour voir le pdf
+    # mettre un point d'arrÃªt pour voir le pdf
     print("fin")

@@ -1,8 +1,8 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
 # Application :    Noethys branche Matthania,
-# Module : Matthania possibilité de nul et négatif, désactivation frais gestion
+# Module : Matthania possibilitÃ© de nul et nÃ©gatif, dÃ©sactivation frais gestion
 # Site internet :  www.noethys.com
 # Auteur:           Ivan LUCAS, JB, Jacques Brunel
 # Copyright:       (c) 2010-11 Ivan LUCAS, JB
@@ -30,7 +30,7 @@ from Utils import UTILS_Titulaires
 from Utils.UTILS_Dates import DateEngEnDateDD
 import GestionDB
 
-SYMBOLE = UTILS_Config.GetParametre("monnaie_symbole", "¤")
+SYMBOLE = UTILS_Config.GetParametre("monnaie_symbole", "â‚¬")
 
 from Ctrl import CTRL_Bandeau
 from Ctrl import CTRL_Saisie_date
@@ -48,9 +48,9 @@ def DateEngFr(textDate):
     return text
 
 def DateComplete(dateDD):
-    """ Transforme une date DD en date complète : Ex : lundi 15 janvier 2008 """
+    """ Transforme une date DD en date complÃ¨te : Ex : lundi 15 janvier 2008 """
     listeJours = (_("Lundi"), _("Mardi"), _("Mercredi"), _("Jeudi"), _("Vendredi"), _("Samedi"), _("Dimanche"))
-    listeMois = (_("janvier"), _("février"), _("mars"), _("avril"), _("mai"), _("juin"), _("juillet"), _("août"), _("septembre"), _("octobre"), _("novembre"), _("décembre"))
+    listeMois = (_("janvier"), _("fÃ©vrier"), _("mars"), _("avril"), _("mai"), _("juin"), _("juillet"), _("aoÃ»t"), _("septembre"), _("octobre"), _("novembre"), _("dÃ©cembre"))
     dateComplete = listeJours[dateDD.weekday()] + " " + str(dateDD.day) + " " + listeMois[dateDD.month-1] + " " + str(dateDD.year)
     return dateComplete
 
@@ -84,7 +84,7 @@ class CTRL_Image(wx.StaticBitmap):
         self.SetBitmap(bmp)    
 
     def GetPhoto(self, table="", key="", IDkey=None, imageDefaut=None):
-        """ Récupère une image """            
+        """ RÃ©cupÃ¨re une image """            
         # Recherche de l'image
         if IDkey != None : 
             DB = GestionDB.DB()
@@ -93,7 +93,7 @@ class CTRL_Image(wx.StaticBitmap):
             listeDonnees = DB.ResultatReq()
             DB.Close()
             if len(listeDonnees) > 0 :
-                # Si une image est trouvée
+                # Si une image est trouvÃ©e
                 bmpBuffer = listeDonnees[0][0]
                 if bmpBuffer != None :
                     iobuf = io.BytesIO(bmpBuffer)
@@ -102,7 +102,7 @@ class CTRL_Image(wx.StaticBitmap):
                     bmp = bmp.ConvertToBitmap()
                     return bmp
         
-        # Si aucune image est trouvée, on prend l'image par défaut
+        # Si aucune image est trouvÃ©e, on prend l'image par dÃ©faut
         if imageDefaut != None :
             bmp = self.GetImageDefaut(imageDefaut) 
             return bmp
@@ -186,7 +186,7 @@ class CTRL_Mode(wx.Choice):
         return self.dictDonnees[index]["ID"]
     
     def GetInfosMode(self):
-        """ Récupère les infos sur le mode sélectionné """
+        """ RÃ©cupÃ¨re les infos sur le mode sÃ©lectionnÃ© """
         index = self.GetSelection()
         if index == -1 : return None
         return self.dictDonnees[index]
@@ -304,7 +304,7 @@ class CTRL_Payeurs(wx.ListBox):
     def Modifier(self):
         IDpayeur = self.GetID()
         if IDpayeur == None :
-            dlg = wx.MessageDialog(self, _("Vous n'avez sélectionné aucun payeur à modifier dans la liste !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Vous n'avez sÃ©lectionnÃ© aucun payeur Ã  modifier dans la liste !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return
@@ -328,12 +328,12 @@ class CTRL_Payeurs(wx.ListBox):
     def Supprimer(self):
         IDpayeur = self.GetID()
         if IDpayeur == None :
-            dlg = wx.MessageDialog(self, _("Vous n'avez sélectionné aucun payeur à supprimer dans la liste !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Vous n'avez sÃ©lectionnÃ© aucun payeur Ã  supprimer dans la liste !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return
 ##        if self.Selection()[0].nbreTitulaires > 0 :
-##            dlg = wx.MessageDialog(self, _("Il est impossible de supprimer une catégorie déjà assignée à un ou plusieurs individus !"), _("Suppression impossible"), wx.OK | wx.ICON_INFORMATION)
+##            dlg = wx.MessageDialog(self, _("Il est impossible de supprimer une catÃ©gorie dÃ©jÃ  assignÃ©e Ã  un ou plusieurs individus !"), _("Suppression impossible"), wx.OK | wx.ICON_INFORMATION)
 ##            dlg.ShowModal()
 ##            dlg.Destroy()
 ##            return
@@ -443,7 +443,7 @@ class CTRL_Frais(Hyperlink.HyperLinkCtrl):
         self.SetLabel(label)
     
     def GetDonnees(self):
-        """ Récupère données sur frais de gestion saisis """
+        """ RÃ©cupÃ¨re donnÃ©es sur frais de gestion saisis """
         typeFrais = self.dictFrais["frais_gestion"]
         if typeFrais == None :
             # Aucun
@@ -453,7 +453,7 @@ class CTRL_Frais(Hyperlink.HyperLinkCtrl):
             return (self.montantPrestation, self.labelPrestation, self.IDprestationFrais)
 
 class CTRL_Compte(wx.Choice):
-    # Choix du Compte bancaire et des paramètres du dépôt
+    # Choix du Compte bancaire et des paramÃ¨tres du dÃ©pÃ´t
     def __init__(self, parent):
         wx.Choice.__init__(self, parent, -1) 
         self.parent = parent.Parent
@@ -529,7 +529,7 @@ class Dialog(wx.Dialog):
             listeDonnees = DB.ResultatReq()
             self.IDcompte_payeur = listeDonnees[0][0]
             
-            # Recherche si reçu édité
+            # Recherche si reÃ§u Ã©ditÃ©
             req = """SELECT numero, date_edition, IDutilisateur
             FROM recus
             WHERE IDreglement=%d
@@ -549,10 +549,10 @@ class Dialog(wx.Dialog):
         
         # Bandeau
         if self.IDreglement == None:
-            regl = _("Ajout d'un règlement")
+            regl = _("Ajout d'un rÃ¨glement")
         else:
-            regl =  _("Saisie du règlement ID : %s")%str(self.IDreglement)
-        intro = _("Vous pouvez ici saisir un règlement pour une famille. Commencez par saisir la date, sélectionnez le mode de règlement et si besoin l'émetteur associé, saisissez le numéro de pièce (si chèque) puis le montant et sélectionnez un nom de payeur. Enfin, vous devez obligatoirement ventiler le règlement sur les différentes prestations disponibles ci-dessous.")
+            regl =  _("Saisie du rÃ¨glement ID : %s")%str(self.IDreglement)
+        intro = _("Vous pouvez ici saisir un rÃ¨glement pour une famille. Commencez par saisir la date, sÃ©lectionnez le mode de rÃ¨glement et si besoin l'Ã©metteur associÃ©, saisissez le numÃ©ro de piÃ¨ce (si chÃ¨que) puis le montant et sÃ©lectionnez un nom de payeur. Enfin, vous devez obligatoirement ventiler le rÃ¨glement sur les diffÃ©rentes prestations disponibles ci-dessous.")
         titre =regl
         self.ctrl_bandeau = CTRL_Bandeau.Bandeau(self, titre=titre, texte=intro, hauteurHtml=30, nomImage="Images/22x22/Smiley_nul.png")
         
@@ -563,8 +563,8 @@ class Dialog(wx.Dialog):
         self.ctrl_image = CTRL_Image(self.stbInfos, style=wx.SUNKEN_BORDER)
         self.ctrl_infos = CTRL_Infos(self.stbInfos, couleurFond="#FFFFFF", style=wx.SUNKEN_BORDER ) #F0FBED
         
-        # Généralités
-        self.stbGeneral = wx.StaticBox(self, -1, _("Généralites"))
+        # GÃ©nÃ©ralitÃ©s
+        self.stbGeneral = wx.StaticBox(self, -1, _("GÃ©nÃ©ralites"))
         self.label_date = wx.StaticText(self.stbGeneral, -1, _("Date :"))
         self.ctrl_date = CTRL_Saisie_date.Date(self.stbGeneral)
         self.ctrl_date.SetDate(datetime.date.today())
@@ -572,7 +572,7 @@ class Dialog(wx.Dialog):
         self.ctrl_mode = CTRL_Mode(self.stbGeneral)
         self.label_emetteur = wx.StaticText(self.stbGeneral, -1, _("Emetteur :"))
         self.ctrl_emetteur = CTRL_Emetteur(self.stbGeneral)
-        self.label_numero = wx.StaticText(self.stbGeneral, -1, _("N° Pièce :"))
+        self.label_numero = wx.StaticText(self.stbGeneral, -1, _("NÂ° PiÃ¨ce :"))
         self.ctrl_numero = wx.TextCtrl(self.stbGeneral, -1, "")
         self.label_montant = wx.StaticText(self.stbGeneral, -1, _("Montant :"))
         font = wx.Font(14, wx.FONTFAMILY_DEFAULT, wx.NORMAL, wx.BOLD, 0, "")
@@ -591,9 +591,9 @@ class Dialog(wx.Dialog):
         self.stbOptions = wx.StaticBox(self, -1, _("Options"))
         self.label_observations = wx.StaticText(self.stbOptions, -1, _("Observations :"))
         self.ctrl_observations = wx.TextCtrl(self.stbOptions, -1, "", style=wx.TE_MULTILINE)
-        self.label_quittancier = wx.StaticText(self.stbOptions, -1, _("N° Quittancier :"))
+        self.label_quittancier = wx.StaticText(self.stbOptions, -1, _("NÂ° Quittancier :"))
         self.ctrl_quittancier = wx.TextCtrl(self.stbOptions, -1, "")
-        self.label_recu = wx.StaticText(self.stbOptions, -1, _("Edition reçu :"))
+        self.label_recu = wx.StaticText(self.stbOptions, -1, _("Edition reÃ§u :"))
         self.ctrl_recu = wx.CheckBox(self.stbOptions, -1, "")
         self.label_frais = wx.StaticText(self.stbOptions, -1, _("Frais de gestion :"))
         self.hyperlien_frais = CTRL_Frais(self.stbOptions, label=_("Aucun frais"), infobulle=_("Cliquez ici pour appliquer des frais de gestion"), URL="")
@@ -602,7 +602,7 @@ class Dialog(wx.Dialog):
         self.stbEncaiss = wx.StaticBox(self, -1, _("Encaissement"))
         self.label_compte = wx.StaticText(self.stbEncaiss, -1, _("Compte :"))
         self.ctrl_compte = CTRL_Compte(self.stbEncaiss)
-        self.label_differe = wx.StaticText(self.stbEncaiss, -1, _("Différé :"))
+        self.label_differe = wx.StaticText(self.stbEncaiss, -1, _("DiffÃ©rÃ© :"))
         self.ctrl_check_differe = wx.CheckBox(self.stbEncaiss, -1, "")
         self.label_differe_2 = wx.StaticText(self.stbEncaiss, -1, _("A partir du"))
         self.ctrl_differe = CTRL_Saisie_date.Date(self.stbEncaiss)
@@ -649,38 +649,38 @@ class Dialog(wx.Dialog):
         self.Bind(wx.EVT_BUTTON, self.OnBoutonAnnuler, self.bouton_annuler)
         self.Bind(wx.EVT_CLOSE, self.OnClose)
         
-        # Récupération du nom des titulaires
+        # RÃ©cupÃ©ration du nom des titulaires
         try :
             dictTitulaires = UTILS_Titulaires.GetTitulaires(listeIDfamille=[self.IDcompte_payeur,])
             nomsTitulaires = dictTitulaires[self.IDcompte_payeur]["titulairesSansCivilite"]
         except :
             nomsTitulaires = None
         
-        # Importation des données
+        # Importation des donnÃ©es
         if nomsTitulaires != None and nomsTitulaires != "" :
             titreFamille = _("pour la famille de %s") % nomsTitulaires
         else:
             titreFamille = ""
         if self.IDreglement != None :
             self.Importation() 
-            self.SetTitle(_("DLG_Saisie_reglement : Saisie d'un règlement de %s") % titreFamille)
+            self.SetTitle(_("DLG_Saisie_reglement : Saisie d'un rÃ¨glement de %s") % titreFamille)
         else:
-            self.SetTitle(_("DLG_Saisie_reglement : Modification d'un règlement de  %s") % titreFamille)
+            self.SetTitle(_("DLG_Saisie_reglement : Modification d'un rÃ¨glement de  %s") % titreFamille)
             
-        # Initialisation des contrôles
+        # Initialisation des contrÃ´les
         self.OnCheckDiffere(None)
         self.MAJinfos() 
         self.ctrl_ventilation.MAJ()
         
         if self.IDreglement == None :
             self.OnChoixMode(None)
-            # Importe les dernières valeurs
+            # Importe les derniÃ¨res valeurs
             self.ImportationDernierReglement() 
 
         # Verrouillage Depot
         self.VerrouillageDepot()
         
-        # Paramètres
+        # ParamÃ¨tres
         self.ctrl_ventilation.ctrl_ventilation.bloquer_ventilation = UTILS_Config.GetParametre("ventilation_bloquer", True)
         
         # Focus
@@ -690,30 +690,30 @@ class Dialog(wx.Dialog):
 
 
     def __set_properties(self):
-        self.ctrl_date.SetToolTip(_("Saisissez la date d'émission du règlement"))
-        self.ctrl_mode.SetToolTip(_("Sélectionnez le mode de règlement"))
-        self.ctrl_emetteur.SetToolTip(_("Sélectionnez l'émetteur du règlement (banque ou organisme)"))
-        self.ctrl_numero.SetToolTip(_("Saisissez le numéro de la pièce"))
+        self.ctrl_date.SetToolTip(_("Saisissez la date d'Ã©mission du rÃ¨glement"))
+        self.ctrl_mode.SetToolTip(_("SÃ©lectionnez le mode de rÃ¨glement"))
+        self.ctrl_emetteur.SetToolTip(_("SÃ©lectionnez l'Ã©metteur du rÃ¨glement (banque ou organisme)"))
+        self.ctrl_numero.SetToolTip(_("Saisissez le numÃ©ro de la piÃ¨ce"))
         self.ctrl_montant.SetToolTip(_("Saisissez un montant en %s") % SYMBOLE)
-        self.bouton_calendrier.SetToolTip(_("Cliquez ici pour sélectionner la date dans un calendrier"))
-        self.bouton_mode.SetToolTip(_("Cliquez ici pour ajouter, modifier ou supprimer un mode de règlement"))
-        self.bouton_emetteur.SetToolTip(_("Cliquez ici pour ajouter, modifier ou supprimer un émetteur de règlement"))
+        self.bouton_calendrier.SetToolTip(_("Cliquez ici pour sÃ©lectionner la date dans un calendrier"))
+        self.bouton_mode.SetToolTip(_("Cliquez ici pour ajouter, modifier ou supprimer un mode de rÃ¨glement"))
+        self.bouton_emetteur.SetToolTip(_("Cliquez ici pour ajouter, modifier ou supprimer un Ã©metteur de rÃ¨glement"))
         self.ctrl_attente.SetToolTip(_("Cochez cette case si vous souhaitez laisser l'encaissement en attente"))
-        self.ctrl_compte.SetToolTip(_("Sélectionner le compte bancaire sur lequel encaisser ce règlement"))
+        self.ctrl_compte.SetToolTip(_("SÃ©lectionner le compte bancaire sur lequel encaisser ce rÃ¨glement"))
         self.ctrl_observations.SetToolTip(_("Saisissez ici les observations de votre choix"))
-        self.ctrl_quittancier.SetToolTip(_("Saisissez ici le numéro de quittancier si vous en utilisez un"))
-        self.ctrl_recu.SetToolTip(_("Cochez cette case si vous souhaitez éditer un reçu pour ce règlement juste après la validation de celui-ci"))
+        self.ctrl_quittancier.SetToolTip(_("Saisissez ici le numÃ©ro de quittancier si vous en utilisez un"))
+        self.ctrl_recu.SetToolTip(_("Cochez cette case si vous souhaitez Ã©diter un reÃ§u pour ce rÃ¨glement juste aprÃ¨s la validation de celui-ci"))
         self.bouton_ajouter_payeur.SetToolTip(_("Cliquez ici pour ajouter un payeur"))
-        self.bouton_modifier_payeur.SetToolTip(_("Cliquez ici pour modifier le payeur sélectionné"))
-        self.bouton_supprimer_payeur.SetToolTip(_("Cliquez ici pour supprimer le payeur sélectionné"))
-        self.ctrl_check_differe.SetToolTip(_("Cochez cette case pour préciser une date d'encaissement ultérieure"))
-        self.bouton_calendrier_differe.SetToolTip(_("Cliquez ici pour sélectionner une date d'encaissement différé dans un calendrier"))
-        self.bouton_options.SetToolTip(_("Cliquez ici pour accéder aux options"))
+        self.bouton_modifier_payeur.SetToolTip(_("Cliquez ici pour modifier le payeur sÃ©lectionnÃ©"))
+        self.bouton_supprimer_payeur.SetToolTip(_("Cliquez ici pour supprimer le payeur sÃ©lectionnÃ©"))
+        self.ctrl_check_differe.SetToolTip(_("Cochez cette case pour prÃ©ciser une date d'encaissement ultÃ©rieure"))
+        self.bouton_calendrier_differe.SetToolTip(_("Cliquez ici pour sÃ©lectionner une date d'encaissement diffÃ©rÃ© dans un calendrier"))
+        self.bouton_options.SetToolTip(_("Cliquez ici pour accÃ©der aux options"))
         self.bouton_aide.SetToolTip(_("Cliquez ici pour obtenir de l'aide"))
-        self.bouton_calculatrice.SetToolTip(_("Cliquez ici pour ouvrir la calculatrice installée par défaut sur votre ordinateur"))
+        self.bouton_calculatrice.SetToolTip(_("Cliquez ici pour ouvrir la calculatrice installÃ©e par dÃ©faut sur votre ordinateur"))
         self.bouton_ok.SetToolTip(_("Cliquez ici pour valider"))
         self.bouton_annuler.SetToolTip(_("Cliquez ici pour annuler"))
-        self.ctrl_differe.SetToolTip(_("Saisissez ici la date d'encaissement souhaitée"))
+        self.ctrl_differe.SetToolTip(_("Saisissez ici la date d'encaissement souhaitÃ©e"))
         self.ctrl_mode.SetMinSize((200, -1))
         self.ctrl_montant.SetMinSize((-1, 30))
         self.ctrl_compte.SetMinSize((200, 21))
@@ -738,7 +738,7 @@ class Dialog(wx.Dialog):
         staticbox_infos.Add(grid_sizer_infos, 1, wx.ALL|wx.EXPAND, 0)
         grid_sizer_haut.Add(staticbox_infos, 1, wx.EXPAND, 0)
         
-        # Généralités
+        # GÃ©nÃ©ralitÃ©s
         staticbox_generalites = wx.StaticBoxSizer(self.stbGeneral, wx.VERTICAL)
         grid_sizer_generalites = wx.FlexGridSizer(rows=6, cols=2, vgap=5, hgap=5)
         grid_sizer_generalites.Add(self.label_date, 0, wx.ALIGN_RIGHT|wx.ALIGN_CENTER_VERTICAL, 0)
@@ -765,7 +765,7 @@ class Dialog(wx.Dialog):
         grid_sizer_emetteur.AddGrowableCol(0)
         grid_sizer_generalites.Add(grid_sizer_emetteur, 1, wx.EXPAND, 0)
         
-        # Numéro
+        # NumÃ©ro
         grid_sizer_generalites.Add(self.label_numero, 0, wx.ALIGN_RIGHT|wx.ALIGN_CENTER_VERTICAL, 0)
         grid_sizer_generalites.Add(self.ctrl_numero, 0, 0, 0)
         
@@ -859,7 +859,7 @@ class Dialog(wx.Dialog):
         grid_sizer_base.AddGrowableCol(0)
         self.Layout()
         
-        # Détermine la taille de la fenêtre
+        # DÃ©termine la taille de la fenÃªtre
         taille_fenetre = UTILS_Config.GetParametre("taille_fenetre_reglement")
         if taille_fenetre == None or taille_fenetre[0] == None:
             self.SetSize((840, 700))
@@ -879,11 +879,11 @@ class Dialog(wx.Dialog):
 
         if self.IDdepot != None or self.compta != None :
             if self.compta != None:
-                mess = "Ce règlement est transféré en compta, les possibilités de modification sont limitées"
+                mess = "Ce rÃ¨glement est transfÃ©rÃ© en compta, les possibilitÃ©s de modification sont limitÃ©es"
             else:
-                mess = "Ce règlement ayant fait l'objet d'un dépôt, vous devez le sortir du dépôt pour une modification complète"
+                mess = "Ce rÃ¨glement ayant fait l'objet d'un dÃ©pÃ´t, vous devez le sortir du dÃ©pÃ´t pour une modification complÃ¨te"
 
-            dlg = wx.MessageDialog(self, mess , _("Modification limitée"), wx.OK | wx.ICON_INFORMATION)
+            dlg = wx.MessageDialog(self, mess , _("Modification limitÃ©e"), wx.OK | wx.ICON_INFORMATION)
             dlg.ShowModal()
             dlg.Destroy()
             self.ctrl_date.Enable(False)
@@ -906,15 +906,15 @@ class Dialog(wx.Dialog):
 
     def MAJinfos(self):
         texte = ""
-        # IDrèglement
+        # IDrÃ¨glement
         if self.IDreglement != None :
-            texte += _("Règlement n°%d<BR>") % self.IDreglement
+            texte += _("RÃ¨glement nÂ°%d<BR>") % self.IDreglement
         else:
             DB = GestionDB.DB()
             prochainID = DB.GetProchainID("reglements")
             DB.Close()
             if prochainID != None :
-                texte += _("Règlement n°%d<BR>") % prochainID
+                texte += _("RÃ¨glement nÂ°%d<BR>") % prochainID
         # Date saisie
         texte += _("Saisi le %s<BR>") % DateEngFr(str(self.date_saisie))
         # Nom Utilisateur
@@ -923,20 +923,20 @@ class Dialog(wx.Dialog):
             if dictUtilisateur != None :
                 nomUtilisateur = "%s %s" % (dictUtilisateur["nom"], dictUtilisateur["prenom"])
             else:
-                nomUtilisateur = "n°%d" % self.IDutilisateur
+                nomUtilisateur = "nÂ°%d" % self.IDutilisateur
         else:
             nomUtilisateur = _("Utilisateur inconnu")
         texte += _("Par l'utilisateur %s<BR>") % nomUtilisateur
         # Compte payeur
-        texte += _("Compte payeur n°%d<BR>") % self.IDcompte_payeur
-        # Dépôt
+        texte += _("Compte payeur nÂ°%d<BR>") % self.IDcompte_payeur
+        # DÃ©pÃ´t
         if self.IDdepot != None :
-            texte += _("Dépôt n°%d<BR>") % self.IDdepot
+            texte += _("DÃ©pÃ´t nÂ°%d<BR>") % self.IDdepot
         else :
-            texte += _("Non déposé<BR>")
-        # Dernier reçu
+            texte += _("Non dÃ©posÃ©<BR>")
+        # Dernier reÃ§u
         if self.dernierRecu == None :
-            texte += _("Aucun reçu édité<BR>")
+            texte += _("Aucun reÃ§u Ã©ditÃ©<BR>")
         else :
             numero = self.dernierRecu["numero"]
             date_edition = DateEngFr(str(self.dernierRecu["date_edition"]))
@@ -945,21 +945,21 @@ class Dialog(wx.Dialog):
                 if dictUtilisateur != None :
                     nomUtilisateur = "%s %s" % (dictUtilisateur["nom"], dictUtilisateur["prenom"])
                 else:
-                    nomUtilisateur = "n°%d" % self.IDutilisateur
+                    nomUtilisateur = "nÂ°%d" % self.IDutilisateur
             else:
                 nomUtilisateur = _("Utilisateur inconnu")
-            texte += _("Reçu n°%s édité le %s par %s<BR>") % (numero, date_edition, nomUtilisateur)
-        # Avis de dépôt
+            texte += _("ReÃ§u nÂ°%s Ã©ditÃ© le %s par %s<BR>") % (numero, date_edition, nomUtilisateur)
+        # Avis de dÃ©pÃ´t
         if self.avis_depot != None :
-            texte += _("Avis de dépôt envoyé par Email le %s<BR>") % DateEngFr(str(self.avis_depot))
+            texte += _("Avis de dÃ©pÃ´t envoyÃ© par Email le %s<BR>") % DateEngFr(str(self.avis_depot))
             
         self.ctrl_infos.SetLabel(texte)
 
     def StockeCompteDefault(self,dicInfo, IDcompte):
         mess = "Ce choix est-il habituel pour les '%s'?" % dicInfo["label"]
-        mess += "\n\nSi cette banque est la destination normale pour ce mode de règlement,"
+        mess += "\n\nSi cette banque est la destination normale pour ce mode de rÃ¨glement,"
         mess += "nous allons l'enregistrer pour le proposer la prochaine fois.\n"
-        mess += "Il est toujours possible de revenir sur la valeur proposée par la gestion des modes de règlements."
+        mess += "Il est toujours possible de revenir sur la valeur proposÃ©e par la gestion des modes de rÃ¨glements."
         dlg = wx.MessageDialog(self,mess,"Choix du compte bancaire",style=wx.YES_NO|wx.ICON_EXCLAMATION)
         ret = dlg.ShowModal()
         if ret != wx.ID_YES:
@@ -1007,7 +1007,7 @@ class Dialog(wx.Dialog):
         self.OnChoixMode(None)
 
     def OnChoixCompte(self,event):
-        # Stocke l'ID compte bancaire dans le champ par défaut du mode de règlement
+        # Stocke l'ID compte bancaire dans le champ par dÃ©faut du mode de rÃ¨glement
         dicInfo = self.ctrl_mode.GetInfosMode()
         IDcompte = self.ctrl_compte.GetID()
         if dicInfo["IDcompte"] != IDcompte:
@@ -1065,18 +1065,18 @@ class Dialog(wx.Dialog):
         event.Skip()
         
     def FormateNumPiece(self):
-        """ Formate le numéro de pièce en fonction du paramétrage du mode de règlement """
+        """ Formate le numÃ©ro de piÃ¨ce en fonction du paramÃ©trage du mode de rÃ¨glement """
         dictInfosMode = self.ctrl_mode.GetInfosMode()
         if dictInfosMode == None : return
         numero_piece = dictInfosMode["numero_piece"]
         nbre_chiffres = dictInfosMode["nbre_chiffres"]
-        # Si aucun numéro de pièce
+        # Si aucun numÃ©ro de piÃ¨ce
         if numero_piece == None : 
             self.ctrl_numero.Enable(False)
-        # Si alphanumérique :
+        # Si alphanumÃ©rique :
         if numero_piece == "ALPHA" :
             self.ctrl_numero.Enable(True)
-        # Si numérique
+        # Si numÃ©rique
         if numero_piece == "NUM" :
             self.ctrl_numero.Enable(True)
             if nbre_chiffres != None:
@@ -1089,7 +1089,7 @@ class Dialog(wx.Dialog):
                     pass
 
     def SetFraisGestion(self):
-        # Récupération des infos par défaut du règlement
+        # RÃ©cupÃ©ration des infos par dÃ©faut du rÃ¨glement
         dictInfosMode = self.ctrl_mode.GetInfosMode()
         if dictInfosMode == None : return
         dictFrais = {  
@@ -1135,10 +1135,10 @@ class Dialog(wx.Dialog):
         UTILS_Aide.Aide("Rglements1")
 
     def OnBoutonOptions(self, event):
-        # Création du menu Options
+        # CrÃ©ation du menu Options
         menuPop = wx.Menu()
     
-        item = wx.MenuItem(menuPop, ID_OPTION_BLOQUER_VENTILATION, _("Bloquer la ventilation lorsque le crédit est épuisé"), _("Bloquer la ventilation lorsque le crédit est épuisé"), wx.ITEM_CHECK)
+        item = wx.MenuItem(menuPop, ID_OPTION_BLOQUER_VENTILATION, _("Bloquer la ventilation lorsque le crÃ©dit est Ã©puisÃ©"), _("Bloquer la ventilation lorsque le crÃ©dit est Ã©puisÃ©"), wx.ITEM_CHECK)
         menuPop.Append(item)
         self.Bind(wx.EVT_MENU, self.On_option_bloquer_ventilation, id=ID_OPTION_BLOQUER_VENTILATION)
         if self.ctrl_ventilation.ctrl_ventilation.bloquer_ventilation == True : item.Check(True)
@@ -1153,12 +1153,12 @@ class Dialog(wx.Dialog):
         FonctionsPerso.OuvrirCalculatrice() 
         
     def OnBoutonOk(self, event): 
-        # Sauvegarde des données
+        # Sauvegarde des donnÃ©es
         valide = self.Sauvegarde()
         if valide == False :
             return
         
-        # Recherche si la famille est abonnée à l'envoi du reçu par Email
+        # Recherche si la famille est abonnÃ©e Ã  l'envoi du reÃ§u par Email
         email_envoye = False
         DB = GestionDB.DB()
         req = """SELECT familles.IDfamille, email_recus 
@@ -1171,7 +1171,7 @@ class Dialog(wx.Dialog):
         IDfamille, email_recus = listeDonnees[0]
         if email_recus != None and self.nouveauReglement == True :
 
-            dlg = wx.MessageDialog(None, _("Cette famille est abonnée au service d'envoi automatique des reçus de règlements par Email. \n\nConfirmez-vous l'envoi direct du reçu maintenant ?\n\nOUI = Envoi direct \nNON = Accéder aux paramètres d'envoi \nANNULER = Ne pas envoyer"), _("Envoi du reçu par Email"), wx.YES_NO|wx.YES_DEFAULT|wx.CANCEL|wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(None, _("Cette famille est abonnÃ©e au service d'envoi automatique des reÃ§us de rÃ¨glements par Email. \n\nConfirmez-vous l'envoi direct du reÃ§u maintenant ?\n\nOUI = Envoi direct \nNON = AccÃ©der aux paramÃ¨tres d'envoi \nANNULER = Ne pas envoyer"), _("Envoi du reÃ§u par Email"), wx.YES_NO|wx.YES_DEFAULT|wx.CANCEL|wx.ICON_EXCLAMATION)
             reponse = dlg.ShowModal()
             dlg.Destroy()
             if reponse != wx.ID_CANCEL :
@@ -1198,7 +1198,7 @@ class Dialog(wx.Dialog):
                         pass
                 
                 if adresse == None :
-                    dlg = wx.MessageDialog(self, _("L'adresse Email enregistrée ne semble pas valide. Renseignez une nouvelle adresse valide pour cette famille..."), _("Erreur d'adresse Email"), wx.OK | wx.ICON_ERROR)
+                    dlg = wx.MessageDialog(self, _("L'adresse Email enregistrÃ©e ne semble pas valide. Renseignez une nouvelle adresse valide pour cette famille..."), _("Erreur d'adresse Email"), wx.OK | wx.ICON_ERROR)
                     dlg.ShowModal()
                     dlg.Destroy()
                     return False
@@ -1211,7 +1211,7 @@ class Dialog(wx.Dialog):
                     dlg1.listeAdresses = [adresse,]
                     
                     if reponse == wx.ID_NO :
-                        # Accès aux paramètres
+                        # AccÃ¨s aux paramÃ¨tres
                         dlg1.ShowModal() 
                         dlg1.Destroy() 
                     
@@ -1244,15 +1244,15 @@ class Dialog(wx.Dialog):
                         except :
                             pass
                         
-                        # Mémorisation de l'édition du reçu
+                        # MÃ©morisation de l'Ã©dition du reÃ§u
                         if succes == True :
                             dlg1.Sauvegarder(demander=False)
                         dlg1.Destroy() 
 
-        # Mémorisation du paramètre de la taille d'écran
+        # MÃ©morisation du paramÃ¨tre de la taille d'Ã©cran
         UTILS_Config.SetParametre("ventilation_bloquer", self.ctrl_ventilation.ctrl_ventilation.bloquer_ventilation)
 
-        # Edition d'un reçu
+        # Edition d'un reÃ§u
         if self.ctrl_recu.GetValue() == True and email_envoye == False :
             from Dlg import DLG_Impression_recu
             dlg = DLG_Impression_recu.Dialog(self, IDreglement=self.IDreglement) 
@@ -1282,7 +1282,7 @@ class Dialog(wx.Dialog):
         
         IDcompte_payeur, date, IDmode, IDemetteur, numero_piece, montant, IDpayeur, observations, numero_quittancier, IDprestation_frais, IDcompte, date_differe, encaissement_attente, IDdepot, date_saisie, IDutilisateur, avis_depot, compta = listeDonnees[0]
         
-        # Généralités
+        # GÃ©nÃ©ralitÃ©s
         self.ctrl_date.SetDate(date)
         self.ctrl_mode.SetID(IDmode)
         self.OnChoixMode(None)
@@ -1349,7 +1349,7 @@ class Dialog(wx.Dialog):
         # Date
         date = self.ctrl_date.GetDate()
         if date == None :
-            dlg = wx.MessageDialog(self, _("Vous devez saisir une date d'émission du règlement correcte !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Vous devez saisir une date d'Ã©mission du rÃ¨glement correcte !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             self.ctrl_date.SetFocus()
@@ -1358,7 +1358,7 @@ class Dialog(wx.Dialog):
         # Mode
         IDmode = self.ctrl_mode.GetID()
         if IDmode == None :
-            dlg = wx.MessageDialog(self, _("Vous devez obligatoirement sélectionner un mode de règlement !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Vous devez obligatoirement sÃ©lectionner un mode de rÃ¨glement !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             self.ctrl_mode.SetFocus()
@@ -1367,17 +1367,17 @@ class Dialog(wx.Dialog):
         # Emetteur
         IDemetteur = self.ctrl_emetteur.GetID()
         if self.ctrl_emetteur.IsEnabled() and IDemetteur == None :
-            dlg = wx.MessageDialog(self, _("Vous devez obligatoirement sélectionner un émetteur !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Vous devez obligatoirement sÃ©lectionner un Ã©metteur !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             self.ctrl_emetteur.SetFocus()
             return False
         
-        # Numéro de pièce
+        # NumÃ©ro de piÃ¨ce
         numero_piece = self.ctrl_numero.GetValue()
         if self.ctrl_numero.IsEnabled() :
             if numero_piece == "" :
-                dlg = wx.MessageDialog(self, _("Etes-vous sûr de ne pas saisir de numéro de pièce ?"), _("Confirmation"), wx.YES_NO|wx.NO_DEFAULT|wx.CANCEL|wx.ICON_INFORMATION)
+                dlg = wx.MessageDialog(self, _("Etes-vous sÃ»r de ne pas saisir de numÃ©ro de piÃ¨ce ?"), _("Confirmation"), wx.YES_NO|wx.NO_DEFAULT|wx.CANCEL|wx.ICON_INFORMATION)
                 reponse = dlg.ShowModal()
                 dlg.Destroy()
                 if reponse !=  wx.ID_YES :
@@ -1385,7 +1385,7 @@ class Dialog(wx.Dialog):
         else:
             numero_piece = ""
         
-        # Montant modifié JB
+        # Montant modifiÃ© JB
         montant = self.ctrl_montant.GetMontant()
         if self.ctrl_montant.Validation() == False :
             dlg = wx.MessageDialog(self, _("Le montant que vous avez saisi n'est pas valide !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
@@ -1397,7 +1397,7 @@ class Dialog(wx.Dialog):
         # Payeur
         IDpayeur = self.ctrl_payeur.GetID() 
         if IDpayeur == None :
-            dlg = wx.MessageDialog(self, _("Vous devez obligatoirement sélectionner un payeur dans la liste !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Vous devez obligatoirement sÃ©lectionner un payeur dans la liste !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             self.ctrl_payeur.SetFocus()
@@ -1410,18 +1410,18 @@ class Dialog(wx.Dialog):
         # Compte d'encaissement
         IDcompte = self.ctrl_compte.GetID()
         if IDcompte == None :
-            dlg = wx.MessageDialog(self, _("Vous devez obligatoirement sélectionner un compte bancaire dans la liste ! S'il n'y en aucun, vous devez en paramétrer un à partir du menu Paramétrage de la fenêtre d'accueil..."), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Vous devez obligatoirement sÃ©lectionner un compte bancaire dans la liste ! S'il n'y en aucun, vous devez en paramÃ©trer un Ã  partir du menu ParamÃ©trage de la fenÃªtre d'accueil..."), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             self.ctrl_compte.SetFocus()
             return False
         
-        # Encaissement différé
+        # Encaissement diffÃ©rÃ©
         date_differe = None
         if self.ctrl_check_differe.GetValue() == True :
             date_differe = self.ctrl_differe.GetDate()
             if date_differe == None :
-                dlg = wx.MessageDialog(self, _("La date d'encaissement différé n'est pas valide !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
+                dlg = wx.MessageDialog(self, _("La date d'encaissement diffÃ©rÃ© n'est pas valide !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
                 dlg.ShowModal()
                 dlg.Destroy()
                 self.ctrl_differe.SetFocus()
@@ -1442,7 +1442,7 @@ class Dialog(wx.Dialog):
         # Utilisateur
         IDutilisateur = self.IDutilisateur
         
-        # Récupère IDfamille
+        # RÃ©cupÃ¨re IDfamille
         DB = GestionDB.DB()
         req = """SELECT IDfamille
         FROM comptes_payeurs
@@ -1451,17 +1451,17 @@ class Dialog(wx.Dialog):
         DB.ExecuterReq(req,MsgBox="ExecuterReq")
         IDfamille = DB.ResultatReq()[0][0]
 
-        # Récupère des frais de gestion
+        # RÃ©cupÃ¨re des frais de gestion
         donneesFrais = self.hyperlien_frais.GetDonnees() 
         if donneesFrais[0] != None and donneesFrais[0] != 0.0 :
-            dlg = wx.MessageDialog(self, _("Confirmez-vous pour ce règlement la facturation de frais de gestion d'un montant de %.2f %s ?") % (donneesFrais[0], SYMBOLE), _("Avertissement"), wx.YES_NO|wx.YES_DEFAULT|wx.CANCEL|wx.ICON_QUESTION)
+            dlg = wx.MessageDialog(self, _("Confirmez-vous pour ce rÃ¨glement la facturation de frais de gestion d'un montant de %.2f %s ?") % (donneesFrais[0], SYMBOLE), _("Avertissement"), wx.YES_NO|wx.YES_DEFAULT|wx.CANCEL|wx.ICON_QUESTION)
             reponse = dlg.ShowModal() 
             dlg.Destroy()
             if reponse != wx.ID_YES :
                 DB.Close()
                 return False
 
-        # --- Sauvegarde du règlement ---
+        # --- Sauvegarde du rÃ¨glement ---
         listeDonnees = [    
                 ("IDcompte_payeur", self.IDcompte_payeur),
                 ("date", date),
@@ -1517,7 +1517,7 @@ class Dialog(wx.Dialog):
         
         DB.Close() 
         
-        # --- Mémorise l'action dans l'historique ---
+        # --- MÃ©morise l'action dans l'historique ---
         if self.nouveauReglement == True :
             IDcategorie = 6
             categorie = _("Saisie")
@@ -1530,7 +1530,7 @@ class Dialog(wx.Dialog):
         else:
             texteEmetteur = ""
         if self.ctrl_numero.GetValue() != "" :
-            texteNumpiece = " n°%s" % self.ctrl_numero.GetValue()
+            texteNumpiece = " nÂ°%s" % self.ctrl_numero.GetValue()
         else:
             texteNumpiece = ""
         if texteEmetteur == "" and texteNumpiece == "" :
@@ -1542,7 +1542,7 @@ class Dialog(wx.Dialog):
         UTILS_Historique.InsertActions([{
             "IDfamille" : IDfamille,
             "IDcategorie" : IDcategorie, 
-            "action" : _("%s du règlement ID%d : %s en %s %spayé par %s") % (categorie, self.IDreglement, montant, texteMode, texteDetail, textePayeur),
+            "action" : _("%s du rÃ¨glement ID%d : %s en %s %spayÃ© par %s") % (categorie, self.IDreglement, montant, texteMode, texteDetail, textePayeur),
             },])
         
         return True
@@ -1552,7 +1552,7 @@ class Dialog(wx.Dialog):
         event.Skip() 
         
     def MemoriseTailleFenetre(self):
-        # Mémorisation du paramètre de la taille d'écran
+        # MÃ©morisation du paramÃ¨tre de la taille d'Ã©cran
         if self.IsMaximized() == True :
             taille_fenetre = (0, 0)
         else:

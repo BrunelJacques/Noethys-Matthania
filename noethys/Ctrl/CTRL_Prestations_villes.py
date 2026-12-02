@@ -1,7 +1,7 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #-----------------------------------------------------------
-# Application :    Noethys, gestion multi-activités
+# Application :    Noethys, gestion multi-activitÃ©s
 # Site internet :  www.noethys.com
 # Auteur:           Ivan LUCAS
 # Copyright:       (c) 2010-11 Ivan LUCAS
@@ -23,7 +23,7 @@ from Utils import UTILS_Titulaires
 from Utils import UTILS_Organisateur
 from Utils import UTILS_Config
 from Utils.UTILS_Dates import DateEngEnDateDD
-SYMBOLE = UTILS_Config.GetParametre("monnaie_symbole", "¤")
+SYMBOLE = UTILS_Config.GetParametre("monnaie_symbole", "â‚¬")
 from Utils import UTILS_Utilisateurs
 from Data import DATA_Civilites
 DICT_CIVILITES = DATA_Civilites.GetDictCivilites() 
@@ -38,7 +38,7 @@ def DateEngFr(textDate):
     return text
 
 def PeriodeComplete(mois, annee):
-    listeMois = (_("Janvier"), _("Février"), _("Mars"), _("Avril"), _("Mai"), _("Juin"), _("Juillet"), _("Août"), _("Septembre"), _("Octobre"), _("Novembre"), _("Décembre"))
+    listeMois = (_("Janvier"), _("FÃ©vrier"), _("Mars"), _("Avril"), _("Mai"), _("Juin"), _("Juillet"), _("AoÃ»t"), _("Septembre"), _("Octobre"), _("Novembre"), _("DÃ©cembre"))
     periodeComplete = "%s %d" % (listeMois[mois-1], annee)
     return periodeComplete
 
@@ -50,19 +50,19 @@ class CTRL(HTL.HyperTreeList):
         self.parent = parent
         self.listeImpression = []
         
-        # Récupère les noms et adresses de tous les titulaires
+        # RÃ©cupÃ¨re les noms et adresses de tous les titulaires
         self.dictTitulaires = UTILS_Titulaires.GetTitulaires(inclure_archives=True)
         
         # Adapte taille Police pour Linux
         from Utils import UTILS_Linux
         UTILS_Linux.AdaptePolice(self)
                 
-        # Création des colonnes
+        # CrÃ©ation des colonnes
         listeColonnes = [
             ( _("Famille/Individu/Prestations"), 250, wx.ALIGN_LEFT),
-            ( _("Détail"), 250, wx.ALIGN_LEFT),
+            ( _("DÃ©tail"), 250, wx.ALIGN_LEFT),
             ( _("Montant"), 70, wx.ALIGN_RIGHT),
-            ( _("Qté"), 60, wx.ALIGN_CENTER),
+            ( _("QtÃ©"), 60, wx.ALIGN_CENTER),
             ]
         numColonne = 0
         for label, largeur, alignement in listeColonnes :
@@ -93,7 +93,7 @@ class CTRL(HTL.HyperTreeList):
             else:
                 conditionActivites = " AND prestations.IDactivite IN %s" % str(tuple(listeActivites))
 
-        # Conditions Présents
+        # Conditions PrÃ©sents
         if presents == None :
             conditionPresents = ""
         else:
@@ -115,7 +115,7 @@ class CTRL(HTL.HyperTreeList):
         DB.ExecuterReq(req,MsgBox="ExecuterReq")
         listeDonnees = DB.ResultatReq()     
 
-        # Recherche des quantités de conso
+        # Recherche des quantitÃ©s de conso
         req = """
         SELECT IDconso, consommations.IDindividu, quantite, IDprestation
         FROM consommations
@@ -135,7 +135,7 @@ class CTRL(HTL.HyperTreeList):
         dictStats = {"montant":0.0, "nombre":0, "familles":0, "individus":0, "prestations":{} }
         for IDprestation, date, categorie, label, montant, IDactivite, IDfamille, IDindividu, IDcategorie_tarif, nom, prenom, date_naiss, nomActivite, IDcivilite in listeDonnees :
             date = DateEngEnDateDD(date)
-            if nomActivite == None : nomActivite = _("Nom d'activité inconnu")
+            if nomActivite == None : nomActivite = _("Nom d'activitÃ© inconnu")
             
             if IDfamille in self.dictTitulaires :
                 
@@ -162,13 +162,13 @@ class CTRL(HTL.HyperTreeList):
                     if (label in dictResultats[IDfamille]["individus"][IDindividu]["prestations"]) == False :
                         dictResultats[IDfamille]["individus"][IDindividu]["prestations"][label] = {"montant":0.0, "nombre":0}
                     
-                    # Quantité
+                    # QuantitÃ©
                     if IDprestation in dictConso : 
                         quantite = dictConso[IDprestation]
                     else :
                         quantite = 1                    
                     
-                    # Mémorisation des valeurs
+                    # MÃ©morisation des valeurs
                     dictResultats[IDfamille]["individus"][IDindividu]["prestations"][label]["montant"] += montant
                     dictResultats[IDfamille]["individus"][IDindividu]["prestations"][label]["nombre"] += quantite
                     dictResultats[IDfamille]["individus"][IDindividu]["prestations"][label]["nomActivite"] = nomActivite
@@ -187,7 +187,7 @@ class CTRL(HTL.HyperTreeList):
         return dictResultats, dictStats
     
     def MAJ(self, listeActivites=[], presents=None, listeVilles=None, labelParametres=""):
-        """ Met à jour (redessine) tout le contrôle """
+        """ Met Ã  jour (redessine) tout le contrÃ´le """
         self.DeleteAllItems()
         self.root = self.AddRoot(_("Racine"))
         self.Remplissage(listeActivites, presents, listeVilles)
@@ -196,7 +196,7 @@ class CTRL(HTL.HyperTreeList):
     def Remplissage(self, listeActivites=[], presents=None, listeVilles=None):
         dictResultats, dictStats = self.Importation(listeActivites, presents, listeVilles) 
     
-        # Mémorisation pour impression
+        # MÃ©morisation pour impression
         self.listeImpression = {"donnees" : [], "totaux": []}
         
         # Tri par nom de titulaires de famille
@@ -230,9 +230,9 @@ class CTRL(HTL.HyperTreeList):
                     datenaiss_str = _("Sans date de naissance")
                 else:
                     if DICT_CIVILITES[dictIndividu["IDcivilite"]]["sexe"] == "M" :
-                        datenaiss_str = _("né le %s") % DateEngFr(dictIndividu["date_naiss"])
+                        datenaiss_str = _("nÃ© le %s") % DateEngFr(dictIndividu["date_naiss"])
                     else:
-                        datenaiss_str = _("née le %s") % DateEngFr(dictIndividu["date_naiss"])
+                        datenaiss_str = _("nÃ©e le %s") % DateEngFr(dictIndividu["date_naiss"])
                 
                 if dictIndividu["nom"] != None :
                     labelIndividu = "%s (%s)" % (nomIndividu, datenaiss_str)
@@ -316,7 +316,7 @@ class CTRL(HTL.HyperTreeList):
         type = dictItem["type"]
         if type != "famille" : return
         
-        # Création du menu contextuel
+        # CrÃ©ation du menu contextuel
         menuPop = UTILS_Adaptations.Menu()
 
         # Item Ouvrir fiche famille
@@ -334,13 +334,13 @@ class CTRL(HTL.HyperTreeList):
         if UTILS_Utilisateurs.VerificationDroitsUtilisateurActuel("familles_fiche", "consulter") == False : return
         dictItem = self.GetMainWindow().GetItemPyData(self.GetSelection())
         if dictItem == None :
-            dlg = wx.MessageDialog(self, _("Vous n'avez sélectionné aucune famille dans la liste !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Vous n'avez sÃ©lectionnÃ© aucune famille dans la liste !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return
         type = dictItem["type"]
         if type != "famille" : 
-            dlg = wx.MessageDialog(self, _("Vous n'avez sélectionné aucune famille dans la liste !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Vous n'avez sÃ©lectionnÃ© aucune famille dans la liste !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return
@@ -353,7 +353,7 @@ class CTRL(HTL.HyperTreeList):
         
     
     def Imprimer(self, event=None):
-        # Création du PDF
+        # CrÃ©ation du PDF
         from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle, PageBreak
         from reportlab.platypus.flowables import ParagraphAndImage, Image
         from reportlab.rl_config import defaultPageSize
@@ -374,11 +374,11 @@ class CTRL(HTL.HyperTreeList):
         
         largeurContenu = 520
         
-        # Création du titre du document
+        # CrÃ©ation du titre du document
         dataTableau = []
         largeursColonnes = ( (420, 100) )
         dateDuJour = DateEngFr(str(datetime.date.today()))
-        dataTableau.append( (_("Liste des prestations"), _("%s\nEdité le %s") % (UTILS_Organisateur.GetNom(), dateDuJour)) )
+        dataTableau.append( (_("Liste des prestations"), _("%s\nEditÃ© le %s") % (UTILS_Organisateur.GetNom(), dateDuJour)) )
         style = TableStyle([
                 ('BOX', (0,0), (-1,-1), 0.25, colors.black), 
                 ('VALIGN', (0,0), (-1,-1), 'TOP'), 
@@ -417,16 +417,16 @@ class CTRL(HTL.HyperTreeList):
             listeStyles = [
                     ('VALIGN', (0,0), (-1,-1), 'MIDDLE'), # Centre verticalement toutes les cases
                     ('FONT',(0,0),(-1,-1), "Helvetica", 7), # Donne la police de caract. + taille de police 
-                    ('BOX', (0, 1), (-1,-1), 0.25, colors.black), # Crée la bordure noire pour tout le tableau
-                    ('ALIGN', (2, 0), (-1, -1), 'CENTRE'), # Ligne de labels colonne alignée au centre
-                    ('BOX', (0, 0), (-1,0), 0.25, colors.black), # Crée la bordure noire du nom de famille
+                    ('BOX', (0, 1), (-1,-1), 0.25, colors.black), # CrÃ©e la bordure noire pour tout le tableau
+                    ('ALIGN', (2, 0), (-1, -1), 'CENTRE'), # Ligne de labels colonne alignÃ©e au centre
+                    ('BOX', (0, 0), (-1,0), 0.25, colors.black), # CrÃ©e la bordure noire du nom de famille
                     ('FONT',(0,0),(0,0), "Helvetica-Bold", 8), # Donne la police de caract. + taille de police du titre de groupe
                     ('BACKGROUND', (0,0), (-1,0), couleurFond), # Donne la couleur de fond du titre de groupe
                     ('TOPPADDING',(0,0),(-1,-1), 1), 
                     ('BOTTOMPADDING',(0,0),(-1,-1), 1), 
                     ]
                 
-            # Création du tableau
+            # CrÃ©ation du tableau
             tableau = Table(dataTableau, largeursColonnes)
             tableau.setStyle(TableStyle(listeStyles))
             story.append(tableau)
@@ -443,16 +443,16 @@ class CTRL(HTL.HyperTreeList):
         listeStyles = [
                 ('VALIGN', (0,0), (-1,-1), 'MIDDLE'), # Centre verticalement toutes les cases
                 ('FONT',(0,0),(-1,-1), "Helvetica", 7), # Donne la police de caract. + taille de police 
-                ('BOX', (0, 1), (-1,-1), 0.25, colors.black), # Crée la bordure noire pour tout le tableau
-                ('ALIGN', (2, 0), (-1, -1), 'CENTRE'), # Ligne de labels colonne alignée au centre
-                ('BOX', (0, 0), (-1,0), 0.25, colors.black), # Crée la bordure noire du nom de famille
+                ('BOX', (0, 1), (-1,-1), 0.25, colors.black), # CrÃ©e la bordure noire pour tout le tableau
+                ('ALIGN', (2, 0), (-1, -1), 'CENTRE'), # Ligne de labels colonne alignÃ©e au centre
+                ('BOX', (0, 0), (-1,0), 0.25, colors.black), # CrÃ©e la bordure noire du nom de famille
                 ('FONT',(0,0),(0,0), "Helvetica-Bold", 8), # Donne la police de caract. + taille de police du titre de groupe
                 ('BACKGROUND', (0,0), (-1,0), couleurFond), # Donne la couleur de fond du titre de groupe
                 ('TOPPADDING',(0,0),(-1,-1), 1), 
                 ('BOTTOMPADDING',(0,0),(-1,-1), 1), 
                 ]
             
-        # Création du tableau
+        # CrÃ©ation du tableau
         tableau = Table(dataTableau, largeursColonnes)
         tableau.setStyle(TableStyle(listeStyles))
         story.append(tableau)

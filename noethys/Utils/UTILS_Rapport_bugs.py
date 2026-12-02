@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
 # Application :    Noethys, Branche Matthania
 # Site internet :  www.noethys.com
@@ -71,17 +71,17 @@ class DLG_Rapport(wx.Dialog):
         wx.Dialog.__init__(self, parent, -1, style=wx.DEFAULT_DIALOG_STYLE|wx.RESIZE_BORDER|wx.MAXIMIZE_BOX|wx.MINIMIZE_BOX)
         self.parent = parent
 
-        # copy écran dans un fichier temp
+        # copy Ã©cran dans un fichier temp
         self.pathFile = UTILS_Fichiers.GetRepTemp("tmpScreenShot.png")
         ScreenShot(self.pathFile)
 
         self.ctrl_image = wx.StaticBitmap(self, wx.ID_ANY, wx.Bitmap(Chemins.GetStaticPath(u"Images/48x48/Erreur.png"), wx.BITMAP_TYPE_ANY))
-        self.label_ligne_1 = wx.StaticText(self, wx.ID_ANY, _("Noethys a rencontré un problème !"))
-        self.label_ligne_2 = wx.StaticText(self, wx.ID_ANY, _("Le rapport d'erreur ci-dessous peut servir à la résolution de ce bug.\nMerci de bien vouloir le communiquer à l'auteur par Email."))
+        self.label_ligne_1 = wx.StaticText(self, wx.ID_ANY, _("Noethys a rencontrÃ© un problÃ¨me !"))
+        self.label_ligne_2 = wx.StaticText(self, wx.ID_ANY, _("Le rapport d'erreur ci-dessous peut servir Ã  la rÃ©solution de ce bug.\nMerci de bien vouloir le communiquer Ã  l'auteur par Email."))
         self.ctrl_rapport = wx.TextCtrl(self, wx.ID_ANY, texte, style=wx.TE_MULTILINE | wx.TE_READONLY)
         
         self.bouton_envoyer = CTRL_Bouton_image.CTRL(self, texte=_("Envoyer au support"), cheminImage="Images/32x32/Emails_exp.png")
-        self.bouton_forum = CTRL_Bouton_image.CTRL(self, texte=_("Accéder au forum"), cheminImage="Images/32x32/Forum.png")
+        self.bouton_forum = CTRL_Bouton_image.CTRL(self, texte=_("AccÃ©der au forum"), cheminImage="Images/32x32/Forum.png")
         self.bouton_fermer = CTRL_Bouton_image.CTRL(self, texte=_("Fermer"), cheminImage="Images/32x32/Fermer.png")
 
         self.__set_properties()
@@ -103,9 +103,9 @@ class DLG_Rapport(wx.Dialog):
     def __set_properties(self):
         self.SetTitle(_("Rapport d'erreurs"))
         self.label_ligne_1.SetFont(wx.Font(9, wx.DEFAULT, wx.NORMAL, wx.BOLD, 0, ""))
-        self.ctrl_rapport.SetToolTip(wx.ToolTip(_("Ce rapport d'erreur a été copié dans le presse-papiers")))
-        self.bouton_envoyer.SetToolTip(wx.ToolTip(_("Cliquez ici pour envoyer ce rapport d'erreur à l'auteur par Email")))
-        self.bouton_forum.SetToolTip(wx.ToolTip(_("Cliquez ici pour ouvrir votre navigateur internet et accéder au forum de Noethys. Vous pourrez ainsi signaler ce bug dans la rubrique dédiée.")))
+        self.ctrl_rapport.SetToolTip(wx.ToolTip(_("Ce rapport d'erreur a Ã©tÃ© copiÃ© dans le presse-papiers")))
+        self.bouton_envoyer.SetToolTip(wx.ToolTip(_("Cliquez ici pour envoyer ce rapport d'erreur Ã  l'auteur par Email")))
+        self.bouton_forum.SetToolTip(wx.ToolTip(_("Cliquez ici pour ouvrir votre navigateur internet et accÃ©der au forum de Noethys. Vous pourrez ainsi signaler ce bug dans la rubrique dÃ©diÃ©e.")))
         self.bouton_fermer.SetToolTip(wx.ToolTip(_("Cliquez ici pour fermer")))
         self.SetMinSize((650, 850))
 
@@ -154,15 +154,15 @@ class DLG_Rapport(wx.Dialog):
             self.Envoyer_mail(commentaires, joindre_journal)
 
     def OnBoutonForum(self, event):
-        dlg = wx.MessageDialog(self, _("Il n'y a pas de forum spécifique dédié à la brance Noethys-Matthania. Le forum Noethys ne peut recueillir que les bugs sur les installations de Noethys téléchargé sur Noethys"), _("Forum Noethys"), wx.OK | wx.ICON_INFORMATION)
+        dlg = wx.MessageDialog(self, _("Il n'y a pas de forum spÃ©cifique dÃ©diÃ© Ã  la brance Noethys-Matthania. Le forum Noethys ne peut recueillir que les bugs sur les installations de Noethys tÃ©lÃ©chargÃ© sur Noethys"), _("Forum Noethys"), wx.OK | wx.ICON_INFORMATION)
         dlg.ShowModal()
         dlg.Destroy()
         webbrowser.open("https://www.noethys.com/index.php/forum-34")
 
     def GetAdresseExpDefaut(self):
-        """ Retourne les paramètres de l'adresse d'expéditeur par défaut """
+        """ Retourne les paramÃ¨tres de l'adresse d'expÃ©diteur par dÃ©faut """
         dictAdresse = {}
-        # Récupération des données
+        # RÃ©cupÃ©ration des donnÃ©es
         DB = GestionDB.DB()
         req = """SELECT IDadresse, moteur, adresse, motdepasse, smtp, port, defaut, connexionAuthentifiee, startTLS, utilisateur, parametres
         FROM adresses_mail WHERE defaut=1 ORDER BY adresse; """
@@ -175,13 +175,13 @@ class DLG_Rapport(wx.Dialog):
         return dictAdresse
 
     def Envoyer_mail(self, commentaires="", joindre_journal=False):
-        """ Envoi d'un mail avec pièce jointe """
+        """ Envoi d'un mail avec piÃ¨ce jointe """
         from Utils import UTILS_Envoi_email
 
-        # Expéditeur
+        # ExpÃ©diteur
         dictExp = self.GetAdresseExpDefaut()
         if dictExp == None :
-            dlg = wx.MessageDialog(self, _("Vous devez d'abord saisir une adresse d'expéditeur depuis le menu Paramétrage > Adresses d'expédition d'Emails. Sinon, postez votre rapport de bug dans le forum de Noethys."), _("Erreur"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Vous devez d'abord saisir une adresse d'expÃ©diteur depuis le menu ParamÃ©trage > Adresses d'expÃ©dition d'Emails. Sinon, postez votre rapport de bug dans le forum de Noethys."), _("Erreur"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return False
@@ -198,12 +198,12 @@ class DLG_Rapport(wx.Dialog):
         # Destinataire
         mailAuteur = DLG_Preferences.Parametres("get","rapports_mailAuteur", "xxxx@yyyy.com")
         if len(mailAuteur) == 0 or "xxx" in mailAuteur:
-            mess = "L'adresse du correspondant n'est pas renseignée dans les préférences. Veuillez la vérifier."
+            mess = "L'adresse du correspondant n'est pas renseignÃ©e dans les prÃ©fÃ©rences. Veuillez la vÃ©rifier."
             wx.MessageBox(mess,"Envoi impossible", wx.OK | wx.ICON_EXCLAMATION)
             return False
 
         if adresseExpediteur == None :
-            dlg = wx.MessageDialog(self, _("L'adresse d'expédition ne semble pas valide. Veuillez la vérifier."), _("Envoi impossible"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("L'adresse d'expÃ©dition ne semble pas valide. Veuillez la vÃ©rifier."), _("Envoi impossible"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return False
@@ -216,14 +216,14 @@ class DLG_Rapport(wx.Dialog):
             fichiers.append(nom_journal)
             fichiers.append(self.pathFile)
 
-        # Préparation du message
+        # PrÃ©paration du message
         IDrapport = datetime.datetime.now().strftime("%Y%m%d%H%M%S")
         texteRapport = self.ctrl_rapport.GetValue().replace("\n","<br/>")
         if len(commentaires) == 0 :
             commentaires = _("Aucun")
         texte_html = _("<u>Rapport de bug %s :</u><br/><br/>%s<br/><u>Commentaires :</u><br/><br/>%s") % (IDrapport, texteRapport, commentaires)
 
-        sujet = _("Rapport de bug Noethys n°%s") % IDrapport
+        sujet = _("Rapport de bug Noethys nÂ°%s") % IDrapport
         message = UTILS_Envoi_email.Message(destinataires=[mailAuteur,], sujet=sujet, texte_html=texte_html, fichiers=fichiers)
 
         # Envoi du mail
@@ -233,13 +233,13 @@ class DLG_Rapport(wx.Dialog):
             messagerie.Envoyer(message)
             messagerie.Fermer()
         except Exception as err :
-            dlg = wx.MessageDialog(self, _("Le message n'a pas pu être envoyé automatiquement. Merci de 'coller' la copie d'écran dans un mail ordinaire\n\nErreur : %s !") % err, _("Envoi impossible"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Le message n'a pas pu Ãªtre envoyÃ© automatiquement. Merci de 'coller' la copie d'Ã©cran dans un mail ordinaire\n\nErreur : %s !") % err, _("Envoi impossible"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return False
 
         # Message de confirmation
-        dlg = wx.MessageDialog(self, _("Le rapport d'erreur a été envoyé avec succès."), _("Rapport envoyé"), wx.OK | wx.ICON_INFORMATION)
+        dlg = wx.MessageDialog(self, _("Le rapport d'erreur a Ã©tÃ© envoyÃ© avec succÃ¨s."), _("Rapport envoyÃ©"), wx.OK | wx.ICON_INFORMATION)
         dlg.ShowModal()
         dlg.Destroy()
 
@@ -253,20 +253,20 @@ class DLG_Envoi(wx.Dialog):
         self.parent = parent
         self.texteRapport = texteRapport
 
-        self.label_ligne_1 = wx.StaticText(self, wx.ID_ANY, _("Le rapport est prêt à être envoyé..."))
-        self.label_ligne_2 = wx.StaticText(self, wx.ID_ANY, _("Veuillez ajouter ci-dessous les circonstances de l'évènement: Que faisiez-vous, sur quel client?\nCeci permettra de reproduire le cas pour un diagnostic."))
+        self.label_ligne_1 = wx.StaticText(self, wx.ID_ANY, _("Le rapport est prÃªt Ã  Ãªtre envoyÃ©..."))
+        self.label_ligne_2 = wx.StaticText(self, wx.ID_ANY, _("Veuillez ajouter ci-dessous les circonstances de l'Ã©vÃ¨nement: Que faisiez-vous, sur quel client?\nCeci permettra de reproduire le cas pour un diagnostic."))
 
         dicUser = UTILS_Identification.GetDictUtilisateur()
         if not dicUser:
             dicUser = {"prenom":"Lancement direct","nom":""}
         version = FonctionsPerso.GetVersionLogiciel(datee=True)
         userName = "%s %s Version %s"%(dicUser["prenom"],dicUser["nom"],version)
-        intro = "Bug envoyé par : %s\n\nQuelle action :\n\nRéponse demandée : NON Urgente\n\n'"%userName
+        intro = "Bug envoyÃ© par : %s\n\nQuelle action :\n\nRÃ©ponse demandÃ©e : NON Urgente\n\n'"%userName
         self.ctrl_commentaires = wx.TextCtrl(self, wx.ID_ANY, intro , style=wx.TE_MULTILINE)
 
-        self.check_journal = wx.CheckBox(self, -1, _("Joindre la copie d'écran et le journal des erreurs (Facilite le diagnostic)"))
+        self.check_journal = wx.CheckBox(self, -1, _("Joindre la copie d'Ã©cran et le journal des erreurs (Facilite le diagnostic)"))
         self.check_journal.SetValue(True)
-        self.bouton_apercu = CTRL_Bouton_image.CTRL(self, texte=_("Aperçu"), cheminImage="Images/32x32/Apercu.png")
+        self.bouton_apercu = CTRL_Bouton_image.CTRL(self, texte=_("AperÃ§u"), cheminImage="Images/32x32/Apercu.png")
         self.bouton_envoyer = CTRL_Bouton_image.CTRL(self, texte=_("Envoyer l'Email"), cheminImage="Images/32x32/Emails_exp.png")
         self.bouton_annuler = CTRL_Bouton_image.CTRL(self, texte=_("Annuler"), cheminImage="Images/32x32/Annuler.png")
 
@@ -278,12 +278,12 @@ class DLG_Envoi(wx.Dialog):
         self.Bind(wx.EVT_BUTTON, self.OnBoutonAnnuler, self.bouton_annuler)
 
     def __set_properties(self):
-        self.SetTitle(_("Envoyer le rapport à l'auteur"))
+        self.SetTitle(_("Envoyer le rapport Ã  l'auteur"))
         self.label_ligne_1.SetFont(wx.Font(9, wx.DEFAULT, wx.NORMAL, wx.BOLD, 0, ""))
         self.ctrl_commentaires.SetToolTip(wx.ToolTip(_("Vous pouvez saisir des commentaires ici")))
-        self.check_journal.SetToolTip(wx.ToolTip(_("Le rapport d'erreurs, facilite la résolution du bug, ")))
-        self.bouton_apercu.SetToolTip(wx.ToolTip(_("Cliquez ici pour visualiser le contenu du message qui sera envoyé à l'auteur")))
-        self.bouton_envoyer.SetToolTip(wx.ToolTip(_("Cliquez ici pour envoyer le rapport et les commentaires à l'auteur")))
+        self.check_journal.SetToolTip(wx.ToolTip(_("Le rapport d'erreurs, facilite la rÃ©solution du bug, ")))
+        self.bouton_apercu.SetToolTip(wx.ToolTip(_("Cliquez ici pour visualiser le contenu du message qui sera envoyÃ© Ã  l'auteur")))
+        self.bouton_envoyer.SetToolTip(wx.ToolTip(_("Cliquez ici pour envoyer le rapport et les commentaires Ã  l'auteur")))
         self.bouton_annuler.SetToolTip(wx.ToolTip(_("Cliquez ici pour annuler")))
         self.SetMinSize((550, 350))
 
@@ -308,7 +308,7 @@ class DLG_Envoi(wx.Dialog):
         self.CenterOnScreen()
 
     def OnBoutonApercu(self, event):
-        """ Visualisation du message à envoyer """
+        """ Visualisation du message Ã  envoyer """
         commentaires = self.ctrl_commentaires.GetValue()
         if len(commentaires) == 0 :
             commentaires = _("Aucun")
@@ -319,8 +319,8 @@ class DLG_Envoi(wx.Dialog):
 
     def OnBoutonEnvoyer(self, event):
         if self.GetJoindreJournal():
-            mess = "La copie de votre écran sera jointe\n\n"
-            mess += "Si des infos confidentielles y apparaissent, 'Annulez' puis décochez la case en bas de l'écran précédent."
+            mess = "La copie de votre Ã©cran sera jointe\n\n"
+            mess += "Si des infos confidentielles y apparaissent, 'Annulez' puis dÃ©cochez la case en bas de l'Ã©cran prÃ©cÃ©dent."
             ret = wx.MessageBox(mess,"Confirmation d'envoi", style=wx.ICON_INFORMATION|wx.YES_DEFAULT|wx.CANCEL)
             if ret != wx.OK:
                 return

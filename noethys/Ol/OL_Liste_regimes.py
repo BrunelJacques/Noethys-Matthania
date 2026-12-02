@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
 # Application :    Noethys branche Matthania
 # Site internet :  www.noethys.com
@@ -24,7 +24,7 @@ from Ctrl.CTRL_ObjectListView import FastObjectListView, ColumnDefn, Filter, CTR
 def GetListe(listeActivites=None, presents=None):
     if listeActivites == None : return {} 
     
-    # Récupération des données
+    # RÃ©cupÃ©ration des donnÃ©es
     dictItems = {}
 
     # Conditions Activites
@@ -36,7 +36,7 @@ def GetListe(listeActivites=None, presents=None):
         else:
             conditionActivites = " AND inscriptions.IDactivite IN %s" % str(tuple(listeActivites))
 
-    # Conditions Présents
+    # Conditions PrÃ©sents
 ##    if presents == None :
 ##        conditionPresents = ""
 ##        jointurePresents = ""
@@ -46,7 +46,7 @@ def GetListe(listeActivites=None, presents=None):
 
     DB = GestionDB.DB()
 
-    # Récupération des présents
+    # RÃ©cupÃ©ration des prÃ©sents
     listePresents = []
     if presents != None :
         req = """SELECT IDfamille, inscriptions.IDinscription
@@ -77,7 +77,7 @@ def GetListe(listeActivites=None, presents=None):
     listeFamilles = DB.ResultatReq()
     DB.Close() 
     
-    # Formatage des données
+    # Formatage des donnÃ©es
     dictFinal = {}
     titulaires = UTILS_Titulaires.GetTitulaires() 
     for IDfamille, nomRegime, nomCaisse, numAlloc,allocataire in listeFamilles :
@@ -99,7 +99,7 @@ def GetListe(listeActivites=None, presents=None):
 
 
 def GetFamillesSansCaisse(listeActivites=None, date_debut=None, date_fin=None):
-    """ Permet de récupérer la liste des familles n'ayant pas de caisse renseignée """
+    """ Permet de rÃ©cupÃ©rer la liste des familles n'ayant pas de caisse renseignÃ©e """
     dictDonnees = GetListe(listeActivites=listeActivites, presents=(date_debut, date_fin))
     listeFamillesSansCaisse = []
     for IDfamille, dictFamille in dictDonnees.items() :
@@ -126,7 +126,7 @@ class Track(object):
     
 class ListView(FastObjectListView):
     def __init__(self, *args, **kwds):
-        # Récupération des paramètres perso
+        # RÃ©cupÃ©ration des paramÃ¨tres perso
         self.selectionID = None
         self.selectionTrack = None
         self.criteres = ""
@@ -147,7 +147,7 @@ class ListView(FastObjectListView):
         self.donnees = self.GetTracks()
 
     def GetTracks(self):
-        """ Récupération des données """
+        """ RÃ©cupÃ©ration des donnÃ©es """
         dictDonnees = GetListe(self.listeActivites, self.presents)
         listeListeView = []
         for IDfamille, dictTemp in dictDonnees.items() :
@@ -166,9 +166,9 @@ class ListView(FastObjectListView):
         liste_Colonnes = [
             ColumnDefn(_("ID"), "left", 50, "IDfamille", typeDonnee="entier"),
             ColumnDefn(_("Famille"), 'left', 220, "nomTitulaires", typeDonnee="texte"),
-            ColumnDefn(_("Régime"), "left", 90, "nomRegime", typeDonnee="texte"),
+            ColumnDefn(_("RÃ©gime"), "left", 90, "nomRegime", typeDonnee="texte"),
             ColumnDefn(_("Caisse"), "left", 120, "nomCaisse", typeDonnee="texte"),
-            ColumnDefn(_("Numéro Alloc."), "left", 110, "numAlloc", typeDonnee="texte"),
+            ColumnDefn(_("NumÃ©ro Alloc."), "left", 110, "numAlloc", typeDonnee="texte"),
             ColumnDefn(_("OKaides"), "left", 70, "allocataire", typeDonnee="texte"),
             ]        
         self.SetColumns(liste_Colonnes)
@@ -181,7 +181,7 @@ class ListView(FastObjectListView):
         self.listeActivites = listeActivites
         self.presents = presents
         self.labelParametres = labelParametres
-        attente = wx.BusyInfo(_("Recherche des données..."), self)
+        attente = wx.BusyInfo(_("Recherche des donnÃ©es..."), self)
         self.InitModel()
         self.InitObjectListView()
         del attente
@@ -197,7 +197,7 @@ class ListView(FastObjectListView):
             noSelection = False
             ID = self.Selection()[0].IDfamille
             
-        # Création du menu contextuel
+        # CrÃ©ation du menu contextuel
         menuPop = wx.Menu()
         
         # Item Ouvrir fiche famille
@@ -211,7 +211,7 @@ class ListView(FastObjectListView):
         menuPop.AppendSeparator()
         
         # Item Apercu avant impression
-        item = wx.MenuItem(menuPop, 40, _("Aperçu avant impression"))
+        item = wx.MenuItem(menuPop, 40, _("AperÃ§u avant impression"))
         bmp = wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Apercu.png"), wx.BITMAP_TYPE_PNG)
         item.SetBitmap(bmp)
         menuPop.Append(item)
@@ -246,7 +246,7 @@ class ListView(FastObjectListView):
     def OuvrirFicheFamille(self, event):
         if UTILS_Utilisateurs.VerificationDroitsUtilisateurActuel("familles_fiche", "consulter") == False : return
         if len(self.Selection()) == 0 :
-            dlg = wx.MessageDialog(self, _("Vous n'avez sélectionné aucune fiche famille à ouvrir !"), _("Erreur"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Vous n'avez sÃ©lectionnÃ© aucune fiche famille Ã  ouvrir !"), _("Erreur"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return
@@ -260,14 +260,14 @@ class ListView(FastObjectListView):
 
     def Impression(self, mode="preview"):
         if self.donnees == None or len(self.donnees) == 0 :
-            dlg = wx.MessageDialog(self, _("Il n'y a aucune donnée à imprimer !"), _("Erreur"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Il n'y a aucune donnÃ©e Ã  imprimer !"), _("Erreur"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return
         intro = self.labelParametres
         total = _("> %d familles") % len(self.donnees)
         from Utils import UTILS_Printer
-        prt = UTILS_Printer.ObjectListViewPrinter(self, titre=_("Liste des régimes et caisses"), intro=intro, total=total, format="A", orientation=wx.PORTRAIT)
+        prt = UTILS_Printer.ObjectListViewPrinter(self, titre=_("Liste des rÃ©gimes et caisses"), intro=intro, total=total, format="A", orientation=wx.PORTRAIT)
         if mode == "preview" :
             prt.Preview()
         else:
@@ -281,11 +281,11 @@ class ListView(FastObjectListView):
 
     def ExportTexte(self, event):
         from Utils import UTILS_Export
-        UTILS_Export.ExportTexte(self, titre=_("Liste des régimes et caisses"))
+        UTILS_Export.ExportTexte(self, titre=_("Liste des rÃ©gimes et caisses"))
 
     def ExportExcel(self, event):
         from Utils import UTILS_Export
-        UTILS_Export.ExportExcel(self, titre=_("Liste des régimes et caisses"))
+        UTILS_Export.ExportExcel(self, titre=_("Liste des rÃ©gimes et caisses"))
 
 
 # -------------------------------------------------------------------------------------------------------------------------------------

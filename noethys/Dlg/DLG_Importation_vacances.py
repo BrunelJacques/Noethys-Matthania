@@ -1,7 +1,7 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
-# Application :    Noethys, gestion multi-activités
+# Application :    Noethys, gestion multi-activitÃ©s
 # Site internet :  www.noethys.com
 # Auteur:           Ivan LUCAS
 # Copyright:       (c) 2010-12 Ivan LUCAS
@@ -41,12 +41,12 @@ def RechercherZone(ville="", cp=""):
 ##    zone = page[position + len(chaine)][0]
 ##    return zone
     
-##    # Zones par département
+##    # Zones par dÃ©partement
 ##    A = [14, 50, 61, 3, 15, 43, 63, 7, 26, 38, 73, 74, 1, 42, 69, 11, 30, 34, 48, 66, 54, 55, 57, 88, 44, 49, 53, 72, 85, 22, 29, 35, 56, 9, 12, 31, 32, 46, 65, 81, 82]
 ##    B = [4, 5, 13, 84, 2, 60, 80, 25, 39, 70, 90, 21, 71, 89, 59, 62, 19, 23, 87, 06, 83, 18, 28, 36, 37, 41, 45, 16, 17, 79, 86, 8, 10, 51, 52, 27, 76, 66, 67]
 ##    C = [24, 33, 40, 47, 64, 77, 93, 94, 75, 78, 91, 92, 95]
 
-    # NOUVELLES Zones par département (à partir de 2015)
+    # NOUVELLES Zones par dÃ©partement (Ã  partir de 2015)
     A = [25, 39, 70, 90, 24, 33, 40, 47, 64, 21, 58, 71, 89, 3, 15, 43, 63, 7, 26, 38, 73, 74, 19, 23, 87, 1, 42, 69, 16, 17, 79, 86]
     B = [4, 5, 13, 84, 2, 60, 80, 14, 50, 61, 59, 62, 54, 55, 57, 88, 44, 49, 53, 72, 85, 6, 83, 18, 28, 36, 37, 41, 45, 8, 10, 51, 52, 22, 29, 35, 56, 27, 76, 67, 68]
     C = [77, 93, 94, 75, 11, 30, 34, 48, 66, 9, 12, 31, 32, 46, 65, 81, 82, 78, 91, 92, 95]
@@ -69,7 +69,7 @@ class ListView(FastObjectListView):
     def __init__(self, *args, **kwds):
         self.zone = None
         
-        # Récupère Vacances déjà enregistrées
+        # RÃ©cupÃ¨re Vacances dÃ©jÃ  enregistrÃ©es
         DB = GestionDB.DB()
         req = """SELECT IDvacance, nom, annee, date_debut, date_fin
         FROM vacances ORDER BY date_debut;"""
@@ -88,7 +88,7 @@ class ListView(FastObjectListView):
         self.donnees = self.GetTracks()
 
     def GetTracks(self):
-        """ Récupération des données """
+        """ RÃ©cupÃ©ration des donnÃ©es """
         if self.zone == None :
             return []
         
@@ -110,7 +110,7 @@ class ListView(FastObjectListView):
         
         def FormateDate(date):
             """ Transforme le format "aaaa-mm-jj" en "mercredi 12 septembre 2008" """
-            listeMois = (_("janvier"), _("février"), _("mars"), _("avril"), _("mai"), _("juin"), _("juillet"), _("août"), _("septembre"), _("octobre"), _("novembre"), _("décembre"))
+            listeMois = (_("janvier"), _("fÃ©vrier"), _("mars"), _("avril"), _("mai"), _("juin"), _("juillet"), _("aoÃ»t"), _("septembre"), _("octobre"), _("novembre"), _("dÃ©cembre"))
             listeJours = (_("Lundi"), _("Mardi"), _("Mercredi"), _("Jeudi"), _("Vendredi"), _("Samedi"), _("Dimanche"))
             jour = date.day
             mois = date.month
@@ -120,16 +120,16 @@ class ListView(FastObjectListView):
             return texte   
             
         liste_Colonnes = [
-            ColumnDefn(_("Année"), 'left', 50, "annee"),
+            ColumnDefn(_("AnnÃ©e"), 'left', 50, "annee"),
             ColumnDefn(_("Nom"), "left", 120, "nom"),
-            ColumnDefn(_("Date de début"), "left", 190, "date_debut", stringConverter=FormateDate),
+            ColumnDefn(_("Date de dÃ©but"), "left", 190, "date_debut", stringConverter=FormateDate),
             ColumnDefn(_("Date de fin"), "left", 190, "date_fin", stringConverter=FormateDate),
             ]
         
         self.SetColumns(liste_Colonnes)
         self.CreateCheckStateColumn(0)
         
-        self.SetEmptyListMsg(_("Aucune période de vacances"))
+        self.SetEmptyListMsg(_("Aucune pÃ©riode de vacances"))
         self.SetEmptyListMsgFont(wx.FFont(11, wx.DEFAULT, False, "Tekton"))
         self.SetSortColumn(self.columns[3])
         self.SetObjects(self.donnees)
@@ -162,8 +162,8 @@ class ListView(FastObjectListView):
         
         # Texte de label
         if nbre == 0 : texte = _("Noethys n'a aucune suggestion d'importation...")
-        elif nbre == 1 : texte = _("Noethys vous suggère d'importer 1 période de vacances...")
-        else : texte = _("Noethys vous suggère d'importer %d périodes de vacances...") % nbre
+        elif nbre == 1 : texte = _("Noethys vous suggÃ¨re d'importer 1 pÃ©riode de vacances...")
+        else : texte = _("Noethys vous suggÃ¨re d'importer %d pÃ©riodes de vacances...") % nbre
         self.SetLabelPeriodes(texte)
 
     def GetTracksCoches(self):
@@ -216,29 +216,29 @@ class Dialog(wx.Dialog):
         wx.Dialog.__init__(self, parent, -1, style=wx.DEFAULT_DIALOG_STYLE|wx.RESIZE_BORDER|wx.MAXIMIZE_BOX|wx.MINIMIZE_BOX)
         self.parent = parent
         
-        intro = _("Vous pouvez ici importer des périodes de vacances depuis le site internet de l'Education Nationale. Sélectionnez votre zone géographique et cochez les périodes à importer.")
-        titre = _("Importation de périodes de vacances")
+        intro = _("Vous pouvez ici importer des pÃ©riodes de vacances depuis le site internet de l'Education Nationale. SÃ©lectionnez votre zone gÃ©ographique et cochez les pÃ©riodes Ã  importer.")
+        titre = _("Importation de pÃ©riodes de vacances")
         self.SetTitle(titre)
         self.ctrl_bandeau = CTRL_Bandeau.Bandeau(self, titre=titre, texte=intro, hauteurHtml=30, nomImage="Images/32x32/Telecharger.png")
         
         # Zone
-        self.box_zone_staticbox = wx.StaticBox(self, -1, _("1. Sélectionnez votre zone"))
-        self.label_zone = wx.StaticText(self, -1, _("Zone géographique :"))
+        self.box_zone_staticbox = wx.StaticBox(self, -1, _("1. SÃ©lectionnez votre zone"))
+        self.label_zone = wx.StaticText(self, -1, _("Zone gÃ©ographique :"))
         self.ctrl_zone = wx.Choice(self, -1, choices=[u"Zone A", "Zone B", "Zone C"])
         self.hyper_zone = Hyperlien(self, label=_("Rechercher la zone de l'organisateur sur internet"), infobulle=_("Cliquez ici pour rechercher la zone de l'organisateur sur internet"), URL="zone")
         
-        # Périodes
-        self.box_periodes_staticbox = wx.StaticBox(self, -1, _("2. Cochez les périodes à importer"))
-        self.label_periodes = wx.StaticText(self, -1, _("Sélectionnez une zone..."))
+        # PÃ©riodes
+        self.box_periodes_staticbox = wx.StaticBox(self, -1, _("2. Cochez les pÃ©riodes Ã  importer"))
+        self.label_periodes = wx.StaticText(self, -1, _("SÃ©lectionnez une zone..."))
         self.label_periodes.SetFont(wx.Font(7, wx.FONTFAMILY_DEFAULT, wx.NORMAL, wx.BOLD))
                 
         self.ctrl_periodes = ListView(self, id=-1, style=wx.LC_REPORT|wx.SUNKEN_BORDER|wx.LC_SINGLE_SEL|wx.LC_HRULES|wx.LC_VRULES)
 
-        self.hyper_tout = Hyperlien(self, label=_("Tout sélectionner"), infobulle=_("Cliquez ici pour tout sélectionner"), URL="tout")
+        self.hyper_tout = Hyperlien(self, label=_("Tout sÃ©lectionner"), infobulle=_("Cliquez ici pour tout sÃ©lectionner"), URL="tout")
         self.label_separation_1 = wx.StaticText(self, -1, " | ")
-        self.hyper_rien = Hyperlien(self, label=_("Tout désélectionner"), infobulle=_("Cliquez ici pour tout désélectionner"), URL="rien")
+        self.hyper_rien = Hyperlien(self, label=_("Tout dÃ©sÃ©lectionner"), infobulle=_("Cliquez ici pour tout dÃ©sÃ©lectionner"), URL="rien")
         self.label_separation_2 = wx.StaticText(self, -1, " | ")
-        self.hyper_suggestions = Hyperlien(self, label=_("Sélectionner les suggestions"), infobulle=_("Cliquez ici pour sélectionner uniquement les suggestions"), URL="suggestions")
+        self.hyper_suggestions = Hyperlien(self, label=_("SÃ©lectionner les suggestions"), infobulle=_("Cliquez ici pour sÃ©lectionner uniquement les suggestions"), URL="suggestions")
 
         self.bouton_aide = CTRL_Bouton_image.CTRL(self, texte=_("Aide"), cheminImage="Images/32x32/Aide.png")
         self.bouton_ok = CTRL_Bouton_image.CTRL(self, texte=_("Importer"), cheminImage="Images/32x32/Fleche_bas.png")
@@ -259,9 +259,9 @@ class Dialog(wx.Dialog):
         
 
     def __set_properties(self):
-        self.ctrl_zone.SetToolTip(wx.ToolTip(_("Sélectionnez une zone")))
+        self.ctrl_zone.SetToolTip(wx.ToolTip(_("SÃ©lectionnez une zone")))
         self.bouton_aide.SetToolTip(wx.ToolTip(_("Cliquez ici pour obtenir de l'aide")))
-        self.bouton_ok.SetToolTip(wx.ToolTip(_("Cliquez ici pour importer les périodes sélectionnées")))
+        self.bouton_ok.SetToolTip(wx.ToolTip(_("Cliquez ici pour importer les pÃ©riodes sÃ©lectionnÃ©es")))
         self.bouton_annuler.SetToolTip(wx.ToolTip(_("Cliquez ici pour annuler")))
         self.SetMinSize((670, 680))
 
@@ -281,7 +281,7 @@ class Dialog(wx.Dialog):
         
         grid_sizer_base.Add(box_zone, 1, wx.LEFT|wx.RIGHT|wx.EXPAND, 10)
         
-        # Périodes
+        # PÃ©riodes
         box_periodes = wx.StaticBoxSizer(self.box_periodes_staticbox, wx.VERTICAL)
         grid_sizer_periodes = wx.FlexGridSizer(rows=3, cols=1, vgap=5, hgap=5)
         grid_sizer_periodes.Add(self.label_periodes, 1, wx.EXPAND, 0)
@@ -329,7 +329,7 @@ class Dialog(wx.Dialog):
         
         # Validation
         if len(tracks) == 0 :
-            dlg = wx.MessageDialog(self, _("Vous n'avez coché aucune période à importer !"), _("Erreur"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Vous n'avez cochÃ© aucune pÃ©riode Ã  importer !"), _("Erreur"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return
@@ -370,8 +370,8 @@ class Dialog(wx.Dialog):
         self.label_periodes.SetLabel(texte)
     
     def ImportationZone(self):
-        """ Récupération de la zone sur internet """
-        # Récupération de la ville de l'organisateur
+        """ RÃ©cupÃ©ration de la zone sur internet """
+        # RÃ©cupÃ©ration de la ville de l'organisateur
         DB = GestionDB.DB()
         req = """SELECT cp, ville
         FROM organisateur
@@ -386,13 +386,13 @@ class Dialog(wx.Dialog):
         except :
             zone = None
         if zone == None :
-            dlg = wx.MessageDialog(self, _("Désolé, Noethys n'a pas réussi à trouver la zone scolaire de l'organisateur sur internet !"), _("Erreur"), wx.OK | wx.ICON_ERROR)
+            dlg = wx.MessageDialog(self, _("DÃ©solÃ©, Noethys n'a pas rÃ©ussi Ã  trouver la zone scolaire de l'organisateur sur internet !"), _("Erreur"), wx.OK | wx.ICON_ERROR)
             dlg.ShowModal()
             dlg.Destroy()
             return
         
         self.SetZone(zone) 
-        dlg = wx.MessageDialog(self, _("La ville de l'organisateur (%s) est située dans la zone %s.") % (ville, zone), _("Zone scolaire"), wx.OK | wx.ICON_INFORMATION)
+        dlg = wx.MessageDialog(self, _("La ville de l'organisateur (%s) est situÃ©e dans la zone %s.") % (ville, zone), _("Zone scolaire"), wx.OK | wx.ICON_INFORMATION)
         dlg.ShowModal()
         dlg.Destroy()
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
 # Application :    Noethys branche Matthania
 # Site internet :  www.noethys.com
@@ -21,7 +21,7 @@ from Utils import UTILS_Dates
 from Utils import UTILS_Utilisateurs
 from Utils import UTILS_Config
 
-SYMBOLE = UTILS_Config.GetParametre("monnaie_symbole", "¤")
+SYMBOLE = UTILS_Config.GetParametre("monnaie_symbole", "â‚¬")
 
 from Ctrl.CTRL_ObjectListView import FastObjectListView, ColumnDefn, Filter, PanelAvecFooter
 
@@ -50,7 +50,7 @@ class Track(object):
         if self.nomPayeur == None: self.nomPayeur = ""
 
         if "prelevement_activation" in donnees:
-            # Prélèvement
+            # PrÃ©lÃ¨vement
             self.prelevement_activation =  donnees["prelevement_activation"]
             self.prelevement_etab =  donnees["prelevement_etab"]
             self.prelevement_guichet =  donnees["prelevement_guichet"]
@@ -121,8 +121,8 @@ class ListView(FastObjectListView):
         IDfacture_intervalle ->  filtre = {"type" : "IDfacture_intervalle", "IDfacture_min" : 22, "IDfacture_max" : 28}
         IDfacture_liste ->         filtre = {"type" : "IDfacture_liste", "liste" : [10, 300, 20] }
         Compta           ->        filtre = {"type" : "cpta", "IDcpta" : 22}
-        Date d'émission ->      filtre = {"type" : "date_emission", "date_debut" : ___, "date_fin" : ___}
-        Date d'échéance ->      filtre = {"type" : "date_echance", "date_debut" : ___, "date_fin" : ___}
+        Date d'Ã©mission ->      filtre = {"type" : "date_emission", "date_debut" : ___, "date_fin" : ___}
+        Date d'Ã©chÃ©ance ->      filtre = {"type" : "date_echance", "date_debut" : ___, "date_fin" : ___}
         numero_intervalle ->    filtre = {"type" : "numero_intervalle", "numero_min" : 210, "numero_max" : 215}
         numero_liste ->           filtre = {"type" : "numero_liste", "liste" : [10, 300, 20] }
         """
@@ -137,7 +137,7 @@ class ListView(FastObjectListView):
         if self.IDcompte_payeur:
             lstConditions.append("prestations.IDcompte_payeur = %d" % self.IDcompte_payeur)
         
-        # 1ère série de filtres
+        # 1Ã¨re sÃ©rie de filtres
         if self.filtres:
             for filtre in self.filtres :
             
@@ -159,11 +159,11 @@ class ListView(FastObjectListView):
                     else: cond = " > 0 "
                     lstPrestCond.append("prestations.compta %s" %(cond))
             
-                # Date d'émission
+                # Date d'Ã©mission
                 if filtre["type"] == "date_emission" :
                     lstConditions.append( "(factures.date_edition>='%s' AND factures.date_edition<='%s')" % (filtre["date_min"], filtre["date_max"]) )
 
-                # Date d'échéance
+                # Date d'Ã©chÃ©ance
                 if filtre["type"] == "date_echeance" :
                     lstConditions.append( "(factures.date_echeance>='%s' AND factures.date_echeance<='%s')" % (filtre["date_min"], filtre["date_max"]) )
 
@@ -181,10 +181,10 @@ class ListView(FastObjectListView):
         if len(lstConditions) > 0 or len(lstPrestCond) > 0:
             conditions = "WHERE %s" % " AND ".join(lstConditions + lstPrestCond)
         else :
-            # En l'absence de condition on ne lance pas la recherche sur l'ensemble des factures émises
+            # En l'absence de condition on ne lance pas la recherche sur l'ensemble des factures Ã©mises
             conditions = "WHERE TRUE "
 
-        # Requête 0 prélable pour déterminer les ventilations
+        # RequÃªte 0 prÃ©lable pour dÃ©terminer les ventilations
         req = """
         SELECT
             prestations.IDfacture, Sum(ventilation.montant)
@@ -200,7 +200,7 @@ class ListView(FastObjectListView):
         for IDfacture, ventilation in listeDonnees:
             dictVentilation[IDfacture] = ventilation
 
-        # Requête 1: Récupération des totaux des prestations pour chaque facture
+        # RequÃªte 1: RÃ©cupÃ©ration des totaux des prestations pour chaque facture
         req = """
         SELECT prestations.IDfacture,
             prestations.IDcompte_payeur,
@@ -227,7 +227,7 @@ class ListView(FastObjectListView):
                 dictPrestations[IDfacture] = [totalPrestations,compta,nom_famille,IDadresse]
                 dictAdresses[IDadresse] = {"nom":nom_famille,"IDfamille":IDfamille}
 
-        # Requête 2: Récupération des factures
+        # RequÃªte 2: RÃ©cupÃ©ration des factures
         lstIDfactures= [ x for x in dictPrestations.keys()]
         if len(lstIDfactures) != 0:
             condFactures = "WHERE IDfacture in ( %s )"%str(lstIDfactures)[1:-1]
@@ -245,7 +245,7 @@ class ListView(FastObjectListView):
         DB.ExecuterReq(req,MsgBox="OL_Factures.factures")
         listeFactures = DB.ResultatReq()
 
-        # Requête 3: Récupération des infos adresse
+        # RequÃªte 3: RÃ©cupÃ©ration des infos adresse
         lstIDadresses= [ dictPrestations[x][3] for x in dictPrestations.keys()]
         if len(lstIDadresses) != 0:
             condAdresse = "WHERE IDindividu in ( %s )"%str(lstIDadresses)[1:-1]
@@ -271,7 +271,7 @@ class ListView(FastObjectListView):
             dictAdresses[ID]['mail'] = mail
             if not mail: dictAdresses[ID]['mail'] = travail_mail
 
-        # teste l'utilité de la requête sur les prélèvements ou filtre email
+        # teste l'utilitÃ© de la requÃªte sur les prÃ©lÃ¨vements ou filtre email
         filtrePrelev = False
         if self.filtres != None:
             for filtre in self.filtres:
@@ -279,7 +279,7 @@ class ListView(FastObjectListView):
                 if filtre["type"] in ['prelevement', 'email']:
                     filtrePrelev = True
 
-        # Requête 4: complément Infos Prélèvement + Envoi par Email des factures
+        # RequÃªte 4: complÃ©ment Infos PrÃ©lÃ¨vement + Envoi par Email des factures
         dictInfosFamilles = {}
         if filtrePrelev:
             if self.IDcompte_payeur != None :
@@ -367,7 +367,7 @@ class ListView(FastObjectListView):
 
             valide = True
 
-            # 2ème série de filtres
+            # 2Ã¨me sÃ©rie de filtres
             if self.filtres != None :
                 for filtre in self.filtres :
                     # IDfacture_intervalle
@@ -391,7 +391,7 @@ class ListView(FastObjectListView):
                         else :
                             if dictTemp["email_factures"] != None : valide = False
 
-            # Mémorisation des valeurs
+            # MÃ©morisation des valeurs
             if valide == True :
                 listeResultats.append(dictTemp)
             
@@ -413,7 +413,7 @@ class ListView(FastObjectListView):
         return False
 
     def GetTracks(self):
-        # Récupération des données
+        # RÃ©cupÃ©ration des donnÃ©es
         listeID = None
         listeDonnees = self.GetListeFactures() 
     
@@ -477,20 +477,20 @@ class ListView(FastObjectListView):
         self.oddRowsBackColor = wx.Colour(255, 255, 255) #"#EEF4FB" # Bleu
         self.evenRowsBackColor = "#F0FBED" # Vert
 
-        # Paramètres ListView
+        # ParamÃ¨tres ListView
         self.useExpansionColumn = True
         
         dictColonnes = {
             "IDfacture" : ColumnDefn("", "left", 0, "IDfacture", typeDonnee="entier"),
             "date" : ColumnDefn(_("Date"), "centre", 80, "date_edition", typeDonnee="date", stringConverter=FormateDate),
-            "numero" : ColumnDefn("N°", "centre", 65, "numero", typeDonnee="entier", stringConverter=FormateNumero),
+            "numero" : ColumnDefn("NÂ°", "centre", 65, "numero", typeDonnee="entier", stringConverter=FormateNumero),
             "famille" : ColumnDefn(_("Famille"), "left", 180, "nom_famille", typeDonnee="texte"),
-            "date_debut" : ColumnDefn(_("Date début"), "centre", 80, "date_debut", typeDonnee="date", stringConverter=FormateDate),
+            "date_debut" : ColumnDefn(_("Date dÃ©but"), "centre", 80, "date_debut", typeDonnee="date", stringConverter=FormateDate),
             "date_fin" : ColumnDefn(_("Date fin"), "centre", 80, "date_fin", typeDonnee="date", stringConverter=FormateDate),
             "total" : ColumnDefn(_("Total"), "right", 65, "total", typeDonnee="montant", stringConverter=FormateMontant),
-            "regle" : ColumnDefn(_("Réglé"), "right", 65, "regle", typeDonnee="montant", stringConverter=FormateMontant),
+            "regle" : ColumnDefn(_("RÃ©glÃ©"), "right", 65, "regle", typeDonnee="montant", stringConverter=FormateMontant),
             "solde_actuel" : ColumnDefn(_("Solde"), "right", 90, "soldeActuel", typeDonnee="montant", stringConverter=FormateMontant, imageGetter=GetImageSoldeActuel),
-            "date_echeance" : ColumnDefn(_("Echéance"), "centre", 80, "date_echeance", typeDonnee="date", stringConverter=FormateDate),
+            "date_echeance" : ColumnDefn(_("EchÃ©ance"), "centre", 80, "date_echeance", typeDonnee="date", stringConverter=FormateDate),
             "compta" : ColumnDefn(_("Compta"), "left", 90, "compta", typeDonnee="entier"),
             "prelevement" : ColumnDefn("P", "left", 20, "", imageGetter=GetImagePrelevement),
             "email" : ColumnDefn("E", "left", 20, "", imageGetter=GetImageEmail),
@@ -515,7 +515,7 @@ class ListView(FastObjectListView):
             if self.checkColonne == True : tri += 1
             self.SetSortColumn(self.columns[tri])
 
-        self.SetEmptyListMsg("Aucune facture selectionnée, gérez les filtres")
+        self.SetEmptyListMsg("Aucune facture selectionnÃ©e, gÃ©rez les filtres")
         self.SetEmptyListMsgFont(wx.FFont(11, wx.DEFAULT, False, "Tekton"))
         self.SetObjects(self.donnees)
         self.stEmptyListMsg.Show(len(self.donnees) == 0)
@@ -529,7 +529,7 @@ class ListView(FastObjectListView):
             self.selectionTrack = None
         self.InitModel()
         self.InitObjectListView()
-        # Sélection d'un item
+        # SÃ©lection d'un item
         if self.selectionTrack != None :
             self.SelectObject(self.selectionTrack, deselectOthers=True, ensureVisible=True)
         self.selectionID = None
@@ -553,11 +553,11 @@ class ListView(FastObjectListView):
         if len(self.Selection()) > 0 :
             ID = self.Selection()[0].IDfacture
         
-        # Création du menu contextuel
+        # CrÃ©ation du menu contextuel
         menuPop = wx.Menu()
 
-        # Item Rééditer la facture
-        item = wx.MenuItem(menuPop, 60, _("Aperçu PDF de la facture"))
+        # Item RÃ©Ã©diter la facture
+        item = wx.MenuItem(menuPop, 60, _("AperÃ§u PDF de la facture"))
         bmp = wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Apercu.png"), wx.BITMAP_TYPE_PNG)
         item.SetBitmap(bmp)
         menuPop.Append(item)
@@ -582,8 +582,8 @@ class ListView(FastObjectListView):
             menuPop.Append(item)
             self.Bind(wx.EVT_MENU, self.CocheTout, id=70)
 
-            # Item Tout décocher
-            item = wx.MenuItem(menuPop, 80, _("Tout décocher"))
+            # Item Tout dÃ©cocher
+            item = wx.MenuItem(menuPop, 80, _("Tout dÃ©cocher"))
             item.SetBitmap(wx.Bitmap("Static/Images/16x16/Decocher.png", wx.BITMAP_TYPE_PNG))
             menuPop.Append(item)
             self.Bind(wx.EVT_MENU, self.CocheRien, id=80)
@@ -591,7 +591,7 @@ class ListView(FastObjectListView):
             menuPop.AppendSeparator()
 
         # Item Apercu avant impression
-        item = wx.MenuItem(menuPop, 40, _("Liste: Aperçu impression"))
+        item = wx.MenuItem(menuPop, 40, _("Liste: AperÃ§u impression"))
         bmp = wx.Bitmap("Static/Images/16x16/Apercu.png", wx.BITMAP_TYPE_PNG)
         item.SetBitmap(bmp)
         menuPop.Append(item)
@@ -623,12 +623,12 @@ class ListView(FastObjectListView):
         self.PopupMenu(menuPop)
         menuPop.Destroy()
 
-    # ------- Actions sur les factures cochées ----------------
+    # ------- Actions sur les factures cochÃ©es ----------------
 
     def GetOptions(self,mail=True):
         dlg = DLG_Apercu_facture.Dialog(self,
-                                        titre="Sélection des paramètres pour factures",
-                                        intro="Sélectionnez ici les paramètres d'affichage des factures.",
+                                        titre="SÃ©lection des paramÃ¨tres pour factures",
+                                        intro="SÃ©lectionnez ici les paramÃ¨tres d'affichage des factures.",
                                         mail=mail)
         if dlg.ShowModal() == wx.ID_OK:
             dictOptions = dlg.GetParametres()
@@ -639,7 +639,7 @@ class ListView(FastObjectListView):
 
     def Ajouter(self,event):
         # Avertissement Noethys original peut facturer plus directement, plus possible!
-        mess = "Passez par FACTURATION ou par INSCRIPTION pour gérer des factures dans la fiche famille"
+        mess = "Passez par FACTURATION ou par INSCRIPTION pour gÃ©rer des factures dans la fiche famille"
         dlg = wx.MessageDialog(self, mess, "Refus", wx.CANCEL|wx.ICON_INFORMATION)
         dlg.ShowModal()
         dlg.Destroy()
@@ -651,7 +651,7 @@ class ListView(FastObjectListView):
 
 
         # Avertissements
-        dlg = wx.MessageDialog(self, _("Passez par FACTURATION ou par INSCRIPTION pour gérer des avoirs"), _("Refus"), wx.CANCEL|wx.ICON_INFORMATION)
+        dlg = wx.MessageDialog(self, _("Passez par FACTURATION ou par INSCRIPTION pour gÃ©rer des avoirs"), _("Refus"), wx.CANCEL|wx.ICON_INFORMATION)
         dlg.ShowModal()
         dlg.Destroy()
         return False
@@ -659,7 +659,7 @@ class ListView(FastObjectListView):
     def OuvrirFicheFamille(self, event):
         if UTILS_Utilisateurs.VerificationDroitsUtilisateurActuel("familles_fiche", "consulter") == False : return
         if len(self.Selection()) == 0 :
-            dlg = wx.MessageDialog(self, _("Vous n'avez sélectionné aucune fiche famille à ouvrir !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Vous n'avez sÃ©lectionnÃ© aucune fiche famille Ã  ouvrir !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return
@@ -674,9 +674,9 @@ class ListView(FastObjectListView):
     def GetlstIDfactures(self):
         tracks = self.Selection()
         if len(tracks) == 0 :
-            mess = "Faut-il tout sélectionner?\n\n"
-            mess += "Vous n'avez sélectionné aucune facture à imprimer !"
-            dlg = wx.MessageDialog(self, mess,"Etendre sélection", wx.YES_NO | wx.ICON_EXCLAMATION)
+            mess = "Faut-il tout sÃ©lectionner?\n\n"
+            mess += "Vous n'avez sÃ©lectionnÃ© aucune facture Ã  imprimer !"
+            dlg = wx.MessageDialog(self, mess,"Etendre sÃ©lection", wx.YES_NO | wx.ICON_EXCLAMATION)
             ret = dlg.ShowModal()
             dlg.Destroy()
             if ret == wx.ID_YES:
@@ -692,7 +692,7 @@ class ListView(FastObjectListView):
     def GetlstIDfamilles(self):
         tracks = self.Selection()
         if len(tracks) == 0 :
-            dlg = wx.MessageDialog(self, _("Vous n'avez sélectionné aucune facture à imprimer !"),
+            dlg = wx.MessageDialog(self, _("Vous n'avez sÃ©lectionnÃ© aucune facture Ã  imprimer !"),
                                    _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
@@ -706,7 +706,7 @@ class ListView(FastObjectListView):
     def GetdictFamilleIDfactures(self):
         tracks = self.Selection()
         if len(tracks) == 0 :
-            dlg = wx.MessageDialog(self, _("Vous n'avez sélectionné aucune facture à imprimer !"),
+            dlg = wx.MessageDialog(self, _("Vous n'avez sÃ©lectionnÃ© aucune facture Ã  imprimer !"),
                                    _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
@@ -759,7 +759,7 @@ class ListView(FastObjectListView):
                                                  IDmodel=IDmodel)
 
     def CreationPDF_mail(self, nomDoc="",afficherDoc=True,repertoireTemp=True):
-        """ Création du PDF pour Email  Indissociable de EnvoyerEmail car appelé par UTILS_Envoi_email"""
+        """ CrÃ©ation du PDF pour Email  Indissociable de EnvoyerEmail car appelÃ© par UTILS_Envoi_email"""
         lstIDfactures = self.GetlstIDfactures()
         if lstIDfactures:
             dictOptions = self.dictOptions
@@ -780,12 +780,12 @@ class ListView(FastObjectListView):
         total = _("%d factures. ") % len(self.donnees)
         if self.filtres != None :
             from Dlg.DLG_Filtres_factures import GetTexteFiltres 
-            intro = total + _("Filtres de sélection : %s") % GetTexteFiltres(self.filtres)
+            intro = total + _("Filtres de sÃ©lection : %s") % GetTexteFiltres(self.filtres)
         else :
             intro = None
         return intro, total
 
-    # -------- Actions sur la liste OLV affichée ---------------
+    # -------- Actions sur la liste OLV affichÃ©e ---------------
 
     def GetPrinter(self):
         from Utils import UTILS_Printer

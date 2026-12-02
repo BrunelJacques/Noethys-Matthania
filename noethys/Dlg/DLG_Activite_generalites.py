@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #-----------------------------------------------------------
 # Application :    Noethys branche Matthania
 # Auteur:           Ivan LUCAS, JB, Jacques BRUNEL
@@ -120,25 +120,25 @@ class Panel(wx.Panel):
         self.listeInitialeGroupes = []
         self.nbreOuvertures = 0
         
-        # Nom Activité
-        self.stbNom = wx.StaticBox(self, -1, _("Nom de l'activité"))
+        # Nom ActivitÃ©
+        self.stbNom = wx.StaticBox(self, -1, _("Nom de l'activitÃ©"))
         self.label_nom_complet = wx.StaticText(self.stbNom, -1, _("Nom complet :"))
         self.ctrl_nom_complet = wx.TextCtrl(self.stbNom, -1, "")
-        self.label_nom_abrege = wx.StaticText(self.stbNom, -1, _("Nom abrégé :"))
+        self.label_nom_abrege = wx.StaticText(self.stbNom, -1, _("Nom abrÃ©gÃ© :"))
         self.ctrl_nom_abrege = wx.TextCtrl(self.stbNom, -1, "")
         
         # Coords
-        self.stbcoords = wx.StaticBox(self, -1, _("Coordonnées"))
+        self.stbcoords = wx.StaticBox(self, -1, _("CoordonnÃ©es"))
         self.radio_coords_org = wx.RadioButton(self.stbcoords, -1, "", style=wx.RB_GROUP)
-        self.label_coords_org = wx.StaticText(self.stbcoords, -1, _("Identique à l'organisateur"))
+        self.label_coords_org = wx.StaticText(self.stbcoords, -1, _("Identique Ã  l'organisateur"))
         self.radio_coords_autres = wx.RadioButton(self.stbcoords, -1, "")
-        self.label_coords_autres = wx.StaticText(self.stbcoords, -1, _("Autres coordonnées :"))
+        self.label_coords_autres = wx.StaticText(self.stbcoords, -1, _("Autres coordonnÃ©es :"))
         self.label_rue = wx.StaticText(self.stbcoords, -1, _("Rue :"))
         self.ctrl_rue = wx.TextCtrl(self.stbcoords, -1, "", style=wx.TE_MULTILINE)
         self.label_ville = wx.StaticText(self.stbcoords, -1, _("C.P. :"))
         self.ctrl_ville = CTRL_Saisie_adresse.Adresse(self.stbcoords)
-        self.label_tel = wx.StaticText(self.stbcoords, -1, _("Tél :"))
-        self.ctrl_tel = CTRL_Saisie_tel.Tel(self.stbcoords, intitule=_("contact pour cette activité"))
+        self.label_tel = wx.StaticText(self.stbcoords, -1, _("TÃ©l :"))
+        self.ctrl_tel = CTRL_Saisie_tel.Tel(self.stbcoords, intitule=_("contact pour cette activitÃ©"))
         self.label_mail = wx.StaticText(self.stbcoords, -1, _("Email :"))
         self.ctrl_mail = CTRL_Saisie_mail.Mail(self.stbcoords)
         self.label_fax = wx.StaticText(self.stbcoords, -1, _("Fax :"))
@@ -147,7 +147,7 @@ class Panel(wx.Panel):
         self.ctrl_site = wx.TextCtrl(self.stbcoords, -1, "")
         
         # Responsables
-        self.stbResponsables = wx.StaticBox(self, -1, _("Responsables de l'activité"))
+        self.stbResponsables = wx.StaticBox(self, -1, _("Responsables de l'activitÃ©"))
         self.ctrl_responsables = OL_Responsables_activite.ListView(self.stbResponsables, IDactivite=IDactivite, id=-1, name="OL_responsables", style=wx.LC_REPORT|wx.SUNKEN_BORDER|wx.LC_SINGLE_SEL|wx.LC_HRULES|wx.LC_VRULES)
         self.ctrl_responsables.SetMinSize((-1, 40))
         self.ctrl_responsables.MAJ() 
@@ -158,29 +158,29 @@ class Panel(wx.Panel):
 
         # Code comptable
         self.stbCodeCpt = wx.StaticBox(self, -1, _("Compta: codes analytiques"))
-        self.label_code_comptable = wx.StaticText(self.stbCodeCpt, -1, _("Activité :"))
+        self.label_code_comptable = wx.StaticText(self.stbCodeCpt, -1, _("ActivitÃ© :"))
         self.ctrl_code_comptable = wx.TextCtrl(self.stbCodeCpt, -1, "")
         self.label_code_transport = wx.StaticText(self.stbCodeCpt, -1, _("Convoi :"))
         self.ctrl_code_transport = wx.TextCtrl(self.stbCodeCpt, -1, "")
 
-        # Groupes d'activités
-        self.stbGroupes = wx.StaticBox(self, -1, _("Regroupement d'activités"))
+        # Groupes d'activitÃ©s
+        self.stbGroupes = wx.StaticBox(self, -1, _("Regroupement d'activitÃ©s"))
         self.ctrl_groupes = CTRL_Groupes_activite(self.stbGroupes)
         self.ctrl_groupes.SetMinSize((320, 70))
         
         # Logo
         self.stbLogo = wx.StaticBox(self, -1, _("Logo"))
-        self.radio_logo_org = wx.RadioButton(self.stbLogo, -1, "Identique à l'organisateur", style=wx.RB_GROUP)
+        self.radio_logo_org = wx.RadioButton(self.stbLogo, -1, "Identique Ã  l'organisateur", style=wx.RB_GROUP)
         self.radio_logo_autre = wx.RadioButton(self.stbLogo, -1, "Autre logo :")
         self.bouton_modifier_logo = wx.BitmapButton(self.stbLogo, -1, wx.Bitmap(Chemins.GetStaticPath(u"Images/16x16/Modifier.png"), wx.BITMAP_TYPE_ANY))
         self.bouton_supprimer_logo = wx.BitmapButton(self.stbLogo, -1, wx.Bitmap(Chemins.GetStaticPath(u"Images/16x16/Supprimer.png"), wx.BITMAP_TYPE_ANY))
         self.bouton_visualiser_logo = wx.BitmapButton(self.stbLogo, -1, wx.Bitmap(Chemins.GetStaticPath(u"Images/16x16/Loupe.png"), wx.BITMAP_TYPE_ANY))
         self.ctrl_logo = CTRL_Logo.CTRL(self.stbLogo, qualite=100, couleurFond=wx.Colour(255, 255, 255), size=self.bouton_modifier_logo.GetSize())
 
-        # Validité
-        self.stbValidite = wx.StaticBox(self, -1, _("Dates de validité"))
+        # ValiditÃ©
+        self.stbValidite = wx.StaticBox(self, -1, _("Dates de validitÃ©"))
         self.radio_illimitee = wx.RadioButton(self.stbValidite, -1, "", style=wx.RB_GROUP)
-        self.label_illimitee = wx.StaticText(self.stbValidite, -1, _("Illimitée"))
+        self.label_illimitee = wx.StaticText(self.stbValidite, -1, _("IllimitÃ©e"))
         self.radio_limitee = wx.RadioButton(self.stbValidite, -1, "")
         self.label_validite_du = wx.StaticText(self.stbValidite, -1, "Du")
         self.ctrl_validite_du = CTRL_Saisie_date.Date(self.stbValidite)
@@ -190,7 +190,7 @@ class Panel(wx.Panel):
         # Public
         self.stbPublic = wx.StaticBox(self, -1, _("Public"))
         self.ctrl_public = CTRL_Public(self.stbPublic)
-        listePublic = [(1, _("Représentants"), False), (2, _("Enfants"), False),]
+        listePublic = [(1, _("ReprÃ©sentants"), False), (2, _("Enfants"), False),]
         self.ctrl_public.SetData(listePublic)
         self.ctrl_public.SetMinSize((-1, 40))
 
@@ -226,7 +226,7 @@ class Panel(wx.Panel):
             self.label_validite_au.Enable(False)
             self.ctrl_validite_au.Enable(False)
 
-        # Initialisation des contrôles
+        # Initialisation des contrÃ´les
         self.OnRadioCoords(None) 
         self.OnRadioLogo(None) 
         self.OnRadioValidite(None) 
@@ -234,35 +234,35 @@ class Panel(wx.Panel):
         
 
     def __set_properties(self):
-        self.ctrl_nom_complet.SetToolTip(wx.ToolTip(_("Saisissez ici le nom complet de l'activité")))
+        self.ctrl_nom_complet.SetToolTip(wx.ToolTip(_("Saisissez ici le nom complet de l'activitÃ©")))
         self.ctrl_nom_abrege.SetMinSize((60, -1))
-        self.ctrl_nom_abrege.SetToolTip(wx.ToolTip(_("Saisissez ici le nom abrégé de l'activité")))
-        self.radio_coords_org.SetToolTip(wx.ToolTip(_("Selectionnez 'Autres coordonnées' si vous souhaitez attribuer des coordonnées différentes de celles de l'organisateur")))
-        self.radio_coords_autres.SetToolTip(wx.ToolTip(_("Selectionnez 'Autres coordonnées' si vous souhaitez attribuer des coordonnées différentes de celles de l'organisateur")))
-        self.ctrl_rue.SetToolTip(wx.ToolTip(_("Saisissez l'adresse de l'activité")))
-        self.ctrl_site.SetToolTip(wx.ToolTip(_("Saisissez l'adresse du site internet de l'activité")))
-        self.ctrl_responsables.SetToolTip(wx.ToolTip(_("Liste des responsables de l'activité")))
+        self.ctrl_nom_abrege.SetToolTip(wx.ToolTip(_("Saisissez ici le nom abrÃ©gÃ© de l'activitÃ©")))
+        self.radio_coords_org.SetToolTip(wx.ToolTip(_("Selectionnez 'Autres coordonnÃ©es' si vous souhaitez attribuer des coordonnÃ©es diffÃ©rentes de celles de l'organisateur")))
+        self.radio_coords_autres.SetToolTip(wx.ToolTip(_("Selectionnez 'Autres coordonnÃ©es' si vous souhaitez attribuer des coordonnÃ©es diffÃ©rentes de celles de l'organisateur")))
+        self.ctrl_rue.SetToolTip(wx.ToolTip(_("Saisissez l'adresse de l'activitÃ©")))
+        self.ctrl_site.SetToolTip(wx.ToolTip(_("Saisissez l'adresse du site internet de l'activitÃ©")))
+        self.ctrl_responsables.SetToolTip(wx.ToolTip(_("Liste des responsables de l'activitÃ©")))
         self.bouton_ajouter_responsable.SetToolTip(wx.ToolTip(_("Cliquez ici pour ajouter un nom de responsable")))
-        self.bouton_modifier_responsable.SetToolTip(wx.ToolTip(_("Cliquez ici pour modifier le nom sélectionné dans la liste")))
-        self.bouton_supprimer_responsable.SetToolTip(wx.ToolTip(_("Cliquez ici pour supprimer le nom sélectionné dans la liste")))
-        self.bouton_defaut_responsable.SetToolTip(wx.ToolTip(_("Cliquez ici pour définir le responsable sélectionné dans la liste par défaut")))
-        self.radio_logo_org.SetToolTip(wx.ToolTip(_("Selectionnez 'Autre logo' pour attribuer à l'activité un logo différent de celui de l'organisateur")))
-        self.radio_logo_autre.SetToolTip(wx.ToolTip(_("Selectionnez 'Autre logo' pour attribuer à l'activité un logo différent de celui de l'organisateur")))
+        self.bouton_modifier_responsable.SetToolTip(wx.ToolTip(_("Cliquez ici pour modifier le nom sÃ©lectionnÃ© dans la liste")))
+        self.bouton_supprimer_responsable.SetToolTip(wx.ToolTip(_("Cliquez ici pour supprimer le nom sÃ©lectionnÃ© dans la liste")))
+        self.bouton_defaut_responsable.SetToolTip(wx.ToolTip(_("Cliquez ici pour dÃ©finir le responsable sÃ©lectionnÃ© dans la liste par dÃ©faut")))
+        self.radio_logo_org.SetToolTip(wx.ToolTip(_("Selectionnez 'Autre logo' pour attribuer Ã  l'activitÃ© un logo diffÃ©rent de celui de l'organisateur")))
+        self.radio_logo_autre.SetToolTip(wx.ToolTip(_("Selectionnez 'Autre logo' pour attribuer Ã  l'activitÃ© un logo diffÃ©rent de celui de l'organisateur")))
         self.ctrl_logo.SetMinSize((30, 30))
-        self.bouton_modifier_logo.SetToolTip(wx.ToolTip(_("Cliquez ici pour ajouter ou modifier un logo pour cette activité")))
+        self.bouton_modifier_logo.SetToolTip(wx.ToolTip(_("Cliquez ici pour ajouter ou modifier un logo pour cette activitÃ©")))
         self.bouton_supprimer_logo.SetToolTip(wx.ToolTip(_("Cliquez ici pour supprimer le logo")))
-        self.bouton_visualiser_logo.SetToolTip(wx.ToolTip(_("Cliquez ici pour visualiser le logo en taille réelle")))
-        self.radio_illimitee.SetToolTip(wx.ToolTip(_("Selectionnez 'Illimitee' si l'activité est un accueil de loisirs")))
-        self.radio_limitee.SetToolTip(wx.ToolTip(_("Saisissez une periode de validité si l'activite fonctionne uniquement sur une période donnée")))
-        self.ctrl_validite_du.SetToolTip(wx.ToolTip(_("Saisissez une date de debut de validité")))
-        self.ctrl_validite_au.SetToolTip(wx.ToolTip(_("Saisissez ici une date de fin de validité")))
-        self.ctrl_public.SetToolTip(wx.ToolTip(_("Cochez les publics autorisés à être inscrit à cette activité")))
-        self.check_limitation_inscrits.SetToolTip(wx.ToolTip(_("Cochez cette case pour définir un nombre maximal d'inscrits pour cette activité (Utile uniquement pour les activités à durée limitée)")))
-        self.ctrl_limitation_inscrits.SetToolTip(wx.ToolTip(_("Saisissez le nombre maximal d'inscrits de cette activité (Utile uniquement pour les activités à durée limitée)")))
-        self.ctrl_code_comptable.SetToolTip(wx.ToolTip(_("Saisissez un code comptable si vous souhaitez utiliser l'export des écritures comptables vers des logiciels de compta")))
-        self.ctrl_code_transport.SetToolTip(wx.ToolTip("Saisissez le code transport qui s'ajoutera au compte des transports liés à l'activité et gèrera les listes de convois "))
-        self.label_code_comptable.SetToolTip(wx.ToolTip("Saisissez le code qui s'ajoutera au compte de vente de l'activité pour l'export des écritures comptables vers des logiciels de compta"))
-        self.label_code_transport.SetToolTip(wx.ToolTip("Saisissez le code transport qui s'ajoutera au compte des transports liés à l'activité et gèrera les listes de convois "))
+        self.bouton_visualiser_logo.SetToolTip(wx.ToolTip(_("Cliquez ici pour visualiser le logo en taille rÃ©elle")))
+        self.radio_illimitee.SetToolTip(wx.ToolTip(_("Selectionnez 'Illimitee' si l'activitÃ© est un accueil de loisirs")))
+        self.radio_limitee.SetToolTip(wx.ToolTip(_("Saisissez une periode de validitÃ© si l'activite fonctionne uniquement sur une pÃ©riode donnÃ©e")))
+        self.ctrl_validite_du.SetToolTip(wx.ToolTip(_("Saisissez une date de debut de validitÃ©")))
+        self.ctrl_validite_au.SetToolTip(wx.ToolTip(_("Saisissez ici une date de fin de validitÃ©")))
+        self.ctrl_public.SetToolTip(wx.ToolTip(_("Cochez les publics autorisÃ©s Ã  Ãªtre inscrit Ã  cette activitÃ©")))
+        self.check_limitation_inscrits.SetToolTip(wx.ToolTip(_("Cochez cette case pour dÃ©finir un nombre maximal d'inscrits pour cette activitÃ© (Utile uniquement pour les activitÃ©s Ã  durÃ©e limitÃ©e)")))
+        self.ctrl_limitation_inscrits.SetToolTip(wx.ToolTip(_("Saisissez le nombre maximal d'inscrits de cette activitÃ© (Utile uniquement pour les activitÃ©s Ã  durÃ©e limitÃ©e)")))
+        self.ctrl_code_comptable.SetToolTip(wx.ToolTip(_("Saisissez un code comptable si vous souhaitez utiliser l'export des Ã©critures comptables vers des logiciels de compta")))
+        self.ctrl_code_transport.SetToolTip(wx.ToolTip("Saisissez le code transport qui s'ajoutera au compte des transports liÃ©s Ã  l'activitÃ© et gÃ¨rera les listes de convois "))
+        self.label_code_comptable.SetToolTip(wx.ToolTip("Saisissez le code qui s'ajoutera au compte de vente de l'activitÃ© pour l'export des Ã©critures comptables vers des logiciels de compta"))
+        self.label_code_transport.SetToolTip(wx.ToolTip("Saisissez le code transport qui s'ajoutera au compte des transports liÃ©s Ã  l'activitÃ© et gÃ¨rera les listes de convois "))
 
     def __do_layout(self):
         grid_sizer_base = wx.FlexGridSizer(rows=1, cols=2, vgap=10, hgap=10)
@@ -271,7 +271,7 @@ class Panel(wx.Panel):
 
         grid_sizer_gauche = wx.FlexGridSizer(rows=6, cols=1, vgap=10, hgap=10)
 
-        # Nom activité
+        # Nom activitÃ©
         staticbox_nom = wx.StaticBoxSizer(self.stbNom, wx.VERTICAL)
         grid_sizer_nom = wx.FlexGridSizer(rows=2, cols=2, vgap=5, hgap=5)
         grid_sizer_nom.Add(self.label_nom_complet, 0, wx.ALIGN_RIGHT|wx.ALIGN_CENTER_VERTICAL, 0)
@@ -282,7 +282,7 @@ class Panel(wx.Panel):
         staticbox_nom.Add(grid_sizer_nom, 1, wx.ALL|wx.EXPAND, 5)
         grid_sizer_gauche.Add(staticbox_nom, 1, wx.EXPAND, 0)
 
-        # Validité
+        # ValiditÃ©
         staticbox_validite = wx.StaticBoxSizer(self.stbValidite, wx.VERTICAL)
         grid_sizer_validite = wx.FlexGridSizer(rows=2, cols=2, vgap=5, hgap=5)
         grid_sizer_validite_limitee = wx.FlexGridSizer(rows=1, cols=4, vgap=5, hgap=5)
@@ -297,7 +297,7 @@ class Panel(wx.Panel):
         staticbox_validite.Add(grid_sizer_validite, 1, wx.ALL|wx.EXPAND, 5)
         grid_sizer_gauche.Add(staticbox_validite, 1, wx.EXPAND, 0)
 
-        # Regroupement d'activités
+        # Regroupement d'activitÃ©s
         staticbox_groupes = wx.StaticBoxSizer(self.stbGroupes, wx.VERTICAL)
         staticbox_groupes.Add(self.ctrl_groupes, 1, wx.ALL|wx.EXPAND, 5)
         grid_sizer_gauche.Add(staticbox_groupes, 1, wx.EXPAND, 0)
@@ -311,7 +311,7 @@ class Panel(wx.Panel):
         staticbox_inscriptions.Add(self.check_inscriptions_multiples, 0, wx.ALL | wx.EXPAND, 5)
         grid_sizer_gauche.Add(staticbox_inscriptions, 1, wx.EXPAND, 0)
 
-        # Comptabilité Analytique
+        # ComptabilitÃ© Analytique
         staticbox_code_analytique = wx.StaticBoxSizer(self.stbCodeCpt, wx.HORIZONTAL)
         grid_sizer_analytique = wx.FlexGridSizer(rows=1, cols=4, vgap=5, hgap=5)
         grid_sizer_analytique.Add(self.label_code_comptable, 0, wx.ALIGN_RIGHT|wx.ALIGN_CENTER_VERTICAL, 0)
@@ -345,7 +345,7 @@ class Panel(wx.Panel):
         staticbox_responsables.Add(grid_sizer_responsables, 1, wx.ALL|wx.EXPAND, 5)
         grid_sizer_droit.Add(staticbox_responsables, 1, wx.EXPAND, 0)
 
-        """# Régie de facturation
+        """# RÃ©gie de facturation
         staticbox_regie_facturation = wx.StaticBoxSizer(self.staticbox_regie_facturation_staticbox, wx.HORIZONTAL)
         staticbox_regie_facturation.Add(self.ctrl_regie_facturation, 1, wx.ALL|wx.EXPAND, 5)
         grid_sizer_droit.Add(staticbox_regie_facturation, 1, wx.EXPAND, 0)
@@ -369,7 +369,7 @@ class Panel(wx.Panel):
         staticbox_logo.Add(grid_sizer_logo, 1, wx.ALL|wx.EXPAND, 5)
         grid_sizer_droit.Add(staticbox_logo, 1, wx.EXPAND, 0)
 
-        # Coordonnées
+        # CoordonnÃ©es
         staticbox_coords = wx.StaticBoxSizer(self.stbcoords, wx.VERTICAL)
         grid_sizer_coords = wx.FlexGridSizer(rows=3, cols=2, vgap=5, hgap=5)
         grid_sizer_coords_autres = wx.FlexGridSizer(rows=4, cols=2, vgap=5, hgap=5)
@@ -485,7 +485,7 @@ class Panel(wx.Panel):
         self.ctrl_limitation_inscrits.Enable(self.check_limitation_inscrits.GetValue())
         
     def Importation(self):
-        """ Importation des données """
+        """ Importation des donnÃ©es """
         db = GestionDB.DB()
         req = """SELECT nom, abrege, coords_org, rue, cp, ville, tel, fax, mail, site, 
         logo_org, logo, date_debut, date_fin, public, nbre_inscrits_max, code_comptable, regie, code_transport, inscriptions_multiples
@@ -514,7 +514,7 @@ class Panel(wx.Panel):
             self.ctrl_mail.SetMail(activite[8])
             if activite[9] != None : self.ctrl_site.SetValue(activite[9])
             
-        # Regroupement d'activités
+        # Regroupement d'activitÃ©s
         DB = GestionDB.DB()
         req = """SELECT IDgroupe_activite, IDtype_groupe_activite
         FROM groupes_activites
@@ -537,7 +537,7 @@ class Panel(wx.Panel):
             if img != None :
                 self.ctrl_logo.ChargeFromBuffer(img)
 
-        # griser la zone dates réservée aux créations pas aux copies
+        # griser la zone dates rÃ©servÃ©e aux crÃ©ations pas aux copies
         DB = GestionDB.DB()
         req = """
             SELECT Count(ouvertures.IDouverture) AS CompteDeIDouverture
@@ -549,7 +549,7 @@ class Panel(wx.Panel):
         DB.Close()
         self.OnRadioValidite(None)
 
-        # Validité
+        # ValiditÃ©
         date_debut = activite[12]
         date_fin = activite[13]
         if date_debut == "1977-01-01" and date_fin == "2999-01-01" :
@@ -578,7 +578,7 @@ class Panel(wx.Panel):
         if activite[19] == 1:
             self.check_inscriptions_multiples.SetValue(True)
 
-        # Comptabilité
+        # ComptabilitÃ©
         code_comptable = activite[16]
         if code_comptable != None :
             self.ctrl_code_comptable.SetValue(code_comptable)
@@ -587,7 +587,7 @@ class Panel(wx.Panel):
         if code_transport != None:
             self.ctrl_code_transport.SetValue(code_transport)
 
-        # Régie de facturation
+        # RÃ©gie de facturation
         """
         regie = activite[17]
         if regie != None :
@@ -597,13 +597,13 @@ class Panel(wx.Panel):
     def Validation(self):
         # Nom
         if self.ctrl_nom_complet.GetValue() == "" :
-            dlg = wx.MessageDialog(self, _("Le nom de l'activité doit être obligatoirement saisi !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Le nom de l'activitÃ© doit Ãªtre obligatoirement saisi !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             self.ctrl_nom_complet.SetFocus() 
             return False
         if self.ctrl_nom_abrege.GetValue() == "" :
-            dlg = wx.MessageDialog(self, _("Le nom abrégé de l'activité doit être obligatoirement saisi !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Le nom abrÃ©gÃ© de l'activitÃ© doit Ãªtre obligatoirement saisi !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             self.ctrl_nom_abrege.SetFocus() 
@@ -615,34 +615,34 @@ class Panel(wx.Panel):
         #     dlg.ShowModal()
         #     dlg.Destroy()
         #     return False
-        # Dates de validité
+        # Dates de validitÃ©
         if self.radio_limitee.GetValue() == True :
             if self.ctrl_validite_du.Validation() == False :
-                dlg = wx.MessageDialog(self, _("La date de début de validité ne semble pas valide !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
+                dlg = wx.MessageDialog(self, _("La date de dÃ©but de validitÃ© ne semble pas valide !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
                 dlg.ShowModal()
                 dlg.Destroy()
                 self.ctrl_validite_du.SetFocus()
                 return False
             if self.ctrl_validite_du.GetDate() == None :
-                dlg = wx.MessageDialog(self, _("La date de début de validité n'a pas été spécifiée !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
+                dlg = wx.MessageDialog(self, _("La date de dÃ©but de validitÃ© n'a pas Ã©tÃ© spÃ©cifiÃ©e !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
                 dlg.ShowModal()
                 dlg.Destroy()
                 self.ctrl_validite_du.SetFocus()
                 return False
             if self.ctrl_validite_au.Validation() == False :
-                dlg = wx.MessageDialog(self, _("La date de fin de validité ne semble pas valide !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
+                dlg = wx.MessageDialog(self, _("La date de fin de validitÃ© ne semble pas valide !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
                 dlg.ShowModal()
                 dlg.Destroy()
                 self.ctrl_validite_au.SetFocus()
                 return False
             if self.ctrl_validite_au.GetDate() == None :
-                dlg = wx.MessageDialog(self, _("La date de fin de validité n'a pas été spécifiée !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
+                dlg = wx.MessageDialog(self, _("La date de fin de validitÃ© n'a pas Ã©tÃ© spÃ©cifiÃ©e !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
                 dlg.ShowModal()
                 dlg.Destroy()
                 self.ctrl_validite_au.SetFocus()
                 return False
             if self.ctrl_validite_du.GetDate() > self.ctrl_validite_au.GetDate() :
-                dlg = wx.MessageDialog(self, _("La date de validité de début ne peut pas être supérieure à la date de fin !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
+                dlg = wx.MessageDialog(self, _("La date de validitÃ© de dÃ©but ne peut pas Ãªtre supÃ©rieure Ã  la date de fin !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
                 dlg.ShowModal()
                 dlg.Destroy()
                 self.ctrl_validite_du.SetFocus()
@@ -652,7 +652,7 @@ class Panel(wx.Panel):
         logo_org = int(self.radio_logo_org.GetValue())
         if logo_org == 0 :
             if self.ctrl_logo.GetBuffer() == None :
-                dlg = wx.MessageDialog(self, _("Vous avez sélectionné un logo personnalisé pour cette activité mais vous n'en avez sélectionné aucun !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
+                dlg = wx.MessageDialog(self, _("Vous avez sÃ©lectionnÃ© un logo personnalisÃ© pour cette activitÃ© mais vous n'en avez sÃ©lectionnÃ© aucun !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
                 dlg.ShowModal()
                 dlg.Destroy()
                 return False
@@ -691,7 +691,7 @@ class Panel(wx.Panel):
             date_debut = self.ctrl_validite_du.GetDate()
             date_fin =self.ctrl_validite_au.GetDate()
         
-        # Regroupements d'activités
+        # Regroupements d'activitÃ©s
         listeIDGroupes = self.ctrl_groupes.GetIDcoches()
         for IDtype_groupe_activite in listeIDGroupes :
             if IDtype_groupe_activite not in self.listeInitialeGroupes :
@@ -721,11 +721,11 @@ class Panel(wx.Panel):
         # Inscriptions multiples
         inscriptions_multiples = int(self.check_inscriptions_multiples.GetValue())
 
-        # Comptabilité
+        # ComptabilitÃ©
         code_comptable = self.ctrl_code_comptable.GetValue() 
         code_transport = self.ctrl_code_transport.GetValue()
 
-        # Régie de facturation
+        # RÃ©gie de facturation
         #regie = self.ctrl_regie_facturation.GetID()
         
         # Enregistrement

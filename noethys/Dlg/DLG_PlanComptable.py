@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
 # Application :    Noethys, Matthania
 # Auteur:          Ivan LUCAS, JB
@@ -20,7 +20,7 @@ class Dialog(wx.Dialog):
     def __init__(self, parent):
         wx.Dialog.__init__(self, parent, -1, style=wx.DEFAULT_DIALOG_STYLE|wx.RESIZE_BORDER|wx.MAXIMIZE_BOX|wx.MINIMIZE_BOX)
         self.parent = parent
-        intro = _("Le compte comptable détermine la destination dans la comptabilité par la nature de la ligne de tarification")
+        intro = _("Le compte comptable dÃ©termine la destination dans la comptabilitÃ© par la nature de la ligne de tarification")
         titre = _("Gestion du Plan Comptable")
         self.ctrl_bandeau = CTRL_Bandeau.Bandeau(self, titre=titre, texte=intro,  hauteurHtml=15, nomImage="Images/22x22/Smiley_nul.png")
         self.ctrl_listview = OL_PlanComptable.ListView(self,self, id=-1, style=wx.LC_REPORT|wx.SUNKEN_BORDER|wx.LC_SINGLE_SEL|wx.LC_HRULES|wx.LC_VRULES)
@@ -43,10 +43,10 @@ class Dialog(wx.Dialog):
 
     def __set_properties(self):
         self.SetTitle(_("DLG_PlanComptable"))
-        self.ctrl_listview.SetToolTip(_("Double Cliquez pour choisir et fermer la fenêtre"))
+        self.ctrl_listview.SetToolTip(_("Double Cliquez pour choisir et fermer la fenÃªtre"))
         self.bouton_ajouter.SetToolTip(_("Cliquez ici pour ajouter un Compte"))
-        self.bouton_modifier.SetToolTip(_("Cliquez ici pour modifier le Compte sélectionné dans la liste"))
-        self.bouton_supprimer.SetToolTip(_("Cliquez ici pour supprimer le Compte sélectionné dans la liste"))
+        self.bouton_modifier.SetToolTip(_("Cliquez ici pour modifier le Compte sÃ©lectionnÃ© dans la liste"))
+        self.bouton_supprimer.SetToolTip(_("Cliquez ici pour supprimer le Compte sÃ©lectionnÃ© dans la liste"))
         self.bouton_aide.SetToolTip(_("Cliquez ici pour obtenir de l'aide"))
         self.bouton_fermer.SetToolTip(_("Cliquez ici pour fermer"))
         self.SetMinSize((450, 250))

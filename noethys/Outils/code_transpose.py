@@ -5,6 +5,7 @@ import re
 EXTENSIONS = {".py", ".txt", ".md", ".csv", ".json", ".ini", ".cfg"}
 IGNORED_DIRS = {".git", ".venv", "venv", "__pycache__", "node_modules", ".idea", ".vscode"}
 CODING_LINE_RE = re.compile(r"^\s*#.*coding[:=]\s*[-\w.]+\s*$", re.IGNORECASE)
+print(CODING_LINE_RE)
 
 
 def detect_and_decode(raw: bytes) -> tuple[str, str] | None:
@@ -56,9 +57,6 @@ def process_tree(root: Path, dry_run: bool = True, remove_coding_lines: bool = F
             nbAlready_utf8 += 1
             lstAlready.append(path)
 
-    print(f"\nRésumé : {converted} à convertir/mettre à jour, {nbAlready_utf8} déjà en UTF-8.")
-
-
     if unresolved:
         print("Fichiers non décodés automatiquement (à vérifier manuellement) :")
         for p in unresolved:
@@ -69,9 +67,11 @@ def process_tree(root: Path, dry_run: bool = True, remove_coding_lines: bool = F
         for p in lstAlready:
             print(f" - {p}")
 
+    print(f"\nRésumé : {converted} à convertir/mettre à jour, {nbAlready_utf8} déjà en UTF-8.")
+
 
 if __name__ == "__main__":
     # 1. Lancer d'abord en dry_run=True pour inspecter les fichiers détectés
     # 2. Passer dry_run=False une fois validé (et après sauvegarde / commit Git)
-    ROOT_DIR = Path("..\Dlg")
-    process_tree(ROOT_DIR, dry_run=True, remove_coding_lines=False)
+    ROOT_DIR = Path("..")
+    process_tree(ROOT_DIR, dry_run=False, remove_coding_lines=False)

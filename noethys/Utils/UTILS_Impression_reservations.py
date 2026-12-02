@@ -1,7 +1,7 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
-# Application :    Noethys, gestion multi-activitÈs
+# Application :    Noethys, gestion multi-activit√©s
 # Site internet :  www.noethys.com
 # Auteur:           Ivan LUCAS
 # Copyright:       (c) 2010-11 Ivan LUCAS
@@ -19,7 +19,7 @@ import datetime
 
 from Utils import UTILS_Organisateur
 from Utils import UTILS_Config
-SYMBOLE = UTILS_Config.GetParametre("monnaie_symbole", "§")
+SYMBOLE = UTILS_Config.GetParametre("monnaie_symbole", "‚Ç¨")
 
 
 def DateEngFr(textDate):
@@ -28,7 +28,7 @@ def DateEngFr(textDate):
 
 
 def Impression(dictDonnees={}, nomDoc=FonctionsPerso.GenerationNomDoc("RESERVATIONS", "pdf"), afficherDoc=True):
-    # CrÈation du PDF
+    # Cr√©ation du PDF
     from reportlab.platypus.doctemplate import PageTemplate, BaseDocTemplate, NextPageTemplate
     from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle, PageBreak
     from reportlab.platypus.flowables import ParagraphAndImage, Image
@@ -54,12 +54,12 @@ def Impression(dictDonnees={}, nomDoc=FonctionsPerso.GenerationNomDoc("RESERVATI
     couleurFond = (0.8, 0.8, 1)
     couleurFondActivite = (0.92, 0.92, 1)
             
-    # CrÈation du titre du document
+    # Cr√©ation du titre du document
     def Header():
         dataTableau = []
         largeursColonnes = ( (420, 100) )
         dateDuJour = DateEngFr(str(datetime.date.today()))
-        dataTableau.append( (_("RÈservations"), _("%s\nEditÈ le %s") % (UTILS_Organisateur.GetNom(), dateDuJour)) )
+        dataTableau.append( (_("R√©servations"), _("%s\nEdit√© le %s") % (UTILS_Organisateur.GetNom(), dateDuJour)) )
         style = TableStyle([
                 ('BOX', (0,0), (-1,-1), 0.25, colors.black), 
                 ('VALIGN', (0,0), (-1,-1), 'TOP'), 
@@ -73,15 +73,15 @@ def Impression(dictDonnees={}, nomDoc=FonctionsPerso.GenerationNomDoc("RESERVATI
         story.append(tableau)
         story.append(Spacer(0,20))       
     
-    # InsËre un header
+    # Ins√®re un header
     Header()
 
-    # Texte si aucune rÈservation
+    # Texte si aucune r√©servation
     if len(dictDonnees) == 0 :
         paraStyle = ParagraphStyle(name="defaut", fontName="Helvetica", fontSize=11)
         story.append(Paragraph("&nbsp;", paraStyle))
         story.append(Paragraph("&nbsp;", paraStyle))
-        story.append(Paragraph(_("<para align='centre'><b>Aucune rÈservation</b></para>"), paraStyle))
+        story.append(Paragraph(_("<para align='centre'><b>Aucune r√©servation</b></para>"), paraStyle))
     
     # Tableau NOM INDIVIDU
     totalFacturationFamille = 0.0
@@ -92,9 +92,9 @@ def Impression(dictDonnees={}, nomDoc=FonctionsPerso.GenerationNomDoc("RESERVATI
         sexe = dictIndividu["sexe"]
         if date_naiss != None :
             if sexe == "M" : 
-                texteNaiss = _(", nÈ le %s") % DateEngFr(str(date_naiss))
+                texteNaiss = _(", n√© le %s") % DateEngFr(str(date_naiss))
             else : 
-                texteNaiss = _(", nÈe le %s") % DateEngFr(str(date_naiss))
+                texteNaiss = _(", n√©e le %s") % DateEngFr(str(date_naiss))
         else:
             texteNaiss = ""
         texteIndividu = "%s %s%s" % (nom, prenom, texteNaiss)
@@ -202,7 +202,7 @@ def Impression(dictDonnees={}, nomDoc=FonctionsPerso.GenerationNomDoc("RESERVATI
                     
                 texteConsos = Paragraph("<br/>".join(listeConso), paraStyle)
                 
-                # Insertion de l'Ètat
+                # Insertion de l'√©tat
                 texteEtat = Paragraph("<br/>".join(listeEtats), paraStyle)
                 
                 # Insertion des prestations et montants
@@ -224,7 +224,7 @@ def Impression(dictDonnees={}, nomDoc=FonctionsPerso.GenerationNomDoc("RESERVATI
                     dataTableau.append([texteDate, texteConsos, texteEtat, textePrestations, texteMontants])
             
             if len(dataTableau) == 1 :
-                dlg = wx.MessageDialog(None, _("Il n'y a aucune consommation ‡ imprimer !"), _("Erreur"), wx.OK | wx.ICON_INFORMATION)
+                dlg = wx.MessageDialog(None, _("Il n'y a aucune consommation √† imprimer !"), _("Erreur"), wx.OK | wx.ICON_INFORMATION)
                 dlg.ShowModal()
                 dlg.Destroy()
                 return
@@ -255,7 +255,7 @@ def Impression(dictDonnees={}, nomDoc=FonctionsPerso.GenerationNomDoc("RESERVATI
                 ('BACKGROUND', (-1, -1), (-1, -1), couleurFond), 
                 ]
             
-        # CrÈation du tableau
+        # Cr√©ation du tableau
         largeursColonnesTotal = [460, 60]
         tableau = Table(dataTableau, largeursColonnesTotal)
         tableau.setStyle(TableStyle(listeStyles))
@@ -282,7 +282,7 @@ def Impression(dictDonnees={}, nomDoc=FonctionsPerso.GenerationNomDoc("RESERVATI
     except Exception as err :
         print("Erreur dans ouverture PDF :", err)
         if "Permission denied" in err :
-            dlg = wx.MessageDialog(None, _("Noethys ne peut pas crÈer le PDF.\n\nVeuillez vÈrifier qu'un autre PDF n'est pas dÈj‡ ouvert en arriËre-plan..."), _("Erreur d'Èdition"), wx.OK | wx.ICON_ERROR)
+            dlg = wx.MessageDialog(None, _("Noethys ne peut pas cr√©er le PDF.\n\nVeuillez v√©rifier qu'un autre PDF n'est pas d√©j√† ouvert en arri√®re-plan..."), _("Erreur d'√©dition"), wx.OK | wx.ICON_ERROR)
             dlg.ShowModal()
             dlg.Destroy()
             return False

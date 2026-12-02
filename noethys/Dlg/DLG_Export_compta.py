@@ -1,8 +1,8 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-1 -*-
+
 #------------------------------------------------------------------------
 # Application :    Noethys branche Matthania,
-# Module:  Exports Compta Matthania, façon EBP_COMPTA
+# Module:  Exports Compta Matthania, faÃ§on EBP_COMPTA
 # Site internet :  www.noethys.com
 # Auteur:           Ivan LUCAS, JB
 # Copyright:       (c) 2010-14 Ivan LUCAS, JB
@@ -35,7 +35,7 @@ from Utils.UTILS_Dates import DateEngEnDateDD
 
 SYMBOLE = UTILS_Config.GetParametre("monnaie_symbole", "?")
 CPTCLIENTS = "pas de compte client"
-CONTEXT = "choix logiciel à faire"
+CONTEXT = "choix logiciel Ã  faire"
 
 def TakeFirst(item):
     return item[0]
@@ -59,7 +59,7 @@ def FormateDate(dateDD=None, format="%d/%m/%y") :
         return dateDD.strftime(format)
 
 def GetKeysDictTries(dictValeurs=None, key=""):
-    """ Renvoie une liste de keys de dictionnaire triés selon la sous key indiquée """
+    """ Renvoie une liste de keys de dictionnaire triÃ©s selon la sous key indiquÃ©e """
     if not dictValeurs:
         dictValeurs = {}
     listeKeys = []
@@ -72,7 +72,7 @@ def GetKeysDictTries(dictValeurs=None, key=""):
     return listeResultats
 
 def GetSens(montant, sens):
-    # suppression de tout signe négatif
+    # suppression de tout signe nÃ©gatif
     if montant < FloatToDecimal(0.0) :
         montant = -montant
         if sens == "D" :
@@ -89,10 +89,10 @@ def Auxilliaire(compte):
     return compte
 
 class DataType(object):
-    #Classe permetant la conversion facile vers le format souhaité (nombre de caractéres, alignement, décimales)
+    #Classe permetant la conversion facile vers le format souhaitÃ© (nombre de caractÃ©res, alignement, dÃ©cimales)
     def __init__(self,cat=int,length=1,align="<",precision=2):
         """
-        initialise l'objet avec les paramétres souhaité
+        initialise l'objet avec les paramÃ©tres souhaitÃ©
         """
         self.cat = cat
         self.length = length
@@ -100,14 +100,14 @@ class DataType(object):
         self.precision = precision
 
     def Convert(self,data):
-        # format souhaité
+        # format souhaitÃ©
         ret_val = ""
         if data == None:
             data = ""
 
         if self.cat == int:                        #si l'on veux des entier
             if data != "":
-                try:                                #on vérifie qu'il s'agit bien d'un nombre
+                try:                                #on vÃ©rifie qu'il s'agit bien d'un nombre
                     data=int(data)
                 except ValueError as e:
                     print("/!\\ Erreur de format, impossible de convertir en int /!\\")
@@ -117,13 +117,13 @@ class DataType(object):
             else:
                 ret_val = "{0:{align}0{length}s}".format(data,align=self.align,length=self.length)
 
-        elif self.cat == str:                      #si l'on veux des chaines de caractéres
+        elif self.cat == str:                      #si l'on veux des chaines de caractÃ©res
             if not isinstance(data,str): data = str(data)
             for a in ['\\',';',',']:
                 data = data.replace(a,'')
             ret_val = "{0: {align}0{length}s}".format(data,align=self.align,length=self.length)
 
-        elif self.cat == 'strdt':                      #si l'on veux des chaines de caractéres
+        elif self.cat == 'strdt':                      #si l'on veux des chaines de caractÃ©res
             for a in ['/','-',' ']:
                 data = data.replace(a,'')
             data = data.replace("-/","")
@@ -133,7 +133,7 @@ class DataType(object):
             if data!="":
                 try:
                     data=float(data)
-                    #on vérifie qu'il s'agit bien d'un nombre
+                    #on vÃ©rifie qu'il s'agit bien d'un nombre
                 except ValueError as e:
                     print("/!\\ Erreur de format, impossible de convertir en float /!\\")
                     print(e)
@@ -148,7 +148,7 @@ class DataType(object):
         #fin Convert
     #fin class DataType
 
-# --------Descriptifs des datas pour le format à largeur fixe mais aussi pour le formatage nombre ou dates -------------
+# --------Descriptifs des datas pour le format Ã  largeur fixe mais aussi pour le formatage nombre ou dates -------------
 
 dataTypesMatth = {"compte":[DataType(int,7,"<"),"@"],
              "libCompte":[DataType(str,25,"<"),"A"],
@@ -200,9 +200,9 @@ dataCptQuadra = {
 # ------- Formats de fichiers d'export ---------------------------------------------------------------------------------
 
 class XImportLine(object):
-    #importé de UTILS_XImport, ligne telle que formaté dans un fichier XImport
+    #importÃ© de UTILS_XImport, ligne telle que formatÃ© dans un fichier XImport
     def __init__(self,ligne,num_ligne,cpt=False):
-        # Récupére les donnée utiles fournis en paramétres, les convertis et les enregistre
+        # RÃ©cupÃ©re les donnÃ©e utiles fournis en paramÃ©tres, les convertis et les enregistre
         dataTypes = None
         if cpt:
             # cas du plan comptable Quadra
@@ -210,7 +210,7 @@ class XImportLine(object):
         elif CONTEXT == "MATTH":
             dataTypes = dataTypesMatth
         elif CONTEXT == "QUADRA":
-            # ligne d'écriture espacement fixe
+            # ligne d'Ã©criture espacement fixe
             dataTypes = dataTypesQuadra
 
         if ligne == None:
@@ -223,7 +223,7 @@ class XImportLine(object):
                 self.entete += listeEntete[key]
             return
 
-        # compléments de variables composées spéciales Quadra
+        # complÃ©ments de variables composÃ©es spÃ©ciales Quadra
         if CONTEXT == "QUADRA" and not cpt:
             signe = "+"
             montant = ligne["montant"]
@@ -242,18 +242,18 @@ class XImportLine(object):
 
         for key in list(ligne.keys()):
             values[key] = ligne[key]
-        values["numLigne"]=num_ligne #le numéro de mouvement est le numéro de la ligne ?
+        values["numLigne"]=num_ligne #le numÃ©ro de mouvement est le numÃ©ro de la ligne ?
 
-        for cle in list(dataTypes.keys()):  #Convertit toutes les données
+        for cle in list(dataTypes.keys()):  #Convertit toutes les donnÃ©es
             if cle in values:
-                # Si la donnée a bien été fournie, on la converti
+                # Si la donnÃ©e a bien Ã©tÃ© fournie, on la converti
                 self.values[cle]=dataTypes[cle][0].Convert(values[cle])
             else:                   #Sinon on remplis de blanc, pour respecter la largeur des colones
                 self.values[cle]=dataTypes[cle][0].Convert("")
 
     def __getattr__(self,name):
         """
-        gére l'acces aux attributs, pour plus de souplesse, les attributs inconnus renvoient None
+        gÃ©re l'acces aux attributs, pour plus de souplesse, les attributs inconnus renvoient None
         """
         if name in self.values:
             return self.values[name]
@@ -262,7 +262,7 @@ class XImportLine(object):
 
     def getDataMatth(self):
         """
-        Retourne la ligne telle qu'elle doit être enregistré dans le fichier XImport
+        Retourne la ligne telle qu'elle doit Ãªtre enregistrÃ© dans le fichier XImport
         """
         return  str(self.compte)+\
                 str(self.libCompte)+\
@@ -280,7 +280,7 @@ class XImportLine(object):
                 str(" ")
 
     def getDataQuadra(self):
-        #Retourne la ligne telle qu'elle doit sortir. L'attribut est géré par __getattr__ qui renvoit la clé de values
+        #Retourne la ligne telle qu'elle doit sortir. L'attribut est gÃ©rÃ© par __getattr__ qui renvoit la clÃ© de values
         return  \
             str("M")+\
             str(self.compte)+\
@@ -302,7 +302,7 @@ class XImportLine(object):
             str(self.div5)
 
     def getCptaQuadra(self):
-        #Retourne la ligne telle qu'elle doit être enregistré dans le fichier XImport
+        #Retourne la ligne telle qu'elle doit Ãªtre enregistrÃ© dans le fichier XImport
 
         return  \
             str("C")+\
@@ -381,7 +381,7 @@ def Export_compta_EBP(ligne, numLigne):
         ]
     return separateur.join(ligneTemp)
 
-# ------- Fonctions de traitement des données  -------------------------------------------------------------------------
+# ------- Fonctions de traitement des donnÃ©es  -------------------------------------------------------------------------
 
 class Donnees():
     def __init__(self, dictParametres=None):
@@ -392,14 +392,14 @@ class Donnees():
         self.dictParametres = dictParametres
         self.fGest = GestionInscription.Forfaits(self)
 
-        # Premier contrôle idem aux accès facturation pour tout le non transféré
-        dlgAttente = PBI.PyBusyInfo(_("Vérif cohérence du 'à transférer' ..."), parent=None, title=_("Veuillez patienter..."), icon=wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Logo.png"), wx.BITMAP_TYPE_ANY))
+        # Premier contrÃ´le idem aux accÃ¨s facturation pour tout le non transfÃ©rÃ©
+        dlgAttente = PBI.PyBusyInfo(_("VÃ©rif cohÃ©rence du 'Ã  transfÃ©rer' ..."), parent=None, title=_("Veuillez patienter..."), icon=wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Logo.png"), wx.BITMAP_TYPE_ANY))
         wx.Yield()
         gCoh = GestionCoherence.Diagnostic(self,None,inCpta=False, noInCpta=True)
         self.coherent = gCoh.Coherence()
         del gCoh
         del dlgAttente
-        # Autres contrôles propres au transfert
+        # Autres contrÃ´les propres au transfert
         if self.coherent:
             coherVte = True
             if dictParametres["export_ventes"] == True :
@@ -421,7 +421,7 @@ class Donnees():
 
     def CoherenceVentes(self):
         DB = GestionDB.DB()
-        dlgAttente = PBI.PyBusyInfo(_("Vérification de la cohérence des ventes..."),
+        dlgAttente = PBI.PyBusyInfo(_("VÃ©rification de la cohÃ©rence des ventes..."),
                                     parent=None, title=_("Veuillez patienter..."),
                                     icon=wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Logo.png"),
                                                    wx.BITMAP_TYPE_ANY))
@@ -432,7 +432,7 @@ class Donnees():
 
         condition  = " (NOT (prestations.categorie = 'import')) AND (prestations.montant <> 0) AND ((prestations.date >= '%s'  AND prestations.date <= '%s' AND (prestations.IDfacture IS NULL)) OR (factures.date_edition >= '%s'  AND factures.date_edition <= '%s' AND ( NOT prestations.IDfacture IS NULL))) %s " %(self.date_debut, self.date_fin, self.date_debut, self.date_fin, condTransfert)
 
-        #requête d'après celle qui appelle les prestations dans GetPrestations, doit récupérer les mêmes lignes
+        #requÃªte d'aprÃ¨s celle qui appelle les prestations dans GetPrestations, doit rÃ©cupÃ©rer les mÃªmes lignes
         req = """
             SELECT  prestations.IDprestation, matPieces.pieIDprestation, prestations.IDfamille, matPieces.pieIDfamille, prestations.IDfacture,
             prestations.IDcontrat, prestations.categorie, matPieces.pieNature, prestations.date, pieDateFacturation, pieDateAvoir, factures.date_edition,
@@ -488,49 +488,49 @@ class Donnees():
             actAnalyTransp, nomFamille, numero, analytique, pieIDnumPiece, noFacture, noAvoir in listeDonnees :
             #analyse des consos
             if categorie.startswith("conso"):
-                #prestation facturée
+                #prestation facturÃ©e
                 if IDfacture != None:
-                    #cohérence noFacture dans matPieces
+                    #cohÃ©rence noFacture dans matPieces
                     if noFacture == None and noAvoir == None:
                         # perte du lien prestation-facture-piece pour une conso
-                        texte += "Famille %d %s: IDfacture %d en prestation %d, mais pas de pièce facturée!\n" % (IDfamille,nomFamille,IDfacture,IDprestation,)
+                        texte += "Famille %d %s: IDfacture %d en prestation %d, mais pas de piÃ¨ce facturÃ©e!\n" % (IDfamille,nomFamille,IDfacture,IDprestation,)
                     if noFacture != numero and noAvoir != numero:
-                        texte += "Famille %d %s: facture %d en prestation %d, mais pas dans une pièce via factures!\n" % (IDfamille,nomFamille,numero,IDprestation,)
+                        texte += "Famille %d %s: facture %d en prestation %d, mais pas dans une piÃ¨ce via factures!\n" % (IDfamille,nomFamille,numero,IDprestation,)
                         continue
                     if not nature in ['FAC','AVO']:
-                        texte += "Famille %d %s: noFacture %d dans une pièce de nature %s\n" % (IDfamille,nomFamille,noFacture,nature)
+                        texte += "Famille %d %s: noFacture %d dans une piÃ¨ce de nature %s\n" % (IDfamille,nomFamille,noFacture,nature)
                     if noFacture !=None:
-                        # noFacture sur mauvaise pièce
+                        # noFacture sur mauvaise piÃ¨ce
                         if IDfamille != pieIDfamille:
-                            texte += "Famille %d %s: noFacture %d dans une pièce de la famille %d\n" % (IDfamille,nomFamille,noFacture,pieIDfamille)
+                            texte += "Famille %d %s: noFacture %d dans une piÃ¨ce de la famille %d\n" % (IDfamille,nomFamille,noFacture,pieIDfamille)
                         if dateFacture != dateFacturation and IDprestation == pieIDprestation:
-                            texte += "Famille %d %s: dateFacture %s diffère de date Facturation %s de la pièce %d\n" % (IDfamille,nomFamille,dateFacture,dateFacturation,pieIDnumPiece)
+                            texte += "Famille %d %s: dateFacture %s diffÃ¨re de date Facturation %s de la piÃ¨ce %d\n" % (IDfamille,nomFamille,dateFacture,dateFacturation,pieIDnumPiece)
                         if noFacture == numero:
                             if IDprestation != pieIDprestation:
-                                texte += "Famille %d %s: IDprestation %d diffère de pieIDprestation %d de la pièce %d\n" % (IDfamille,nomFamille,IDprestation,pieIDprestation,pieIDnumPiece)
+                                texte += "Famille %d %s: IDprestation %d diffÃ¨re de pieIDprestation %d de la piÃ¨ce %d\n" % (IDfamille,nomFamille,IDprestation,pieIDprestation,pieIDnumPiece)
                     if noAvoir !=None:
-                        # noAvoir sur mauvaise pièce
+                        # noAvoir sur mauvaise piÃ¨ce
                         if IDfamille != pieIDfamille:
-                            texte += "Famille %d %s: noAvoir %d dans une pièce de la famille %d\n" % (IDfamille,nomFamille,noAvoir,pieIDfamille)
+                            texte += "Famille %d %s: noAvoir %d dans une piÃ¨ce de la famille %d\n" % (IDfamille,nomFamille,noAvoir,pieIDfamille)
                         if dateFacture != dateAvoir and IDcontrat == pieIDprestation:
-                            texte += "Famille %d %s: dateFacture de l'avoir %s diffère de dateAvoir %s de la pièce %d\n" % (IDfamille,nomFamille,dateFacture,dateAvoir, pieIDnumPiece)
+                            texte += "Famille %d %s: dateFacture de l'avoir %s diffÃ¨re de dateAvoir %s de la piÃ¨ce %d\n" % (IDfamille,nomFamille,dateFacture,dateAvoir, pieIDnumPiece)
                         if noAvoir == numero:
                             if IDcontrat != pieIDnumPiece:
-                                texte += "Famille %d %s: IDcontrat %d diffère de pieIDprestation %d de la pièce %d\n" % (IDfamille,nomFamille,IDcontrat,pieIDprestation,pieIDnumPiece)
+                                texte += "Famille %d %s: IDcontrat %d diffÃ¨re de pieIDprestation %d de la piÃ¨ce %d\n" % (IDfamille,nomFamille,IDcontrat,pieIDprestation,pieIDnumPiece)
 
-                #prestation conso non facturée
+                #prestation conso non facturÃ©e
                 else:
                     if nature != 'COM':
-                        texte += "Famille %d %s: prestation %s no: %d pas facturée par pièce %s %d\n" % (IDfamille,nomFamille,categorie,IDprestation,nature,pieIDnumPiece)
+                        texte += "Famille %d %s: prestation %s no: %d pas facturÃ©e par piÃ¨ce %s %d\n" % (IDfamille,nomFamille,categorie,IDprestation,nature,pieIDnumPiece)
 
-            #analyse des prestations non consos à ne pas facturer
+            #analyse des prestations non consos Ã  ne pas facturer
             else:
                 if IDfacture != None:
-                    texte += "Famille %d %s: prestation %s no:%d facturée par IDfacture %d de no %d \n" % (IDfamille,nomFamille,categorie,IDprestation, IDfacture,numero)
+                    texte += "Famille %d %s: prestation %s no:%d facturÃ©e par IDfacture %d de no %d \n" % (IDfamille,nomFamille,categorie,IDprestation, IDfacture,numero)
                 if pieIDnumPiece != None:
-                    texte += "Famille %d %s: prestation %s no:%d pointe la pièce %s %d \n" % (IDfamille,nomFamille,categorie,IDprestation,nature,pieIDnumPiece)
+                    texte += "Famille %d %s: prestation %s no:%d pointe la piÃ¨ce %s %d \n" % (IDfamille,nomFamille,categorie,IDprestation,nature,pieIDnumPiece)
 
-        #nouvelle requête si détail des ventes pour vérif des comptes
+        #nouvelle requÃªte si dÃ©tail des ventes pour vÃ©rif des comptes
         if not self.dictParametres["retransfert"] :
             condTransfert = " AND ( pieComptaFac IS NULL )"
         else : condTransfert = ""
@@ -587,7 +587,7 @@ class Donnees():
                 if not ok:
                     texte += "Pas de no de compte pour l'article %s\n" % codeArticle
 
-        #requête de vérification d'enregistrements disparus
+        #requÃªte de vÃ©rification d'enregistrements disparus
         condition  = "((pieDateFacturation >= '%s' AND pieDateFacturation <= '%s' ) OR (pieDateAvoir >= '%s' AND pieDateAvoir <= '%s' )) " %(self.date_debut, self.date_fin,self.date_debut, self.date_fin)
         # famille perdue
         req = """
@@ -605,7 +605,7 @@ class Donnees():
             return False
         orphelines = DB.ResultatReq()
         for IDnumPiece, IDfamille, famille in orphelines:
-            texte += "Pour la famille no %d la pièce %d ne trouve rien dans la table famille,\n " % (IDfamille,IDnumPiece)
+            texte += "Pour la famille no %d la piÃ¨ce %d ne trouve rien dans la table famille,\n " % (IDfamille,IDnumPiece)
 
         # prestation perdue
         req = """
@@ -623,8 +623,8 @@ class Donnees():
             return False
         orphelines = DB.ResultatReq()
         for IDnumPiece, IDfamille, prestation in orphelines:
-            texte += "Pour la famille no %d la pièce %d ne trouve pas la prestation associée,\n " % (IDfamille,IDnumPiece)
-        # individu rattaché
+            texte += "Pour la famille no %d la piÃ¨ce %d ne trouve pas la prestation associÃ©e,\n " % (IDfamille,IDnumPiece)
+        # individu rattachÃ©
         req = """
             SELECT matPieces.pieIDnumPiece, matPieces.pieIDfamille, rattachements.IDindividu
             FROM matPieces
@@ -641,22 +641,22 @@ class Donnees():
             return False
         orphelines = DB.ResultatReq()
         for IDnumPiece, IDfamille, Nom in orphelines:
-            texte += "Pour la famille no %d la pièce %d ne trouve aucun individu rattaché,\n " % (IDfamille,IDnumPiece)
+            texte += "Pour la famille no %d la piÃ¨ce %d ne trouve aucun individu rattachÃ©,\n " % (IDfamille,IDnumPiece)
 
         DB.Close()
         if texte != "\n":
             del dlgAttente
             # Avertissement et bloquage du process
-            wx.MessageBox( _("Vérifiez la facturation pour les raisons suivantes !%s")%texte,"Incohérence ventes à réduire avant transfert")
+            wx.MessageBox( _("VÃ©rifiez la facturation pour les raisons suivantes !%s")%texte,"IncohÃ©rence ventes Ã  rÃ©duire avant transfert")
             return False
         del dlgAttente
         return True
         #fin CoherenceVentes
 
     def CoherenceBanques(self):
-        dlgAttente = PBI.PyBusyInfo(_("Vérification de la cohérence des règlements..."), parent=None, title=_("Veuillez patienter..."), icon=wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Logo.png"), wx.BITMAP_TYPE_ANY))
+        dlgAttente = PBI.PyBusyInfo(_("VÃ©rification de la cohÃ©rence des rÃ¨glements..."), parent=None, title=_("Veuillez patienter..."), icon=wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Logo.png"), wx.BITMAP_TYPE_ANY))
         wx.Yield()
-        # vérifie la cohérence des règlements
+        # vÃ©rifie la cohÃ©rence des rÃ¨glements
         DB = GestionDB.DB()
         texte = "\n"
         if not self.dictParametres["retransfert"] :
@@ -665,7 +665,7 @@ class Donnees():
         condition = "reglements.date>='%s' AND reglements.date<='%s' " % (self.date_debut, self.date_fin)
         condition += condTransfert
 
-        # règlements orphelins de leur dépot, car ils seront ignorés des transferts
+        # rÃ¨glements orphelins de leur dÃ©pot, car ils seront ignorÃ©s des transferts
         req = """SELECT reglements.IDcompte_payeur, reglements.date, reglements.montant
                 FROM reglements
                 LEFT JOIN depots ON depots.IDdepot = reglements.IDdepot
@@ -678,9 +678,9 @@ class Donnees():
             return False
         comptesNull = DB.ResultatReq()
         for IDcomptePayeur, date, montant in comptesNull:
-            texte += "Famille %d : Le depot du règlement de %s du %s n'est plus accessible !\n" % (IDcomptePayeur,str(montant),str(date))
+            texte += "Famille %d : Le depot du rÃ¨glement de %s du %s n'est plus accessible !\n" % (IDcomptePayeur,str(montant),str(date))
 
-        # Dépot sur une banque sans code comptable
+        # DÃ©pot sur une banque sans code comptable
         if self.dictParametres["option_reglements"] == 0 :
             condition = "reglements.IDdepot IS NOT NULL AND depots.date IS NOT NULL AND depots.date>='%s' AND depots.date<='%s'" % (self.date_debut, self.date_fin)
         else :
@@ -705,19 +705,19 @@ class Donnees():
             return []
         comptesNull = DB.ResultatReq()
         for nomBanque, nomEmetteur in comptesNull:
-            texte += "Le couple banque %s et emetteur %s est sans compte bancaire associé!\n" % (nomBanque,nomEmetteur)
+            texte += "Le couple banque %s et emetteur %s est sans compte bancaire associÃ©!\n" % (nomBanque,nomEmetteur)
 
         DB.Close()
         del dlgAttente
         if texte != "\n":
             # Avertissement et bloquage du process
-            wx.MessageBox(_("Vérifiez les anomalies sur les règlements :%s")%texte,"Incohérences règlement à réduire avant transfert")
+            wx.MessageBox(_("VÃ©rifiez les anomalies sur les rÃ¨glements :%s")%texte,"IncohÃ©rences rÃ¨glement Ã  rÃ©duire avant transfert")
             return False
         return True
         #fin CoherenceBanque
 
     def ComposePC(self,compte,libCompte,libEcriture):
-        # Composition de du plan comptable des écritures générées
+        # Composition de du plan comptable des Ã©critures gÃ©nÃ©rÃ©es
         if CONTEXT == 'QUADRA':
             compte = Auxilliaire(compte)
             if not compte in list(self.dictPC.keys()):
@@ -728,7 +728,7 @@ class Donnees():
     def DictEcritureComplete(self,cat,date,journal,compte,libCompte,libEcriture,
                              noPiece,montant,sens,reference=" ",
                              echeance=" ",pointage=" ",analytique=" ",):
-        # le champ 'echeance' de EBP est remplacé par la notion de 'reference' qui est un complément au numéro de pièce
+        # le champ 'echeance' de EBP est remplacÃ© par la notion de 'reference' qui est un complÃ©ment au numÃ©ro de piÃ¨ce
         dictEcriture = {}
         dictEcriture["cat"] = cat
         dictEcriture["date"] = date
@@ -757,15 +757,15 @@ class Donnees():
                     WHERE pieIDnumPiece IN %s ;""" % (str(listeSQL))
             DB.ExecuterReq(req,MsgBox="DLG_Exportcompta.SetPointeursPieces1")
             listePieces = DB.ResultatReq()
-            #date du transfert dans le memo commentaire et dans la zone pieComptaFac de la pièce
+            #date du transfert dans le memo commentaire et dans la zone pieComptaFac de la piÃ¨ce
             for IDnumPiece, etat, commentaire, nature in listePieces:
-                ligneComm = "Facture transférée en compta"
+                ligneComm = "Facture transfÃ©rÃ©e en compta"
                 etat = etat + '      '
                 etat = etat[:5]+'4'
                 commentaire = "%s : %s \n%s"  %(GestionInscription.DateIntToString(dtTransfert),ligneComm, DataType(commentaire))
                 DB.ReqMAJ('matPieces',[('pieCommentaire',commentaire),('pieEtat',etat),('pieComptaFac',dtTransfert)],'pieIDnumPiece',IDnumPiece,MsgBox = 'DLG_Export_compta.SetPointeursPieces11')
             action = "TransfertCompta"
-            ligneComm = "%d Pieces Fac transférées" % len(listeNoPiecesFac)
+            ligneComm = "%d Pieces Fac transfÃ©rÃ©es" % len(listeNoPiecesFac)
             self.fGest.Historise(None,None,action,ligneComm)
 
         if len(listeNoPiecesAvo) > 0 :
@@ -775,16 +775,16 @@ class Donnees():
                     WHERE pieIDnumPiece IN %s ;""" % (str(listeSQL))
             DB.ExecuterReq(req,MsgBox="DLG_Exportcompta.SetPointeursPieces2")
             listePieces = DB.ResultatReq()
-            #date du transfert dans le memo commentaire et dans la zone pieComptaAvo de la pièce
+            #date du transfert dans le memo commentaire et dans la zone pieComptaAvo de la piÃ¨ce
             for IDnumPiece, etat, commentaire in listePieces:
                 action = "TransfertCompta"
-                ligneComm = "Avoir transféré en compta"
+                ligneComm = "Avoir transfÃ©rÃ© en compta"
                 etat = etat + '      '
                 etat = etat[:5]+'4'
                 commentaire = "%s : %s \n%s"  %(GestionInscription.DateIntToString(dtTransfert),ligneComm,Decod(commentaire))
                 DB.ReqMAJ('matPieces',[('pieCommentaire',commentaire),('pieEtat',etat),('pieComptaAvo',dtTransfert)],'pieIDnumPiece',IDnumPiece,MsgBox = 'DLG_Export_compta.SetPointeursPieces21')
             action = "TransfertCompta"
-            ligneComm = "%d Pieces Fac transférées" % len(listeNoPiecesAvo)
+            ligneComm = "%d Pieces Fac transfÃ©rÃ©es" % len(listeNoPiecesAvo)
             self.fGest.Historise(None,None,action,ligneComm)
         DB.Close()
         return
@@ -820,7 +820,7 @@ class Donnees():
 
     def GetPrestations(self):
         listeDictLignes = []
-        # Récupération des prestations de type OD
+        # RÃ©cupÃ©ration des prestations de type OD
         DB = GestionDB.DB()
         code_clients = CPTCLIENTS
         if code_clients == None : code_clients = "41"
@@ -890,28 +890,28 @@ class Donnees():
 
                 journal = (self.dictParametres["journal_od_ventes"])
 
-                # la saisie du compte dans la prestation était manuelle(ancienne version)
+                # la saisie du compte dans la prestation Ã©tait manuelle(ancienne version)
                 if codeCptaPrest:
                     codeCptaPrest = codeCptaPrest.strip(" 0")
 
-                # recherche de compte pour débits compteCpta
+                # recherche de compte pour dÃ©bits compteCpta
                 compteCpta = ""
                 if cptCptaPC:
-                    # priorité si la requête a trouvé le compte via son code
+                    # prioritÃ© si la requÃªte a trouvÃ© le compte via son code
                     compteCpta = cptCptaPC
                 elif codeCptaPrest in self.lstCptCptaPC:
                     #cas de prestation avec numero au lieu de code de compte(ancienne version)
                     compteCpta  = codeCptaPrest
                     codeCptaPrest = self.lstCodesCptaPC[self.lstCptCptaPC.index(compteCpta)]
                 elif codeCptaPrest:
-                    # rattrapage si recherche échouée car compte saisie inconnu
-                    try: # vérifie si c'est bien un compte avec radical numérique
+                    # rattrapage si recherche Ã©chouÃ©e car compte saisie inconnu
+                    try: # vÃ©rifie si c'est bien un compte avec radical numÃ©rique
                         i = int(codeCptaPrest[:3])
-                        compteCpta = codeCptaPrest.strip(" 0") # on envoie quand même
+                        compteCpta = codeCptaPrest.strip(" 0") # on envoie quand mÃªme
                     except:
                         pass
 
-                if not compteCpta: # utilisation du compte par défaut défini en paramètres
+                if not compteCpta: # utilisation du compte par dÃ©faut dÃ©fini en paramÃ¨tres
                     if categorie[:3] == "don":
                         compteCpta = self.dictParametres["dons"]
                     elif categorie == "debour":
@@ -919,9 +919,9 @@ class Donnees():
                     elif categorie in ["importOD","importAnnul]"]:
                         compteCpta = code_ventes
                     else: compteCpta = self.dictParametres["autres"]
-                compteCpta = (compteCpta + "00000000")[:10] # 10 caractères pour le compte
+                compteCpta = (compteCpta + "00000000")[:10] # 10 caractÃ¨res pour le compte
 
-                # incrustation de l'activité
+                # incrustation de l'activitÃ©
                 if actAnalytique:
                     analytique = ("00" + actAnalytique)[-2:]
                 else: analytique = ""
@@ -933,21 +933,21 @@ class Donnees():
                     label = "Act" + analytique + " %s"%label
                 if not codeCptaPrest:
                     codeCptaPrest = compteCpta
-                # libellés (2 écritures + compte à créer éventuellement dans la compta)
+                # libellÃ©s (2 Ã©critures + compte Ã  crÃ©er Ã©ventuellement dans la compta)
                 libCompte = categorie + " " + codeCptaPrest.strip('$')
                 codeCpt = codeCptaPrest[:4]
                 if len(codeCptaPrest)>4:
-                    codeCpt += codeCptaPrest[-1] # conserve le dernier caracère
+                    codeCpt += codeCptaPrest[-1] # conserve le dernier caracÃ¨re
 
                 libEcritureC = codeCpt + " "+ nomFamille[:5] +"-"+label
                 libEcritureD = codeCptaPrest+ " "+ nomFamille[:25] +"-"+label
 
-                # no de pièce
+                # no de piÃ¨ce
                 noPiece= str(IDprestation)
                 if categorie[:3] == "don":
                     noPiece = "dp" + noPiece
 
-                # -------------- OD crédit : Ventilation par prestation sans regroupement ---------------
+                # -------------- OD crÃ©dit : Ventilation par prestation sans regroupement ---------------
                 dictLigne = self.DictEcritureComplete("ODprestation",
                                                       str(date),
                                                       journal,
@@ -961,7 +961,7 @@ class Donnees():
                                                       analytique=analytique)
                 listeDictLignes.append((noPiece,dictLigne))
 
-                # -------------- OD débit : Ventilation par prestation sans regroupement ---------------
+                # -------------- OD dÃ©bit : Ventilation par prestation sans regroupement ---------------
                 dictLigne2 = copy.deepcopy(dictLigne)
                 dictLigne2["sens"] = "D"
                 dictLigne2["compte"] = code_clients + ("00000" + str(IDfamille))[-5:]
@@ -1013,10 +1013,10 @@ class Donnees():
         #fin GetPrestations
 
     def GetPieces(self):
-        # Transfert des ventes regroupées par pièces comptables
+        # Transfert des ventes regroupÃ©es par piÃ¨ces comptables
         DB = GestionDB.DB()
 
-        # Recherche compte et libellé 'transport' dans le plan comptable
+        # Recherche compte et libellÃ© 'transport' dans le plan comptable
         if "Ventes" in self.dictParametres:
             compteTransp = self.dictParametres["Ventes"]
         else:
@@ -1035,7 +1035,7 @@ class Donnees():
                 compteTransp = record[0]+"00"
                 libCompteTransp = record[1]
 
-        # Récup des lignes des pièces Factures puis Avoir à transférer
+        # RÃ©cup des lignes des piÃ¨ces Factures puis Avoir Ã  transfÃ©rer
         listeDictLignes = []
         dictClients = {}
         listeIDprestations = []
@@ -1129,7 +1129,7 @@ class Donnees():
             else:
                 cat = "avoir"
             nbPieces += len(listeDonnees)
-            dlgAttente = PBI.PyBusyInfo(_("Traitement de  %d pièces %ss pour transfert compta...")%(len(listeDonnees),cat), parent=None, title=_("Veuillez patienter..."), icon=wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Logo.png"), wx.BITMAP_TYPE_ANY))
+            dlgAttente = PBI.PyBusyInfo(_("Traitement de  %d piÃ¨ces %ss pour transfert compta...")%(len(listeDonnees),cat), parent=None, title=_("Veuillez patienter..."), icon=wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Logo.png"), wx.BITMAP_TYPE_ANY))
             wx.Yield()
 
             journal = self.dictParametres["journal_ventes"]
@@ -1169,7 +1169,7 @@ class Donnees():
                 if analytique != None : analytique += analytique
                 reference = ("00000" + str(IDfamille))[-4:]
                 if noPiece == None :
-                    GestionDB.MessageBox(None,"Problème de logique : pas de no facture ou avoir pour la famille %s %d avec date de facturation" % (nomFamille,IDfamille), titre="Anomalie à corriger")
+                    GestionDB.MessageBox(None,"ProblÃ¨me de logique : pas de no facture ou avoir pour la famille %s %d avec date de facturation" % (nomFamille,IDfamille), titre="Anomalie Ã  corriger")
                     DB.Close()
                     del dlgAttente
                     return False
@@ -1179,7 +1179,7 @@ class Donnees():
                         codeCompte = self.dictArtLib[codeArticle]
 
                 if compte == None and facture and Nz(montant) != 0.0:
-                    GestionDB.MessageBox(None,"3 Pas de no de compte pour l'article %s " % codeArticle , titre="Compte vente par défaut")
+                    GestionDB.MessageBox(None,"3 Pas de no de compte pour l'article %s " % codeArticle , titre="Compte vente par dÃ©faut")
                 if compte == None :
                     compte = self.dictParametres["code_ventes"]
 
@@ -1193,7 +1193,7 @@ class Donnees():
                     compteTransp = compteTransp[:5]
                 if actAnalyTransp != None and actAnalyTransp != '':
                     compteTransp = compteTransp[:3] + actAnalyTransp
-                #constitution de la liste de dictionnaires par ligne de produit (crédit)
+                #constitution de la liste de dictionnaires par ligne de produit (crÃ©dit)
                 if montant != 0.0:
                     montant = round(montant,2)
                     if facture :
@@ -1217,7 +1217,7 @@ class Donnees():
                         dictTemp = self.DictEcritureComplete(cat,date,journal,compteTransp,libCompteTransp + abrege,libelle,noPiece,mttTransp,"D",reference=reference, analytique=analytique)
                     listeDictLignes.append((noPiece,dictTemp))
 
-                # Stockage pour les débits
+                # Stockage pour les dÃ©bits
                 if (IDfamille,noPiece) not in dictClients:
                     dictClients[(IDfamille,noPiece)] = {"date" : date, "montant" : montant + mttTransp,
                                                         "nomFamille" : nomFamille, "cat" : cat}
@@ -1225,8 +1225,8 @@ class Donnees():
                     if dictClients[(IDfamille,noPiece)]["cat"] == cat:
                         dictClients[(IDfamille,noPiece)]["montant"] += montant + mttTransp
                     else:
-                        mess = f"Le no de pièce {noPiece} est utilsé à la fois comme avoir et facture"
-                        GestionDB.MessageBox(None,mess , titre="Anomalie à corriger")
+                        mess = f"Le no de piÃ¨ce {noPiece} est utilsÃ© Ã  la fois comme avoir et facture"
+                        GestionDB.MessageBox(None,mess , titre="Anomalie Ã  corriger")
                         dictClients[(IDfamille,noPiece)]["montant"] -= (montant + mttTransp)
                         DB.Close()
                         del dlgAttente
@@ -1245,9 +1245,9 @@ class Donnees():
                         listeNoPiecesAvo.append(IDnumPiece)
             del dlgAttente
 
-        dlgAttente = PBI.PyBusyInfo(_("Préparation de %d écritures potentielles de ventes pour transfert compta...")%(nbPieces), parent=None, title=_("Veuillez patienter..."), icon=wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Logo.png"), wx.BITMAP_TYPE_ANY))
+        dlgAttente = PBI.PyBusyInfo(_("PrÃ©paration de %d Ã©critures potentielles de ventes pour transfert compta...")%(nbPieces), parent=None, title=_("Veuillez patienter..."), icon=wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Logo.png"), wx.BITMAP_TYPE_ANY))
         wx.Yield()
-        # générations des contreparties client
+        # gÃ©nÃ©rations des contreparties client
         for (IDfamille,noPiece) in list(dictClients.keys()) :
             date = dictClients[(IDfamille,noPiece)]["date"]
             montant = dictClients[(IDfamille,noPiece)]["montant"]
@@ -1270,7 +1270,7 @@ class Donnees():
         #fin GetPieces
 
     def GetReglements_OD(self):
-        # selection des réglements de type OD et pas d'un mode 'Ban*"
+        # selection des rÃ©glements de type OD et pas d'un mode 'Ban*"
         listeDictLignes = []
         DB = GestionDB.DB()
         journal = (self.dictParametres["journal_banque"])
@@ -1278,7 +1278,7 @@ class Donnees():
         if codeClients == None : codeClients = "41"
         codeBanque = self.dictParametres["code_banque"]
 
-        # Condition de sélection des règlements
+        # Condition de sÃ©lection des rÃ¨glements
         condDate = "(( reglements.date>='%s' AND reglements.date<='%s' )" \
                    "OR( reglements.date_differe >='%s' AND reglements.date_differe <='%s' ))" % (self.date_debut, self.date_fin,self.date_debut, self.date_fin)
 
@@ -1287,7 +1287,7 @@ class Donnees():
         else :
             condTransfert = " "
         condition = condDate + condTransfert
-        # tous réglements sans considération des dépots
+        # tous rÃ©glements sans considÃ©ration des dÃ©pots
         req = """
             SELECT reglements.IDreglement, reglements.Date, reglements.date_differe, reglements.encaissement_attente, 
                     emetteurs.nom, reglements.IDcompte_payeur, reglements.numero_piece, reglements.montant, reglements.date_saisie, 
@@ -1313,16 +1313,16 @@ class Donnees():
             DB.Close()
             return []
         listeDonnees = DB.ResultatReq()
-        dlgAttente = PBI.PyBusyInfo(_("Traitement de %d règlements pour transfert compta...")%(len(listeDonnees)), parent=None, title=_("Veuillez patienter..."), icon=wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Logo.png"), wx.BITMAP_TYPE_ANY))
+        dlgAttente = PBI.PyBusyInfo(_("Traitement de %d rÃ¨glements pour transfert compta...")%(len(listeDonnees)), parent=None, title=_("Veuillez patienter..."), icon=wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Logo.png"), wx.BITMAP_TYPE_ANY))
         wx.Yield()
         listeIDreglements = []
-        #priorité à la date de différé si elle est non nulle
+        #prioritÃ© Ã  la date de diffÃ©rÃ© si elle est non nulle
         for IDreglement, dateReglement, dateDiffere, attente, nomEmetteur, IDcompte_payeur, numeroCheque, montant, dateSaisie, modeReglement, comptaMode, nomFamille, prenomFamille in listeDonnees :
-            # les règlements en attente sont ignorés
+            # les rÃ¨glements en attente sont ignorÃ©s
             if attente != 0 :
                 self.nbreAttente += 1
                 continue
-            # les règlements différés attendent leur date de différé pour être transférés
+            # les rÃ¨glements diffÃ©rÃ©s attendent leur date de diffÃ©rÃ© pour Ãªtre transfÃ©rÃ©s
             if dateDiffere != None:
                 if DateEngEnDateDD(dateDiffere) > self.date_fin:
                     self.nbreDifferes +=1
@@ -1336,12 +1336,12 @@ class Donnees():
             nomPayeur = nomFamille[:18] + " " + prenomFamille
             if comptaMode == None:
                 comptaMode = ""
-            # compte du mode de réglement puis le compte de la banque associée au règlement
+            # compte du mode de rÃ©glement puis le compte de la banque associÃ©e au rÃ¨glement
             codeCompta = comptaMode
             if len(codeCompta) < 2:
                 codeCompta = codeBanque
 
-            #composition crédit
+            #composition crÃ©dit
             codeClient = codeClients+ ("00000"+str(IDcompte_payeur))[-5:]
             emission = "???"
             if nomEmetteur != None:
@@ -1356,10 +1356,10 @@ class Donnees():
                                                   FloatToDecimal(montant),"C",reference= modeReglement)
             listeDictLignes.append((noPiece,dictLigne))
 
-            #reprise pour débit
+            #reprise pour dÃ©bit
             label = "%s %s-%s" % (modeReglement[:3],emission[:7],nomPayeur)
 
-            # -------------- Règlement débit : sans regroupement ---------------
+            # -------------- RÃ¨glement dÃ©bit : sans regroupement ---------------
             dictLigne2 = copy.deepcopy(dictLigne)
             dictLigne2["sens"] = "D"
             dictLigne2["compte"] = codeCompta
@@ -1372,30 +1372,30 @@ class Donnees():
 
         del dlgAttente
         if self.nbreAttente >0 or True:
-            # Avertissement de présence de règlements en attente
-            wx.MessageBox( _("Il y a %d règlements en attente qui n'ont pas été transférés !")% self.nbreAttente,"Règlements non transférés")
+            # Avertissement de prÃ©sence de rÃ¨glements en attente
+            wx.MessageBox( _("Il y a %d rÃ¨glements en attente qui n'ont pas Ã©tÃ© transfÃ©rÃ©s !")% self.nbreAttente,"RÃ¨glements non transfÃ©rÃ©s")
         if self.nbreDifferes >0:
-            # Avertissement de présence de règlements avec dates différées postérieures
-            wx.MessageBox( _("Il y a %d règlements avec des dates futures qui n'ont pas été transférés !")% self.nbreDifferes,"Règlements non transférés")
+            # Avertissement de prÃ©sence de rÃ¨glements avec dates diffÃ©rÃ©es postÃ©rieures
+            wx.MessageBox( _("Il y a %d rÃ¨glements avec des dates futures qui n'ont pas Ã©tÃ© transfÃ©rÃ©s !")% self.nbreDifferes,"RÃ¨glements non transfÃ©rÃ©s")
         return listeDictLignes
         #fin GetReglements_OD
 
     def GetReglements_Depots(self):
-        # selection des réglements ayant fait l'objet d'un dépôt
+        # selection des rÃ©glements ayant fait l'objet d'un dÃ©pÃ´t
         listeDictLignes = []
         DB = GestionDB.DB()
         journal = (self.dictParametres["journal_banque"])
         codeClients = CPTCLIENTS
         if codeClients == None : codeClients = "41"
         codeBanque = self.dictParametres["code_banque"]
-        # Condition de sélection des règlements
+        # Condition de sÃ©lection des rÃ¨glements
         if not self.dictParametres["retransfert"] :
             condTransfert = " AND ( reglements.compta IS NULL )"
         else : condTransfert = ""
 
         condition = "reglements.IDdepot IS NOT NULL AND depots.date IS NOT NULL AND depots.date>='%s' AND depots.date<='%s'" % (self.date_debut, self.date_fin)
         condition += condTransfert
-        # réglements ayant fait l'objet d'un dépôt et n'étant pas déjà transférés
+        # rÃ©glements ayant fait l'objet d'un dÃ©pÃ´t et n'Ã©tant pas dÃ©jÃ  transfÃ©rÃ©s
         req = """
         SELECT depots.IDdepot, depots.Date, depots.nom, comptes_bancaires.nom, comptes_bancaires.numero, reglements.IDcompte_payeur,
                 reglements.numero_piece, reglements.montant, reglements.date,  modes_reglements.IDmode, modes_reglements.label,
@@ -1444,13 +1444,13 @@ class Donnees():
                 comptaMode = ""
             if comptaBanque == None:
                 comptaBanque = ""
-            # priorité est donnée au code comptable du dépot s'il est numérique
+            # prioritÃ© est donnÃ©e au code comptable du dÃ©pot s'il est numÃ©rique
             try:
                 codeCompta = str(int(comptaDepot))
             except: codeCompta = ""
 
             if len(codeCompta) < 2 :
-                # ensuite compte de la banque associée au dépot puis le compte du mode de réglement
+                # ensuite compte de la banque associÃ©e au dÃ©pot puis le compte du mode de rÃ©glement
                 if len(codeCompta) < 2:
                     codeCompta = comptaBanque
                 if len(codeCompta) < 2:
@@ -1504,7 +1504,7 @@ class Donnees():
                 dictDepots[(cle,codeCompta)]["label"]=label
                 dictDepots[(cle,codeCompta)]["ref"]=ref
 
-            #composition crédit
+            #composition crÃ©dit
             listeLignes = []
             codeClient = codeClients+ ("00000"+str(IDcompte_payeur))[-5:]
             if modeLib[:3] == modeReglement[:3]: modeLib = ''
@@ -1517,7 +1517,7 @@ class Donnees():
                                                   FloatToDecimal(montant),"C",reference= ("Bq:"+ nomBanque.replace(" ","")))
             listeDictLignes.append((cle,dictLigne))
 
-        #reprise des totaux par dépot pour débits
+        #reprise des totaux par dÃ©pot pour dÃ©bits
         for (cle,codeCompta) in list(dictDepots.keys()):
             nbre = str(dictDepots[(cle,codeCompta)]["nbre"])
             if nbre in ["0","1"]: nbre = ""
@@ -1543,7 +1543,7 @@ class CTRL_Logiciel(BitmapComboBox):
         self.parent = parent
         self.listeFormats = [
             {"code" : "compta_quadra_fixe", "label" : _("Quadratus Compta (Champs fixes)"), "image" : wx.Bitmap(Chemins.GetStaticPath('Images/48x48/Quadra.png'), wx.BITMAP_TYPE_PNG)},
-            {"code" : "compta_matt_delimite", "label" : _("Matth Compta (Champs délimités)"), "image" : wx.Bitmap(Chemins.GetStaticPath('Images/48x48/Sync_upload.png'), wx.BITMAP_TYPE_PNG)},
+            {"code" : "compta_matt_delimite", "label" : _("Matth Compta (Champs dÃ©limitÃ©s)"), "image" : wx.Bitmap(Chemins.GetStaticPath('Images/48x48/Sync_upload.png'), wx.BITMAP_TYPE_PNG)},
             {"code" : "compta_matt_fixe", "label" : _("Matth Compta (Largeurs fixes)"), "image" : wx.Bitmap(Chemins.GetStaticPath('Images/48x48/Sync_upload.png'), wx.BITMAP_TYPE_PNG)},
             {"code" : "compta_ebp", "label" : _("EBP Compta"), "image" : wx.Bitmap(Chemins.GetStaticPath('Images/48x48/Logiciel_ebp.png'), wx.BITMAP_TYPE_PNG)},
             ]
@@ -1611,7 +1611,7 @@ class CTRL_Codes(wxpg.PropertyGrid):
                     if "label" in self.dictCodes[ID]: label = self.dictCodes[ID]["label"]
                     if "intitule" in self.dictCodes[ID]: label = self.dictCodes[ID]["intitule"]
                 dlg = wx.MessageDialog(None, _(
-                    "Vous n'avez pas renseigné le code comptable de la ligne '%s'.\n\nSouhaitez-vous tout de même continuer ? (Si oui, cette ligne ne sera pas exportée)") % label,
+                    "Vous n'avez pas renseignÃ© le code comptable de la ligne '%s'.\n\nSouhaitez-vous tout de mÃªme continuer ? (Si oui, cette ligne ne sera pas exportÃ©e)") % label,
                                        _("Information manquante"), wx.YES_NO | wx.YES_DEFAULT | wx.ICON_EXCLAMATION)
                 reponse = dlg.ShowModal()
                 dlg.Destroy()
@@ -1656,27 +1656,27 @@ class CTRL_Parametres(CTRL_Propertygrid.CTRL):#(wxpg.PropertyGrid) :
                 self.Append(wxpg.PropertyCategory(valeur))
 
     def Importation(self):
-        """ Importation des valeurs dans le contrôle """
-        # Récupération des noms et valeurs par défaut du contrôle
+        """ Importation des valeurs dans le contrÃ´le """
+        # RÃ©cupÃ©ration des noms et valeurs par dÃ©faut du contrÃ´le
         dictValeurs = copy.deepcopy(self.GetPropertyValues())
-        # Recherche les paramètres mémorisés
+        # Recherche les paramÃ¨tres mÃ©morisÃ©s
         dictParametres = UTILS_Parametres.ParametresCategorie(mode="get", categorie="export_compta", dictParametres=dictValeurs)
-        # Envoie les paramètres dans le contrôle
+        # Envoie les paramÃ¨tres dans le contrÃ´le
         for nom, valeur in dictParametres.items() :
             propriete = self.GetPropertyByName(nom)
             ancienneValeur = propriete.GetValue() 
             propriete.SetValue(valeur)
     
     def Sauvegarde(self,forcer = False):
-        """ Mémorisation des valeurs du contrôle"""
+        """ MÃ©morisation des valeurs du contrÃ´le"""
         dictValeurs = copy.deepcopy(self.GetPropertyValues())
         UTILS_Parametres.ParametresCategorie(mode="set", categorie="export_compta", dictParametres=dictValeurs)
         self.parent.ctrl_logiciel.Sauvegarde()
 
     def Validation(self):
-        # Période
+        # PÃ©riode
         if self.parent.ctrl_date_debut.GetDate() == None :
-            dlg = wx.MessageDialog(self, _("Vous devez obligatoirement renseigner la date de début de période !"), _("Information"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Vous devez obligatoirement renseigner la date de dÃ©but de pÃ©riode !"), _("Information"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return False
@@ -1686,7 +1686,7 @@ class CTRL_Parametres(CTRL_Propertygrid.CTRL):#(wxpg.PropertyGrid) :
                 return False
 
         if self.parent.ctrl_date_fin.GetDate() == None :
-            dlg = wx.MessageDialog(self, _("Vous devez obligatoirement renseigner la date de fin de période !"), _("Information"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Vous devez obligatoirement renseigner la date de fin de pÃ©riode !"), _("Information"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return False
@@ -1695,11 +1695,11 @@ class CTRL_Parametres(CTRL_Propertygrid.CTRL):#(wxpg.PropertyGrid) :
             if debutExercice2 == None:
                 return False
         if debutExercice != debutExercice2:
-            dlg = wx.MessageDialog(self, _("Non bloquant: Les dates début et fin ne sont pas dans le même exercice comptable !"), _("Ecritures possibles hors exercice"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Non bloquant: Les dates dÃ©but et fin ne sont pas dans le mÃªme exercice comptable !"), _("Ecritures possibles hors exercice"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
 
-        # Paramètres
+        # ParamÃ¨tres
         for valeur in self.listeDonnees :
             if type(valeur) == dict :
                 if valeur["cat"] == "chaine" and valeur["obligatoire"] == True and self.GetPropertyValue(valeur["code"]) == "" :
@@ -1718,13 +1718,13 @@ class CTRL_Parametres(CTRL_Propertygrid.CTRL):#(wxpg.PropertyGrid) :
         return dictParametres
 
     def CreationFichier(self, nomFichier="", texte="", iso = 'cp1252'):
-        # Demande à l'utilisateur le nom de fichier et le répertoire de destination
+        # Demande Ã  l'utilisateur le nom de fichier et le rÃ©pertoire de destination
         wildcard = "Fichier texte (*.txt)|*.txt|" \
                         "All files (*.*)|*.*"
         sp = wx.StandardPaths.Get()
         cheminDefaut = sp.GetDocumentsDir()
         dlg = wx.FileDialog(
-            None, message = _("Veuillez sélectionner le répertoire de destination et le nom du fichier"), defaultDir=cheminDefaut, 
+            None, message = _("Veuillez sÃ©lectionner le rÃ©pertoire de destination et le nom du fichier"), defaultDir=cheminDefaut, 
             defaultFile = nomFichier, 
             wildcard = wildcard, 
             style = wx.FD_SAVE
@@ -1737,19 +1737,19 @@ class CTRL_Parametres(CTRL_Propertygrid.CTRL):#(wxpg.PropertyGrid) :
             dlg.Destroy()
             return
         
-        # Le fichier de destination existe déjà :
+        # Le fichier de destination existe dÃ©jÃ  :
         if os.path.isfile(cheminFichier) == True :
-            dlg = wx.MessageDialog(None, _("Un fichier portant ce nom existe déjà. \n\nVoulez-vous le remplacer ?"), "Attention !", wx.YES_NO | wx.NO_DEFAULT | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(None, _("Un fichier portant ce nom existe dÃ©jÃ . \n\nVoulez-vous le remplacer ?"), "Attention !", wx.YES_NO | wx.NO_DEFAULT | wx.ICON_EXCLAMATION)
             if dlg.ShowModal() == wx.ID_NO :
                 dlg.Destroy()
                 return False
             else:
                 dlg.Destroy()
 
-        # Création du fichier texte
+        # CrÃ©ation du fichier texte
         if iso == "sans":
-            # tous ces caractères sont transposés avec plusieurs par unidecode ex : ? -> EUR
-            car  = ["?","°","£","\\","?","§","é","è",]
+            # tous ces caractÃ¨res sont transposÃ©s avec plusieurs par unidecode ex : ? -> EUR
+            car  = ["?","Â°","Â£","\\","?","Â§","Ã©","Ã¨",]
             carR = ["E","o","$","/","-","$","e","e"]
             for i in range(0,len(car)):
                 texte=texte.replace(car[i],carR[i])
@@ -1764,8 +1764,8 @@ class CTRL_Parametres(CTRL_Propertygrid.CTRL):#(wxpg.PropertyGrid) :
         f.write(texte)
         f.close()
         
-        # Confirmation de création du fichier et demande d'ouverture directe dans Excel
-        txtMessage = _("Le fichier a été créé avec succès.\n\nSouhaitez-vous l'ouvrir dès maintenant ?")
+        # Confirmation de crÃ©ation du fichier et demande d'ouverture directe dans Excel
+        txtMessage = _("Le fichier a Ã©tÃ© crÃ©Ã© avec succÃ¨s.\n\nSouhaitez-vous l'ouvrir dÃ¨s maintenant ?")
         dlgConfirm = wx.MessageDialog(None, txtMessage, _("Confirmation"), wx.YES_NO|wx.NO_DEFAULT|wx.ICON_QUESTION)
         reponse = dlgConfirm.ShowModal()
         dlgConfirm.Destroy()
@@ -1777,36 +1777,36 @@ class CTRL_Parametres(CTRL_Propertygrid.CTRL):#(wxpg.PropertyGrid) :
 class CTRL_Lanceur(CTRL_Parametres):
     def __init__(self, parent):
         self.listeDonnees = [
-            _("Options générales"),
+            _("Options gÃ©nÃ©rales"),
             {"cat": "check", "label": _("Export des Ventes"), "description": _("Export des Ventes"),
              "code": "export_ventes",
              "tip": _("Cochez pour exporter les ventes, les avoirs et les prestations saisies"), "defaut": True,
              "obligatoire": True},
-            {"cat": "check", "label": _("Export des Règlements"), "description": _("Export des Règlements"),
-             "code": "export_reglements", "tip": _("Cochez pour exporter les règlements"), "defaut": True,
+            {"cat": "check", "label": _("Export des RÃ¨glements"), "description": _("Export des RÃ¨glements"),
+             "code": "export_reglements", "tip": _("Cochez pour exporter les rÃ¨glements"), "defaut": True,
              "obligatoire": True},
-            {"cat": "check", "label": _("Ecritures déjà transférées"),
-             "description": _("Ecritures déjà transférées"), "code": "retransfert",
+            {"cat": "check", "label": _("Ecritures dÃ©jÃ  transfÃ©rÃ©es"),
+             "description": _("Ecritures dÃ©jÃ  transfÃ©rÃ©es"), "code": "retransfert",
              "tip": _("Attention risque de doublon dans la compta"), "defaut": False, "obligatoire": True},
-            {"cat": "choix", "label": _("Option type de règlements         "),
-             "description": _("Option sélection des règlements"), "code": "option_reglements",
-             "tip": _("La date comptable des règlements dépend de ce choix"),
-             "choix": [_("Seuls les règlements avec dépôt sur la période sont transférés"),
-                       _("Transfère tous les règlements à leur date de saisie (déposés ou pas)")], "defaut": 0,
+            {"cat": "choix", "label": _("Option type de rÃ¨glements         "),
+             "description": _("Option sÃ©lection des rÃ¨glements"), "code": "option_reglements",
+             "tip": _("La date comptable des rÃ¨glements dÃ©pend de ce choix"),
+             "choix": [_("Seuls les rÃ¨glements avec dÃ©pÃ´t sur la pÃ©riode sont transfÃ©rÃ©s"),
+                       _("TransfÃ¨re tous les rÃ¨glements Ã  leur date de saisie (dÃ©posÃ©s ou pas)")], "defaut": 0,
              "obligatoire": True},
-            {"cat": "check", "label": _("Insérer une ligne d'entête"),
-             "description": _("Insérer ligne noms des champs"), "code": "ligne_noms_champs",
-             "tip": _("Cochez pour insérer en début de fichier une ligne avec les noms des champs"), "defaut": False,
+            {"cat": "check", "label": _("InsÃ©rer une ligne d'entÃªte"),
+             "description": _("InsÃ©rer ligne noms des champs"), "code": "ligne_noms_champs",
+             "tip": _("Cochez pour insÃ©rer en dÃ©but de fichier une ligne avec les noms des champs"), "defaut": False,
              "obligatoire": True},
-            {"cat": "check", "label": _("Mémoriser les paramètres"),
-             "description": _("Mémoriser les modifications de paramètres"), "code": "memoriser_parametres",
-             "tip": _("Cochez pour mémoriser les paramètres à chaque sortie"), "defaut": False, "obligatoire": True},
-            {"cat": "choix", "label": _("Encodage des caractères"),
-             "description": _("Encodage des caractèers en sortie"), "code": "encodage",
-             "tip": _("Si les accents posent problème préférer le sans accent"),
+            {"cat": "check", "label": _("MÃ©moriser les paramÃ¨tres"),
+             "description": _("MÃ©moriser les modifications de paramÃ¨tres"), "code": "memoriser_parametres",
+             "tip": _("Cochez pour mÃ©moriser les paramÃ¨tres Ã  chaque sortie"), "defaut": False, "obligatoire": True},
+            {"cat": "choix", "label": _("Encodage des caractÃ¨res"),
+             "description": _("Encodage des caractÃ¨ers en sortie"), "code": "encodage",
+             "tip": _("Si les accents posent problÃ¨me prÃ©fÃ©rer le sans accent"),
              "choix": [_("UTF8 Linux"), _("Supprimer les accents"), _("Windows iso-8859-1")],
              "defaut": 0, "obligatoire": True},
-            _("Codes journaux par défaut"),
+            _("Codes journaux par dÃ©faut"),
             {"cat": "chaine", "label": _("Ventes"), "description": _("Code journal des ventes"),
              "code": "journal_ventes", "tip": _("Saisissez le code journal des ventes"), "defaut": _("VE"),
              "obligatoire": True},
@@ -1814,42 +1814,42 @@ class CTRL_Lanceur(CTRL_Parametres):
              "code": "journal_banque", "tip": _("Saisissez le code journal de la banque"), "defaut": _("BQ"),
              "obligatoire": True},
             {"cat": "chaine", "label": _("ODventes"),
-             "description": _("Code journal pour les prestations sans pièce"), "code": "journal_od_ventes",
+             "description": _("Code journal pour les prestations sans piÃ¨ce"), "code": "journal_od_ventes",
              "tip": _("Code journal des prestations saisies directement"), "defaut": _("VT"), "obligatoire": True},
-            _("Codes comptables par défaut"),
+            _("Codes comptables par dÃ©faut"),
             {"cat": "chaine", "label": _("Ventes"), "description": _("Code comptable des ventes"),
              "code": "code_ventes", "tip": _(
-                "Saisissez le code comptable des ventes (Peut être ajusté en détail dans le paramétrage des activités, des cotisations, des tarifs et des prestations)"),
+                "Saisissez le code comptable des ventes (Peut Ãªtre ajustÃ© en dÃ©tail dans le paramÃ©trage des activitÃ©s, des cotisations, des tarifs et des prestations)"),
              "defaut": "706", "obligatoire": True},
             {"cat": "chaine", "label": _("Collectif Clients"), "description": _("Code comptable des clients"),
              "code": "code_clients", "tip": _("Saisissez le code comptable des clients"), "defaut": "411",
              "obligatoire": True},
-            {"cat": "chaine", "label": _("Règlements"), "description": _("Code comptable de la banque"),
+            {"cat": "chaine", "label": _("RÃ¨glements"), "description": _("Code comptable de la banque"),
              "code": "code_banque", "tip": _("Saisissez le code comptable de la banque"), "defaut": "512",
              "obligatoire": True},
-            {"cat": "chaine", "label": _("Débours"), "description": _("Débours saisis en prestation"),
-             "code": "debours", "tip": _("Saisissez le code comptable utilisé pour les débours saisis en prestations"),
+            {"cat": "chaine", "label": _("DÃ©bours"), "description": _("DÃ©bours saisis en prestation"),
+             "code": "debours", "tip": _("Saisissez le code comptable utilisÃ© pour les dÃ©bours saisis en prestations"),
              "defaut": "58140", "obligatoire": True},
             {"cat": "chaine", "label": _("Dons"), "description": _("Dons saisis en prestation"), "code": "dons",
-             "tip": _("Saisissez le code comptable utilisé pour les dons saisis en prestation"), "defaut": "758",
+             "tip": _("Saisissez le code comptable utilisÃ© pour les dons saisis en prestation"), "defaut": "758",
              "obligatoire": True},
             {"cat": "chaine", "label": _("Autres"), "description": _("Prestations de type autres"), "code": "autres",
              "tip": _("Saisissez le code comptable des pestations de type 'autre'"), "defaut": "4711",
              "obligatoire": True},
         ]
-        """_("Formats des libellés"),
-        {"type":"chaine", "label":_("Client - Prestation"), "description":_("Format du libellé des ventes au client"), "code":"format_clients_ventes", "tip":_("Saisissez le format du libellé du total des ventes. Vous pouvez utiliser les mots-clés suivants : {DATE_DEBUT} {DATE_FIN}."), "defaut":_("Prestations du {DATE_DEBUT} au {DATE_FIN}"), "obligatoire":True},
-        {"type":"chaine", "label":_("Client - Règlement"), "description":_("Format du libellé des règlements du client"), "code":"format_clients_reglements", "tip":_("Saisissez le format du libellé du total des règlements. Vous pouvez utiliser les mots-clés suivants : {DATE_DEBUT} {DATE_FIN}."), "defaut":_("Règlements du {DATE_DEBUT} au {DATE_FIN}"), "obligatoire":True},
-        {"type":"chaine", "label":_("Prestation"), "description":_("Format du libellé des prestations"), "code":"format_prestation", "tip":_("Saisissez le format du libellé des prestations. Vous pouvez utiliser les mots-clés suivants : {NOM_PRESTATION} {DATE_DEBUT} {DATE_FIN}."), "defaut":u"{NOM_PRESTATION}", "obligatoire":True},
-        {"type":"chaine", "label":_("Dépôt"), "description":_("Format du libellé des dépôts"), "code":"format_depot", "tip":_("Saisissez le format du libellé des dépôts. Vous pouvez utiliser les mots-clés suivants : {IDDEPOT} {NOM_DEPOT} {DATE_DEPOT} {MODE_REGLEMENT} {TYPE_COMPTABLE} {NBRE_REGLEMENTS}."), "defaut":u"{NOM_DEPOT} - {DATE_DEPOT}", "obligatoire":True},
-        {"type":"chaine", "label":_("Règlement"), "description":_("Format du libellé des règlements"), "code":"format_reglement", "tip":_("Saisissez le format du libellé des règlements. Vous pouvez utiliser les mots-clés suivants : {IDREGLEMENT} {DATE} {MODE_REGLEMENT} {NOM_FAMILLE} {NUMERO_PIECE} {NOM_PAYEUR} {NUMERO_QUITTANCIER} {DATE_DEPOT} {NOM_DEPOT}."), "defaut":u"{MODE_REGLEMENT} {NOM_FAMILLE}", "obligatoire":True},
+        """_("Formats des libellÃ©s"),
+        {"type":"chaine", "label":_("Client - Prestation"), "description":_("Format du libellÃ© des ventes au client"), "code":"format_clients_ventes", "tip":_("Saisissez le format du libellÃ© du total des ventes. Vous pouvez utiliser les mots-clÃ©s suivants : {DATE_DEBUT} {DATE_FIN}."), "defaut":_("Prestations du {DATE_DEBUT} au {DATE_FIN}"), "obligatoire":True},
+        {"type":"chaine", "label":_("Client - RÃ¨glement"), "description":_("Format du libellÃ© des rÃ¨glements du client"), "code":"format_clients_reglements", "tip":_("Saisissez le format du libellÃ© du total des rÃ¨glements. Vous pouvez utiliser les mots-clÃ©s suivants : {DATE_DEBUT} {DATE_FIN}."), "defaut":_("RÃ¨glements du {DATE_DEBUT} au {DATE_FIN}"), "obligatoire":True},
+        {"type":"chaine", "label":_("Prestation"), "description":_("Format du libellÃ© des prestations"), "code":"format_prestation", "tip":_("Saisissez le format du libellÃ© des prestations. Vous pouvez utiliser les mots-clÃ©s suivants : {NOM_PRESTATION} {DATE_DEBUT} {DATE_FIN}."), "defaut":u"{NOM_PRESTATION}", "obligatoire":True},
+        {"type":"chaine", "label":_("DÃ©pÃ´t"), "description":_("Format du libellÃ© des dÃ©pÃ´ts"), "code":"format_depot", "tip":_("Saisissez le format du libellÃ© des dÃ©pÃ´ts. Vous pouvez utiliser les mots-clÃ©s suivants : {IDDEPOT} {NOM_DEPOT} {DATE_DEPOT} {MODE_REGLEMENT} {TYPE_COMPTABLE} {NBRE_REGLEMENTS}."), "defaut":u"{NOM_DEPOT} - {DATE_DEPOT}", "obligatoire":True},
+        {"type":"chaine", "label":_("RÃ¨glement"), "description":_("Format du libellÃ© des rÃ¨glements"), "code":"format_reglement", "tip":_("Saisissez le format du libellÃ© des rÃ¨glements. Vous pouvez utiliser les mots-clÃ©s suivants : {IDREGLEMENT} {DATE} {MODE_REGLEMENT} {NOM_FAMILLE} {NUMERO_PIECE} {NOM_PAYEUR} {NUMERO_QUITTANCIER} {DATE_DEPOT} {NOM_DEPOT}."), "defaut":u"{MODE_REGLEMENT} {NOM_FAMILLE}", "obligatoire":True},
         ]"""
         CTRL_Parametres.__init__(self, parent, self.listeDonnees)
 
     def Generation(self, format="compta_ebp"):
         if self.Validation() == False:
             return False
-        # Récupération des paramètres, puis test cohérence
+        # RÃ©cupÃ©ration des paramÃ¨tres, puis test cohÃ©rence
         dictParametres = self.GetParametres()
         fDon = Donnees(dictParametres)
         if fDon.coherent == False:
@@ -1864,15 +1864,15 @@ class CTRL_Lanceur(CTRL_Parametres):
         elif encodage == 2:
             iso = 'iso-8859-1'
 
-        # Ligne d'entête
+        # Ligne d'entÃªte
         if dictParametres["ligne_noms_champs"] == True:
             if format in ("compta_quadra_fixe", "compta_matt_fixe"):
                 wx.MessageBox(
-                    "La présence d'une entête dans le fichier générera un message 'ligne incorrecte' lors l'import",
+                    "La prÃ©sence d'une entÃªte dans le fichier gÃ©nÃ©rera un message 'ligne incorrecte' lors l'import",
                     x=1000, y=1000)
             listeLignesTxt.append(self.EnteteLigne(format))
 
-        dlgAttente = PBI.PyBusyInfo(_("Appel de données préalables au traitement..."), parent=None,
+        dlgAttente = PBI.PyBusyInfo(_("Appel de donnÃ©es prÃ©alables au traitement..."), parent=None,
                                     title=_("Veuillez patienter..."),
                                     icon=wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Logo.png"), wx.BITMAP_TYPE_ANY))
         wx.Yield()
@@ -1891,7 +1891,7 @@ class CTRL_Lanceur(CTRL_Parametres):
                             listeLignesTxt.append(self.FormateLigne(format, ligne, numLigne))
                             numLigne += 1
 
-        # Banque: Traitement des lignes de règlements
+        # Banque: Traitement des lignes de rÃ¨glements
         if dictParametres["export_reglements"] == True:
             if dictParametres["option_reglements"] != 0:
                 lignesBanques = fDon.GetReglements_OD()
@@ -1909,7 +1909,7 @@ class CTRL_Lanceur(CTRL_Parametres):
                             numLigne += 1
         del dlgAttente
 
-        # Génération des lignes 'plan comptable', insérées devant les lignes d'écriture
+        # GÃ©nÃ©ration des lignes 'plan comptable', insÃ©rÃ©es devant les lignes d'Ã©criture
         listeCptTxt = []
         numCpt = 0
         for compte, libCompte in fDon.dictPC.items():
@@ -1922,7 +1922,7 @@ class CTRL_Lanceur(CTRL_Parametres):
 
         # Finalisation du texte
         if numLigne == 1:
-            dlg = wx.MessageDialog(self, _("Aucune ligne ne correspond à cette selection !"), _("Information"),
+            dlg = wx.MessageDialog(self, _("Aucune ligne ne correspond Ã  cette selection !"), _("Information"),
                                    wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
@@ -1983,13 +1983,13 @@ class Dialog(wx.Dialog):
         self.DB.SetParam(param="FinCompta", value=dateFin, type="date", user = "Any", unique = True)
 
         # Bandeau
-        intro = _("Sélectionnez les dates de la période à exporter, choisissez le format d'export correspondant à votre logiciel de compatibilité puis renseignez les paramètres nécessaires avant cliquer sur Générer. Vous obtiendrez un fichier qu'il vous suffira d'importer depuis votre logiciel de comptabilité.")
-        titre = _("DLG_Export_compta : Export des écritures comptables")
+        intro = _("SÃ©lectionnez les dates de la pÃ©riode Ã  exporter, choisissez le format d'export correspondant Ã  votre logiciel de compatibilitÃ© puis renseignez les paramÃ¨tres nÃ©cessaires avant cliquer sur GÃ©nÃ©rer. Vous obtiendrez un fichier qu'il vous suffira d'importer depuis votre logiciel de comptabilitÃ©.")
+        titre = _("DLG_Export_compta : Export des Ã©critures comptables")
         self.SetTitle(titre)
         self.ctrl_bandeau = CTRL_Bandeau.Bandeau(self, titre=titre, texte=intro, hauteurHtml=30, nomImage="Images/22x22/Smiley_nul.png")
         
-        # Période
-        self.stbPeriode = wx.StaticBox(self, wx.ID_ANY, _("Période"))
+        # PÃ©riode
+        self.stbPeriode = wx.StaticBox(self, wx.ID_ANY, _("PÃ©riode"))
         self.label_date_debut = wx.StaticText(self.stbPeriode, wx.ID_ANY, "Du")
         self.ctrl_date_debut = CTRL_Saisie_date.Date2(self.stbPeriode)
         self.label_date_fin = wx.StaticText(self.stbPeriode, wx.ID_ANY, _("au"))
@@ -2001,8 +2001,8 @@ class Dialog(wx.Dialog):
         self.stbLogiciel = wx.StaticBox(self, -1, _("Format d'export"))
         self.ctrl_logiciel = CTRL_Logiciel(self.stbLogiciel)
 
-        # Paramètres
-        self.stbParams = wx.StaticBox(self, wx.ID_ANY, _("Paramètres"))
+        # ParamÃ¨tres
+        self.stbParams = wx.StaticBox(self, wx.ID_ANY, _("ParamÃ¨tres"))
         self.ctrl_parametres = CTRL_Lanceur(self.stbParams)
         
         self.bouton_reinit = CTRL_Propertygrid.Bouton_reinit(self.stbParams, self.ctrl_parametres)
@@ -2010,8 +2010,8 @@ class Dialog(wx.Dialog):
 
         # Boutons
         self.bouton_aide = CTRL_Bouton_image.CTRL(self, texte=_("Aide"), cheminImage=Chemins.GetStaticPath("Images/32x32/Aide.png"))
-        self.bouton_ok = CTRL_Bouton_image.CTRL(self, texte=_("Générer le fichier"), cheminImage=Chemins.GetStaticPath("Images/32x32/Disk.png"))
-        self.bouton_recap = CTRL_Bouton_image.CTRL(self, texte=_("Récap des transferts"), cheminImage=Chemins.GetStaticPath("Images/32x32/Facture.png"))
+        self.bouton_ok = CTRL_Bouton_image.CTRL(self, texte=_("GÃ©nÃ©rer le fichier"), cheminImage=Chemins.GetStaticPath("Images/32x32/Disk.png"))
+        self.bouton_recap = CTRL_Bouton_image.CTRL(self, texte=_("RÃ©cap des transferts"), cheminImage=Chemins.GetStaticPath("Images/32x32/Facture.png"))
         self.bouton_fermer = CTRL_Bouton_image.CTRL(self, texte=_("Fermer"), cheminImage=Chemins.GetStaticPath("Images/32x32/Fermer.png"))
 
         self.__set_properties()
@@ -2026,11 +2026,11 @@ class Dialog(wx.Dialog):
         wx.CallAfter(self.ctrl_date_debut.SetFocus)
 
     def __set_properties(self):
-        self.ctrl_date_debut.SetToolTip(wx.ToolTip(_("Saisissez la date de début de la période à exporter")))
-        self.ctrl_date_fin.SetToolTip(wx.ToolTip(_("Saisissez la date de fin de la période à exporter")))
+        self.ctrl_date_debut.SetToolTip(wx.ToolTip(_("Saisissez la date de dÃ©but de la pÃ©riode Ã  exporter")))
+        self.ctrl_date_fin.SetToolTip(wx.ToolTip(_("Saisissez la date de fin de la pÃ©riode Ã  exporter")))
         self.bouton_aide.SetToolTip(wx.ToolTip(_("Cliquez ici pour obtenir de l'aide")))
-        self.bouton_ok.SetToolTip(wx.ToolTip(_("Cliquez ici pour lancer la génération des fichiers d'exportation")))
-        self.bouton_recap.SetToolTip(wx.ToolTip(_("Cliquez ici pour un récapitulatif des exportations")))
+        self.bouton_ok.SetToolTip(wx.ToolTip(_("Cliquez ici pour lancer la gÃ©nÃ©ration des fichiers d'exportation")))
+        self.bouton_recap.SetToolTip(wx.ToolTip(_("Cliquez ici pour un rÃ©capitulatif des exportations")))
         self.bouton_fermer.SetToolTip(wx.ToolTip(_("Cliquez ici pour fermer")))
         self.SetMinSize((700, 680))
 

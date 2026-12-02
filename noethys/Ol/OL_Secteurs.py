@@ -1,7 +1,7 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
-# Application :    Noethys, gestion multi-activitÈs
+# Application :    Noethys, gestion multi-activit√©s
 # Site internet :  www.noethys.com
 # Auteur:           Ivan LUCAS
 # Copyright:       (c) 2010-11 Ivan LUCAS
@@ -32,7 +32,7 @@ class Track(object):
     
 class ListView(FastObjectListView):
     def __init__(self, *args, **kwds):
-        # RÈcupÈration des paramËtres perso
+        # R√©cup√©ration des param√®tres perso
         self.selectionID = None
         self.selectionTrack = None
         self.criteres = ""
@@ -53,7 +53,7 @@ class ListView(FastObjectListView):
         self.donnees = self.GetTracks()
 
     def GetTracks(self):
-        """ RÈcupÈration des donnÈes """
+        """ R√©cup√©ration des donn√©es """
         listeID = None
         db = GestionDB.DB()
         req = """SELECT secteurs.IDsecteur, secteurs.nom, Count(individus.IDindividu) AS nbreTitulaires
@@ -90,7 +90,7 @@ class ListView(FastObjectListView):
             ]
         
         self.SetColumns(liste_Colonnes)
-        self.SetEmptyListMsg(_("Aucun secteur gÈographique"))
+        self.SetEmptyListMsg(_("Aucun secteur g√©ographique"))
         self.SetEmptyListMsgFont(wx.FFont(11, wx.DEFAULT, False, "Tekton"))
         self.SetSortColumn(self.columns[1])
         self.SetObjects(self.donnees)
@@ -104,7 +104,7 @@ class ListView(FastObjectListView):
             self.selectionTrack = None
         self.InitModel()
         self.InitObjectListView()
-        # SÈlection d'un item
+        # S√©lection d'un item
         if self.selectionTrack != None :
             self.SelectObject(self.selectionTrack, deselectOthers=True, ensureVisible=True)
         self.selectionID = None
@@ -121,7 +121,7 @@ class ListView(FastObjectListView):
             noSelection = False
             ID = self.Selection()[0].IDsecteur
                 
-        # CrÈation du menu contextuel
+        # Cr√©ation du menu contextuel
         menuPop = UTILS_Adaptations.Menu()
 
         # Item Modifier
@@ -152,7 +152,7 @@ class ListView(FastObjectListView):
         menuPop.AppendSeparator()
     
         # Item Apercu avant impression
-        item = wx.MenuItem(menuPop, 40, _("AperÁu avant impression"))
+        item = wx.MenuItem(menuPop, 40, _("Aper√ßu avant impression"))
         bmp = wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Apercu.png"), wx.BITMAP_TYPE_PNG)
         item.SetBitmap(bmp)
         menuPop.AppendItem(item)
@@ -170,18 +170,18 @@ class ListView(FastObjectListView):
 
     def Apercu(self, event):
         from Utils import UTILS_Printer
-        prt = UTILS_Printer.ObjectListViewPrinter(self, titre=_("Liste des secteurs gÈographiques"), format="A", orientation=wx.PORTRAIT)
+        prt = UTILS_Printer.ObjectListViewPrinter(self, titre=_("Liste des secteurs g√©ographiques"), format="A", orientation=wx.PORTRAIT)
         prt.Preview()
 
     def Imprimer(self, event):
         from Utils import UTILS_Printer
-        prt = UTILS_Printer.ObjectListViewPrinter(self, titre=_("Liste des secteurs gÈographiques"), format="A", orientation=wx.PORTRAIT)
+        prt = UTILS_Printer.ObjectListViewPrinter(self, titre=_("Liste des secteurs g√©ographiques"), format="A", orientation=wx.PORTRAIT)
         prt.Print()
 
 
     def Ajouter(self, event):
         if UTILS_Utilisateurs.VerificationDroitsUtilisateurActuel("parametrage_secteurs", "creer") == False : return
-        dlg = wx.TextEntryDialog(self, _("Saisissez le nom du nouveau secteur gÈographique :"), _("Saisie d'un nouveau secteur"), "")
+        dlg = wx.TextEntryDialog(self, _("Saisissez le nom du nouveau secteur g√©ographique :"), _("Saisie d'un nouveau secteur"), "")
         if dlg.ShowModal() == wx.ID_OK:
             nom = dlg.GetValue()
             if nom == "":
@@ -200,13 +200,13 @@ class ListView(FastObjectListView):
     def Modifier(self, event):
         if UTILS_Utilisateurs.VerificationDroitsUtilisateurActuel("parametrage_secteurs", "modifier") == False : return
         if len(self.Selection()) == 0 :
-            dlg = wx.MessageDialog(self, _("Vous n'avez sÈlectionnÈ aucun secteur ‡ modifier dans la liste"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Vous n'avez s√©lectionn√© aucun secteur √† modifier dans la liste"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return
         IDsecteur = self.Selection()[0].IDsecteur
         nom = self.Selection()[0].nom
-        dlg = wx.TextEntryDialog(self, _("Modifiez le nom du secteur gÈographique :"), _("Modification d'un secteur"), nom)
+        dlg = wx.TextEntryDialog(self, _("Modifiez le nom du secteur g√©ographique :"), _("Modification d'un secteur"), nom)
         if dlg.ShowModal() == wx.ID_OK:
             nom = dlg.GetValue()
             if nom == "":
@@ -225,12 +225,12 @@ class ListView(FastObjectListView):
     def Supprimer(self, event):
         if UTILS_Utilisateurs.VerificationDroitsUtilisateurActuel("parametrage_secteurs", "supprimer") == False : return
         if len(self.Selection()) == 0 :
-            dlg = wx.MessageDialog(self, _("Vous n'avez sÈlectionnÈ aucun secteur ‡ supprimer dans la liste"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Vous n'avez s√©lectionn√© aucun secteur √† supprimer dans la liste"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return
         if self.Selection()[0].nbreTitulaires > 0 :
-            dlg = wx.MessageDialog(self, _("Il est impossible de supprimer un secteur dÈj‡ assignÈ ‡ un ou plusieurs individus !"), _("Suppression impossible"), wx.OK | wx.ICON_INFORMATION)
+            dlg = wx.MessageDialog(self, _("Il est impossible de supprimer un secteur d√©j√† assign√© √† un ou plusieurs individus !"), _("Suppression impossible"), wx.OK | wx.ICON_INFORMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return
@@ -252,7 +252,7 @@ class BarreRecherche(wx.SearchCtrl):
         self.parent = parent
         self.rechercheEnCours = False
         
-        self.SetDescriptiveText(_("Rechercher un secteur gÈographique..."))
+        self.SetDescriptiveText(_("Rechercher un secteur g√©ographique..."))
         self.ShowSearchButton(True)
         
         self.listView = self.parent.ctrl_listview

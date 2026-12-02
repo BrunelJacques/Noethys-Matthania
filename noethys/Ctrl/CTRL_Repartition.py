@@ -1,7 +1,7 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #-----------------------------------------------------------
-# Application :    Noethys, gestion multi-activités
+# Application :    Noethys, gestion multi-activitÃ©s
 # Site internet :  www.noethys.com
 # Auteur:           Ivan LUCAS
 # Copyright:       (c) 2010-11 Ivan LUCAS
@@ -30,7 +30,7 @@ COULEUR_TOTAL = (0, 238, 0)
         
 
 def PeriodeComplete(mois, annee):
-    listeMois = (_("Janvier"), _("Février"), _("Mars"), _("Avril"), _("Mai"), _("Juin"), _("Juillet"), _("Août"), _("Septembre"), _("Octobre"), _("Novembre"), _("Décembre"))
+    listeMois = (_("Janvier"), _("FÃ©vrier"), _("Mars"), _("Avril"), _("Mai"), _("Juin"), _("Juillet"), _("AoÃ»t"), _("Septembre"), _("Octobre"), _("Novembre"), _("DÃ©cembre"))
     periodeComplete = "%s %d" % (listeMois[mois-1], annee)
     return periodeComplete
 
@@ -50,7 +50,7 @@ class Track(object):
         if self.numero_piece == None :
             self.numero_piece = ""
         self.montant = donnees[8]
-        self.montant_str = "%.2f ¤ " % self.montant
+        self.montant_str = "%.2f â‚¬ " % self.montant
         self.IDpayeur = donnees[9]
         if donnees[10] != None:
             self.nom_payeur = donnees[10]
@@ -79,7 +79,7 @@ class Track(object):
         self.montant_ventilation = donnees[23]
         if self.montant_ventilation == None :
             self.montant_ventilation = 0.0
-        self.montant_ventilation_str = "%.2f ¤ " % self.montant_ventilation
+        self.montant_ventilation_str = "%.2f â‚¬ " % self.montant_ventilation
     
     def GetImageVentilation(self):
         if self.montant_ventilation == None :
@@ -119,16 +119,16 @@ class CTRL(HTL.HyperTreeList):
         DB.Close()
         self.IDcompte_payeur = listeDonnees[0][0]
 
-        # Création des colonnes
+        # CrÃ©ation des colonnes
         listeColonnes = [
             ( _("Date"), 180, wx.ALIGN_LEFT),
             ( _("Mode"), 130, wx.ALIGN_LEFT),
             ( _("Emetteur"), 130, wx.ALIGN_LEFT),
-            ( _("Numéro"), 70, wx.ALIGN_LEFT),
+            ( _("NumÃ©ro"), 70, wx.ALIGN_LEFT),
             ( _("Payeur"), 100, wx.ALIGN_LEFT),
             ( _("Montant"), 70, wx.ALIGN_LEFT),
-            ( _("Ventilé"), 80, wx.ALIGN_LEFT),
-            ( _("Dépôt"), 100, wx.ALIGN_LEFT),
+            ( _("VentilÃ©"), 80, wx.ALIGN_LEFT),
+            ( _("DÃ©pÃ´t"), 100, wx.ALIGN_LEFT),
             ]
         numColonne = 0
         for label, largeur, alignement in listeColonnes :
@@ -146,7 +146,7 @@ class CTRL(HTL.HyperTreeList):
         self.EnableSelectionVista(True)
                     
     def Importation(self):
-        """ Récupération des données """
+        """ RÃ©cupÃ©ration des donnÃ©es """
         listeID = None
         db = GestionDB.DB()
         req = """SELECT 
@@ -183,10 +183,10 @@ class CTRL(HTL.HyperTreeList):
 
 
     def MAJ(self):
-        """ Met à jour (redessine) tout le contrôle """
+        """ Met Ã  jour (redessine) tout le contrÃ´le """
 ##        self.Freeze()
         self.DeleteAllItems()
-        # Création de la racine
+        # CrÃ©ation de la racine
         self.root = self.AddRoot(_("Racine"))
         self.Remplissage()
 ##        self.Thaw() 
@@ -203,7 +203,7 @@ class CTRL(HTL.HyperTreeList):
         self.imgNon = il.Add(wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Interdit.png"), wx.BITMAP_TYPE_PNG))
         self.AssignImageList(il)
         
-        # Création des branches
+        # CrÃ©ation des branches
         for track in listeTracks :
             
             # Niveau 1
@@ -245,7 +245,7 @@ class CTRL(HTL.HyperTreeList):
                         
 ##        self.ExpandAllChildren(self.root)
         
-        # Pour éviter le bus de positionnement des contrôles
+        # Pour Ã©viter le bus de positionnement des contrÃ´les
         self.GetMainWindow().CalculatePositions() 
         
         self.listeTracks = listeTracks

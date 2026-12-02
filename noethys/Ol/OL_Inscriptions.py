@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
 # Application :    Noethys branche Matthania
 # Site internet :  www.noethys.com
@@ -39,12 +39,12 @@ class Track(object):
         self.statut = donnees[13]
 
         # Nom des titulaires de famille
-        self.nomTitulaires = _("IDfamille n∞%d") % self.IDfamille
+        self.nomTitulaires = _("IDfamille n¬∞%d") % self.IDfamille
         if parent.dictFamillesRattachees != None :
             if self.IDfamille in parent.dictFamillesRattachees : 
                 self.nomTitulaires = parent.dictFamillesRattachees[self.IDfamille]["nomsTitulaires"]
 
-        # ValiditÈ de la piËce
+        # Validit√© de la pi√®ce
         if (datetime.date.today() <= self.date_fin and (self.date_desinscription is None or self.date_desinscription >= datetime.date.today())):
             self.valide = True
         else:
@@ -52,7 +52,7 @@ class Track(object):
 
 class ListView(FastObjectListView):
     def __init__(self, *args, **kwds):
-        # RÈcupÈration des paramËtres perso
+        # R√©cup√©ration des param√®tres perso
         self.IDindividu = kwds.pop("IDindividu", None)
         self.dictFamillesRattachees = kwds.pop("dictFamillesRattachees", {} )
         self.activeDoubleclick = kwds.pop("activeDoubleclick", True)
@@ -79,7 +79,7 @@ class ListView(FastObjectListView):
         self.donnees = self.GetTracks()
 
     def GetTracks(self):
-        """ RÈcupÈration des donnÈes """
+        """ R√©cup√©ration des donn√©es """
         listeID = None
         DB = GestionDB.DB()
         req = """
@@ -129,7 +129,7 @@ class ListView(FastObjectListView):
             self.AddNamedImages(dictStatut["code"], wx.Bitmap(Chemins.GetStaticPath("Images/16x16/%s" % dictStatut["image"]), wx.BITMAP_TYPE_PNG))
 
 
-        # CrÈation du imageList avec une taille personnalisÈe
+        # Cr√©ation du imageList avec une taille personnalis√©e
 ##        dictImages = {}
 ##        imageList = wx.ImageList(TAILLE_IMAGE[0], TAILLE_IMAGE[1])
 ##        for track in self.donnees :
@@ -176,9 +176,9 @@ class ListView(FastObjectListView):
                 # ColumnDefn(u"", 'left', TAILLE_IMAGE[0]+1, "", imageGetter=GetLogo),
                 ColumnDefn(_("Date"), 'center', 70, "date_inscription", typeDonnee="date", stringConverter=DateEngFr),
                 ColumnDefn(_("Statut"), 'left', 70, "statut", typeDonnee="texte", stringConverter=FormateStatut, imageGetter=GetImageStatut),
-                ColumnDefn(_("Nom de l'activitÈ"), 'left', 110, "nom_activite", typeDonnee="texte", isSpaceFilling=True),
+                ColumnDefn(_("Nom de l'activit√©"), 'left', 110, "nom_activite", typeDonnee="texte", isSpaceFilling=True),
                 ColumnDefn(_("Groupe"), 'left', 80, "nom_groupe", typeDonnee="texte"),
-                ColumnDefn(_("CatÈgorie de tarifs"), 'left', 110, "nom_categorie", typeDonnee="texte"),
+                ColumnDefn(_("Cat√©gorie de tarifs"), 'left', 110, "nom_categorie", typeDonnee="texte"),
                 ColumnDefn(_("Famille"), 'left', 110, "nomTitulaires", typeDonnee="texte"),
                 ]
         else:
@@ -187,14 +187,14 @@ class ListView(FastObjectListView):
                 # ColumnDefn(u"", 'left', TAILLE_IMAGE[0]+1, "", imageGetter=GetLogo),
                 ColumnDefn(_("Date"), 'center', 70, "date_inscription", typeDonnee="date", stringConverter=DateEngFr),
                 ColumnDefn(_("Statut"), 'left', 70, "statut", typeDonnee="texte", stringConverter=FormateStatut, imageGetter=GetImageStatut),
-                ColumnDefn(_("Nom de l'activitÈ"), 'left', 160, "nom_activite", typeDonnee="texte", isSpaceFilling=True),
+                ColumnDefn(_("Nom de l'activit√©"), 'left', 160, "nom_activite", typeDonnee="texte", isSpaceFilling=True),
                 ColumnDefn(_("Groupe"), 'left', 100, "nom_groupe", typeDonnee="texte"),
-                ColumnDefn(_("CatÈgorie de tarifs"), 'left', 140, "nom_categorie", typeDonnee="texte"),
+                ColumnDefn(_("Cat√©gorie de tarifs"), 'left', 140, "nom_categorie", typeDonnee="texte"),
                 ]
 
         self.rowFormatter = rowFormatter
         self.SetColumns(liste_Colonnes)
-        self.SetEmptyListMsg(_("Aucune activitÈ"))
+        self.SetEmptyListMsg(_("Aucune activit√©"))
         self.SetEmptyListMsgFont(wx.FFont(11, wx.DEFAULT, faceName="Tekton"))
         self.SetSortColumn(self.columns[1])
         self.SetObjects(self.donnees)
@@ -208,7 +208,7 @@ class ListView(FastObjectListView):
             self.selectionTrack = None
         self.InitModel()
         self.InitObjectListView()
-        # SÈlection d'un item
+        # S√©lection d'un item
         if self.selectionTrack != None :
             self.SelectObject(self.selectionTrack, deselectOthers=True, ensureVisible=True)
         self.selectionID = None
@@ -226,7 +226,7 @@ class ListView(FastObjectListView):
             noSelection = False
             ID = self.Selection()[0].IDinscription
                 
-        # CrÈation du menu contextuel
+        # Cr√©ation du menu contextuel
         menuPop = wx.Menu()
 
         # Item Modifier
@@ -266,7 +266,7 @@ class ListView(FastObjectListView):
         menuPop.AppendSeparator()
 
         # Item Envoyer par Email
-        item = wx.MenuItem(menuPop, 40, _("AperÁu avant impression"))
+        item = wx.MenuItem(menuPop, 40, _("Aper√ßu avant impression"))
         bmp = wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Emails_exp.png"), wx.BITMAP_TYPE_PNG)
         item.SetBitmap(bmp)
         menuPop.Append(item)
@@ -281,24 +281,24 @@ class ListView(FastObjectListView):
         
         menuPop.AppendSeparator()
 
-        # GÈnÈration automatique des fonctions standards
+        # G√©n√©ration automatique des fonctions standards
         self.GenerationContextMenu(menuPop, titre=_("Liste des inscriptions"))
 
         self.PopupMenu(menuPop)
         menuPop.Destroy()
 
     def Ajouter(self, event):
-        # Recherche si l'individu est rattachÈ ‡ d'autres familles
+        # Recherche si l'individu est rattach√© √† d'autres familles
         listeNoms = []
         listeFamille = []
-        # VÈrifie que l'individu est rattachÈ comme REPRESENTANT ou ENFANT ‡ une famille
+        # V√©rifie que l'individu est rattach√© comme REPRESENTANT ou ENFANT √† une famille
         if self.dictFamillesRattachees != None :
             valide = False
             for IDfamille, dictFamille in self.dictFamillesRattachees.items() :
                 if dictFamille["IDcategorie"] in (1, 2) :
                     valide = True
             if valide == False :
-                dlg = wx.MessageDialog(self, _("Pour Ítre inscrit ‡ une activitÈ, un individu doit obligatoirement Ítre\nrattachÈ comme reprÈsentant ou enfant ‡ une fiche famille !"), _("Inscription impossible"), wx.OK | wx.ICON_EXCLAMATION)
+                dlg = wx.MessageDialog(self, _("Pour √™tre inscrit √† une activit√©, un individu doit obligatoirement √™tre\nrattach√© comme repr√©sentant ou enfant √† une fiche famille !"), _("Inscription impossible"), wx.OK | wx.ICON_EXCLAMATION)
                 dlg.ShowModal()
                 dlg.Destroy()
                 return
@@ -308,7 +308,7 @@ class ListView(FastObjectListView):
             listeFamille.append(IDfamille)
             listeNoms.append(self.dictFamillesRattachees[IDfamille]["nomsTitulaires"])
         else:
-            # Si rattachÈe ‡ plusieurs familles
+            # Si rattach√©e √† plusieurs familles
             for IDfamille, dictFamille in self.dictFamillesRattachees.items() :
                 IDcategorie = dictFamille["IDcategorie"]
                 if IDcategorie in (1, 2) :
@@ -318,8 +318,8 @@ class ListView(FastObjectListView):
             if len(listeFamille) == 1 :
                 IDfamille = listeFamille[0]
             else:
-                # On demande ‡ quelle famille rattacher cette inscription
-                dlg = wx.SingleChoiceDialog(self, _("Cet individu est rattachÈ ‡ %d familles.\nA quelle famille souhaitez-vous rattacher cette inscription ?") % len(listeNoms), _("Rattachements multiples"), listeNoms, wx.CHOICEDLG_STYLE)
+                # On demande √† quelle famille rattacher cette inscription
+                dlg = wx.SingleChoiceDialog(self, _("Cet individu est rattach√© √† %d familles.\nA quelle famille souhaitez-vous rattacher cette inscription ?") % len(listeNoms), _("Rattachements multiples"), listeNoms, wx.CHOICEDLG_STYLE)
                 if dlg.ShowModal() == wx.ID_OK:
                     indexSelection = dlg.GetSelection()
                     IDfamille = listeFamille[indexSelection]
@@ -328,7 +328,7 @@ class ListView(FastObjectListView):
                     dlg.Destroy()
                     return
         
-        # Recherche de la ville de l'individu pour sÈlection auto de la catÈgorie de tarif
+        # Recherche de la ville de l'individu pour s√©lection auto de la cat√©gorie de tarif
         cp, ville = None, None
         try :
             dictAdresse = self.GetGrandParent().GetPageAvecCode("coords").GetAdresseIndividu()
@@ -337,7 +337,7 @@ class ListView(FastObjectListView):
         except :
             pass
 
-        # Ouverture de la fenÍtre d'inscription
+        # Ouverture de la fen√™tre d'inscription
         from Dlg import DLG_Inscription
         dlg = DLG_Inscription.Dialog(self)
         dlg.SetFamille(listeNoms, listeFamille, IDfamille, False)
@@ -356,10 +356,10 @@ class ListView(FastObjectListView):
             if UTILS_Utilisateurs.VerificationDroitsUtilisateurActuel("individus_inscriptions", "creer", IDactivite=IDactivite) == False :
                 return
 
-            # VÈrifie que l'individu n'est pas dÈj‡ inscrit ‡ cette activite
+            # V√©rifie que l'individu n'est pas d√©j√† inscrit √† cette activite
             for inscription in self.donnees :
                 if inscription.IDactivite == IDactivite and inscription.IDfamille == IDfamille :
-                    dlg2 = wx.MessageDialog(self, _("Individu dÈj‡ inscrit ‡ l'activitÈ '%s' !") % inscription.nom_activite, _("Erreur de saisie"), wx.OK | wx.ICON_ERROR)
+                    dlg2 = wx.MessageDialog(self, _("Individu d√©j√† inscrit √† l'activit√© '%s' !") % inscription.nom_activite, _("Erreur de saisie"), wx.OK | wx.ICON_ERROR)
                     dlg2.ShowModal()
                     dlg2.Destroy()
                     dlg.Destroy()
@@ -380,12 +380,12 @@ class ListView(FastObjectListView):
             IDinscription = DB.ReqInsert("inscriptions", listeDonnees)
             DB.Close()
 
-            # MÈmorise l'action dans l'historique
+            # M√©morise l'action dans l'historique
             UTILS_Historique.InsertActions([{
                 "IDindividu" : self.IDindividu,
                 "IDfamille" : IDfamille,
                 "IDcategorie" : 18,
-                "action" : _("Inscription ‡ l'activitÈ '%s' sur le groupe '%s' avec la tarification '%s'") % (nomActivite, nomGroupe, nomCategorie)
+                "action" : _("Inscription √† l'activit√© '%s' sur le groupe '%s' avec la tarification '%s'") % (nomActivite, nomGroupe, nomCategorie)
                 },])
 
             # Actualise l'affichage
@@ -400,12 +400,12 @@ class ListView(FastObjectListView):
 
     def Modifier(self, event):
         if len(self.Selection()) == 0 :
-            dlg = wx.MessageDialog(self, _("Vous n'avez sÈlectionnÈ aucune inscription ‡ modifier dans la liste !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Vous n'avez s√©lectionn√© aucune inscription √† modifier dans la liste !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return
 
-        # Recherche si l'individu est rattachÈ ‡ d'autres familles
+        # Recherche si l'individu est rattach√© √† d'autres familles
         listeNoms = []
         listeFamille = []
         for IDfamille, dictFamille in self.dictFamillesRattachees.items() :
@@ -447,12 +447,12 @@ class ListView(FastObjectListView):
             DB.ReqMAJ("inscriptions", listeDonnees, "IDinscription", IDinscription)
             DB.Close()
 
-            # MÈmorise l'action dans l'historique
+            # M√©morise l'action dans l'historique
             UTILS_Historique.InsertActions([{
                 "IDindividu" : self.IDindividu,
                 "IDfamille" : IDfamille,
                 "IDcategorie" : 20,
-                "action" : _("Modification de l'inscription ‡ l'activitÈ '%s' sur le groupe '%s' avec la tarification '%s'") % (nomActivite, nomGroupe, nomCategorie)
+                "action" : _("Modification de l'inscription √† l'activit√© '%s' sur le groupe '%s' avec la tarification '%s'") % (nomActivite, nomGroupe, nomCategorie)
                 },])
 
             # Actualise l'affichage
@@ -461,7 +461,7 @@ class ListView(FastObjectListView):
 
     def Supprimer(self, event):
         if len(self.Selection()) == 0 :
-            dlg = wx.MessageDialog(self, _("Vous n'avez sÈlectionnÈ aucune inscription ‡ supprimer dans la liste"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Vous n'avez s√©lectionn√© aucune inscription √† supprimer dans la liste"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return
@@ -485,7 +485,7 @@ class ListView(FastObjectListView):
         DB.ExecuterReq(req)
         listeConso = DB.ResultatReq()
         if len(listeConso) > 0 :
-            dlg = wx.MessageDialog(self, _("Il existe dÈj‡ %d consommations enregistrÈes sur cette inscription. \n\nIl est donc impossible de la supprimer !") % len(listeConso), _("Annulation impossible"), wx.OK | wx.ICON_ERROR)
+            dlg = wx.MessageDialog(self, _("Il existe d√©j√† %d consommations enregistr√©es sur cette inscription. \n\nIl est donc impossible de la supprimer !") % len(listeConso), _("Annulation impossible"), wx.OK | wx.ICON_ERROR)
             dlg.ShowModal()
             dlg.Destroy()
             DB.Close() 
@@ -508,7 +508,7 @@ class ListView(FastObjectListView):
                 if IDprestation not in listePrestationsNormales : 
                     listePrestationsNormales.append(IDprestation)
         if len(listePrestations) - len(listePrestationsForfait) > 0 :
-            dlg = wx.MessageDialog(self, _("Il existe dÈj‡ %d prestations enregistrÈes sur cette inscription. \n\nIl est donc impossible de la supprimer !") % len(listePrestations), _("Annulation impossible"), wx.OK | wx.ICON_ERROR)
+            dlg = wx.MessageDialog(self, _("Il existe d√©j√† %d prestations enregistr√©es sur cette inscription. \n\nIl est donc impossible de la supprimer !") % len(listePrestations), _("Annulation impossible"), wx.OK | wx.ICON_ERROR)
             dlg.ShowModal()
             dlg.Destroy()
             DB.Close() 
@@ -518,14 +518,14 @@ class ListView(FastObjectListView):
 
         # Demande de confirmation
         if len(listePrestationsForfait) == 0 : texteForfait = ""
-        elif len(listePrestationsForfait) == 1 : texteForfait = _("\n\n(La prestation associÈe sera Ègalement supprimÈe)")
-        else : texteForfait = _("\n\n(Les %d prestations associÈes seront Ègalement supprimÈes)") % len(listePrestationsForfait)
+        elif len(listePrestationsForfait) == 1 : texteForfait = _("\n\n(La prestation associ√©e sera √©galement supprim√©e)")
+        else : texteForfait = _("\n\n(Les %d prestations associ√©es seront √©galement supprim√©es)") % len(listePrestationsForfait)
         dlg = wx.MessageDialog(self, _("Souhaitez-vous vraiment supprimer cette inscription ?%s") % texteForfait, _("Suppression"), wx.YES_NO|wx.NO_DEFAULT|wx.CANCEL|wx.ICON_INFORMATION)
         if dlg.ShowModal() == wx.ID_YES :
             IDinscription = self.Selection()[0].IDinscription
             DB = GestionDB.DB()
             DB.ReqDEL("inscriptions", "IDinscription", IDinscription)
-            # Suppression des forfaits associÈs dÈj‡ saisis
+            # Suppression des forfaits associ√©s d√©j√† saisis
             for IDprestation in listePrestationsForfait :
                 DB.ReqDEL("prestations", "IDprestation", IDprestation)
                 DB.ReqDEL("consommations", "IDprestation", IDprestation)
@@ -533,12 +533,12 @@ class ListView(FastObjectListView):
                 DB.ReqDEL("ventilation", "IDprestation", IDprestation)
             DB.Close() 
             
-            # MÈmorise l'action dans l'historique
+            # M√©morise l'action dans l'historique
             UTILS_Historique.InsertActions([{
                 "IDindividu" : self.IDindividu,
                 "IDfamille" : IDfamille,
                 "IDcategorie" : 19, 
-                "action" : _("Suppression de l'inscription ‡ l'activitÈ '%s'") % nomActivite
+                "action" : _("Suppression de l'inscription √† l'activit√© '%s'") % nomActivite
                 },])
                 
             # Actualise l'affichage
@@ -546,7 +546,7 @@ class ListView(FastObjectListView):
         dlg.Destroy()
 
     def GetCompteFamille(self, IDfamille=None):
-        """ RÈcupËre le compte_payeur par dÈfaut de la famille """
+        """ R√©cup√®re le compte_payeur par d√©faut de la famille """
         DB = GestionDB.DB()
         req = """SELECT IDfamille, IDcompte_payeur
         FROM familles
@@ -559,8 +559,8 @@ class ListView(FastObjectListView):
         return IDcompte_payeur
 
     def GetListeActivites(self):
-        """ Retourne la liste des activitÈs sur lesquelles l'individu est inscrit """
-        """ Sert pour le ctrl DLG_Individu_inscriptions (saisir d'un forfait datÈ) """
+        """ Retourne la liste des activit√©s sur lesquelles l'individu est inscrit """
+        """ Sert pour le ctrl DLG_Individu_inscriptions (saisir d'un forfait dat√©) """
         listeActivites = []
         for track in self.donnees :
             listeActivites.append(track.IDactivite)
@@ -569,7 +569,7 @@ class ListView(FastObjectListView):
 
     def EditerConfirmation(self, event):
         if len(self.Selection()) == 0 :
-            dlg = wx.MessageDialog(self, _("Vous n'avez sÈlectionnÈ aucune inscription dans la liste !"), _("Erreur"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Vous n'avez s√©lectionn√© aucune inscription dans la liste !"), _("Erreur"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return

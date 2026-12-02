@@ -1,7 +1,7 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
-# Application :    Noethys, gestion multi-activités
+# Application :    Noethys, gestion multi-activitÃ©s
 # Site internet :  www.noethys.com
 # Auteur:          Ivan LUCAS
 # Copyright:       (c) 2010-17 Ivan LUCAS
@@ -29,8 +29,8 @@ from Dlg.DLG_Portail_demandes import CTRL_Log
 import wx.lib.agw.ultimatelistctrl as ULC
 
 
-DICT_RENSEIGNEMENTS = {"nom" : "Nom", "prenom" : "Prénom", "date_naiss" : "date de naissance", "cp_naiss" : "CP de naissance", "ville_naiss" : "Ville de naissance", "adresse_auto" : "Adresse rattachée", "rue_resid" : "Rue de l'adresse", "cp_resid" : "CP de l'adresse", "ville_resid" : "Ville de l'adresse",
-                    "tel_domicile" : "Tél. Domicile", "tel_mobile" : "Tél. Mobile", "mail" : "Email", "profession" : "Profession", "employeur" : "Employeur", "travail_tel" : "Tél. Pro.", "travail_mail" : "Email Pro."}
+DICT_RENSEIGNEMENTS = {"nom" : "Nom", "prenom" : "PrÃ©nom", "date_naiss" : "date de naissance", "cp_naiss" : "CP de naissance", "ville_naiss" : "Ville de naissance", "adresse_auto" : "Adresse rattachÃ©e", "rue_resid" : "Rue de l'adresse", "cp_resid" : "CP de l'adresse", "ville_resid" : "Ville de l'adresse",
+                    "tel_domicile" : "TÃ©l. Domicile", "tel_mobile" : "TÃ©l. Mobile", "mail" : "Email", "profession" : "Profession", "employeur" : "Employeur", "travail_tel" : "TÃ©l. Pro.", "travail_mail" : "Email Pro."}
 
 
 
@@ -40,7 +40,7 @@ class CTRL_Adresse_auto(wx.Choice):
         wx.Choice.__init__(self, parent, -1, size=size)
         self.parent = parent
         self.IDindividu = IDindividu
-        self.SetToolTip(wx.ToolTip(_("Sélectionnez une adresse de rattachement ou saisissez une adresse")))
+        self.SetToolTip(wx.ToolTip(_("SÃ©lectionnez une adresse de rattachement ou saisissez une adresse")))
 
     def MAJ(self):
         if self.parent.IDindividu != None:
@@ -52,7 +52,7 @@ class CTRL_Adresse_auto(wx.Choice):
     def GetListeDonnees(self):
         DB = GestionDB.DB()
 
-        # Recherche des familles rattachées de l'individu
+        # Recherche des familles rattachÃ©es de l'individu
         req = """SELECT IDrattachement, IDindividu, IDfamille, IDcategorie, titulaire
         FROM rattachements
         WHERE IDindividu=%d;""" % self.parent.IDindividu
@@ -68,11 +68,11 @@ class CTRL_Adresse_auto(wx.Choice):
             condition = "(%s)" % listeFamilles[0]
         else:
             condition = str(tuple(listeFamilles))
-        # Recherche des représentants des familles rattachées
+        # Recherche des reprÃ©sentants des familles rattachÃ©es
         req = """SELECT individus.IDindividu, individus.nom, individus.prenom, rue_resid, cp_resid, ville_resid, tel_domicile
         FROM rattachements
         LEFT JOIN individus ON individus.IDindividu = rattachements.IDindividu
-        WHERE IDfamille IN %s;""" % condition  # J'ai enlevé ici "IDcategorie=1 AND " pour afficher également les contacts
+        WHERE IDfamille IN %s;""" % condition  # J'ai enlevÃ© ici "IDcategorie=1 AND " pour afficher Ã©galement les contacts
         DB.ExecuterReq(req,MsgBox="ExecuterReq")
         listeDonnees = DB.ResultatReq()
         DB.Close()
@@ -214,28 +214,28 @@ class CTRL_Renseignements(ULC.UltimateListCtrl):
         """ Remplissage """
         self.dictControles = {}
 
-        # Création des colonnes
+        # CrÃ©ation des colonnes
         largeurColonneDonnee = 300
         self.InsertColumn(0, _("Champ"), width=180)
         self.InsertColumn(1, _("Valeur"), width=largeurColonneDonnee+5, format=ULC.ULC_FORMAT_LEFT)
 
-        # Création des lignes
+        # CrÃ©ation des lignes
         self.liste_lignes = [
             {"code": "nom", "label": _("Nom de famille"), "ctrl": wx.TextCtrl(self, -1, "", size=(largeurColonneDonnee, -1))},
-            {"code": "prenom", "label": _("Prénom"), "ctrl": wx.TextCtrl(self, -1, "", size=(largeurColonneDonnee, -1))},
+            {"code": "prenom", "label": _("PrÃ©nom"), "ctrl": wx.TextCtrl(self, -1, "", size=(largeurColonneDonnee, -1))},
 
             {"code": "date_naiss", "label": _("Date de naissance"), "ctrl": CTRL_Saisie_date.Date2(self, size=(largeurColonneDonnee, -1))},
             {"code": "ville_naiss", "label": _("Ville de naissance"), "ctrl": CTRL_Saisie_adresse.Adresse(self, size=(largeurColonneDonnee, -1))},
 
             {"code": "adresse", "label": _("Adresse"), "ctrl": Adresse(self, IDindividu=self.IDindividu, size=(largeurColonneDonnee, 100))},
 
-            {"code": "tel_domicile", "label": _("Tél. Domicile"), "ctrl": CTRL_Saisie_tel.Tel(self, intitule=_("Domicile"), size=(largeurColonneDonnee, -1))},
-            {"code": "tel_mobile", "label": _("Tél. Mobile"), "ctrl": CTRL_Saisie_tel.Tel(self, intitule=_("Mobile"), size=(largeurColonneDonnee, -1))},
+            {"code": "tel_domicile", "label": _("TÃ©l. Domicile"), "ctrl": CTRL_Saisie_tel.Tel(self, intitule=_("Domicile"), size=(largeurColonneDonnee, -1))},
+            {"code": "tel_mobile", "label": _("TÃ©l. Mobile"), "ctrl": CTRL_Saisie_tel.Tel(self, intitule=_("Mobile"), size=(largeurColonneDonnee, -1))},
             {"code": "mail", "label": _("Email"), "ctrl": CTRL_Saisie_mail.Mail(self, size=(largeurColonneDonnee, -1))},
 
             {"code": "profession", "label": _("Profession"), "ctrl": wx.TextCtrl(self, -1, "", size=(largeurColonneDonnee, -1))},
             {"code": "employeur", "label": _("Employeur"), "ctrl": wx.TextCtrl(self, -1, "", size=(largeurColonneDonnee, -1))},
-            {"code": "travail_tel", "label": _("Tél. Pro."), "ctrl": CTRL_Saisie_tel.Tel(self, intitule=_("Tél.Pro."), size=(largeurColonneDonnee, -1))},
+            {"code": "travail_tel", "label": _("TÃ©l. Pro."), "ctrl": CTRL_Saisie_tel.Tel(self, intitule=_("TÃ©l.Pro."), size=(largeurColonneDonnee, -1))},
             {"code": "travail_mail", "label": _("Email Pro."), "ctrl": CTRL_Saisie_mail.Mail(self, size=(largeurColonneDonnee, -1))},
             ]
 
@@ -247,7 +247,7 @@ class CTRL_Renseignements(ULC.UltimateListCtrl):
             self.InsertStringItem(index, ligne["label"], it_kind=1)
             self.SetItemPyData(index, ligne)
 
-            # Type de donnée
+            # Type de donnÃ©e
             item = self.GetItem(index, 1)
             ctrl = ligne["ctrl"]
             ctrl.SetBackgroundColour(wx.Colour(255, 255, 255))
@@ -275,7 +275,7 @@ class CTRL_Renseignements(ULC.UltimateListCtrl):
         self.Layout()
 
     def OnCheck(self, event):
-        """ Quand une sélection d'activités est effectuée... """
+        """ Quand une sÃ©lection d'activitÃ©s est effectuÃ©e... """
         index = event.m_itemIndex
         item = self.GetItem(index, 0)
         etat = item.IsChecked()
@@ -379,13 +379,13 @@ class Dialog(wx.Dialog):
         self.reponse = ""
 
         # Bandeau
-        intro = _("Vous pouvez gérer ici la demande de façon manuelle. Commencez par cliquer sur le bouton 'Appliquer la demande' pour voir apparaître les modifications demandées sur le portail. Vous pouvez alors effectuer manuellement d'éventuelles modifications avant de valider.")
+        intro = _("Vous pouvez gÃ©rer ici la demande de faÃ§on manuelle. Commencez par cliquer sur le bouton 'Appliquer la demande' pour voir apparaÃ®tre les modifications demandÃ©es sur le portail. Vous pouvez alors effectuer manuellement d'Ã©ventuelles modifications avant de valider.")
         titre = _("Traitement manuel des renseignements")
         self.SetTitle(titre)
         self.ctrl_bandeau = CTRL_Bandeau.Bandeau(self, titre=titre, texte=intro, hauteurHtml=30, nomImage="Images/32x32/Cotisation.png")
 
-        # Détail demande
-        self.box_demande_staticbox = wx.StaticBox(self, wx.ID_ANY, _("Détail de la demande"))
+        # DÃ©tail demande
+        self.box_demande_staticbox = wx.StaticBox(self, wx.ID_ANY, _("DÃ©tail de la demande"))
         self.ctrl_demande = CTRL_Html(self, couleurFond=self.GetBackgroundColour())
         self.ctrl_demande.SetMinSize((275, 100))
 
@@ -394,7 +394,7 @@ class Dialog(wx.Dialog):
         self.ctrl_renseignements = CTRL_Renseignements(self)
 
         # Journal
-        self.box_journal_staticbox = wx.StaticBox(self, wx.ID_ANY, _("Journal d'évènements"))
+        self.box_journal_staticbox = wx.StaticBox(self, wx.ID_ANY, _("Journal d'Ã©vÃ¨nements"))
         self.ctrl_log = CTRL_Log(self)
         self.ctrl_log.SetMinSize((100, 80))
         self.bouton_traiter = CTRL_Bouton_image.CTRL(self, texte=_("Appliquer la demande"), cheminImage="Images/32x32/Fleche_bas.png")
@@ -510,7 +510,7 @@ class Dialog(wx.Dialog):
     def OnBoutonTraiter(self, event=None):
         self.parent.EcritLog(_("Application de la demande de modification de renseignements"), self.ctrl_log)
 
-        # Recherche le détail des renseignements associés
+        # Recherche le dÃ©tail des renseignements associÃ©s
         DB = GestionDB.DB()
         req = """SELECT champ, valeur
         FROM portail_renseignements
@@ -563,21 +563,21 @@ class Dialog(wx.Dialog):
                 liste_champs_importes.append(champ)
 
             except Exception as err:
-                self.parent.EcritLog(_("Le champ '%s' n'a pas pu être importé. Erreur : %s") % (DICT_RENSEIGNEMENTS[champ], err), self.ctrl_log)
+                self.parent.EcritLog(_("Le champ '%s' n'a pas pu Ãªtre importÃ©. Erreur : %s") % (DICT_RENSEIGNEMENTS[champ], err), self.ctrl_log)
                 listeAnomalies.append(champ)
 
-        # Création du texte de réponse
+        # CrÃ©ation du texte de rÃ©ponse
         if len(liste_champs_importes) == 0 :
-            reponse = _("Aucun renseignement modifié")
+            reponse = _("Aucun renseignement modifiÃ©")
         elif len(liste_champs_importes) == 1 :
-            reponse = _("1 renseignement modifié")
+            reponse = _("1 renseignement modifiÃ©")
         else :
-            reponse = _("%d renseignements modifiés") % len(liste_champs_importes)
+            reponse = _("%d renseignements modifiÃ©s") % len(liste_champs_importes)
 
         if len(liste_champs_importes) > 0 :
             reponse += " (%s)" % ", ".join([DICT_RENSEIGNEMENTS[champ] for champ in liste_champs_importes])
 
-        self.parent.EcritLog(_("Réponse : %s") % reponse, self.ctrl_log)
+        self.parent.EcritLog(_("RÃ©ponse : %s") % reponse, self.ctrl_log)
 
         self.reponse = reponse
 
@@ -599,7 +599,7 @@ class Dialog(wx.Dialog):
                     dlg.Destroy()
                     return False
 
-            # Préparation des données à sauvegarder
+            # PrÃ©paration des donnÃ©es Ã  sauvegarder
             if "date" in champ:
                 listeDonnees.append((champ, ctrl.GetDate()))
             elif "adresse" in champ:

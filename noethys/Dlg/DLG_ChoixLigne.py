@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
 # Application :    Noethys, Matthania
 # Auteur:           Ivan LUCAS, JB, Jacques Brunel
@@ -80,7 +80,7 @@ class OLVchoixFamille(FastObjectListView):
                         else: et = ''
                         self.dicFamille[IDfamille]['ville'] += (et + villeInd)
 
-            # Transposition des données SQL avec les noms de champs utilisés en track
+            # Transposition des donnÃ©es SQL avec les noms de champs utilisÃ©s en track
             for key in list(self.dicFamille.keys()):
                 i = 0
                 record = {}
@@ -89,7 +89,7 @@ class OLVchoixFamille(FastObjectListView):
                     record[champ] = item[i]
                     i= i +1
                 donnees.append(record)
-            #Transpose les données de type listes avec clés en objets tracks avec attributs pour OLV
+            #Transpose les donnÃ©es de type listes avec clÃ©s en objets tracks avec attributs pour OLV
             listeOLV = []
             for item in donnees:
                 track = TrackFamille(item)
@@ -110,7 +110,7 @@ class OLVchoixFamille(FastObjectListView):
             ColumnDefn("Ville", "left", 150, "ville",typeDonnee="texte",isSpaceFilling = True),
             ]
         self.SetColumns(liste_Colonnes)
-        self.SetEmptyListMsg(_("Aucune famille définie"))
+        self.SetEmptyListMsg(_("Aucune famille dÃ©finie"))
         self.SetEmptyListMsgFont(wx.FFont(11, wx.DEFAULT, faceName="Tekton"))
         self.SetSortColumn(self.columns[1])
         self.SetObjects(self.listeOLV)
@@ -132,7 +132,7 @@ class DlgChoixFamille(wx.Dialog):
         self.label_famille = wx.StaticText(self, -1, _("Famille choisie :"))
         self.olv_famille = OLVchoixFamille(self)
         self.olv_famille.Select(0)
-        self.olv_famille.SetToolTip(_("Sélectionnez lafamille parmi la liste"))
+        self.olv_famille.SetToolTip(_("SÃ©lectionnez lafamille parmi la liste"))
         self.ctrl_recherche = CTRL_Outils(self, listview=self.olv_famille)
         self.bouton_ok = CTRL_Bouton_image.CTRL(self, texte=_("Choisir"), cheminImage="Images/32x32/Valider.png")
         self.bouton_annuler = wx.BitmapButton(self, wx.ID_CANCEL, wx.Bitmap(Chemins.GetStaticPath("Images/BoutonsImages/Annuler_L72.png"), wx.BITMAP_TYPE_ANY))
@@ -224,7 +224,7 @@ class OLVchoixArticles(FastObjectListView):
             if retour != "ok" : DB.AfficheErr(self,retour)
             recordset = DB.ResultatReq()
             DB.Close()
-            # Transposition des données SQL avec les noms de champs utilisés en track
+            # Transposition des donnÃ©es SQL avec les noms de champs utilisÃ©s en track
             for item in recordset:
                 i = 0
                 record = {}
@@ -232,7 +232,7 @@ class OLVchoixArticles(FastObjectListView):
                     record[champ] = item[i]
                     i= i +1
                 donnees.append(record)
-            #Transpose les données de type listes avec clés en objets tracks avec attributs pour OLV
+            #Transpose les donnÃ©es de type listes avec clÃ©s en objets tracks avec attributs pour OLV
             listeOLV = []
             for item in donnees:
                 track = Track(item)
@@ -252,7 +252,7 @@ class OLVchoixArticles(FastObjectListView):
             ColumnDefn("Prix1", "right", 100, "prixUnit",typeDonnee="montant",stringConverter="%.2f"),
             ]
         self.SetColumns(liste_Colonnes)
-        self.SetEmptyListMsg(_("Aucun article défini"))
+        self.SetEmptyListMsg(_("Aucun article dÃ©fini"))
         self.SetEmptyListMsgFont(wx.FFont(11, wx.DEFAULT, faceName="Tekton"))
         self.SetSortColumn(self.columns[0])
         self.CreateCheckStateColumn()
@@ -267,10 +267,10 @@ class DlgChoixArticle(wx.Dialog):
         self.parent = parent
         self.niveau = niveau
         self.choix = None
-        self.label_article = wx.StaticText(self, -1, _("Article à ajouter :"))
+        self.label_article = wx.StaticText(self, -1, _("Article Ã  ajouter :"))
         self.olv_article = OLVchoixArticles(self,niveau)
         self.olv_article.Select(0)
-        self.olv_article.SetToolTip(_("Sélectionnez l'article parmi la liste"))
+        self.olv_article.SetToolTip(_("SÃ©lectionnez l'article parmi la liste"))
         self.ctrl_recherche = CTRL_Outils(self, listview=self.olv_article)
         self.bouton_gestionTarifs = CTRL_Bouton_image.CTRL(self, texte=_("Gestion Tarifs"), cheminImage="Images/32x32/Configuration.png")
         self.bouton_gestionArticles = CTRL_Bouton_image.CTRL(self, texte=_("Gestion Articles"), cheminImage="Images/32x32/Configuration.png")
@@ -309,12 +309,12 @@ class DlgChoixArticle(wx.Dialog):
         self.CenterOnScreen()
 
     def OnBoutonOk(self, event):
-        # Coche l'enregistrement selectionné
+        # Coche l'enregistrement selectionnÃ©
         for obj in self.olv_article.GetSelectedObjects():
             self.olv_article.SetCheckState(obj, True)
 
         if not self.niveau == 'Famille':
-            # Nouvelle instance olv pour récupérer les lignes selectionnées
+            # Nouvelle instance olv pour rÃ©cupÃ©rer les lignes selectionnÃ©es
             olv_selection = OLVchoixArticles(self)
             olv_selection.listeOLV=[]
             for obj in self.olv_article.GetObjects():
@@ -332,13 +332,13 @@ class DlgChoixArticle(wx.Dialog):
         self.EndModal(wx.ID_OK)
 
     def GetOlv(self):
-        # Nouvel accès après End pour récupérer les lignes selectionnées
+        # Nouvel accÃ¨s aprÃ¨s End pour rÃ©cupÃ©rer les lignes selectionnÃ©es
         olv_selection = OLVchoixArticles(self)
         olv_selection.listeOLV=[]
         for obj in self.olv_article.GetObjects():
             if self.olv_article.IsChecked(obj):
                 olv_selection.listeOLV.append(obj)
-                # pour assurer l'équivalence selon les origines de demande
+                # pour assurer l'Ã©quivalence selon les origines de demande
                 obj.quantite = obj.qte
         olv_selection.SetObjects(olv_selection.listeOLV)
         for obj in olv_selection:

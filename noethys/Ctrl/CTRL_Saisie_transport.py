@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 # -----------------------------------------------------------
 # Application :    Noethys, Modif des modes de transports ajout intercamp
 # Site internet :  www.noethys.com
@@ -24,7 +24,7 @@ from Dlg import DLG_Saisie_adresse
 
 from Data.DATA_Tables import DB_DATA as DICT_TABLES
 
-# catégories de moyens de transports et des contrôles qui devront être visibles
+# catÃ©gories de moyens de transports et des contrÃ´les qui devront Ãªtre visibles
 DICT_CATEGORIES = {
 
     "avion": {"label": _("Avion"), "image": "Avion",
@@ -56,11 +56,11 @@ DICT_CATEGORIES = {
                     "controles": []},
 }
 
-# définition des différents contrôles pouvant être utilisés, tous sont positionnés en aveugle
+# dÃ©finition des diffÃ©rents contrÃ´les pouvant Ãªtre utilisÃ©s, tous sont positionnÃ©s en aveugle
 """
-la valeur de "ctrl" sera exécutée par eval(), la valeur de 'catégorie' du ctrl  n'est pas celle de DICT_CATEGORIES de ce module.
- C'est la catégorie utilisée dans les tables des items, mais aussi dans les DIC_CATEGORIES des modules: DLG_Arrets,DLG_Lignes etc.
-On veillera à ce que le dernier mot du code du contrôle soit celui de sa catégorie car plus facile à extraire.
+la valeur de "ctrl" sera exÃ©cutÃ©e par eval(), la valeur de 'catÃ©gorie' du ctrl  n'est pas celle de DICT_CATEGORIES de ce module.
+ C'est la catÃ©gorie utilisÃ©e dans les tables des items, mais aussi dans les DIC_CATEGORIES des modules: DLG_Arrets,DLG_Lignes etc.
+On veillera Ã  ce que le dernier mot du code du contrÃ´le soit celui de sa catÃ©gorie car plus facile Ã  extraire.
 """
 DICT_CONTROLES = {
     "generalites": [
@@ -74,12 +74,12 @@ DICT_CONTROLES = {
         {"code": "ligne_train", "label": _("Ligne Train"),
          "ctrl": "CTRL_Lignes(self, categorie='train')"},
 
-        {"code": "numero_avion", "label": _("N° de vol"),
+        {"code": "numero_avion", "label": _("NÂ° de vol"),
          "ctrl": "CTRL_Numero(self, categorie='avion')"},
-        {"code": "numero_train", "label": _("N° de train"),
+        {"code": "numero_train", "label": _("NÂ° de train"),
          "ctrl": "CTRL_Numero(self, categorie='train')"},
 
-        {"code": "details", "label": _("Détails"), "ctrl": "CTRL_Details(self)"},
+        {"code": "details", "label": _("DÃ©tails"), "ctrl": "CTRL_Details(self)"},
         {"code": "observations", "label": _("Observ."),
          "ctrl": "CTRL_Observations(self)"},
     ],
@@ -89,9 +89,9 @@ DICT_CONTROLES = {
         {"code": "date_heure", "label": _("Heure"), "ctrl": "CTRL_DateHeure(self)"},
 
         {"code": "arret_intercamp",  "label": _("Finit intercamp"),   "ctrl": "CTRL_Arrets(self, categorie='intercamp')"},
-        {"code": "arret_navette","label": _("Info sur pièce"), "ctrl": "CTRL_Arrets(self, categorie='navette')"},
+        {"code": "arret_navette","label": _("Info sur piÃ¨ce"), "ctrl": "CTRL_Arrets(self, categorie='navette')"},
 
-        {"code": "aeroport", "label": _("Aéroport"),
+        {"code": "aeroport", "label": _("AÃ©roport"),
          "ctrl": "CTRL_Lieux(self, categorie='aeroport')"},
 
         {"code": "gare", "label": _("Gare/Lieu"),
@@ -105,12 +105,12 @@ DICT_CONTROLES = {
         {"code": "date", "label": _("Date"), "ctrl": "CTRL_Date(self)"},
         {"code": "date_heure", "label": _("Heure"), "ctrl": "CTRL_DateHeure(self)"},
 
-        {"code": "arret_intercamp", "label": _("Débute intercamp"),
+        {"code": "arret_intercamp", "label": _("DÃ©bute intercamp"),
          "ctrl": "CTRL_Arrets(self, categorie='intercamp')"},
-        {"code": "arret_navette", "label": _("Info sur pièce"),
+        {"code": "arret_navette", "label": _("Info sur piÃ¨ce"),
          "ctrl": "CTRL_Arrets(self, categorie='navette')"},
 
-        {"code": "aeroport", "label": _("Aéroport"),
+        {"code": "aeroport", "label": _("AÃ©roport"),
          "ctrl": "CTRL_Lieux(self, categorie='aeroport')"},
         {"code": "gare", "label": _("Gare/Lieu"),
          "ctrl": "CTRL_Lieux(self, categorie='gare')"},
@@ -122,7 +122,7 @@ DICT_CONTROLES = {
 # le lancement des actions menus est dans 'MenuTransports.dict_actions', qui pointe les fonctions idoines A GERER
 
 def GetDic_rub_ctrl_Utiles():
-    # retourne la structure DICT_CONTROLES épuré des contrôles non présents dans DICT_CATEGORIES[x]["controles"], donc inutiles
+    # retourne la structure DICT_CONTROLES Ã©purÃ© des contrÃ´les non prÃ©sents dans DICT_CATEGORIES[x]["controles"], donc inutiles
     dict_controles = {"generalites": [], "depart": [], "arrivee": []}
     for categorie, dicCategorie in DICT_CATEGORIES.items():
         for ctrl in dicCategorie["controles"]:
@@ -135,7 +135,7 @@ def GetDic_rub_ctrl_Utiles():
 
 
 def GetDic_ctrl_Utiles():
-    # retourne un dictionnaire avec pour clé le nom du controle
+    # retourne un dictionnaire avec pour clÃ© le nom du controle
     dicControles = {}
     for rubrique, lstCtrl in GetDic_rub_ctrl_Utiles().items():
         for ctrl in lstCtrl:
@@ -146,7 +146,7 @@ def GetDic_ctrl_Utiles():
 # ------------------------------------------------------------------------------------------------------
 
 class MenuTransports(object):
-    # Penser à gérer les lancements bind du menu dans self.dict_actions
+    # Penser Ã  gÃ©rer les lancements bind du menu dans self.dict_actions
     def __init__(self, parent):
         if parent and hasattr(parent, "parent"):
             self.parent = parent.parent
@@ -183,7 +183,7 @@ class MenuTransports(object):
                 "bateau": self.On_param_arrets_bateau, }
         }
 
-    # génération des options du sous-menu transports de Noethys
+    # gÃ©nÃ©ration des options du sous-menu transports de Noethys
     def GetMenuTransports(self):
         from Dlg import DLG_Arrets
         from Dlg import DLG_Lignes
@@ -202,17 +202,17 @@ class MenuTransports(object):
             "label": _("Transports"),
             "items": lstDicMenuCategories}
 
-        # l'ordre du menu sera celui des catégories dans DICT_CATEGORIES
+        # l'ordre du menu sera celui des catÃ©gories dans DICT_CATEGORIES
         for categorie, dicCategorie in DICT_CATEGORIES.items():
             dicItemCategorie = {}
-            # l'ordre du sous menu sera celui des controles décrits dans DICT_CATEGORIES['controles']
+            # l'ordre du sous menu sera celui des controles dÃ©crits dans DICT_CATEGORIES['controles']
             for codeCtrl in dicCategorie['controles']:
                 dicCtrl = dicControles[codeCtrl]
                 appel = dicCtrl["ctrl"]
                 lstMotsAppel = appel.split("_")
                 if lstMotsAppel[0] != "CTRL":
                     wx.MessageBox(
-                        "Erreur dans Menu/paramétrages/Transports\n\nCf dans CTRL_Saisie_transport, item: %s" % appel)
+                        "Erreur dans Menu/paramÃ©trages/Transports\n\nCf dans CTRL_Saisie_transport, item: %s" % appel)
                     return {}
                 appel = appel[5:]
                 lstMotsAppel = appel.split("(")
@@ -234,7 +234,7 @@ class MenuTransports(object):
 
                 dicItem = {"code": "%s_%s" % (nature, categorie.lower()),
                            "label": _("%s") % (label),
-                           "infobulle": _("Paramétrage %s de %s") % (nature,
+                           "infobulle": _("ParamÃ©trage %s de %s") % (nature,
                                                                      categorie.lower()),
                            "image": "Images/16x16/%s.png" % nomImage,
                            "action": self.GetOnParam(nature, catCtrl)}
@@ -243,14 +243,14 @@ class MenuTransports(object):
         return dicMenuTransport
 
     def GetOnParam(self, nature, categorie):
-        # Retourne la fonction qui sera appellé par le bind dans le menu
+        # Retourne la fonction qui sera appellÃ© par le bind dans le menu
         fnct = self.OnEchec
         if nature in list(self.dict_actions.keys()):
             if categorie in list(self.dict_actions[nature].keys()):
                 fnct = self.dict_actions[nature][categorie]
         return fnct
 
-    # cas où la fonction n'est pas répertoriée dans self.dict_actions
+    # cas oÃ¹ la fonction n'est pas rÃ©pertoriÃ©e dans self.dict_actions
     def OnEchec(self, event):
         return
 
@@ -465,7 +465,7 @@ class CTRL_Choix_arrets(wx.Choice):
         self.IDligne = IDligne
         self.MAJ()
         self.Select(0)
-        self.SetToolTip(_("Sélectionnez ici un arrêt"))
+        self.SetToolTip(_("SÃ©lectionnez ici un arrÃªt"))
 
     def MAJ(self, IDligne=0):
         if IDligne == None: IDligne = 0
@@ -478,7 +478,7 @@ class CTRL_Choix_arrets(wx.Choice):
         self.SetItems(listeItems)
 
     def GetListeDonnees(self):
-        # appel des arrêts de la ligne
+        # appel des arrÃªts de la ligne
         if self.IDligne == 0 and self.categorie != "intercamp":
             listeDonnees = []
         else:
@@ -494,9 +494,9 @@ class CTRL_Choix_arrets(wx.Choice):
         listeItems = []
         self.dictDonnees = {}
         index = 0
-        # Si pas d'arrêts gérés ou plusieurs arrêts possibles, ajout d'un choix par défaut
+        # Si pas d'arrÃªts gÃ©rÃ©s ou plusieurs arrÃªts possibles, ajout d'un choix par dÃ©faut
         if len(listeDonnees) != 1:
-            listeDonnees.insert(0, (0, "à préciser"))
+            listeDonnees.insert(0, (0, "Ã  prÃ©ciser"))
         for IDarret, nom in listeDonnees:
             self.dictDonnees[index] = {"ID": IDarret, "nom ": nom}
             listeItems.append(nom)
@@ -520,7 +520,7 @@ class CTRL_Choix_arrets(wx.Choice):
 
 
 class CTRL_Arrets(wx.Panel):
-    """ Contrôle Choix des arrêts """
+    """ ContrÃ´le Choix des arrÃªts """
 
     def __init__(self, parent, categorie="bus"):
         wx.Panel.__init__(self, parent, id=-1, style=wx.TAB_TRAVERSAL)
@@ -536,7 +536,7 @@ class CTRL_Arrets(wx.Panel):
 
         self.Bind(wx.EVT_BUTTON, self.OnBoutonGestion, self.bouton_gestion)
         self.bouton_gestion.SetToolTip(
-            _("Cliquez ici pour accéder au paramétrage des arrêts"))
+            _("Cliquez ici pour accÃ©der au paramÃ©trage des arrÃªts"))
 
         grid_sizer_base = wx.FlexGridSizer(rows=1, cols=2, vgap=5, hgap=5)
         grid_sizer_base.Add(self.ctrl_arrets, 0,
@@ -553,7 +553,7 @@ class CTRL_Arrets(wx.Panel):
                                 ligne=self.GetLigneParent())
         dlg.ShowModal()
         dlg.Destroy()
-        # MAJ contrôles
+        # MAJ contrÃ´les
         for controle in self.parent.GetControles("arret_%s" % self.categorie):
             controle.MAJ()
         for controle in self.parent.GetControles("ligne_%s" % self.categorie):
@@ -573,7 +573,7 @@ class CTRL_Arrets(wx.Panel):
         return self.ctrl_arrets.GetID()
 
     def GetLigneParent(self):
-        # recherche de la ligne de l'arret pointé par le contrôle
+        # recherche de la ligne de l'arret pointÃ© par le contrÃ´le
         IDarret = self.GetArret()
         if not IDarret: return None
 
@@ -615,7 +615,7 @@ class CTRL_Choix_lignes(wx.Choice):
         self.categorie = categorie
         self.MAJ()
         self.Select(0)
-        self.SetToolTip(_("Sélectionnez ici une ligne"))
+        self.SetToolTip(_("SÃ©lectionnez ici une ligne"))
 
     def MAJ(self):
         listeItems = self.GetListeDonnees()
@@ -658,7 +658,7 @@ class CTRL_Choix_lignes(wx.Choice):
 
 
 class CTRL_Lignes(wx.Panel):
-    """ Contrôle Choix de Lignes """
+    """ ContrÃ´le Choix de Lignes """
 
     def __init__(self, parent, categorie="bus"):
         wx.Panel.__init__(self, parent, id=-1, style=wx.TAB_TRAVERSAL)
@@ -677,7 +677,7 @@ class CTRL_Lignes(wx.Panel):
 
         self.Bind(wx.EVT_BUTTON, self.OnBoutonGestion, self.bouton_gestion)
         self.bouton_gestion.SetToolTip(
-            _("Cliquez ici pour accéder au paramétrage des lignes"))
+            _("Cliquez ici pour accÃ©der au paramÃ©trage des lignes"))
 
         grid_sizer_base = wx.FlexGridSizer(rows=1, cols=2, vgap=5, hgap=5)
         grid_sizer_base.Add(self.ctrl_lignes, 0,
@@ -689,7 +689,7 @@ class CTRL_Lignes(wx.Panel):
         self.Layout()
 
     def OnChoix(self, event):
-        # MAJ contrôles arrêts
+        # MAJ contrÃ´les arrÃªts
         for controle in self.parent.GetControles("arret_%s" % self.categorie):
             controle.MAJ(IDligne=self.GetLigne())
 
@@ -732,7 +732,7 @@ class CTRL_Lignes(wx.Panel):
 # ------------------------------------------------------------------------------------------------------
 
 class CTRL_Localisation_domicile(wx.Panel):
-    """ Contrôle Domicile pour CTRL Localisation """
+    """ ContrÃ´le Domicile pour CTRL Localisation """
 
     def __init__(self, parent):
         wx.Panel.__init__(self, parent, id=-1, style=wx.TAB_TRAVERSAL)
@@ -763,7 +763,7 @@ class CTRL_Choix_activite(wx.Choice):
             self.parent = parent
         self.MAJ()
         self.Select(0)
-        self.SetToolTip(_("Sélectionnez ici une activité"))
+        self.SetToolTip(_("SÃ©lectionnez ici une activitÃ©"))
 
     def MAJ(self):
         listeItems = self.GetListeDonnees()
@@ -786,7 +786,7 @@ class CTRL_Choix_activite(wx.Choice):
         self.dictDonnees[0] = {"ID": 0, "nom": ""}
         index = 1
         for IDactivite, nom in listeDonnees:
-            if nom == None: nom = "Activité inconnue"
+            if nom == None: nom = "ActivitÃ© inconnue"
             self.dictDonnees[index] = {"ID": IDactivite, "nom ": nom}
             listeItems.append(nom)
             index += 1
@@ -806,7 +806,7 @@ class CTRL_Choix_activite(wx.Choice):
 
 
 class CTRL_Localisation_activite(wx.Panel):
-    """ Contrôle Activité pour CTRL Localisation """
+    """ ContrÃ´le ActivitÃ© pour CTRL Localisation """
 
     def __init__(self, parent):
         wx.Panel.__init__(self, parent, id=-1, style=wx.TAB_TRAVERSAL)
@@ -815,7 +815,7 @@ class CTRL_Localisation_activite(wx.Panel):
         else:
             self.parent = parent
 
-        self.label_activite = wx.StaticText(self, -1, _("Activité :"))
+        self.label_activite = wx.StaticText(self, -1, _("ActivitÃ© :"))
         self.ctrl_activite = CTRL_Choix_activite(self)
 
         grid_sizer_base = wx.FlexGridSizer(rows=1, cols=4, vgap=5, hgap=5)
@@ -839,7 +839,7 @@ class CTRL_Localisation_activite(wx.Panel):
 
     def Validation(self):
         if self.ctrl_activite.GetID() == None:
-            dlg = wx.MessageDialog(self, _("Vous n'avez sélectionné aucune activité !"),
+            dlg = wx.MessageDialog(self, _("Vous n'avez sÃ©lectionnÃ© aucune activitÃ© !"),
                                    _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
@@ -857,7 +857,7 @@ class CTRL_Choix_ecole(wx.Choice):
             self.parent = parent
         self.MAJ()
         self.Select(0)
-        self.SetToolTip(_("Sélectionnez ici une école"))
+        self.SetToolTip(_("SÃ©lectionnez ici une Ã©cole"))
 
     def MAJ(self):
         listeItems = self.GetListeDonnees()
@@ -899,7 +899,7 @@ class CTRL_Choix_ecole(wx.Choice):
 
 
 class CTRL_Localisation_ecole(wx.Panel):
-    """ Contrôle Ecole pour CTRL Localisation """
+    """ ContrÃ´le Ecole pour CTRL Localisation """
 
     def __init__(self, parent):
         wx.Panel.__init__(self, parent, id=-1, style=wx.TAB_TRAVERSAL)
@@ -932,7 +932,7 @@ class CTRL_Localisation_ecole(wx.Panel):
 
     def Validation(self):
         if self.ctrl_ecole.GetID() == None:
-            dlg = wx.MessageDialog(self, _("Vous n'avez sélectionné aucune école !"),
+            dlg = wx.MessageDialog(self, _("Vous n'avez sÃ©lectionnÃ© aucune Ã©cole !"),
                                    _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
@@ -942,7 +942,7 @@ class CTRL_Localisation_ecole(wx.Panel):
 
 
 class CTRL_Localisation_autre(wx.Panel):
-    """ Contrôle Autre pour CTRL Localisation """
+    """ ContrÃ´le Autre pour CTRL Localisation """
 
     def __init__(self, parent):
         wx.Panel.__init__(self, parent, id=-1, style=wx.TAB_TRAVERSAL)
@@ -1012,7 +1012,7 @@ class CTRL_Localisation_autre(wx.Panel):
         return True
 
 class CTRL_Localisation(wx.Choicebook):
-    """ Contrôle Localisation """
+    """ ContrÃ´le Localisation """
 
     def __init__(self, parent):
         wx.Choicebook.__init__(self, parent, id=-1)
@@ -1021,12 +1021,12 @@ class CTRL_Localisation(wx.Choicebook):
         else:
             self.parent = parent
 
-        self.SetToolTip(wx.ToolTip(_("Sélectionnez ici une localisation")))
+        self.SetToolTip(wx.ToolTip(_("SÃ©lectionnez ici une localisation")))
 
         self.listePanels = [
             ("DOMI", _("Domicile de l'individu"), CTRL_Localisation_domicile(self)),
-            ("ACTI", _("Une activité"), CTRL_Localisation_activite(self)),
-            ("ECOL", _("Une école"), CTRL_Localisation_ecole(self)),
+            ("ACTI", _("Une activitÃ©"), CTRL_Localisation_activite(self)),
+            ("ECOL", _("Une Ã©cole"), CTRL_Localisation_ecole(self)),
             # ("CONT", _("Contact du carnet d'adresses"), wx.Panel(self, -1) ),
             ("AUTR", _("Autre"), CTRL_Localisation_autre(self)),
         ]
@@ -1034,7 +1034,7 @@ class CTRL_Localisation(wx.Choicebook):
         for code, label, ctrl in self.listePanels:
             self.AddPage(ctrl, label)
 
-        # Sélection par défaut
+        # SÃ©lection par dÃ©faut
         self.SetSelection(3)
 
     def GetLocalisation(self):
@@ -1068,7 +1068,7 @@ class CTRL_Localisation(wx.Choicebook):
 # ----------------------------------------------------------------------------------------
 
 class CTRL_DateHeure(wx.Panel):
-    """ Contrôle Date et Heure """
+    """ ContrÃ´le Date et Heure """
 
     def __init__(self, parent):
         wx.Panel.__init__(self, parent, id=-1, style=wx.TAB_TRAVERSAL)
@@ -1091,7 +1091,7 @@ class CTRL_DateHeure(wx.Panel):
         self.Layout()
 
     def AffichageDate(self, etat=True):
-        """ Affiche ou non le contrôle Date """
+        """ Affiche ou non le contrÃ´le Date """
         self.label_date.Show(etat)
         self.ctrl_date.Show(etat)
 
@@ -1100,12 +1100,12 @@ class CTRL_DateHeure(wx.Panel):
             ctrl = self.parent.GetControle(code="date_heure", rubrique="arrivee")
             if ctrl and ctrl.GetDate() == None:
                 ctrl.SetDate(self.GetDate())
-        # Vérification si possible versus dates d'activité
+        # VÃ©rification si possible versus dates d'activitÃ©
         if hasattr(self.parent.parent, "VerifDatesActivite"):
             self.parent.parent.VerifDatesActivite()
 
     def SetDateTime(self, datedt=None):
-        """ Remplit les contrôles à partir d'un datetime date + heure """
+        """ Remplit les contrÃ´les Ã  partir d'un datetime date + heure """
         self.SetDate(datetime.date(datedt.year, datedt.month, datedt.day))
         self.SetHeure("%02d:%02d" % (datedt.hour, datedt.minute))
 
@@ -1122,8 +1122,8 @@ class CTRL_DateHeure(wx.Panel):
         return self.ctrl_heure.GetHeure()
 
     def Validation(self):
-        if self.rubrique == "depart": nomTemp = _("de départ")
-        if self.rubrique == "arrivee": nomTemp = _("d'arrivée")
+        if self.rubrique == "depart": nomTemp = _("de dÃ©part")
+        if self.rubrique == "arrivee": nomTemp = _("d'arrivÃ©e")
 
         if self.GetDate() == None and self.ctrl_date.IsShown():
             dlg = wx.MessageDialog(self,
@@ -1136,7 +1136,7 @@ class CTRL_DateHeure(wx.Panel):
 
         if self.GetDate() != None and self.ctrl_date.Validation() == False and self.ctrl_date.IsEnabled():
             dlg = wx.MessageDialog(self,
-                                   _("Veuillez vérifier la cohérence de la date %s !") % nomTemp,
+                                   _("Veuillez vÃ©rifier la cohÃ©rence de la date %s !") % nomTemp,
                                    _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
@@ -1145,7 +1145,7 @@ class CTRL_DateHeure(wx.Panel):
 
         if self.GetHeure() != None and self.ctrl_heure.Validation() == False:
             dlg = wx.MessageDialog(self,
-                                   _("Veuillez vérifier la cohérence de l'heure %s !") % nomTemp,
+                                   _("Veuillez vÃ©rifier la cohÃ©rence de l'heure %s !") % nomTemp,
                                    _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
@@ -1169,7 +1169,7 @@ class CTRL_DateHeure(wx.Panel):
 
 
 class CTRL_Date(wx.Panel):
-    """ Contrôle Date et Heure """
+    """ ContrÃ´le Date et Heure """
 
     def __init__(self, parent):
         wx.Panel.__init__(self, parent, id=-1, style=wx.TAB_TRAVERSAL)
@@ -1187,22 +1187,22 @@ class CTRL_Date(wx.Panel):
         self.Layout()
 
     def AffichageDate(self, etat=True):
-        """ Affiche ou non le contrôle Date """
+        """ Affiche ou non le contrÃ´le Date """
         self.label_date.Show(etat)
         self.ctrl_date.Show(etat)
 
     def OnChoixDate(self):
-        # étend la date départ à la date d'arrivée si elle n'est pas renseignée
+        # Ã©tend la date dÃ©part Ã  la date d'arrivÃ©e si elle n'est pas renseignÃ©e
         if self.GetDate() != None and self.rubrique == "depart":
             ctrl = self.parent.GetControle(code="date", rubrique="arrivee")
             if ctrl and ctrl.GetDate() == None:
                 ctrl.SetDate(self.GetDate())
-        # Vérification si possible versus dates d'activité
+        # VÃ©rification si possible versus dates d'activitÃ©
         if hasattr(self.parent.parent, "VerifDatesActivite"):
             self.parent.parent.VerifDatesActivite()
 
     def SetDateTime(self, datedt=None):
-        """ Remplit les contrôles à partir d'un datetime date + heure """
+        """ Remplit les contrÃ´les Ã  partir d'un datetime date + heure """
         self.SetDate(datetime.date(datedt.year, datedt.month, datedt.day))
 
     def SetDate(self, date=None):
@@ -1218,8 +1218,8 @@ class CTRL_Date(wx.Panel):
         return None
 
     def Validation(self):
-        if self.rubrique == "depart": nomTemp = _("de départ")
-        if self.rubrique == "arrivee": nomTemp = _("d'arrivée")
+        if self.rubrique == "depart": nomTemp = _("de dÃ©part")
+        if self.rubrique == "arrivee": nomTemp = _("d'arrivÃ©e")
 
         if self.GetDate() == None and self.ctrl_date.IsShown():
             dlg = wx.MessageDialog(self,
@@ -1232,7 +1232,7 @@ class CTRL_Date(wx.Panel):
 
         if self.GetDate() != None and self.ctrl_date.Validation() == False and self.ctrl_date.IsEnabled():
             dlg = wx.MessageDialog(self,
-                                   _("Veuillez vérifier la cohérence de la date %s !") % nomTemp,
+                                   _("Veuillez vÃ©rifier la cohÃ©rence de la date %s !") % nomTemp,
                                    _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
@@ -1241,7 +1241,7 @@ class CTRL_Date(wx.Panel):
 
         if self.GetHeure() != None and self.ctrl_heure.Validation() == False:
             dlg = wx.MessageDialog(self,
-                                   _("Veuillez vérifier la cohérence de l'heure %s !") % nomTemp,
+                                   _("Veuillez vÃ©rifier la cohÃ©rence de l'heure %s !") % nomTemp,
                                    _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
@@ -1274,7 +1274,7 @@ class CTRL_Details(wx.TextCtrl):
         else:
             self.parent = parent
         self.SetToolTip(wx.ToolTip(
-            _("Saisissez ici les détails concernant ce transport (Ex : numéro de place, classe, etc...)")))
+            _("Saisissez ici les dÃ©tails concernant ce transport (Ex : numÃ©ro de place, classe, etc...)")))
 
     def SetDetails(self, details=""):
         if details == None: details = ""
@@ -1337,9 +1337,9 @@ class CTRL_Numero(wx.TextCtrl):
         else:
             self.parent = parent
         if categorie == "avion": self.SetToolTip(
-            wx.ToolTip(_("Saisissez ici le numéro du vol")))
+            wx.ToolTip(_("Saisissez ici le numÃ©ro du vol")))
         if categorie == "train": self.SetToolTip(
-            wx.ToolTip(_("Saisissez ici le numéro du train")))
+            wx.ToolTip(_("Saisissez ici le numÃ©ro du train")))
 
     def SetNumero(self, numero=""):
         if numero == None: numero = ""
@@ -1376,7 +1376,7 @@ class CTRL_Choix_compagnies(wx.Choice):
         self.categorie = categorie
         self.MAJ()
         self.Select(0)
-        self.SetToolTip(wx.ToolTip(_("Sélectionnez ici une compagnie")))
+        self.SetToolTip(wx.ToolTip(_("SÃ©lectionnez ici une compagnie")))
 
     def MAJ(self):
         listeItems = self.GetListeDonnees()
@@ -1419,7 +1419,7 @@ class CTRL_Choix_compagnies(wx.Choice):
 
 
 class CTRL_Compagnies(wx.Panel):
-    """ Contrôle Choix de compagnies """
+    """ ContrÃ´le Choix de compagnies """
 
     def __init__(self, parent, categorie="car"):
         wx.Panel.__init__(self, parent, id=-1, style=wx.TAB_TRAVERSAL)
@@ -1436,7 +1436,7 @@ class CTRL_Compagnies(wx.Panel):
 
         self.Bind(wx.EVT_BUTTON, self.OnBoutonGestion, self.bouton_gestion)
         self.bouton_gestion.SetToolTip(
-            wx.ToolTip(_("Cliquez ici pour accéder au paramétrage des compagnies")))
+            wx.ToolTip(_("Cliquez ici pour accÃ©der au paramÃ©trage des compagnies")))
 
         grid_sizer_base = wx.FlexGridSizer(rows=1, cols=2, vgap=5, hgap=5)
         grid_sizer_base.Add(self.ctrl_compagnies, 0,
@@ -1493,7 +1493,7 @@ class CTRL_Choix_lieux(wx.Choice):
         self.categorie = categorie
         self.MAJ()
         self.Select(0)
-        self.SetToolTip(_("Sélectionnez ici un lieu"))
+        self.SetToolTip(_("SÃ©lectionnez ici un lieu"))
 
     def MAJ(self):
         listeItems = self.GetListeDonnees()
@@ -1536,7 +1536,7 @@ class CTRL_Choix_lieux(wx.Choice):
 
 
 class CTRL_Lieux(wx.Panel):
-    """ Contrôle Choix de lieux """
+    """ ContrÃ´le Choix de lieux """
 
     def __init__(self, parent, categorie="gare"):
         wx.Panel.__init__(self, parent, id=-1, style=wx.TAB_TRAVERSAL)
@@ -1553,7 +1553,7 @@ class CTRL_Lieux(wx.Panel):
 
         self.Bind(wx.EVT_BUTTON, self.OnBoutonGestion, self.bouton_gestion)
         self.bouton_gestion.SetToolTip(
-            wx.ToolTip(_("Cliquez ici pour accéder au paramétrages des lieux")))
+            wx.ToolTip(_("Cliquez ici pour accÃ©der au paramÃ©trages des lieux")))
 
         grid_sizer_base = wx.FlexGridSizer(rows=1, cols=2, vgap=5, hgap=5)
         grid_sizer_base.Add(self.ctrl_lieux, 0,
@@ -1572,7 +1572,7 @@ class CTRL_Lieux(wx.Panel):
         dlg = DLG_Lieux.Dialog(self, categorie=self.categorie, mode="gestion")
         dlg.ShowModal()
         dlg.Destroy()
-        # MAJ contrôles
+        # MAJ contrÃ´les
         for controle in self.parent.GetControles(self.categorie):
             controle.MAJ()
 
@@ -1616,7 +1616,7 @@ class CTRL_Categorie(BitmapComboBox):
         self.MAJlisteDonnees()
         if len(self.dictDonnees) > 0:
             self.SetSelection(0)
-        self.SetToolTip(_("Sélectionnez ici un moyen de locomotion"))
+        self.SetToolTip(_("SÃ©lectionnez ici un moyen de locomotion"))
 
     def MAJlisteDonnees(self):
         listeItems = self.GetListeDonnees()
@@ -1659,14 +1659,14 @@ class CTRL(wx.Panel):
         self.parent = parent
         if not ar:
             titre = "Gestion du DEPART ou de l'ARRIVEE"
-            intro = "Pour chaque trajet le camp est soit l'arrivée soit le départ, il est peu utile de le gérer." \
-                    + "\n L'important est de gérer l'origine de l'aller ou la destination du retour du campeur."
+            intro = "Pour chaque trajet le camp est soit l'arrivÃ©e soit le dÃ©part, il est peu utile de le gÃ©rer." \
+                    + "\n L'important est de gÃ©rer l'origine de l'aller ou la destination du retour du campeur."
             listeChoix = [("ALLER",
-                           "Vous ne gérerez que le départ qui est l'origine, car l'arrivée c'est le camp"),
+                           "Vous ne gÃ©rerez que le dÃ©part qui est l'origine, car l'arrivÃ©e c'est le camp"),
                           ("RETOUR",
-                           "Vous ne gérerez que l'arrivee qui est la destination, car le départ c'est le camp"),
+                           "Vous ne gÃ©rerez que l'arrivee qui est la destination, car le dÃ©part c'est le camp"),
                           ("TOUT",
-                           "Vous gérerez le départ et l'arrivee, sans vous tromper!")]
+                           "Vous gÃ©rerez le dÃ©part et l'arrivee, sans vous tromper!")]
             dlg = CTRL_ChoixListe.Dialog(None, listeOriginale=listeChoix, intro=intro,
                                          titre=titre, minSize=(600, 350),
                                          LargeurCode=100, LargeurLib=300, )
@@ -1693,24 +1693,24 @@ class CTRL(wx.Panel):
         self.listeSizers = []
         self.listeControles = []
 
-        # Ctrl Choix Catégorie
+        # Ctrl Choix CatÃ©gorie
         self.ctrl_categorie = CTRL_Categorie(self)
         self.ctrl_categorie.SetCategorie(self.categorie)
         self.grid_sizer_base.Add(self.ctrl_categorie, 0, wx.EXPAND | wx.BOTTOM, 0)
         self.Bind(wx.EVT_COMBOBOX, self.OnChoixCategorie, self.ctrl_categorie)
 
-        # Généralités
-        self.CreationControles(rubrique="generalites", label=_("Généralités"))
+        # GÃ©nÃ©ralitÃ©s
+        self.CreationControles(rubrique="generalites", label=_("GÃ©nÃ©ralitÃ©s"))
 
-        # Appel des contrôles Départ Arrivée  aller-retour
+        # Appel des contrÃ´les DÃ©part ArrivÃ©e  aller-retour
 
         if self.allerRetour == "ALLER":
             self.CreationControles(rubrique="depart", label=_("Provenance"))
         elif self.allerRetour == "RETOUR":
             self.CreationControles(rubrique="arrivee", label=_("Destination"))
         else:
-            self.CreationControles(rubrique="depart", label=_("Départ du trajet"))
-            self.CreationControles(rubrique="arrivee", label=_("Arrivée du trajet"))
+            self.CreationControles(rubrique="depart", label=_("DÃ©part du trajet"))
+            self.CreationControles(rubrique="arrivee", label=_("ArrivÃ©e du trajet"))
 
         # Verouillage boutons de gestion
         if verrouilleBoutons == True:
@@ -1729,8 +1729,8 @@ class CTRL(wx.Panel):
         else:
             self.ImportationVirtuelle()
 
-    def CreationControles(self, rubrique="generalites", label="Généralités"):
-        # Crée tous les contrôles possibles, seuls ceux du
+    def CreationControles(self, rubrique="generalites", label="GÃ©nÃ©ralitÃ©s"):
+        # CrÃ©e tous les contrÃ´les possibles, seuls ceux du
         self.box = wx.StaticBox(self, -1, label)
         self.box.SetName("CtrlBox")
         boxSizer = wx.StaticBoxSizer(self.box, wx.VERTICAL)
@@ -1742,7 +1742,7 @@ class CTRL(wx.Panel):
             label = dictControle["label"]
             ctrl_label = wx.StaticText(self.box, -1, "%s :" % label)
             grid_sizer.Add(ctrl_label, 0, wx.ALIGN_RIGHT | wx.ALIGN_CENTER_VERTICAL, 0)
-            # contrôle
+            # contrÃ´le
             command = dictControle["ctrl"].replace("self","self.box")
             # ctrlTest = CTRL_Compagnies(self, categorie='avion')
             ctrl = eval(command)
@@ -1750,7 +1750,7 @@ class CTRL(wx.Panel):
             ctrl.rubrique = rubrique
             grid_sizer.Add(ctrl, 0, wx.EXPAND, 0)
 
-            # Mémorisation des 2 contrôles
+            # MÃ©morisation des 2 contrÃ´les
             self.listeControles.append((code, ctrl, ctrl_label))
 
         grid_sizer.AddGrowableCol(1)
@@ -1776,8 +1776,8 @@ class CTRL(wx.Panel):
         self.OnChoixCategorie(None)
 
     def MAJaffichage(self):
-        """ Affiche ou non les contrôles de la catégorie """
-        # recherche des contrôles à afficher
+        """ Affiche ou non les contrÃ´les de la catÃ©gorie """
+        # recherche des contrÃ´les Ã  afficher
         self.Freeze()
         for codeControle, ctrl, ctrl_label in self.listeControles:
             resultat = self.RechercheControle(codeControle, self.categorie)
@@ -1791,14 +1791,14 @@ class CTRL(wx.Panel):
         self.Refresh()
 
     def RechercheControle(self, codeControle="", categorie="bus"):
-        """ Recherche si un contrôle donné est utilisé par la catégorie donnée """
+        """ Recherche si un contrÃ´le donnÃ© est utilisÃ© par la catÃ©gorie donnÃ©e """
         listeControlesCategorie = DICT_CATEGORIES[self.categorie]["controles"]
         if codeControle in listeControlesCategorie:
             return True
         return False
 
     def GetControles(self, texteNom="", controleActuel=None):
-        """ Retrouve les contrôles du panel dont le nom comporte le texte texteNom """
+        """ Retrouve les contrÃ´les du panel dont le nom comporte le texte texteNom """
         listeControlesTrouves = []
         for (code, ctrl, ctrl_label) in self.listeControles:
                 if texteNom in ctrl.GetName() and ctrl != controleActuel:
@@ -1806,18 +1806,18 @@ class CTRL(wx.Panel):
         return listeControlesTrouves
 
     def GetControle(self, code="date_heure", rubrique="depart"):
-        """ Recherche un contrôle particulier d'après son code """
+        """ Recherche un contrÃ´le particulier d'aprÃ¨s son code """
         for codeControle, ctrl, ctrl_label in self.listeControles:
             if codeControle == code and ctrl.rubrique == rubrique:
                 return ctrl
         return None
 
     def AffichageDates(self, etat=True):
-        # Départ
+        # DÃ©part
         ctrlDep = self.GetControle("date_heure", rubrique="depart")
         if ctrlDep:
             ctrlDep.AffichageDate(etat)
-        # Arrivée
+        # ArrivÃ©e
         ctrlArr = self.GetControle("date_heure", rubrique="arrivee")
         if ctrlArr:
             ctrlArr.AffichageDate(etat)
@@ -1846,20 +1846,20 @@ class CTRL(wx.Panel):
                         loc = True
             resultat = date and loc
             if (not loc) and self.categorie == "intercamp":
-                wx.MessageBox("Il faut préciser l'intercamp pour la pièce")
+                wx.MessageBox("Il faut prÃ©ciser l'intercamp pour la piÃ¨ce")
             elif (not loc):
                 wx.MessageBox(
-                    "Quand une ligne est renseignée, il faut localiser un arrêt")
-            if not date: wx.MessageBox("Quand une ligne est renseignée, il faut une date")
+                    "Quand une ligne est renseignÃ©e, il faut localiser un arrÃªt")
+            if not date: wx.MessageBox("Quand une ligne est renseignÃ©e, il faut une date")
         else:
             resultat = True
         return resultat
 
     def Validation(self):
-        """ Validation des données """
+        """ Validation des donnÃ©es """
         if self.categorie in ("voiture",):
             return True
-        # Recherche les contrôles actifs
+        # Recherche les contrÃ´les actifs
         for codeControle, ctrl, ctrl_label in self.listeControles:
             resultat = self.RechercheControle(codeControle, self.categorie)
             if resultat == True:
@@ -1870,21 +1870,21 @@ class CTRL(wx.Panel):
         return True
 
     def GetDictDonnees(self):
-        # Retourne un dict avec toutes les données
-        # Création d'un dict de données vierges d'après la table de champs
+        # Retourne un dict avec toutes les donnÃ©es
+        # CrÃ©ation d'un dict de donnÃ©es vierges d'aprÃ¨s la table de champs
         dictDonnees = {}
         for nom, type, info in DICT_TABLES["transports"]:
             if nom not in ("IDtransport", "IDindividu", "IDcompagnie"):
                 dictDonnees[nom] = None
 
-        # Récupère la valeur des contrôles
+        # RÃ©cupÃ¨re la valeur des contrÃ´les
         for codeControle, ctrl, ctrl_label in self.listeControles:
             resultat = self.RechercheControle(codeControle, self.categorie)
             if resultat == True:
                 dictData = ctrl.GetData()
                 for key, data in dictData.items():
                     dictDonnees[key] = data
-        # Ajout de la catégorie et IDindividu
+        # Ajout de la catÃ©gorie et IDindividu
         dictDonnees["categorie"] = self.categorie
         dictDonnees["IDindividu"] = self.IDindividu
         if not "depart_date" in dictDonnees: dictDonnees["depart_date"] = None
@@ -1896,11 +1896,11 @@ class CTRL(wx.Panel):
         return dictDonnees
 
     def Sauvegarde(self, mode="unique", parametres=None):
-        """ Sauvegarde des données """
+        """ Sauvegarde des donnÃ©es """
         self.listeDonneesSauvegardees = []
         DB = GestionDB.DB()
 
-        # Récupère les données
+        # RÃ©cupÃ¨re les donnÃ©es
         dictDonnees = self.GetDictDonnees()
 
         # ----------------------------------------- SAISIE UNIQUE ----------------------------------------
@@ -1928,13 +1928,13 @@ class CTRL(wx.Panel):
         return self.IDtransport
 
     def Importation(self):
-        """ Importation des données """
-        # Récupère les noms de champs de la table
+        """ Importation des donnÃ©es """
+        # RÃ©cupÃ¨re les noms de champs de la table
         listeChamps = []
         for nom, type, info in DICT_TABLES["transports"]:
             listeChamps.append(nom)
 
-        # Importation des données de l'enregistrement
+        # Importation des donnÃ©es de l'enregistrement
         DB = GestionDB.DB()
         req = """SELECT %s
         FROM transports 
@@ -1952,11 +1952,11 @@ class CTRL(wx.Panel):
         self.RemplitChamps(listeDonnees)
 
     def RemplitChamps(self, listeDonnees=[]):
-        # Sélectionne la catégorie
+        # SÃ©lectionne la catÃ©gorie
         for key, valeur in listeDonnees:
             if key == "categorie":
                 self.SelectCategorie(valeur)
-        # Importe les valeurs dans les contrôles
+        # Importe les valeurs dans les contrÃ´les
         for codeControle, ctrl, ctrl_label in self.listeControles:
             ctrl.SetData(listeDonnees)
 

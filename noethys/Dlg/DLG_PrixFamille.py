@@ -1,9 +1,9 @@
 # Derive de DLG_PrixActivite.py
-# -*- coding: iso-8859-15 -*-
+
 # -----------------------------------------------------------
 # Application :    Noethys, Matthania
 # Auteur:          Ivan LUCAS, JB, Jacques Brunel
-# Ecran de tarification niveau famille derrière inscription
+# Ecran de tarification niveau famille derriÃ¨re inscription
 # -----------------------------------------------------------
 
 from Utils.UTILS_Traduction import _
@@ -29,7 +29,7 @@ from Gest import GestionInscription
 from Gest import GestionPieces
 from Utils.UTILS_Decimal import FloatToDecimal as FloatToDecimal
 
-SYMBOLE = UTILS_Config.GetParametre("monnaie_symbole", "¤")
+SYMBOLE = UTILS_Config.GetParametre("monnaie_symbole", "â‚¬")
 
 PURPLE = "#781E6E"
 
@@ -54,7 +54,7 @@ def Fmt2d(montant):
         return " "
 
 def FmtXd(montant):
-    # Convert the given montant into décimales variables
+    # Convert the given montant into dÃ©cimales variables
     fmt = "%.4f" % montant
     if (1000 * montant) % 1 < 0.01: fmt = "%.3f" % montant
     if (100 * montant) % 1 < 0.001: fmt = "%.2f" % montant
@@ -80,7 +80,7 @@ def Calcul(dictDonnees, obj, objects):
         #obj.force = 'OUI'
 
 def Multilignes(listeOLV, dictDonnees):
-    # démultiplication des articles multi lignes
+    # dÃ©multiplication des articles multi lignes
     dictConditionsMulti = {}
     for ligne in listeOLV:
         if ligne.condition != None:
@@ -112,9 +112,9 @@ def NormaliseLignes(lignes):
     return lignesPieces
 
 def GetLignes999(parent, annee, DB):
-    # appel des lignes famille de la piece en cours non facturée ou des factures de l'exercice
+    # appel des lignes famille de la piece en cours non facturÃ©e ou des factures de l'exercice
     if not parent.facture:
-        # vérif parrainages pour piece famille non facturée
+        # vÃ©rif parrainages pour piece famille non facturÃ©e
         pGest = GestionPieces.Forfaits(parent, DB=DB)
         pGest.CoherenceParrainages(parent.IDpayeur, DB=DB)
         del pGest
@@ -123,15 +123,15 @@ def GetLignes999(parent, annee, DB):
     listePieces = fGest.GetPieceModif999(parent, parent.IDpayeur, annee,
                                          facture=parent.facture)
     presence999 = len(listePieces)
-    # rassemble les lignes des pièces existantes pour l'exercice
-    lignes999 = None  # cas d'absence de pièce
+    # rassemble les lignes des piÃ¨ces existantes pour l'exercice
+    lignes999 = None  # cas d'absence de piÃ¨ce
     if presence999 > 0:
-        lignes999 = []  # présence de pièce, pas forcément avec des lignes
-        # on déroule la liste des pièces se rapportant aux conditions
+        lignes999 = []  # prÃ©sence de piÃ¨ce, pas forcÃ©ment avec des lignes
+        # on dÃ©roule la liste des piÃ¨ces se rapportant aux conditions
         for key in list(listePieces[0].keys()):
-            # constitution préalable de dictDonnées à partir de la première pièce
+            # constitution prÃ©alable de dictDonnÃ©es Ã  partir de la premiÃ¨re piÃ¨ce
             parent.dictDonnees[key] = listePieces[0][key]
-        # on déroule la liste des pièces se rapportant aux conditions
+        # on dÃ©roule la liste des piÃ¨ces se rapportant aux conditions
         for piece in listePieces:
             if parent.facture:
                 if not piece['nature'] in ("FAC"):
@@ -140,14 +140,14 @@ def GetLignes999(parent, annee, DB):
                 for ligne in piece["lignes_piece"]:
                     lignes999.append(ligne)
             else:
-                # cas d'une reprise d'une pièce en cours non facturée
+                # cas d'une reprise d'une piÃ¨ce en cours non facturÃ©e
                 if piece['nature'] in ("AVO", "FAC"):
                     continue
-                # controle l'unicité de la pièce famille non facturée
+                # controle l'unicitÃ© de la piÃ¨ce famille non facturÃ©e
                 if 'pieceEnCours' in list(parent.dictDonnees.keys()) and \
                         parent.dictDonnees['pieceEnCours'] != piece['IDnumPiece']:
-                    texte = "Anomalie!\n\nPlusieurs pièces non facturées pour le niveau famille sont en cours."
-                    texte += "\nIl faut en supprimer pour pouvoir gérer correctement la modification d'une seule"
+                    texte = "Anomalie!\n\nPlusieurs piÃ¨ces non facturÃ©es pour le niveau famille sont en cours."
+                    texte += "\nIl faut en supprimer pour pouvoir gÃ©rer correctement la modification d'une seule"
                     wx.MessageBox(texte, "DLG_PrixFamille - lancement")
 
                 parent.dictDonnees['pieceEnCours'] = piece['IDnumPiece']
@@ -165,12 +165,12 @@ def GetLignes999(parent, annee, DB):
 
 def GetArticles(annee, dictDonnees):
     DB = dictDonnees['db']
-    # appel des articles automatiques à insérer
+    # appel des articles automatiques Ã  insÃ©rer
     champsMatArticles = ["codeArticle", "libelle", "prix1", "prix2", "typeLigne",
                          "condition", "modeCalcul"]
-    lignesModel = []  # modèle permet de déterminer les articles qui résulteraient d'une initialisation
+    lignesModel = []  # modÃ¨le permet de dÃ©terminer les articles qui rÃ©sulteraient d'une initialisation
 
-    # Récupération des articles niveau famille à ajouter à listeOLV
+    # RÃ©cupÃ©ration des articles niveau famille Ã  ajouter Ã  listeOLV
     req = """SELECT matArticles.artCodeArticle, matArticles.artLibelle, matArticles.artPrix1, 
                     matArticles.artPrix2, matArticles.artCodeBlocFacture, 
                     matArticles.artConditions, matArticles.artModeCalcul
@@ -184,14 +184,14 @@ def GetArticles(annee, dictDonnees):
     recordset = DB.ResultatReq()
 
     if len(recordset) > 0:
-        # Ajoute le contenu de recordset à listeOLV avec étape intermédiaire en liste de dictionnaires
+        # Ajoute le contenu de recordset Ã  listeOLV avec Ã©tape intermÃ©diaire en liste de dictionnaires
         for item in recordset:
             i = 0
             ligne = {}
             for champ in champsMatArticles:
                 ligne[champ] = item[i]
                 i = i + 1
-            # pour article cotisation, inclusion de l'année dans le libellé
+            # pour article cotisation, inclusion de l'annÃ©e dans le libellÃ©
             i = ligne["libelle"].upper().find("COTIS")
             if i != -1:
                 ligne["libelle"] += " " + str(annee)
@@ -199,13 +199,13 @@ def GetArticles(annee, dictDonnees):
             ligne["origine"] = "articles"
             lignesModel.append(Track(ligne))
     lignesModel = Multilignes(lignesModel, dictDonnees)
-    # Parrainages: renseigner les inscriptions parrainées dans la piece en cours de modif
+    # Parrainages: renseigner les inscriptions parrainÃ©es dans la piece en cours de modif
     lstArtParr = []
     lstInscrParr = []
     if 'dicParrainages' in list(dictDonnees.keys()):
         for (inscr, dicParr) in list(dictDonnees['dicParrainages'].items()):
             if not dicParr['IDligneParrain']: continue
-            # seules les IDlignes de la pièce en cours sont renseignées ds dicParr
+            # seules les IDlignes de la piÃ¨ce en cours sont renseignÃ©es ds dicParr
             lstInscrParr.append(inscr)
             lstArtParr.append(dicParr['codeArticle'])
     for ligne in lignesModel:
@@ -226,20 +226,20 @@ def ColorLignes(listeOLV, dictDonnees):
             obj.couleur = wx.BLUE
 
             if obj.codeArticle[0] != '$' or obj.montant != 0:
-                # lignes ajoutées ou montant modifié
+                # lignes ajoutÃ©es ou montant modifiÃ©
                 obj.couleur = wx.BLACK
             if AvecCalcul(obj) and obj.montant != 0 and (obj.montant - obj.montantCalcul) != 0:
-                # le calcul a été forcé à un autre montant
+                # le calcul a Ã©tÃ© forcÃ© Ã  un autre montant
                 obj.couleur = wx.RED
             if AvecCondition(obj) and obj.montantCalcul == 0 and obj.montant != 0:
-                # condition non respectée
+                # condition non respectÃ©e
                 obj.couleur = wx.RED
             if 'faux' in obj.origine and not obj.isChecked:
-                # article recalculé et montant antérieur faux
+                # article recalculÃ© et montant antÃ©rieur faux
                 obj.couleur = wx.Colour(PURPLE)
 
 def InserArticles(listeOLV=[], articles=[], dictDonnees={}):
-    # ajout des articles manquant dans olv et retraitement de l'antérieur.
+    # ajout des articles manquant dans olv et retraitement de l'antÃ©rieur.
     lstSupprimer = []
     aCond = GestionArticle.ActionsConditions(dictDonnees)
     # pour ajouter l'ordre les lignes dans les tracks et trier pour les calculs
@@ -248,15 +248,15 @@ def InserArticles(listeOLV=[], articles=[], dictDonnees={}):
     lstArticlesLignes = [x.codeArticle for x in listeOLV]
     # insertion de chaque article
     for article in articles:
-        # seulement si condition respectée
+        # seulement si condition respectÃ©e
         conditionOk = aCond.Condition(article.condition, article.codeArticle)
         if not conditionOk:
             article.montantCalcul = 0
-            # test dans les lignes d'une pièce préexistante et non encore facturée
+            # test dans les lignes d'une piÃ¨ce prÃ©existante et non encore facturÃ©e
             if not article.codeArticle in lstArticlesLignes:
                 continue
         insertArt = True
-        # test de présence antérieure pour alimenter la liste à supprimer
+        # test de prÃ©sence antÃ©rieure pour alimenter la liste Ã  supprimer
         for ligne in listeOLV:
             if not 'ligne' in ligne.origine: continue
             if article.codeArticle[:6] != '$$PARR' \
@@ -265,7 +265,7 @@ def InserArticles(listeOLV=[], articles=[], dictDonnees={}):
 
             if float(ligne.montant) == 0.0 and not 'lig' in ligne.origine:
                 ligne.montant = ligne.montantCalcul
-            # match article déja présent et corrige les montants calculés dans ligne
+            # match article dÃ©ja prÃ©sent et corrige les montants calculÃ©s dans ligne
             insertArt, supprLigne, brkParr = GestionArticle.ArticlePreExist(article, ligne, dictDonnees)
             if supprLigne:
                 lstSupprimer.append(ligne)
@@ -380,7 +380,7 @@ class CTRL_Solde(wx.Panel):
 # ------------------------------------------------------------------------------------
 
 class OLVtarification(ObjectListView):
-    # Gestion écran tarification à la fois pour factres et devis en deux écrans
+    # Gestion Ã©cran tarification Ã  la fois pour factres et devis en deux Ã©crans
     def __init__(self, parent, DB, IDpayeur, periode, facture=False, *args, **kwds):
         self.DB = DB
         self.name = kwds.pop('name', 'noName')
@@ -394,14 +394,14 @@ class OLVtarification(ObjectListView):
         if UTILS_Utilisateurs.VerificationDroitsUtilisateurActuel("familles_factures",
                                                                   "creer") == False:
             GestionDB.MessageBox(self,
-                                 "Vous n'avez pas les droits pour créer des factures")
+                                 "Vous n'avez pas les droits pour crÃ©er des factures")
             self.cellEditMode = ObjectListView.CELLEDIT_NONE
         else:
             self.cellEditMode = ObjectListView.CELLEDIT_SINGLECLICK
         if facture:
             self.cellEditMode = ObjectListView.CELLEDIT_NONE
 
-        # lecture de pièce présente antérieurement
+        # lecture de piÃ¨ce prÃ©sente antÃ©rieurement
         self.lastObj = None
         self.listeIDpiecesOrigine = []
 
@@ -425,7 +425,7 @@ class OLVtarification(ObjectListView):
 
     def InitModel(self):
         annee = self.GrandParent.annee
-        # Charge la pièce famille existante et non encore facturée
+        # Charge la piÃ¨ce famille existante et non encore facturÃ©e
         lignes999 = GetLignes999(self, annee,self.DB)
         lignesPieces = []
         if lignes999:
@@ -438,16 +438,16 @@ class OLVtarification(ObjectListView):
         self.dictDonnees["lignes_pieceOrigine"] = [x for x in lignesPieces]
         self.dictDonnees['lstIDprestationsOrigine'] = self.lstIDprestationsOrigine
 
-        # composition du listView avec complémentation par les articles communs
+        # composition du listView avec complÃ©mentation par les articles communs
         listeOLV = []
-        # on insère d'abord la piece999 complétées des attributs de l'article original
+        # on insÃ¨re d'abord la piece999 complÃ©tÃ©es des attributs de l'article original
         if (self.dictDonnees["origine"] == "modif"):
             listeOLV = self.EnrichirDonnees(self.dictDonnees["lignes_piece"])
 
         # une reprise conserve l'existant PROVISOIREMENT avant constat d'erreur
         for obj in listeOLV:
             obj.force = "OUI"
-            obj.couleur = wx.GREEN # pour repère débuggage
+            obj.couleur = wx.GREEN # pour repÃ¨re dÃ©buggage
 
         # puis on ajoute les articles manquants
         if not self.facture:
@@ -459,7 +459,7 @@ class OLVtarification(ObjectListView):
             # Pour les devis c"est chaque calcul qui formate les lignes
             ColorLignes(listeOLV, self.dictDonnees)
 
-        # le listeOLV est voué à SetObjects dans l'olv
+        # le listeOLV est vouÃ© Ã  SetObjects dans l'olv
         listeOLV.sort(key=attrgetter('ordre'))
         self.listeOLV = listeOLV
         self.SetObjects(listeOLV)
@@ -488,33 +488,33 @@ class OLVtarification(ObjectListView):
                        isEditable=False),
             ColumnDefn("Libelle (libelles modifiables)", "left", 300, "libelle",
                        typeDonnee="texte", isSpaceFilling=True),
-            ColumnDefn("Qté", "right", 50, "quantite", typeDonnee="montant",
+            ColumnDefn("QtÃ©", "right", 50, "quantite", typeDonnee="montant",
                        stringConverter=FmtXd),
             ColumnDefn("PxUn", "right", 70, "prixUnit", typeDonnee="montant",
                        stringConverter=Fmt2d, isEditable=False),
-            ColumnDefn("Calculé", "right", 90, "montantCalcul", typeDonnee="montant",
+            ColumnDefn("CalculÃ©", "right", 90, "montantCalcul", typeDonnee="montant",
                        stringConverter="%.2f", isEditable=False),
-            ColumnDefn("Forcé", "right", 90, "montant", typeDonnee="montant",
+            ColumnDefn("ForcÃ©", "right", 90, "montant", typeDonnee="montant",
                        stringConverter=Fmt2d),
         ]
 
         self.rowFormatter = rowFormatter
         self.SetColumns(liste_Colonnes)
-        self.SetEmptyListMsg(_("Aucune ligne trouvée"))
+        self.SetEmptyListMsg(_("Aucune ligne trouvÃ©e"))
         self.SetEmptyListMsgFont(wx.FFont(11, wx.DEFAULT, faceName="Tekton"))
 
         self.InitModel()
         # fin InitObjectListView
 
     def EnrichirDonnees(self, ldLignes, forcer=True):
-        # Complete les articles simples en lignes-piece pour les champs liste2 liés à l'article, puis met en track
+        # Complete les articles simples en lignes-piece pour les champs liste2 liÃ©s Ã  l'article, puis met en track
         DB = self.dictDonnees['db']
         donnees = []
         liste2 = ["prix1", "prix2", "typeLigne", "condition", "modeCalcul","libelleArticle"]
-        # Transposition des données SQL avec les noms de champs utilisés en track
+        # Transposition des donnÃ©es SQL avec les noms de champs utilisÃ©s en track
         if ldLignes:
             for dictLigne in ldLignes:
-                # recherche de l'article pour compléter les infos de la ligne stockée
+                # recherche de l'article pour complÃ©ter les infos de la ligne stockÃ©e
                 dicDonnees = {}
                 for champLigne in list(dictLigne.keys()):
                     dicDonnees[champLigne] = dictLigne[champLigne]
@@ -534,7 +534,7 @@ class OLVtarification(ObjectListView):
                     continue
                 recordset = DB.ResultatReq()
                 if len(recordset) == 0:
-                    # article non trouvé car multi et ajouté sur les deux derniers caractère
+                    # article non trouvÃ© car multi et ajoutÃ© sur les deux derniers caractÃ¨re
                     req = """SELECT matArticles.artCodeArticle, matArticles.artLibelle, matArticles.artPrix1, 
                                     matArticles.artPrix2, matArticles.artCodeBlocFacture,matArticles.artConditions, 
                                     matArticles.artModeCalcul
@@ -556,7 +556,7 @@ class OLVtarification(ObjectListView):
                 else:
                     dicDonnees['ordre'] = 99
                 donnees.append(dicDonnees)
-        # Transpose les données de type listes avec clés en objets tracks avec attributs pour OLV
+        # Transpose les donnÃ©es de type listes avec clÃ©s en objets tracks avec attributs pour OLV
         listeOLV = []
         aCond = GestionArticle.ActionsConditions(self.dictDonnees)
         for item in donnees:
@@ -586,7 +586,7 @@ class OLVtarification(ObjectListView):
         self.GrandParent.CalculSolde()
         self.RefreshObject(obj)
 
-    # Evènement coche soit par souris, soit par fonction SetCheckState
+    # EvÃ¨nement coche soit par souris, soit par fonction SetCheckState
     def OnItemChecked(self, event):
         self.OnToggle(event,True)
 
@@ -622,7 +622,7 @@ class DlgTarification(wx.Dialog):
         else:
             periode = GestionArticle.DebutFin_Activite(self.DB,
                                                          self.dictDonneesParent['IDactivite'])
-            dateAnnee = periode[1] # fin de l'activité détermine l'année exercice
+            dateAnnee = periode[1] # fin de l'activitÃ© dÃ©termine l'annÃ©e exercice
         (self.exerciceDeb, self.exerciceFin) = GestionArticle.GetDebFinAnnAcad(dateAnnee)
         self.annee = self.exerciceFin.year
         self.IDcompte_payeur = dictDonneesParent["IDcompte_payeur"]
@@ -647,9 +647,9 @@ class DlgTarification(wx.Dialog):
 
         self.SetBandeau(annee=self.annee)
 
-        # conteneur des données
-        self.stbFacture = wx.StaticBox(self, -1, "Déjà facturé...")
-        self.stbNoFact = wx.StaticBox(self, -1,"Non facturé modifiable ...")
+        # conteneur des donnÃ©es
+        self.stbFacture = wx.StaticBox(self, -1, "DÃ©jÃ  facturÃ©...")
+        self.stbNoFact = wx.StaticBox(self, -1,"Non facturÃ© modifiable ...")
         periode = (self.exerciceDeb, self.exerciceFin)
         self.resultsOlv = OLVtarification(self.stbNoFact, self.DB, self.IDcompte_payeur,
                                           periode,
@@ -663,7 +663,7 @@ class DlgTarification(wx.Dialog):
                                               name="OLV_Facture",
                                               style=wx.LC_REPORT | wx.LC_SINGLE_SEL | wx.LC_HRULES | wx.LC_VRULES)
 
-        # pour conteneur des actions en pied d'écran
+        # pour conteneur des actions en pied d'Ã©cran
         self.stbPied = wx.StaticBox(self, -1, _("Actions"))
         self.ctrl_solde = CTRL_Solde(self.stbPied)
         self.ctrl_solde.SetSolde(1000)
@@ -671,21 +671,21 @@ class DlgTarification(wx.Dialog):
         self.hyper_tout = Hyperlien(self.stbPied, label=_("Tout cocher"),
                                     infobulle=_("Cliquez ici pour tout cocher"),
                                     URL="tout")
-        self.hyper_rien = Hyperlien(self.stbPied, label=_("Tout décocher"),
-                                    infobulle=_("Cliquez ici pour tout décocher"),
+        self.hyper_rien = Hyperlien(self.stbPied, label=_("Tout dÃ©cocher"),
+                                    infobulle=_("Cliquez ici pour tout dÃ©cocher"),
                                     URL="rien")
-        self.hyper_anneeprec = Hyperlien(self.stbPied, label=_("Année Précédente"), infobulle=_(
+        self.hyper_anneeprec = Hyperlien(self.stbPied, label=_("AnnÃ©e PrÃ©cÃ©dente"), infobulle=_(
             "Cliquez ici pour choisir un autre exercice"),
                                          URL="anneeprec")
-        self.hyper_anneesuiv = Hyperlien(self.stbPied, label=_("| Année Suivante"), infobulle=_(
+        self.hyper_anneesuiv = Hyperlien(self.stbPied, label=_("| AnnÃ©e Suivante"), infobulle=_(
             "Cliquez ici pour choisir un autre exercice"),
                                          URL="anneesuiv")
         self.hyper_ajoutArticle = Hyperlien(self.stbPied, label=_("| Ajouter Ligne"),
                                             infobulle=_("Ajouter un article"),
                                             URL="article")
-        self.hyper_ajoutReinitialiser = Hyperlien(self.stbPied, label=_("| Réinitialiser"),
+        self.hyper_ajoutReinitialiser = Hyperlien(self.stbPied, label=_("| RÃ©initialiser"),
                                                   infobulle=_(
-                                                      "Pour oublier une saisie antérieure"),
+                                                      "Pour oublier une saisie antÃ©rieure"),
                                                   URL="reinitialiser")
         self.bouton_oj = CTRL_Bouton_image.CTRL(self.stbPied, texte=_("Autre\nInscription"),
                                                 cheminImage="Images/32x32/Fleche_gauche.png")
@@ -708,7 +708,7 @@ class DlgTarification(wx.Dialog):
         # fin de init
 
     def ListeDict(self, olv):
-        # Permet de récupérer le format liste de dictionnaires pour les lignes de la pièce
+        # Permet de rÃ©cupÃ©rer le format liste de dictionnaires pour les lignes de la piÃ¨ce
         objects = olv.GetObjects()
         ldLignesPiece = []
         for obj in objects:
@@ -730,19 +730,19 @@ class DlgTarification(wx.Dialog):
         return ldLignesPiece
 
     def SetExercice(self, annee):
-        # cas d'un deuxième passage après init, l'année a changé
+        # cas d'un deuxiÃ¨me passage aprÃ¨s init, l'annÃ©e a changÃ©
         if annee != self.exerciceFin.year:
             dte = datetime.date(annee, self.exerciceFin.month, self.exerciceFin.day)
             periode = GestionArticle.GetDebFinAnnAcad(dte)
             self.exerciceDeb, self.exerciceFin = periode
 
-            # mise à jour de l'olv modifiable
+            # mise Ã  jour de l'olv modifiable
             self.resultsOlv.exerciceFin = self.exerciceFin
             self.resultsOlv.dictDonnees['annee'] = annee
             if 'dicCumul' in self.resultsOlv.dictDonnees:
                 del self.resultsOlv.dictDonnees['dicCumul']
 
-            # mise à jour du bandeau et des factures
+            # mise Ã  jour du bandeau et des factures
             self.SetBandeau(annee)
             self.MajOlvFact(periode)
 
@@ -754,23 +754,23 @@ class DlgTarification(wx.Dialog):
 
         self.dataorigine = [copy.deepcopy(x) for x in self.resultsOlv.listeOLV]
         #self.DeduitDejaFacture()
-        self.PreCoche() # provoque des recalculs par l'évènement Check de listbox
+        self.PreCoche() # provoque des recalculs par l'Ã©vÃ¨nement Check de listbox
         self.CalculSolde()
         return
 
     def MajOlvFact(self, periode):
         exerciceDeb, exerciceFin = periode
-        # mise à jour de l'OLV factures
+        # mise Ã  jour de l'OLV factures
         self.resultsOlvFact.exerciceFin = exerciceFin
         self.resultsOlvFact.annee = exerciceFin.year
         self.resultsOlvFact.periode = periode
         self.resultsOlvFact.InitObjectListView()
 
     def SetBandeau(self,annee):
-        texte = "Payeur : " + self.payeur + " - Période du " \
+        texte = "Payeur : " + self.payeur + " - PÃ©riode du " \
                 + self.exerciceDeb.strftime(
             "%d/%m/%Y") + " au " + self.exerciceFin.strftime("%d/%m/%Y")
-        titre = "NIVEAU FAMILLE - année %s" % str(annee)
+        titre = "NIVEAU FAMILLE - annÃ©e %s" % str(annee)
         self.ctrl_bandeau.ctrl_titre.SetLabel(titre)
         self.ctrl_bandeau.ctrl_intro.SetPage(texte)
 
@@ -783,15 +783,15 @@ class DlgTarification(wx.Dialog):
             self.hyper_rien.Enable(False)
             self.hyper_annee.Enable(False)
             self.hyper_tout.Enable(False)
-        self.bouton_ok.SetToolTip(_("Chaîner sur la synthèse famille et la facturation"))
+        self.bouton_ok.SetToolTip(_("ChaÃ®ner sur la synthÃ¨se famille et la facturation"))
         self.bouton_oj.SetToolTip(
             _("Retour sur les inscriptions, sans passer par la facturation"))
         self.bouton_annuler.SetToolTip(
             _("Cliquez ici pour ignorer les modifs du niveau famille"))
         self.ctrl_solde.SetToolTip(
-            _("Ne Saisissez pas le montant ici, mais sur les lignes cochées"))
+            _("Ne Saisissez pas le montant ici, mais sur les lignes cochÃ©es"))
         self.ctrl_solde.ctrl_solde.SetToolTip(
-            _("Ne Saisissez pas le montant ici, mais sur les lignes cochées"))
+            _("Ne Saisissez pas le montant ici, mais sur les lignes cochÃ©es"))
 
     def Sizer(self):
         self.grid_sizer = wx.FlexGridSizer(rows=5, cols=1, vgap=5, hgap=5)
@@ -861,22 +861,22 @@ class DlgTarification(wx.Dialog):
                     if not dictPiece['pieNature'] in lstOptions:
                         lstOptions.append(dictPiece['pieNature'])
             if not nature:
-                # des choix sont possibles, car plusieurs natures dans les pièces
+                # des choix sont possibles, car plusieurs natures dans les piÃ¨ces
                 if dictDonnees['nature'] and not dictDonnees['nature'] in lstOptions:
                     lstOptions.append(dictDonnees['nature'])
                 listeBoutons = []
                 for code in lstOptions:
                     txt = ""
                     if code == "DEV":
-                        txt = "Devis sans réservation"
+                        txt = "Devis sans rÃ©servation"
                     elif code == "RES":
-                        txt = "Réservation sans prestation"
+                        txt = "RÃ©servation sans prestation"
                     elif code == "COM":
                         txt = "Commande due par le client"
                     listeBoutons.append((code, txt))
                 if len(listeBoutons) > 0:
-                    titre = "Quelle nature pour cette pièce famille, choisissez!"
-                    intro = "Cliquez sur la nature souhaitée"
+                    titre = "Quelle nature pour cette piÃ¨ce famille, choisissez!"
+                    intro = "Cliquez sur la nature souhaitÃ©e"
                     dlg = DLG_Choix.Dialog(self, titre=titre, listeBoutons=listeBoutons,
                                            intro=intro)
                     ret = dlg.ShowModal()
@@ -885,7 +885,7 @@ class DlgTarification(wx.Dialog):
                         nature = listeBoutons[ret][0]
             return nature
         else:
-            # une création n'a pas de nature d'origine
+            # une crÃ©ation n'a pas de nature d'origine
             return False
 
     def Final(self):
@@ -897,18 +897,18 @@ class DlgTarification(wx.Dialog):
         lstNonNull = [x for x in lstLignesPiece if
                       (x["prixUnit"] * x["quantite"]) + x["montant"] != 0]
 
-        # détermination de la prochaine nature
+        # dÃ©termination de la prochaine nature
         if 'individu' in self.dictDonneesParent['lanceur'] and (
         not 'avoir' in self.dictDonneesParent[
             'lanceur']) and "nature" in self.dictDonneesParent:
-            # nature héritée de l'activité si non avoir
+            # nature hÃ©ritÃ©e de l'activitÃ© si non avoir
             dictDonnees['nature'] = self.dictDonneesParent["nature"]
         if (not 'nature' in dictDonnees) or not dictDonnees['nature']:
             dictDonnees['nature'] = "COM"
         nature = dictDonnees['nature']
         ret = self.ChoixNatureOrigine(dictDonnees)
         if ret:
-            # reprise de la nature de la pièce qui préexistait
+            # reprise de la nature de la piÃ¨ce qui prÃ©existait
             nature = ret
             dictDonnees["nature"] = nature
 
@@ -927,7 +927,7 @@ class DlgTarification(wx.Dialog):
                 dictDonnees['dicParrainages'] = self.resultsOlv.dictDonnees[
                     'dicParrainages']
 
-        # enregistrement de la pièce et de ses prolongements prestation
+        # enregistrement de la piÃ¨ce et de ses prolongements prestation
         ret = fGest.ModifiePiece999(self, dictDonnees, nature)
         self.dictDonnees = dictDonnees
         del fGest
@@ -954,29 +954,29 @@ class DlgTarification(wx.Dialog):
                                                      IDfamille=self.IDcompte_payeur)
             lstAno = [x for x in tracks if x.couleur == wx.RED]
             if lstAno :
-                mess = "Etes-vous sûr du montant des lignes en rouge!\n\n"
-                mess += "Vous pouvez les remplacer en enlevant le montant forcé, puis les recréer les montants souhaités avec un autre article non calculé\n\n"
-                mess += "Faut-il valider quand même ?"
-                ret = wx.MessageBox(mess, "Correction souhaitée",style= wx.ICON_INFORMATION | wx.YES_NO)
+                mess = "Etes-vous sÃ»r du montant des lignes en rouge!\n\n"
+                mess += "Vous pouvez les remplacer en enlevant le montant forcÃ©, puis les recrÃ©er les montants souhaitÃ©s avec un autre article non calculÃ©\n\n"
+                mess += "Faut-il valider quand mÃªme ?"
+                ret = wx.MessageBox(mess, "Correction souhaitÃ©e",style= wx.ICON_INFORMATION | wx.YES_NO)
                 if ret == wx.YES:
                     lstAno = None
             valide = valide1 and valide2 and not lstAno
         if valide:
-            # lancer la synthèse
+            # lancer la synthÃ¨se
             ret = self.Final()
             idend = wx.ID_ABORT
             if 'facturation' in self.dictDonneesParent['lanceur']:
-                # On continue le traitement iniié par DLG_Facturation_piece
+                # On continue le traitement iniiÃ© par DLG_Facturation_piece
                 idend = wx.ID_OK
             elif 'avoir' in self.dictDonneesParent['lanceur']:
-                # Cas du complément famille lié à un avoir
+                # Cas du complÃ©ment famille liÃ© Ã  un avoir
                 if ret == "ok":
-                    # après avoir validé la pièce en commande on la facture avec le numéro d'avoir de l'activité mis par Final()
+                    # aprÃ¨s avoir validÃ© la piÃ¨ce en commande on la facture avec le numÃ©ro d'avoir de l'activitÃ© mis par Final()
                     lstLignesPiece = self.ListeDict(self.resultsOlv)
                     mtt = 0.0
                     for ligne in lstLignesPiece:
                         ligne["montant"] = round(ligne["montant"], 2)
-                        # calcul du total avec lignes cochées et priorité aux montants saisis
+                        # calcul du total avec lignes cochÃ©es et prioritÃ© aux montants saisis
                         if ligne["montant"] != 0.0:
                             mtt += abs(ligne["montant"])
                         else:
@@ -990,7 +990,7 @@ class DlgTarification(wx.Dialog):
                     del pGest
                     idend = wx.ID_OK
             else:
-                # Simple appel de la facturation cas général pour famille ou individu
+                # Simple appel de la facturation cas gÃ©nÃ©ral pour famille ou individu
                 dlg = DLG_FacturationPieces.Dialog(self, self.IDcompte_payeur)
                 dlg.ShowModal()
                 del dlg
@@ -1030,7 +1030,7 @@ class DlgTarification(wx.Dialog):
         if len(ldLignesPlus) > 0:
             lstCodeArt = []
             for ligne in ldLignesPlus:
-                # l'origine ajoutLigne déclenchera la condition MultiFam dans le calcul article calRedFam et donc génèrera les lignes
+                # l'origine ajoutLigne dÃ©clenchera la condition MultiFam dans le calcul article calRedFam et donc gÃ©nÃ¨rera les lignes
                 ligne.origine = "ajoutLigne"
                 ligne.force = "OUI"
                 ligne.saisie = False
@@ -1063,9 +1063,9 @@ class DlgTarification(wx.Dialog):
         # fin ActionAjout
 
     def TestReprise(self):
-        # Vérif du calcul réactualisé des articles
+        # VÃ©rif du calcul rÃ©actualisÃ© des articles
         dictDonnees = self.resultsOlv.dictDonnees
-        # Recueil des données
+        # Recueil des donnÃ©es
         def getDdLines(lignes):
             ddLines = {}
             for x in lignes:
@@ -1081,32 +1081,32 @@ class DlgTarification(wx.Dialog):
             return ddLines
         ddLinesOrigin = getDdLines(dictDonnees['lignes_pieceOrigine'])
         tracks = self.resultsOlv.GetObjects()
-        # seules les lignes checkées seront retenues
+        # seules les lignes checkÃ©es seront retenues
         ddLinesActual = getDdLines([x.__dict__ for x in tracks if x.isChecked])
         lstAnomalies = []
         for key, dic in ddLinesActual.items():
             ano = ""
             if dic['mtt'] == 0.0 and not key in ddLinesOrigin:
-                continue # un mtt à zéro ne sera pas enregistré, si non présent avant:ok
+                continue # un mtt Ã  zÃ©ro ne sera pas enregistrÃ©, si non prÃ©sent avant:ok
             elif not key in ddLinesOrigin:
-                # là ce montant manquait auparavant
-                ano = f"Manque {key}: {dic['libel']}, non appelé pour {dic['mtt']} ¤"
+                # lÃ  ce montant manquait auparavant
+                ano = f"Manque {key}: {dic['libel']}, non appelÃ© pour {dic['mtt']} â‚¬"
             elif ddLinesOrigin[key]['mtt'] != dic['mtt']:
                 montant = ddLinesOrigin[key]['mtt'] - dic['mtt']
-                ano = f"Ecart sur {key}: {dic['libel']}, d'un montant de {montant} ¤"
+                ano = f"Ecart sur {key}: {dic['libel']}, d'un montant de {montant} â‚¬"
             if ano:
                 lstAnomalies.append(ano)
         return lstAnomalies
 
     def Reinitialiser(self):
-        # Retrouve la situation de départ
+        # Retrouve la situation de dÃ©part
         self.SetExercice(self.annee)
 
     def OnKeyDown(self, event):
         pass
 
     def OnTexte(self, event):
-        # l'évènement OnTexte ne valide pas la saisie, test impossible sur les valeurs de track
+        # l'Ã©vÃ¨nement OnTexte ne valide pas la saisie, test impossible sur les valeurs de track
         if not self.obj: return
         self.obj.saisie = True
 
@@ -1115,20 +1115,20 @@ class DlgTarification(wx.Dialog):
             self.obj = self.resultsOlv.GetSelectedObject()
             self.lastBind = "select"
             self.lastLigne = 0
-        # une saisie texte a eu lieu des contrôles et actions sont nécessaires
+        # une saisie texte a eu lieu des contrÃ´les et actions sont nÃ©cessaires
         if self.lastBind == "texte":
             objects = self.resultsOlv.GetObjects()
             i = 0
             for obj in objects:
                 if self.lastLigne == i:
-                    # la quantité a été modifiée
+                    # la quantitÃ© a Ã©tÃ© modifiÃ©e
                     if (self.lastObj.quantite != obj.quantite) and (
                             self.lastObj.codeArticle == obj.codeArticle):
                         if obj.codeArticle:
                             self.modifJours = True
                             self.quantite = obj.quantite
                             self.nbreJours = self.quantite
-                    # le zéro saisi en montant doit désactiver la ligne
+                    # le zÃ©ro saisi en montant doit dÃ©sactiver la ligne
                     if obj.montant == 0 and self.lastObj.montant != 0:
                         self.resultsOlv.SetCheckState(obj, False)
                     obj.saisie = True
@@ -1139,7 +1139,7 @@ class DlgTarification(wx.Dialog):
 
     def CalculSolde(self):
         objects = self.resultsOlv.modelObjects
-        # ajout de l'attribut coché
+        # ajout de l'attribut cochÃ©
         for obj in objects:
             obj.isChecked = self.resultsOlv.IsItemChecked(IxItem(obj,objects))
         total, mtt = 0, 0
@@ -1150,13 +1150,13 @@ class DlgTarification(wx.Dialog):
                 #obj.montant = 0.0
                 obj.saisie = False
                 obj.force = "NON"
-            # les cochés sont recalculés
+            # les cochÃ©s sont recalculÃ©s
             if obj.isChecked:
                 obj.montantCalcul = round(obj.prixUnit * obj.quantite, 2)
                 if obj.saisie == False:
                     Calcul(self.resultsOlv.dictDonnees, obj, objects)
                 if obj.montantCalcul != 0.0 and 'RED-CUMUL' not in obj.codeArticle:
-                    # correctif pour ne pas refacturer deux fois le même article
+                    # correctif pour ne pas refacturer deux fois le mÃªme article
                     for objfac in self.resultsOlvFact.GetObjects():
                         if objfac.codeArticle == obj.codeArticle:
                             if obj.force == "NON":
@@ -1164,10 +1164,10 @@ class DlgTarification(wx.Dialog):
                                     obj.montantCalcul -= objfac.montantCalcul
                                 else:
                                     obj.montantCalcul -= objfac.montant
-                # un forçage au même montant que le résultat du calcul n'est plus une spécificité
+                # un forÃ§age au mÃªme montant que le rÃ©sultat du calcul n'est plus une spÃ©cificitÃ©
                 if obj.montant == obj.montantCalcul:
                     obj.montant = 0.0
-                # calcul du total avec lignes cochées et priorité au montants saisis
+                # calcul du total avec lignes cochÃ©es et prioritÃ© au montants saisis
                 if obj.montant != 0.0:
                     total += obj.montant
                 else:
@@ -1189,7 +1189,7 @@ class DlgTarification(wx.Dialog):
         dictInFact = {}
         dictInCalc = {}
         def addDic(dic,key,obj):
-            # ajoute le montant ou crée la clé dans le dic, si mtt != 0.0
+            # ajoute le montant ou crÃ©e la clÃ© dans le dic, si mtt != 0.0
             if obj.montant == 0.0:
                 mtt = obj.montantCalcul
             else: mtt = obj.montant
@@ -1201,34 +1201,34 @@ class DlgTarification(wx.Dialog):
             else:
                 dic[key] = {'mtt':mtt,'articles':[(obj.codeArticle,mtt),]}
 
-        # regroupement des lignes facturées et calculées en devis
+        # regroupement des lignes facturÃ©es et calculÃ©es en devis
         for obj in self.resultsOlvFact.listeOLV:
             addDic(dictInFact,obj.codeArticle[:6],obj)
         for obj in self.resultsOlv.listeOLV:
-            # les articles optionnels peuvent être redondants
+            # les articles optionnels peuvent Ãªtre redondants
             if obj.codeArticle[0] != '$':
                 continue
             addDic(dictInCalc,obj.codeArticle[:6],obj)
         # recherche doublons
         for key,dic in dictInCalc.items():
             if not key in dictInFact or round(dictInFact[key]['mtt'],2) == 0.0:
-                # non facturé ou déjà affecté
+                # non facturÃ© ou dÃ©jÃ  affectÃ©
                 continue
-            # présence du déjà facturé
+            # prÃ©sence du dÃ©jÃ  facturÃ©
             if dictInFact[key]['mtt'] > 0.0:
                 sign = 1
             else: sign = -1
-            # négatifs possibles
+            # nÃ©gatifs possibles
             mttcortotal = min(sign * dictInFact[key]['mtt'], sign * dictInCalc[key]['mtt'])
             mttcortotal *= sign
-            # préparer la réduction à appliquer par article
+            # prÃ©parer la rÃ©duction Ã  appliquer par article
             for article, mtt in dictInCalc[key]['articles']:
                 mttcorr = sign * min(sign * mttcortotal,sign * mtt)
                 dictCorrige[article] = mttcorr
                 mttcortotal -= mttcorr
                 if round(mttcortotal,2) == 0.0:
                     break
-            # appliquer la réduction
+            # appliquer la rÃ©duction
             for obj in self.resultsOlv.listeOLV:
                 if obj.codeArticle in dictCorrige:
                     if obj.montant == 0.0:
@@ -1263,7 +1263,7 @@ class DlgTarification(wx.Dialog):
                 self.resultsOlv.SetCheckState(objects[ix], True)
             else:
                 self.resultsOlv.SetCheckState(objects[ix], False)
-        # différé suite à constat d'interférence liée aux évènements check
+        # diffÃ©rÃ© suite Ã  constat d'interfÃ©rence liÃ©e aux Ã©vÃ¨nements check
         for ix,force in lstActions:
             objects[ix].force = force
             if force == "OUI":
@@ -1322,10 +1322,10 @@ class Hyperlien(Hyperlink.HyperLinkCtrl):
         self.URL = URL
         self.AutoBrowse(False)
 
-        # SetColours(1,2,3 )1'link':à l'ouverture, 2`visited`: survol avant clic, 3`rollover`: après le clic,
+        # SetColours(1,2,3 )1'link':Ã  l'ouverture, 2`visited`: survol avant clic, 3`rollover`: aprÃ¨s le clic,
         self.SetColours("BLUE", "BLUE", "PURPLE")
 
-        # SetUnderlines(1,2,3 ) 1'link':`True` underlined(à l'ouverture),2`visited`:'True` underlined(lors du survol avant clic), 3`rollover`:`True` (trace après le clic),
+        # SetUnderlines(1,2,3 ) 1'link':`True` underlined(Ã  l'ouverture),2`visited`:'True` underlined(lors du survol avant clic), 3`rollover`:`True` (trace aprÃ¨s le clic),
         self.SetUnderlines(False, True, False)
         self.SetBold(False)
         self.EnableRollover(True)
@@ -1351,14 +1351,14 @@ if __name__ == "__main__":
     """dictDonnees = {'IDcompte_payeur': 9810, 'IDfamille': 9810, 'lanceur': 'famille'}"""
     dictDonnees = {'IDactivite': 0, 'IDcompte_payeur': 9810, 'annee': 2026, 'lanceur': 'facturation', 'pieIDinscription': 2026}
     dlg = DlgTarification(None, dictDonnees, )
-    # lancement simulé modif nature pièce
+    # lancement simulÃ© modif nature piÃ¨ce
     try:
         lstAnomalies = dlg.TestReprise()
         if lstAnomalies:
-            mess = "Anomalies dans la pièce 'Niveau famille'\n\n"
+            mess = "Anomalies dans la piÃ¨ce 'Niveau famille'\n\n"
             for txt in lstAnomalies:
                 mess += txt + "\n"
-            mess += "\nLe niveau famille semble facturé anormalement, Voulez vous consulter ou corriger?"
+            mess += "\nLe niveau famille semble facturÃ© anormalement, Voulez vous consulter ou corriger?"
             ret = wx.MessageBox(mess, "RECALCUL FAMILLE", style=wx.YES_NO | wx.ICON_WARNING)
             if ret == wx.YES:
                 ret = dlg.ShowModal()
@@ -1368,7 +1368,7 @@ if __name__ == "__main__":
             print("Aucune anomalie")
             ret = dlg.ShowModal()
     except Exception as err:
-        print("pas de paramètres suffisant pour tests, lancé direct\n",err)
+        print("pas de paramÃ¨tres suffisant pour tests, lancÃ© direct\n",err)
         # lancement original direct 'famille'
         if dlg.ShowModal() == wx.ID_OK:
             print("OKfin_main")

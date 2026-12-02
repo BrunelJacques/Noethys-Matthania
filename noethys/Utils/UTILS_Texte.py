@@ -1,7 +1,7 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
-# Application :    Noethys, gestion multi-activités
+# Application :    Noethys, gestion multi-activitÃ©s
 # Site internet :  www.noethys.com
 # Auteur:           Ivan LUCAS
 # Copyright:       (c) 2010-13 Ivan LUCAS
@@ -20,7 +20,7 @@ def Parser_voie(texte=""):
     if not texte:
         return {}
     texte = texte.replace(",", "")
-    types_voies = [u"rue", "avenue", "boulevard", "bd", "bvd", "lieu dit", "lieu-dit", "route", "clos", "ldt", "square", "impasse", "cours", "esplanade", "allée", "résidence", "chemin", "place", "cité", "hameau", "coteau"]
+    types_voies = [u"rue", "avenue", "boulevard", "bd", "bvd", "lieu dit", "lieu-dit", "route", "clos", "ldt", "square", "impasse", "cours", "esplanade", "allÃ©e", "rÃ©sidence", "chemin", "place", "citÃ©", "hameau", "coteau"]
     liste_types_voies = []
     for type_voie in types_voies:
         liste_types_voies.extend([u"%s des" % type_voie, "%s de la" % type_voie, "%s de" % type_voie, "%s du" % type_voie, type_voie])
@@ -38,7 +38,7 @@ def Parser_voie(texte=""):
     return dict_resultats
 
 def Supprime_accent(texte):
-    liste = [ (u"é", "e"), (u"è", "e"), (u"ê", "e"), (u"ë", "e"), (u"à", "a"), (u"û", "u"), (u"ô", "o"), (u"ç", "c"), (u"î", "i"), (u"ï", "i"),]
+    liste = [ (u"Ã©", "e"), (u"Ã¨", "e"), (u"Ãª", "e"), (u"Ã«", "e"), (u"Ã ", "a"), (u"Ã»", "u"), (u"Ã´", "o"), (u"Ã§", "c"), (u"Ã®", "i"), (u"Ã¯", "i"),]
     for a, b in liste :
         texte = texte.replace(a, b)
         texte = texte.replace(a.upper(), b.upper())

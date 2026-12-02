@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
 # Application :    Noethys, Matthania
 # Auteur:          Ivan LUCAS, JB
@@ -19,7 +19,7 @@ class Dialog(wx.Dialog):
     def __init__(self, parent):
         wx.Dialog.__init__(self, parent, -1, style=wx.DEFAULT_DIALOG_STYLE|wx.RESIZE_BORDER|wx.MAXIMIZE_BOX|wx.MINIMIZE_BOX)
         self.parent = parent
-        intro = ("Outil de Gestion des noms et du contenu des Tarifs. NbCamps affectes à chaque tarif. NbLignes d'articles composant chaque tarif")
+        intro = ("Outil de Gestion des noms et du contenu des Tarifs. NbCamps affectes Ã  chaque tarif. NbLignes d'articles composant chaque tarif")
         titre = _("Liste des Tarifs")
         self.ctrl_bandeau = CTRL_Bandeau.Bandeau(self, titre=titre, texte=intro,  hauteurHtml=15, nomImage="Images/22x22/Smiley_nul.png")
         self.ctrl_listview = OL_TarifsListe.ListView(self, id=-1, style=wx.LC_REPORT|wx.SUNKEN_BORDER|wx.LC_SINGLE_SEL|wx.LC_HRULES|wx.LC_VRULES)
@@ -44,9 +44,9 @@ class Dialog(wx.Dialog):
     def __set_properties(self):
         self.SetTitle(_("DLG_TarifsListe"))
         self.ctrl_listview.SetToolTip(_("Un double clic est pour modifier le contenu de la ligne"))
-        self.bouton_ajouter.SetToolTip(_("Créer un nouveau Tarif"))
-        self.bouton_modifier.SetToolTip(_("Modifier un tarif sélectionné dans la liste"))
-        self.bouton_supprimer.SetToolTip(_("Supprimer un tarif non affecté à un camp et sélectionné dans la liste"))
+        self.bouton_ajouter.SetToolTip(_("CrÃ©er un nouveau Tarif"))
+        self.bouton_modifier.SetToolTip(_("Modifier un tarif sÃ©lectionnÃ© dans la liste"))
+        self.bouton_supprimer.SetToolTip(_("Supprimer un tarif non affectÃ© Ã  un camp et sÃ©lectionnÃ© dans la liste"))
         self.bouton_aide.SetToolTip(_("Cliquez ici pour obtenir de l'aide"))
         self.bouton_fermer.SetToolTip(_("Cliquez ici pour fermer"))
         self.SetMinSize((850, 600))

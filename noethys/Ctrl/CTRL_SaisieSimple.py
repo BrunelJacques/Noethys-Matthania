@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #-----------------------------------------------------------
 # Application :    Noethys branche Matthania
 # Site internet :  www.noethys.com
@@ -37,12 +37,12 @@ class CTRL_date(wx.Panel):
 
         #self.Bind(wx.EVT_KILL_FOCUS, self.OnCtrlDate, self.ctrl_date)
         self.Bind(wx.EVT_BUTTON, self.OnBoutonDate, self.bouton_date)
-        self.bouton_date.SetToolTip(_("Cliquez ici pour choisir une date à partir du calendrier"))
+        self.bouton_date.SetToolTip(_("Cliquez ici pour choisir une date Ã  partir du calendrier"))
         self.ctrl_date.SetToolTip(_("Saisissez une date ou choisissez dans le calendrier"))
         self.label_date.SetToolTip(_("Saisissez une date ou choisissez dans le calendrier"))
         self.SetMinSize((130 + len(label)*5, -1))
 
-        # Période
+        # PÃ©riode
         grid_sizer_dates = wx.FlexGridSizer(rows=1, cols=3, vgap=5, hgap=5)
         grid_sizer_dates.Add(self.label_date, 0, wx.ALIGN_RIGHT|wx.ALIGN_CENTER_VERTICAL, 0)
         grid_sizer_dates.Add(self.ctrl_date, 0, wx.ALIGN_CENTER_VERTICAL, 0)
@@ -71,7 +71,7 @@ class CTRL_date(wx.Panel):
 
 # --------------------------- DLG de saisie de mot de passe ------------------------------------------------------
 class Dialog(wx.Dialog):
-    def __init__(self, parent, id=-1, title=_("Saisie d'un paramètre"), nomParam="Mon paramètre"):
+    def __init__(self, parent, id=-1, title=_("Saisie d'un paramÃ¨tre"), nomParam="Mon paramÃ¨tre"):
         wx.Dialog.__init__(self, parent, id, title, name="CTRL_SaisieSimple")
         self.nomParam = nomParam
         self.saisie = None
@@ -80,12 +80,12 @@ class Dialog(wx.Dialog):
             self.SetTitle(title)
             
         self.staticbox = wx.StaticBox(self, -1, "")
-        self.label = wx.StaticText(self.staticbox, -1, _("Veuillez saisir le paramétre : %s")% self.nomParam)
+        self.label = wx.StaticText(self.staticbox, -1, _("Veuillez saisir le paramÃ©tre : %s")% self.nomParam)
         self.ctrl_param = CTRL(self.staticbox, modeDLG=False)
         self.ctrl_param.SetDescriptiveText("Saisir "+nomParam)
 
         # Texte pour rappeller mot de passe du fichier Exemple
-        self.label_exemple = wx.StaticText(self.staticbox, -1, _("La saisie sera stockée par <Enregistrer>"))
+        self.label_exemple = wx.StaticText(self.staticbox, -1, _("La saisie sera stockÃ©e par <Enregistrer>"))
         self.label_exemple.SetFont(wx.Font(7, wx.SWISS, wx.NORMAL, wx.NORMAL))
         self.label_exemple.SetForegroundColour((130, 130, 130))
 
@@ -213,19 +213,19 @@ class DlgDate(wx.Dialog):
     def OnCancel(self, event):
         self.EndModal(wx.ID_CANCEL,)
 
-# --------------------------- DLG de gestions des dates d'activité en changement ---------------------------------
+# --------------------------- DLG de gestions des dates d'activitÃ© en changement ---------------------------------
 class DlgDatesActivite(wx.Dialog):
     def __init__(self, parent, **kwds):
         title = "CTRL_SaisieSimple"
         id = -1
-        nom_activite = kwds.pop("nom_activite","mon activité")
+        nom_activite = kwds.pop("nom_activite","mon activitÃ©")
         date_debut = kwds.pop("date_debut","2000-01-01")
         date_fin = kwds.pop("date_fin","2000-12-31")
 
         wx.Dialog.__init__(self, parent, id, title,size=(500,350),style=wx.RESIZE_BORDER)
         self.SetTitle(title)
 
-        self.lblAnnonce = wx.StaticText(self, -1, "Changement de dates d'activité et d'ouvertures des groupes:")
+        self.lblAnnonce = wx.StaticText(self, -1, "Changement de dates d'activitÃ© et d'ouvertures des groupes:")
         self.lblAnnonce.SetFont(wx.Font(10, wx.ROMAN, wx.NORMAL, wx.NORMAL))
         self.lblAnnonce.SetForegroundColour((0, 0, 120))
         self.lblActivite = wx.StaticText(self, -1, nom_activite)
@@ -234,25 +234,25 @@ class DlgDatesActivite(wx.Dialog):
 
         self.staticbox = wx.StaticBox(self, -1, "")
 
-        txt = "Le choix 'Ouvertures selon l'ancienne période' permet de\nreproduire les jours fermés du calendrier précédent"
+        txt = "Le choix 'Ouvertures selon l'ancienne pÃ©riode' permet de\nreproduire les jours fermÃ©s du calendrier prÃ©cÃ©dent"
         self.lblInfo = wx.StaticText(self, -1,txt,style=wx.ALIGN_CENTER)
         self.lblInfo.SetFont(wx.Font(8, wx.ROMAN, wx.NORMAL, wx.NORMAL))
         self.lblInfo.SetForegroundColour((130, 130, 130))
 
-        self.lblRef = wx.StaticText(self,-1,"Ancienne période,",style=wx.ALIGN_RIGHT)
+        self.lblRef = wx.StaticText(self,-1,"Ancienne pÃ©riode,",style=wx.ALIGN_RIGHT)
         self.ctrlDuRef = CTRL_date(self,label="du:")
         self.ctrlAuRef = CTRL_date(self,label="au:")
         self.ctrlDuRef.SetDate(date_debut)
         self.ctrlAuRef.SetDate(date_fin)
 
-        self.lblAct = wx.StaticText(self,-1,"Période de l'activité,",style=wx.ALIGN_RIGHT)
+        self.lblAct = wx.StaticText(self,-1,"PÃ©riode de l'activitÃ©,",style=wx.ALIGN_RIGHT)
         self.ctrlDuAct = CTRL_date(self,label="du:")
         self.ctrlAuAct = CTRL_date(self,label="au:")
         self.ctrlDuAct.SetDate(date_debut)
         self.ctrlAuAct.SetDate(date_fin)
 
-        self.radioTranspose = wx.RadioButton(self, -1,  "Ouvertures à trous idem ancienne période", style=wx.RB_GROUP)
-        self.radioToutes = wx.RadioButton(self, -1,     "Ouvertures tous les jours de la période")
+        self.radioTranspose = wx.RadioButton(self, -1,  "Ouvertures Ã  trous idem ancienne pÃ©riode", style=wx.RB_GROUP)
+        self.radioToutes = wx.RadioButton(self, -1,     "Ouvertures tous les jours de la pÃ©riode")
         self.radioToutes.SetValue(True)
 
         self.bouton_ok = CTRL_Bouton_image.CTRL(self, texte=_("Enregistrer"), cheminImage=Chemins.GetStaticPath("Images/32x32/Valider.png"))
@@ -273,8 +273,8 @@ class DlgDatesActivite(wx.Dialog):
         # TipString
         self.bouton_annuler.SetToolTip(_("Cliquez ici pour annuler"))
         self.bouton_ok.SetToolTip(_("Cliquez ici pour enregistrer"))
-        self.lblRef.SetToolTip("l'ancienne période correspond à la période du modèle de l'activité dupliquée et sert de comparaison par les noms de groupes pour les ouvertures")
-        self.lblAct.SetToolTip("La période d'activité va être appliquée aux différents onglets de l'écran précédent")
+        self.lblRef.SetToolTip("l'ancienne pÃ©riode correspond Ã  la pÃ©riode du modÃ¨le de l'activitÃ© dupliquÃ©e et sert de comparaison par les noms de groupes pour les ouvertures")
+        self.lblAct.SetToolTip("La pÃ©riode d'activitÃ© va Ãªtre appliquÃ©e aux diffÃ©rents onglets de l'Ã©cran prÃ©cÃ©dent")
         self.lblInfo.SetMinSize((400, -1))
         self.lblRef.SetMinSize((130, -1))
         self.lblAct.SetMinSize((130, -1))
@@ -332,14 +332,14 @@ class DlgDatesActivite(wx.Dialog):
         mess = ""
         try:
             if self.radioTranspose.GetValue() and not (self.ctrlAuRef.GetDate() and self.ctrlDuRef.GetDate()):
-                mess += "On ne peut pas transposer sans l'ancienne période\n"
+                mess += "On ne peut pas transposer sans l'ancienne pÃ©riode\n"
             if not (self.ctrlDuAct.GetDate() and self.ctrlAuAct.GetDate()):
-                mess += "Il faut obligatoirement saisir la période début et fin\n"
+                mess += "Il faut obligatoirement saisir la pÃ©riode dÃ©but et fin\n"
             if self.radioTranspose.GetValue() and self.ctrlAuRef.GetDate():
                 if self.ctrlDuRef.GetDate() > self.ctrlAuRef.GetDate():
-                    mess += "l'ancienne période débute après sa fin!\n"
+                    mess += "l'ancienne pÃ©riode dÃ©bute aprÃ¨s sa fin!\n"
             if self.ctrlDuAct.GetDate() > self.ctrlAuAct.GetDate():
-                mess += "La période d'activité débute après sa fin!\n"
+                mess += "La pÃ©riode d'activitÃ© dÃ©bute aprÃ¨s sa fin!\n"
 
         except: pass
         if len(mess) >0:
@@ -354,27 +354,27 @@ class DlgDatesActivite(wx.Dialog):
         mess = ""
         if self.radioTranspose.GetValue():
             if not self.ctrlDuRef.GetDate():
-                mess += "L'ancienne période n'a pas de date de début !\n"
+                mess += "L'ancienne pÃ©riode n'a pas de date de dÃ©but !\n"
             if not self.ctrlAuRef.GetDate():
-                mess += "L'ancienne période n'a pas de date de fin !\n"
+                mess += "L'ancienne pÃ©riode n'a pas de date de fin !\n"
         if not self.ctrlDuAct.GetDate():
-            mess += "La période d'activité n'a pas de date de début !\n"
+            mess += "La pÃ©riode d'activitÃ© n'a pas de date de dÃ©but !\n"
         if not self.ctrlAuAct.GetDate():
-            mess += "La période d'activité n'a pas de date de fin !\n"
+            mess += "La pÃ©riode d'activitÃ© n'a pas de date de fin !\n"
         if len(mess) >0:
             wx.MessageBox(mess)
             return False
-        # Vérification de la durée des périodes
+        # VÃ©rification de la durÃ©e des pÃ©riodes
         if self.radioTranspose.GetValue():
             if not self.CtrlDuree(self.ctrlDuRef.GetDate(),self.ctrlAuRef.GetDate()):
-                mess += "L'ancienne période dure plus d'un an !\n"
+                mess += "L'ancienne pÃ©riode dure plus d'un an !\n"
         if not self.CtrlDuree(self.ctrlDuAct.GetDate(), self.ctrlAuAct.GetDate()):
-            mess += "La période d'activité dure plus d'un an !\n"
+            mess += "La pÃ©riode d'activitÃ© dure plus d'un an !\n"
         if len(mess) >0:
             wx.MessageBox(mess)
             return False
         if (self.ctrlDuAct.GetDate() == self.ctrlDuRef.GetDate()) and (self.ctrlAuAct.GetDate() == self.ctrlAuRef.GetDate()):
-            mess += "Aucun changement n'est demandé !\n"
+            mess += "Aucun changement n'est demandÃ© !\n"
             wx.MessageBox(mess)
         return True
 

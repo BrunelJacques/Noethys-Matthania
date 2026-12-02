@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #-----------------------------------------------------------
 # Application :    Noethys branche Matthania
 # Site internet :  www.noethys.com
@@ -21,8 +21,8 @@ class Panel(wx.Panel):
         self.parent = parent
         self.IDactivite = IDactivite
 
-        # Catégories de tarifs
-        self.stbCategories = wx.StaticBox(self, -1, _("Catégories de tarifs"))
+        # CatÃ©gories de tarifs
+        self.stbCategories = wx.StaticBox(self, -1, _("CatÃ©gories de tarifs"))
         self.ctrl_categories = OL_Categories_tarifs.ListView(self.stbCategories, id=-1, IDactivite=IDactivite, name="OL_categories",
                                     style=wx.LC_REPORT|wx.SUNKEN_BORDER|wx.LC_SINGLE_SEL|wx.LC_HRULES|wx.LC_VRULES)
         self.ctrl_categories.MAJ() 
@@ -57,19 +57,19 @@ class Panel(wx.Panel):
         #self.Bind(wx.EVT_BUTTON, self.OnBoutonDupliquerTarif, self.bouton_dupliquer_tarif)
         
     def __set_properties(self):
-        self.ctrl_tarification.SetToolTip(_("Seuls les groupes et catégories_tarifs avec type_campeur correspondantes sont affichés"))
-        self.bouton_ajouter_categorie.SetToolTip(_("Cliquez ici pour ajouter une catégorie de tarif"))
-        self.bouton_modifier_categorie.SetToolTip(_("Cliquez ici pour modifier la catégorie sélectionnés"))
-        self.bouton_supprimer_categorie.SetToolTip(_("Cliquez ici pour supprimer la catégorie sélectionnée"))
+        self.ctrl_tarification.SetToolTip(_("Seuls les groupes et catÃ©gories_tarifs avec type_campeur correspondantes sont affichÃ©s"))
+        self.bouton_ajouter_categorie.SetToolTip(_("Cliquez ici pour ajouter une catÃ©gorie de tarif"))
+        self.bouton_modifier_categorie.SetToolTip(_("Cliquez ici pour modifier la catÃ©gorie sÃ©lectionnÃ©s"))
+        self.bouton_supprimer_categorie.SetToolTip(_("Cliquez ici pour supprimer la catÃ©gorie sÃ©lectionnÃ©e"))
         #self.bouton_ajouter_tarif.SetToolTip(_(u"Cliquez ici pour ajouter un nom de prestation ou un tarif"))
-        self.bouton_modifier_tarif.SetToolTip(_("Cliquez ici pour modifier l'item sélectionné"))
-        self.bouton_supprimer_tarif.SetToolTip(_("Cliquez ici pour supprimer l'item sélectionné"))
-        #self.bouton_dupliquer_tarif.SetToolTip(_(u"Cliquez ici pour dupliquer l'item sélectionné"))
+        self.bouton_modifier_tarif.SetToolTip(_("Cliquez ici pour modifier l'item sÃ©lectionnÃ©"))
+        self.bouton_supprimer_tarif.SetToolTip(_("Cliquez ici pour supprimer l'item sÃ©lectionnÃ©"))
+        #self.bouton_dupliquer_tarif.SetToolTip(_(u"Cliquez ici pour dupliquer l'item sÃ©lectionnÃ©"))
 
     def __do_layout(self):
         grid_sizer_base = wx.FlexGridSizer(rows=3, cols=1, vgap=10, hgap=10)
         
-        # Catégories de tarifs
+        # CatÃ©gories de tarifs
         staticbox_categories = wx.StaticBoxSizer(self.stbCategories, wx.VERTICAL)
         grid_sizer_categories = wx.FlexGridSizer(rows=1, cols=2, vgap=5, hgap=5)
         grid_sizer_boutons_categories = wx.FlexGridSizer(rows=5, cols=1, vgap=5, hgap=5)
@@ -126,7 +126,7 @@ class Panel(wx.Panel):
         self.ctrl_tarification.Supprimer(None)
 
     def MAJtarifs(self):
-        """ Met à jour le ctrl tarifs """
+        """ Met Ã  jour le ctrl tarifs """
         self.ctrl_tarification.MAJ() 
 
     def Validation(self):

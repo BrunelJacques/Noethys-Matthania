@@ -1,7 +1,7 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
-# Application :    Noethys, gestion multi-activités
+# Application :    Noethys, gestion multi-activitÃ©s
 # Site internet :  www.noethys.com
 # Auteur:          Ivan LUCAS
 # Copyright:       (c) 2010-17 Ivan LUCAS
@@ -70,11 +70,11 @@ class Track():
         return [(variable, getattr(self, variable)) for variable in self.GetVariables()]
 
     def MAJ(self, donnees=None):
-        # Si on reçoit un dict
+        # Si on reÃ§oit un dict
         if type(donnees) == dict :
             for key, valeur in donnees.items() :
                 setattr(self, key, valeur)
-        # Si on reçoit une liste
+        # Si on reÃ§oit une liste
         if type(donnees) == list :
             for key, valeur in donnees :
                 setattr(self, key, valeur)
@@ -129,7 +129,7 @@ class Track_tarif(Track):
         self.champ_cle = "IDtarif"
         self.nom_table = "tarifs"
 
-        # Autres données
+        # Autres donnÃ©es
         self.filtres = []
         if "filtres" in dictDonnees:
             for dictFiltre in dictDonnees["filtres"] :
@@ -197,8 +197,8 @@ class Track_evenement(Track):
             self.tarifs.append(Track_tarif(dictTarif))
 
     def Reinit(self, date=None, IDunite=None, IDgroupe=None):
-        """ Réinitialise l'évènement, les tarifs, lignes, filtres avec une nouvelle date (sert pour le copier/coller) """
-        # Evènement
+        """ RÃ©initialise l'Ã©vÃ¨nement, les tarifs, lignes, filtres avec une nouvelle date (sert pour le copier/coller) """
+        # EvÃ¨nement
         self.IDevenement = None
         self.date = date
         if IDunite != None :
@@ -234,7 +234,7 @@ def hex_to_rgb(value):
     return tuple(int(value[i:i+lv//3], 16) for i in range(0, lv, lv//3))
 
 def CreationImage(largeur, hauteur, couleur=None):
-    """ couleur peut être RGB ou HEXA """
+    """ couleur peut Ãªtre RGB ou HEXA """
     if type(couleur) == str : r, v, b = hex_to_rgb(couleur)
     if type(couleur) == tuple : r, v, b = couleur
     if 'phoenix' in wx.PlatformInfo:
@@ -299,13 +299,13 @@ class CaseOuverture():
         etat = False
         survolEvenement = False
 
-        # Vérifie si case survolée
+        # VÃ©rifie si case survolÃ©e
         if x != None and y != None :
             numLigne, numColonne = self.grid.YToRow(y), self.grid.XToCol(x)
             if numLigne == self.numLigne and numColonne == self.numColonne :
                 etat = True
 
-            # Vérifie si bouton Evènement survolé
+            # VÃ©rifie si bouton EvÃ¨nement survolÃ©
             rect = self.renderer.coordsBoutonEvenements
             if rect != None :
                 if 'phoenix' in wx.PlatformInfo:
@@ -324,28 +324,28 @@ class CaseOuverture():
 
     def GetTexteInfobulle(self):
         if self.ouvert == False :
-            pied = _("Cliquez pour ouvrir cette unité")
-            texte = _("Cette unité est fermée.\n")
+            pied = _("Cliquez pour ouvrir cette unitÃ©")
+            texte = _("Cette unitÃ© est fermÃ©e.\n")
         else :
-            texte = _("Cette unité est ouverte.\n")
-            pied = _("Cliquez pour fermer cette unité")
+            texte = _("Cette unitÃ© est ouverte.\n")
+            pied = _("Cliquez pour fermer cette unitÃ©")
 
-            # Conso associées
+            # Conso associÃ©es
             if self.nbre_conso > 0 :
-                texte += _("Vous ne pouvez pas la fermer car %d consommations y ont déjà été associées\n") % self.nbre_conso
+                texte += _("Vous ne pouvez pas la fermer car %d consommations y ont dÃ©jÃ  Ã©tÃ© associÃ©es\n") % self.nbre_conso
 
-            # Evènements
+            # EvÃ¨nements
             if self.typeUnite == "Evenement" :
                 if len(self.liste_evenements) > 0 :
-                    texte += _("\nEvènements associés :\n")
+                    texte += _("\nEvÃ¨nements associÃ©s :\n")
                     for track in self.liste_evenements :
                         texte += "  - %s\n" % track.nom
                 else :
-                    texte += _("\nAucun évènement associé.\n\nCliquez sur le + pour ajouter des évènements.")
+                    texte += _("\nAucun Ã©vÃ¨nement associÃ©.\n\nCliquez sur le + pour ajouter des Ã©vÃ¨nements.")
 
         # Titre
         if self.date == datetime.date(2998, 12, 1) :
-            label_date = _("Modèle de schéma")
+            label_date = _("ModÃ¨le de schÃ©ma")
         else :
             label_date = DateComplete(self.date)
 
@@ -402,7 +402,7 @@ class CaseOuvertureRenderer(GridCellRenderer):
             quantite = str(self.case.nbre_conso)
             dc.DrawText(quantite, rect[0] + 5, rect[1] + 2)
 
-        # Dessine les évènements
+        # Dessine les Ã©vÃ¨nements
         if self.case.typeUnite == "Evenement" and self.case.ouvert == True :
             taille = (20, 16)
             x = rect.x + rect.width -2 - taille[0]
@@ -437,7 +437,7 @@ class CaseOuvertureRenderer(GridCellRenderer):
 
     def GetImageEvement(self, texte="", taille=(16, 16), couleur_texte=wx.BLACK, couleur_fond=wx.Colour(0, 0, 0), couleur_rond=wx.RED, alignement="droite-bas", padding=0, taille_police=9):
         """ Ajoute un texte sur une image bitmap """
-        # Création du bitmap
+        # CrÃ©ation du bitmap
         if 'phoenix' in wx.PlatformInfo:
             bmp = wx.Bitmap(taille[0], taille[1])
         else :
@@ -447,7 +447,7 @@ class CaseOuvertureRenderer(GridCellRenderer):
         mdc.SetBackground(wx.Brush(couleur_fond))
         mdc.Clear()
 
-        # Paramètres
+        # ParamÃ¨tres
         dc.SetBrush(wx.Brush(couleur_rond))
         dc.SetPen(wx.TRANSPARENT_PEN)
         dc.SetFont(wx.Font(taille_police, wx.DEFAULT, wx.NORMAL, wx.BOLD, 0, ""))
@@ -551,14 +551,14 @@ class Calendrier(gridlib.Grid, glr.GridWithLabelRenderersMixin):
         self.dictUnitesGroupes = self.GetDictUnitesGroupes(DB)
         DB.Close()
 
-        self.clipboard = None # Date à copier pour  la fonction copier-coller
+        self.clipboard = None # Date Ã  copier pour  la fonction copier-coller
         self.annee = None
         self.mois = None
         self.afficherTousGroupes = None
 
         # Init Tooltip
         self.tip = STT.SuperToolTip(u"")
-        self.tip.SetEndDelay(10000) # Fermeture auto du tooltip après 10 secs
+        self.tip.SetEndDelay(10000) # Fermeture auto du tooltip aprÃ¨s 10 secs
 
         self.GetGridWindow().SetToolTip(wx.ToolTip(""))
         self.caseSurvolee = None
@@ -574,7 +574,7 @@ class Calendrier(gridlib.Grid, glr.GridWithLabelRenderersMixin):
         self.Bind(gridlib.EVT_GRID_LABEL_RIGHT_CLICK, self.OnLabelRightClick)
     
     def Sauvegarde(self):
-        # ---- Nouvelle version optimisée ----
+        # ---- Nouvelle version optimisÃ©e ----
 
         DB = GestionDB.DB()
         
@@ -593,7 +593,7 @@ class Calendrier(gridlib.Grid, glr.GridWithLabelRenderersMixin):
 
                     # Ouverture
                     if etat != initial :
-                        # Si la valeur a été modifiée :
+                        # Si la valeur a Ã©tÃ© modifiÃ©e :
                         if IDouverture == None and etat == True :
                             listeAjoutsOuvertures.append((self.IDactivite, IDunite, IDgroupe, str(dateDD)))
                         elif IDouverture != None and etat == False :
@@ -622,7 +622,7 @@ class Calendrier(gridlib.Grid, glr.GridWithLabelRenderersMixin):
         # Confirmation
         DB.Commit()
 
-        # Récupération des prochains ID
+        # RÃ©cupÃ©ration des prochains ID
         prochainIDevenement = DB.GetProchainID("evenements")
         prochainIDtarif = DB.GetProchainID("tarifs")
 
@@ -750,7 +750,7 @@ class Calendrier(gridlib.Grid, glr.GridWithLabelRenderersMixin):
                     listeDonnees.append(listeTemp)
                 DB.Executermany("UPDATE %s SET %s WHERE %s=?" % (track.nom_table, track.Get_interrogations_et_variables_pour_db(), track.champ_cle), listeDonnees, commit=False)
 
-        # Recherche les suppressions à effectuer
+        # Recherche les suppressions Ã  effectuer
         for nom_table, dictTemp in dict_suppressions.items() :
             liste_suppressions = []
             for ID in self.dict_donnees_initiales[nom_table] :
@@ -778,7 +778,7 @@ class Calendrier(gridlib.Grid, glr.GridWithLabelRenderersMixin):
                     initial = dictValeurs["initial"]
                     IDremplissage = dictValeurs["IDremplissage"]
                     if places != initial :
-                        # Si la valeur a été modifiée :
+                        # Si la valeur a Ã©tÃ© modifiÃ©e :
                         if IDremplissage == None and places != 0 :
                             listeAjouts.append((self.IDactivite, IDunite_remplissage, IDgroupe, str(dateDD), places))
                         elif IDremplissage != None and places != 0 :
@@ -845,13 +845,13 @@ class Calendrier(gridlib.Grid, glr.GridWithLabelRenderersMixin):
         
         dictCases = {}
         
-        # ----------------- Création des colonnes -------------------------------------------------------
+        # ----------------- CrÃ©ation des colonnes -------------------------------------------------------
         largeurColonneOuverture = 50
         largeurColonneEvenement = 70
         largeurColonneRemplissage = 60
         numColonne = 0
         
-        # Colonnes Unités
+        # Colonnes UnitÃ©s
         for dictUnite in self.listeUnites :
             self.SetColLabelValue(numColonne, dictUnite["abrege"])
             largeur = largeurColonneOuverture
@@ -859,18 +859,18 @@ class Calendrier(gridlib.Grid, glr.GridWithLabelRenderersMixin):
                 largeur = largeurColonneEvenement
             self.SetColSize(numColonne, largeur)
             numColonne += 1
-        # Colonne de séparation
+        # Colonne de sÃ©paration
         self.SetColLabelValue(numColonne, "")
         self.SetColSize(numColonne, 15)
         numColonne += 1
-        # Colonnes Unités de remplissage
+        # Colonnes UnitÃ©s de remplissage
         for dictUniteRemplissage in self.listeUnitesRemplissage :
             self.SetColLabelValue(numColonne, dictUniteRemplissage["abrege"])
             self.SetColSize(numColonne, largeurColonneRemplissage)
             numColonne += 1
         
         
-        # ------------------ Création des lignes -------------------------------------------------------
+        # ------------------ CrÃ©ation des lignes -------------------------------------------------------
         
         nbreLignes = (len(self.listeGroupes)+1) * len(listeDates)
         self.AppendRows(nbreLignes)
@@ -882,7 +882,7 @@ class Calendrier(gridlib.Grid, glr.GridWithLabelRenderersMixin):
             # Ligne DATE
             hauteurLigne = 20
             if dateDD == datetime.date(2998, 12, 1) :
-                label = _("Modèle de schéma")
+                label = _("ModÃ¨le de schÃ©ma")
             else :
                 label = DateComplete(dateDD)
             self.SetRowLabelValue(numLigne, label)
@@ -916,7 +916,7 @@ class Calendrier(gridlib.Grid, glr.GridWithLabelRenderersMixin):
                 # Si vacances : entete en jaune
                 if self.EstEnVacances(dateDD) == True :
                     self.SetRowLabelRenderer(numLigne, MyRowLabelRenderer(COULEUR_VACANCES))
-                # Si vacances : entete en gris foncé
+                # Si vacances : entete en gris foncÃ©
                 if self.EstFerie(dateDD) == True :
                     self.SetRowLabelRenderer(numLigne, MyRowLabelRenderer(COULEUR_FERIE))
 
@@ -957,7 +957,7 @@ class Calendrier(gridlib.Grid, glr.GridWithLabelRenderersMixin):
                             if IDunite in self.dictConso[dateDD][IDgroupe] :
                                 nbreConso = self.dictConso[dateDD][IDgroupe][IDunite]
 
-                    # Création de la case
+                    # CrÃ©ation de la case
                     case = CaseOuverture(self, numLigne=numLigne, numColonne=numColonne, date=dateDD, typeUnite=typeUnite, actif=actif, IDgroupe=IDgroupe, nomGroupe=dictGroupe["nom"], IDunite=IDunite, nbre_conso=nbreConso, liste_evenements=liste_evenements)
                     case.ouvert = ouvert
                     case.Refresh()
@@ -979,7 +979,7 @@ class Calendrier(gridlib.Grid, glr.GridWithLabelRenderersMixin):
                     date_debut = dictUniteRemplissage["date_debut"]
                     date_fin = dictUniteRemplissage["date_fin"]
                     if str(dateDD) >= date_debut and str(dateDD) <= date_fin and (str(dateDD) >= self.datesValiditeActivite[0] and str(dateDD) <= self.datesValiditeActivite[1]) :
-                        # Si date valide pour cette unité de remplissage
+                        # Si date valide pour cette unitÃ© de remplissage
                         nbrePlaces = self.RechercheRemplissage(dateDD, IDgroupe, IDunite_remplissage)
                         if nbrePlaces > 0 :
                             self.SetCellValue(numLigne, numColonne, str(nbrePlaces))
@@ -987,7 +987,7 @@ class Calendrier(gridlib.Grid, glr.GridWithLabelRenderersMixin):
                             self.SetCellValue(numLigne, numColonne, "")
                         actif = True
                     else:
-                        # Hors période de validité
+                        # Hors pÃ©riode de validitÃ©
                         self.SetReadOnly(numLigne, numColonne, True)
                         self.SetCellBackgroundColour(numLigne, numColonne, COULEUR_DATE)
                         actif = False
@@ -1030,7 +1030,7 @@ class Calendrier(gridlib.Grid, glr.GridWithLabelRenderersMixin):
         if numLigne == -1 or (numLigne in self.listeLignesDates) == False : return
         dateDD = self.listeLignesDates[numLigne]
         
-        # Création du menu contextuel
+        # CrÃ©ation du menu contextuel
         menuPop = UTILS_Adaptations.Menu()
         
         item = wx.MenuItem(menuPop, 10, self.GetRowLabelValue(numLigne))
@@ -1058,7 +1058,7 @@ class Calendrier(gridlib.Grid, glr.GridWithLabelRenderersMixin):
         menuPop.AppendSeparator()
 
         # Item Reinitialiser
-        item = wx.MenuItem(menuPop, 4000+numLigne, _("Réinitialiser cette date"))
+        item = wx.MenuItem(menuPop, 4000+numLigne, _("RÃ©initialiser cette date"))
         bmp = wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Supprimer.png"), wx.BITMAP_TYPE_PNG)
         item.SetBitmap(bmp)
         menuPop.AppendItem(item)
@@ -1082,7 +1082,7 @@ class Calendrier(gridlib.Grid, glr.GridWithLabelRenderersMixin):
             IDgroupe = dictGroupe["IDgroupe"]
             numColonne = 0
             
-            # Parcours les unités
+            # Parcours les unitÃ©s
             for dictUnite in self.listeUnites :
                 IDunite = dictUnite["IDunite"]
                 try :
@@ -1102,7 +1102,7 @@ class Calendrier(gridlib.Grid, glr.GridWithLabelRenderersMixin):
                 self.OnChangeOuverture(numLigne, numColonne, etat, liste_evenements)
                 numColonne += 1
             
-            # Parcours les unités de remplissage
+            # Parcours les unitÃ©s de remplissage
             numColonne += 1
             for dictUniteRemplissage in self.listeUnitesRemplissage :
                 IDunite_remplissage = dictUniteRemplissage["IDunite_remplissage"]
@@ -1124,7 +1124,7 @@ class Calendrier(gridlib.Grid, glr.GridWithLabelRenderersMixin):
         if dlg.ShowModal() == wx.ID_OK:
             dictDonnees = dlg.GetDonnees()
             try :
-                dlgAttente = wx.BusyInfo(_("Veuillez patienter durant l'opération..."), None)
+                dlgAttente = wx.BusyInfo(_("Veuillez patienter durant l'opÃ©ration..."), None)
                 if 'phoenix' not in wx.PlatformInfo:
                     wx.Yield()
                 self.TraitementLot(dictDonnees)
@@ -1132,7 +1132,7 @@ class Calendrier(gridlib.Grid, glr.GridWithLabelRenderersMixin):
             except Exception as err:
                 del dlgAttente
                 traceback.print_exc(file=sys.stdout)
-                dlg2 = wx.MessageDialog(self, _("Désolé, le problème suivant a été rencontré dans le traitement par lot : \n\n%s") % err, _("Erreur"), wx.OK | wx.ICON_ERROR)
+                dlg2 = wx.MessageDialog(self, _("DÃ©solÃ©, le problÃ¨me suivant a Ã©tÃ© rencontrÃ© dans le traitement par lot : \n\n%s") % err, _("Erreur"), wx.OK | wx.ICON_ERROR)
                 dlg2.ShowModal()
                 dlg2.Destroy()
         dlg.Destroy()
@@ -1177,7 +1177,7 @@ class Calendrier(gridlib.Grid, glr.GridWithLabelRenderersMixin):
         dateTemp = date
         for date in listeDates :
             
-            # Vérifie période et jour
+            # VÃ©rifie pÃ©riode et jour
             valide = False
             if self.EstEnVacances(date) :
                 if date.weekday() in jours_vacances :
@@ -1186,12 +1186,12 @@ class Calendrier(gridlib.Grid, glr.GridWithLabelRenderersMixin):
                 if date.weekday() in jours_scolaires :
                     valide = True
 
-            # Calcul le numéro de semaine
+            # Calcul le numÃ©ro de semaine
             if len(listeDates) > 0:
                 if date.weekday() < dateTemp.weekday():
                     numSemaine += 1
 
-            # Fréquence semaines
+            # FrÃ©quence semaines
             if semaines in (2, 3, 4):
                 if numSemaine % semaines != 0:
                     valide = False
@@ -1204,7 +1204,7 @@ class Calendrier(gridlib.Grid, glr.GridWithLabelRenderersMixin):
                 if numSemaineAnnee % 2 != 0 and semaines == 5:
                     valide = False
 
-            # Vérifie si férié
+            # VÃ©rifie si fÃ©riÃ©
             if feries == False and self.EstFerie(date) == True :
                 valide = False
                 
@@ -1228,17 +1228,17 @@ class Calendrier(gridlib.Grid, glr.GridWithLabelRenderersMixin):
                                 except :
                                     etat = False
                             else :
-                                # Mode réinit
+                                # Mode rÃ©init
                                 etat = False
                             
-                            # Vérifie si pas de conso
+                            # VÃ©rifie si pas de conso
                             try :
                                 nbreConso = self.dictConso[date][IDgroupe][IDunite]
                             except :
                                 nbreConso = 0
 
                             if nbreConso == 0 :
-                                # Mémorise ouverture
+                                # MÃ©morise ouverture
                                 dictTemp = self.GetOuverture(date, IDgroupe, IDunite)
                                 if dictTemp == None :
                                     IDouverture = None
@@ -1248,7 +1248,7 @@ class Calendrier(gridlib.Grid, glr.GridWithLabelRenderersMixin):
                                     initial = dictTemp["initial"]
                                 self.MemoriseOuverture(date, IDouverture, IDunite, IDgroupe, etat, initial, forcer=True)
 
-                    # Evènements
+                    # EvÃ¨nements
                     if action in ("date", "schema", "reinit", "ajouter", "supprimer") and (action != "date" or "evenements" in dictDonnees["elements"]):
 
                         for dictUnite in self.listeUnites:
@@ -1280,17 +1280,17 @@ class Calendrier(gridlib.Grid, glr.GridWithLabelRenderersMixin):
                                     liste_evenements = []
 
                             if action == "reinit" and nbreConso == 0 :
-                                # Mode réinit
+                                # Mode rÃ©init
                                 liste_evenements = []
 
-                            # Mémorisation des évènements
+                            # MÃ©morisation des Ã©vÃ¨nements
                             if liste_evenements != None:
                                 try:
                                     self.dictOuvertures[date][IDgroupe][IDunite]["liste_evenements"] = liste_evenements
                                 except:
                                     self.MemoriseOuverture(date, IDouverture=None, IDunite=IDunite, IDgroupe=IDgroupe, etat=True, initial=False, liste_evenements=liste_evenements, forcer=True)
 
-                            # Ajout des évènements
+                            # Ajout des Ã©vÃ¨nements
                             if (action == "ajouter" and IDunite== dictDonnees["IDunite"] and IDgroupe == dictDonnees["IDgroupe"]) or action == "supprimer" :
                                 try:
                                     liste_evenements = self.dictOuvertures[date][IDgroupe][IDunite]["liste_evenements"]
@@ -1304,7 +1304,7 @@ class Calendrier(gridlib.Grid, glr.GridWithLabelRenderersMixin):
                                         track.Reinit(date=date, IDunite=dictDonnees["IDunite"], IDgroupe=dictDonnees["IDgroupe"])
                                         liste_evenements.append(track)
 
-                                        # Mémorisation des évènements
+                                        # MÃ©morisation des Ã©vÃ¨nements
                                         if liste_evenements != None:
                                             try:
                                                 self.dictOuvertures[date][IDgroupe][IDunite]["liste_evenements"] = liste_evenements
@@ -1337,10 +1337,10 @@ class Calendrier(gridlib.Grid, glr.GridWithLabelRenderersMixin):
                                 except : 
                                     nbrePlaces = 0
                             else :
-                                # Mode réinit
+                                # Mode rÃ©init
                                 nbrePlaces = 0
                             
-                            # Mémorise remplissage
+                            # MÃ©morise remplissage
                             dictTemp = self.GetRemplissage(date, IDgroupe, IDunite_remplissage)
                             if dictTemp == None :
                                 IDremplissage = None
@@ -1359,7 +1359,7 @@ class Calendrier(gridlib.Grid, glr.GridWithLabelRenderersMixin):
         numLigne = event.GetId() - 4000
         dateDD = self.listeLignesDates[numLigne]
         # Demande de confirmation
-        # dlg = wx.MessageDialog(self, _("Souhaitez-vous vraiment réinitialiser les paramètres de la date du %s ?") % DateComplete(dateDD), _("Réinitialisation"), wx.YES_NO|wx.YES_DEFAULT|wx.CANCEL|wx.ICON_EXCLAMATION)
+        # dlg = wx.MessageDialog(self, _("Souhaitez-vous vraiment rÃ©initialiser les paramÃ¨tres de la date du %s ?") % DateComplete(dateDD), _("RÃ©initialisation"), wx.YES_NO|wx.YES_DEFAULT|wx.CANCEL|wx.ICON_EXCLAMATION)
         # if dlg.ShowModal() != wx.ID_YES :
         #     dlg.Destroy()
         #     return
@@ -1372,14 +1372,14 @@ class Calendrier(gridlib.Grid, glr.GridWithLabelRenderersMixin):
             IDgroupe = dictGroupe["IDgroupe"]
             numColonne = 0
             
-            # Parcours les unités
+            # Parcours les unitÃ©s
             for dictUnite in self.listeUnites :
                 IDunite = dictUnite["IDunite"]
                 etat = False
                 self.OnChangeOuverture(numLigne, numColonne, etat)
                 numColonne += 1
             
-            # Parcours les unités de remplissage
+            # Parcours les unitÃ©s de remplissage
             numColonne += 1
             for dictUniteRemplissage in self.listeUnitesRemplissage :
                 IDunite_remplissage = dictUniteRemplissage["IDunite_remplissage"]
@@ -1406,7 +1406,7 @@ class Calendrier(gridlib.Grid, glr.GridWithLabelRenderersMixin):
                     self.SetCellValue(numLigne, numColonne, "")
 
     def ModifieRemplissage(self, numLigne, numColonne, dateDD, IDgroupe, IDunite_remplissage, nbrePlaces):        
-        # Modifie le dictionnaire de données
+        # Modifie le dictionnaire de donnÃ©es
         if (dateDD in self.dictRemplissage) == False :
             self.dictRemplissage[dateDD] = {}
         if (IDgroupe in self.dictRemplissage[dateDD]) == False :
@@ -1467,7 +1467,7 @@ class Calendrier(gridlib.Grid, glr.GridWithLabelRenderersMixin):
         if dlg.ShowModal() == wx.ID_OK:
             liste_evenements = dlg.GetListeEvenements()
             # self.liste_evenements_supprimes.extend(dlg.GetListeEvenementsSupprimes())
-            # Mémorisation
+            # MÃ©morisation
             self.dictOuvertures[case.date][case.IDgroupe][case.IDunite]["liste_evenements"] = liste_evenements
             case.liste_evenements = liste_evenements
             case.Refresh()
@@ -1498,22 +1498,22 @@ class Calendrier(gridlib.Grid, glr.GridWithLabelRenderersMixin):
                 if case.nbre_conso > 0 :
                     # Interdit la modification si des conso existent
                     if silencieux == False :
-                        dlg = wx.MessageDialog(self, _("Impossible de supprimer cette ouverture !\n\n%s consommation(s) existent déjà...") % case.nbre_conso, "Erreur", wx.OK | wx.ICON_EXCLAMATION)
+                        dlg = wx.MessageDialog(self, _("Impossible de supprimer cette ouverture !\n\n%s consommation(s) existent dÃ©jÃ ...") % case.nbre_conso, "Erreur", wx.OK | wx.ICON_EXCLAMATION)
                         dlg.ShowModal()
                         dlg.Destroy()
                     return False
 
                 if len(case.liste_evenements) > 0 :
                     if silencieux == False :
-                        dlg = wx.MessageDialog(None, _("%s évènement(s) sont déjà associé(s) à cette unité de consommation.\n\nConfirmez-vous leur suppression ?") % len(case.liste_evenements), _("Avertissement"), wx.YES_NO | wx.NO_DEFAULT | wx.CANCEL | wx.ICON_QUESTION)
+                        dlg = wx.MessageDialog(None, _("%s Ã©vÃ¨nement(s) sont dÃ©jÃ  associÃ©(s) Ã  cette unitÃ© de consommation.\n\nConfirmez-vous leur suppression ?") % len(case.liste_evenements), _("Avertissement"), wx.YES_NO | wx.NO_DEFAULT | wx.CANCEL | wx.ICON_QUESTION)
                         reponse = dlg.ShowModal()
                         dlg.Destroy()
                         if reponse != wx.ID_YES:
                             return False
 
 
-                    # # Interdit la modification si des évènements existent
-                    # dlg = wx.MessageDialog(self, _("Impossible de supprimer cette ouverture !\n\n%s évènements(s) y sont déjà associés...") % len(case.liste_evenements), "Erreur", wx.OK | wx.ICON_EXCLAMATION)
+                    # # Interdit la modification si des Ã©vÃ¨nements existent
+                    # dlg = wx.MessageDialog(self, _("Impossible de supprimer cette ouverture !\n\n%s Ã©vÃ¨nements(s) y sont dÃ©jÃ  associÃ©s...") % len(case.liste_evenements), "Erreur", wx.OK | wx.ICON_EXCLAMATION)
                     # dlg.ShowModal()
                     # dlg.Destroy()
                     # return False
@@ -1525,7 +1525,7 @@ class Calendrier(gridlib.Grid, glr.GridWithLabelRenderersMixin):
                 return False
     
     def ModifieOuverture(self, case=None, ouvert=False, liste_evenements=[]):
-        # Modifie le dictionnaire de données
+        # Modifie le dictionnaire de donnÃ©es
         if (case.date in self.dictOuvertures) == False :
             self.dictOuvertures[case.date] = {}
         if (case.IDgroupe in self.dictOuvertures[case.date]) == False :
@@ -1662,7 +1662,7 @@ class Calendrier(gridlib.Grid, glr.GridWithLabelRenderersMixin):
         DB.ExecuterReq(req,MsgBox="ExecuterReq")
         listeOuvertures = DB.ResultatReq()
 
-        # Importation des évènements
+        # Importation des Ã©vÃ¨nements
         req = """SELECT IDevenement, IDactivite, IDunite, IDgroupe, date, nom, description, capacite_max, heure_debut, heure_fin, montant
         FROM evenements 
         WHERE IDactivite=%d AND date>='%s' AND date<='%s'
@@ -1680,7 +1680,7 @@ class Calendrier(gridlib.Grid, glr.GridWithLabelRenderersMixin):
             listeIDevenements.append(IDevenement)
             self.dict_donnees_initiales["evenements"].append(IDevenement)
 
-        # Importation des tarifs des évènements
+        # Importation des tarifs des Ã©vÃ¨nements
         dict_tarifs = {}
         if len(listeIDevenements) > 0 :
 
@@ -1732,16 +1732,16 @@ class Calendrier(gridlib.Grid, glr.GridWithLabelRenderersMixin):
                 dictLignes[dictLigne["IDtarif"]].append(dictLigne)
                 self.dict_donnees_initiales["tarifs_lignes"].append(dictLigne["IDligne"])
 
-            # Mémorisation des tarifs
+            # MÃ©morisation des tarifs
             for IDtarif, IDactivite, date_debut, date_fin, methode, type, categories_tarifs, groupes, etiquettes, cotisations, caisses, description, jours_scolaires, jours_vacances, observations, tva, code_compta, code_produit_local, IDtype_quotient, label_prestation, IDevenement in listeDonneesTarifs :
 
-                # Récupération des filtres du tarif
+                # RÃ©cupÃ©ration des filtres du tarif
                 if IDtarif in dictFiltres:
                     liste_filtres = dictFiltres[IDtarif]
                 else :
                     liste_filtres = []
 
-                # Récupération des lignes du tarif
+                # RÃ©cupÃ©ration des lignes du tarif
                 if IDtarif in dictLignes:
                     liste_lignes = dictLignes[IDtarif]
                 else :
@@ -1759,26 +1759,26 @@ class Calendrier(gridlib.Grid, glr.GridWithLabelRenderersMixin):
                     dict_tarifs[IDevenement] = []
                 dict_tarifs[IDevenement].append(dictTemp)
 
-        # Mémorise les évènements sous forme de tracks
+        # MÃ©morise les Ã©vÃ¨nements sous forme de tracks
         dictEvenements = {}
         for dictEvenement in liste_evenements :
 
-            # Récupération des tarifs associé à l'évènement
+            # RÃ©cupÃ©ration des tarifs associÃ© Ã  l'Ã©vÃ¨nement
             if dictEvenement["IDevenement"] in dict_tarifs :
                 dictEvenement["tarifs"] = dict_tarifs[dictEvenement["IDevenement"]]
 
-            # Stockage des l'évènement
+            # Stockage des l'Ã©vÃ¨nement
             track_evenement = Track_evenement(dictEvenement)
             key = (dictEvenement["IDunite"], dictEvenement["IDgroupe"], dictEvenement["date"])
             if (key in dictEvenements) == False :
                 dictEvenements[key] = []
             dictEvenements[key].append(track_evenement)
 
-        # Mémorisation des données
+        # MÃ©morisation des donnÃ©es
         for IDouverture, IDunite, IDgroupe, date in listeOuvertures :
             date = DateEngEnDateDD(date)
 
-            # Recherche des évènements associés
+            # Recherche des Ã©vÃ¨nements associÃ©s
             key = (IDunite, IDgroupe, date)
 
             if key in dictEvenements:
@@ -1852,16 +1852,16 @@ class Calendrier(gridlib.Grid, glr.GridWithLabelRenderersMixin):
         return (listeDonnees[0][0], listeDonnees[0][1])
 
     def AfficheTooltip(self):
-        """ Création du supertooltip """
+        """ CrÃ©ation du supertooltip """
         case = self.tip.case
 
-        # Récupération des données du tooltip
+        # RÃ©cupÃ©ration des donnÃ©es du tooltip
         dictDonnees = case.GetTexteInfobulle()
         if dictDonnees == None or type(dictDonnees) != dict:
             self.ActiveTooltip(actif=False)
             return
 
-        # Paramétrage du tooltip
+        # ParamÃ©trage du tooltip
         font = self.GetFont()
         self.tip.SetHyperlinkFont(wx.Font(8, wx.FONTFAMILY_DEFAULT, wx.FONTSTYLE_NORMAL, wx.FONTWEIGHT_NORMAL, False, 'Arial'))
 
@@ -1908,9 +1908,9 @@ class Calendrier(gridlib.Grid, glr.GridWithLabelRenderersMixin):
         self.tipFrame.SetPosition((x + 15, y + 17))
         self.tipFrame.DropShadow(True)
         self.tipFrame.Show()
-        # self.tipFrame.StartAlpha(True)  # ou .Show() pour un affichage immédiat
+        # self.tipFrame.StartAlpha(True)  # ou .Show() pour un affichage immÃ©diat
 
-        # Arrêt du timer
+        # ArrÃªt du timer
         self.timerTip.Stop()
         del self.timerTip
 
@@ -1931,7 +1931,7 @@ class Calendrier(gridlib.Grid, glr.GridWithLabelRenderersMixin):
                 self.timerTip.Start(1500)
                 self.tip.case = case
         else:
-            # Désactive le tooltip
+            # DÃ©sactive le tooltip
             if hasattr(self, "timerTip"):
                 if self.timerTip.IsRunning():
                     self.timerTip.Stop()
@@ -1947,29 +1947,29 @@ class Dialog(wx.Dialog):
         self.parent = parent
         self.IDactivite = IDactivite
         
-        intro = _("Ce calendrier vous permet de définir les jours d'ouverture de l'activité et le nombre maximal de places. Cliquez sur les cases pour indiquer que l'unité est fonctionnelle et saisissez directement les effectifs maximals en double-cliquant sur les cases blanches. <U>Important :</U> Cliquez avec le bouton droit de la souris sur les cases Dates pour utiliser le Copier-Coller.")
-        titre = _("Calendrier des ouvertures et des évènements")
+        intro = _("Ce calendrier vous permet de dÃ©finir les jours d'ouverture de l'activitÃ© et le nombre maximal de places. Cliquez sur les cases pour indiquer que l'unitÃ© est fonctionnelle et saisissez directement les effectifs maximals en double-cliquant sur les cases blanches. <U>Important :</U> Cliquez avec le bouton droit de la souris sur les cases Dates pour utiliser le Copier-Coller.")
+        titre = _("Calendrier des ouvertures et des Ã©vÃ¨nements")
         self.ctrl_bandeau = CTRL_Bandeau.Bandeau(self, titre=titre, texte=intro, hauteurHtml=30, nomImage="Images/32x32/Calendrier.png")
         
         # Selection Mois
-        self.stbMois = wx.StaticBox(self, -1, _("Sélection du mois"))
+        self.stbMois = wx.StaticBox(self, -1, _("SÃ©lection du mois"))
         self.label_mois = wx.StaticText(self.stbMois, -1, _("Mois :"))
-        self.ctrl_mois = wx.Choice(self.stbMois, -1, choices=[_("Janvier"), _("Février"), _("Mars"), _("Avril"), _("Mai"), _("Juin"), _("Juillet"), _("Août"), _("Septembre"), _("Octobre"), _("Novembre"), _("Décembre")])
+        self.ctrl_mois = wx.Choice(self.stbMois, -1, choices=[_("Janvier"), _("FÃ©vrier"), _("Mars"), _("Avril"), _("Mai"), _("Juin"), _("Juillet"), _("AoÃ»t"), _("Septembre"), _("Octobre"), _("Novembre"), _("DÃ©cembre")])
         self.spin_mois = wx.SpinButton(self.stbMois, -1, size=(18, 20),  style=wx.SP_VERTICAL)
         self.spin_mois.SetRange(-1, 1)
-        self.label_annee = wx.StaticText(self.stbMois, -1, _("Année :"))
+        self.label_annee = wx.StaticText(self.stbMois, -1, _("AnnÃ©e :"))
         self.ctrl_annee = wx.SpinCtrl(self.stbMois, -1, "", min=1977, max=2999)
         dateDuJour = datetime.date.today()
         self.ctrl_annee.SetValue(dateDuJour.year)
         self.ctrl_mois.SetSelection(dateDuJour.month-1)
         
-        # Légende
-        self.stbLegende = wx.StaticBox(self, -1, _("Légende"))
+        # LÃ©gende
+        self.stbLegende = wx.StaticBox(self, -1, _("LÃ©gende"))
         self.listeLegende = [
             { "label" : _("Ouvert"), "couleur" : COULEUR_OUVERTURE, "ctrl_label" : None, "ctrl_img" : None },
-            { "label" : _("Fermé"), "couleur" : COULEUR_FERMETURE, "ctrl_label" : None, "ctrl_img" : None },
+            { "label" : _("FermÃ©"), "couleur" : COULEUR_FERMETURE, "ctrl_label" : None, "ctrl_img" : None },
             { "label" : _("Vacances"), "couleur" : COULEUR_VACANCES, "ctrl_label" : None, "ctrl_img" : None },
-            { "label" : _("Férié"), "couleur" : COULEUR_FERIE, "ctrl_label" : None, "ctrl_img" : None },
+            { "label" : _("FÃ©riÃ©"), "couleur" : COULEUR_FERIE, "ctrl_label" : None, "ctrl_img" : None },
             { "label" : _("Effectifs max."), "couleur" : (255, 255, 255), "ctrl_label" : None, "ctrl_img" : None },
             ]
         index = 0
@@ -2013,9 +2013,9 @@ class Dialog(wx.Dialog):
 
     def __set_properties(self):
         self.SetTitle(_("Calendrier des ouvertures"))
-        self.ctrl_mois.SetToolTip(wx.ToolTip(_("Sélectionnez un mois")))
+        self.ctrl_mois.SetToolTip(wx.ToolTip(_("SÃ©lectionnez un mois")))
         self.ctrl_annee.SetMinSize((70, -1))
-        self.ctrl_annee.SetToolTip(wx.ToolTip(_("Sélectionnez une année")))
+        self.ctrl_annee.SetToolTip(wx.ToolTip(_("SÃ©lectionnez une annÃ©e")))
         self.check_tous_groupes.SetToolTip(wx.ToolTip(_("Cochez cette case pour afficher les lignes 'Total max.' afin de saisir des limitations d'effectifs globales")))
         self.bouton_aide.SetToolTip(wx.ToolTip(_("Cliquez ici pour obtenir de l'aide")))
         self.bouton_saisie_lot.SetToolTip(wx.ToolTip(_("Cliquez ici saisir ou supprimer un lot d'ouvertures")))
@@ -2043,7 +2043,7 @@ class Dialog(wx.Dialog):
         staticbox_mois.Add(grid_sizer_mois, 1, wx.ALL|wx.EXPAND, 5)
         grid_sizer_haut.Add(staticbox_mois, 1, wx.EXPAND, 0)
         
-        # Légende
+        # LÃ©gende
         staticbox_legende = wx.StaticBoxSizer(self.stbLegende, wx.VERTICAL)
         grid_sizer_legende = wx.FlexGridSizer(rows=1, cols=len(self.listeLegende)*3, vgap=4, hgap=4)
         for dictTemp in self.listeLegende :
@@ -2113,7 +2113,7 @@ class Dialog(wx.Dialog):
         self.ctrl_calendrier.afficherTousGroupes = etat
 
     def OnBoutonCancel(self, event):
-        # Suppression des évènements créés
+        # Suppression des Ã©vÃ¨nements crÃ©Ã©s
         # listeSuppressions = []
         # for track in self.ctrl_calendrier.liste_evenements_crees :
         #     if track.IDevenement != None :
@@ -2132,12 +2132,12 @@ class Dialog(wx.Dialog):
         self.EndModal(wx.ID_CANCEL)
 
     def OnBoutonOk(self, event):
-        # Mémoriser paramètres
+        # MÃ©moriser paramÃ¨tres
         UTILS_Parametres.Parametres(mode="set", categorie="dlg_ouvertures", nom="afficher_tous_groupes", valeur=self.check_tous_groupes.GetValue())
 
-        # Mémoriser calendrier
+        # MÃ©moriser calendrier
         try :
-            dlgAttente = wx.BusyInfo(_("Veuillez patienter durant la sauvegarde des données..."), None) # .PyBusyInfo(_("Veuillez patienter durant la sauvegarde des données..."), parent=None, title=_("Enregistrement"), icon=wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Logo.png"), wx.BITMAP_TYPE_ANY))
+            dlgAttente = wx.BusyInfo(_("Veuillez patienter durant la sauvegarde des donnÃ©es..."), None) # .PyBusyInfo(_("Veuillez patienter durant la sauvegarde des donnÃ©es..."), parent=None, title=_("Enregistrement"), icon=wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Logo.png"), wx.BITMAP_TYPE_ANY))
             if 'phoenix' not in wx.PlatformInfo:
                 wx.Yield()
             self.ctrl_calendrier.Sauvegarde()
@@ -2145,11 +2145,11 @@ class Dialog(wx.Dialog):
         except Exception as err:
             del dlgAttente
             traceback.print_exc(file=sys.stdout)
-            dlg = wx.MessageDialog(self, _("Désolé, le problème suivant a été rencontré dans la sauvegarde des ouvertures : \n\n%s") % err, _("Erreur"), wx.OK | wx.ICON_ERROR)
+            dlg = wx.MessageDialog(self, _("DÃ©solÃ©, le problÃ¨me suivant a Ã©tÃ© rencontrÃ© dans la sauvegarde des ouvertures : \n\n%s") % err, _("Erreur"), wx.OK | wx.ICON_ERROR)
             dlg.ShowModal()
             dlg.Destroy()
 
-        # Fermeture de la fenêtre
+        # Fermeture de la fenÃªtre
         self.EndModal(wx.ID_OK)
 
     def OnBoutonAide(self, event): 

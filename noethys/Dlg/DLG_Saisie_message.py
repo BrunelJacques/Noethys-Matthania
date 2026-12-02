@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
 # Application :    Noethys branche Matthania
 # Site internet :  www.noethys.com
@@ -30,9 +30,9 @@ def DateEngFr(textDate):
     return text
 
 def DateComplete(dateDD):
-    """ Transforme une date DD en date complète : Ex : lundi 15 janvier 2008 """
+    """ Transforme une date DD en date complÃ¨te : Ex : lundi 15 janvier 2008 """
     listeJours = (_("Lundi"), _("Mardi"), _("Mercredi"), _("Jeudi"), _("Vendredi"), _("Samedi"), _("Dimanche"))
-    listeMois = (_("janvier"), _("février"), _("mars"), _("avril"), _("mai"), _("juin"), _("juillet"), _("août"), _("septembre"), _("octobre"), _("novembre"), _("décembre"))
+    listeMois = (_("janvier"), _("fÃ©vrier"), _("mars"), _("avril"), _("mai"), _("juin"), _("juillet"), _("aoÃ»t"), _("septembre"), _("octobre"), _("novembre"), _("dÃ©cembre"))
     dateComplete = listeJours[dateDD.weekday()] + " " + str(dateDD.day) + " " + listeMois[dateDD.month-1] + " " + str(dateDD.year)
     return dateComplete
 
@@ -103,8 +103,8 @@ class Dialog(wx.Dialog):
         self.date_saisie = datetime.date.today()
         self.nom = None
         
-        # Catégorie
-        self.stbCategorie = wx.StaticBox(self, -1, _("Catégorie"))
+        # CatÃ©gorie
+        self.stbCategorie = wx.StaticBox(self, -1, _("CatÃ©gorie"))
         self.ctrl_categorie = CTRL_Categorie(self.stbCategorie)
         self.bouton_categorie = wx.BitmapButton(self.stbCategorie, -1, wx.Bitmap(Chemins.GetStaticPath(u"Images/16x16/Mecanisme.png"), wx.BITMAP_TYPE_ANY))
 
@@ -125,14 +125,14 @@ class Dialog(wx.Dialog):
             self.ctrl_afficher_accueil.Enable(False)
             self.ctrl_afficher_liste.Enable(False)
 
-        self.ctrl_rappel_famille = wx.CheckBox(self.stbOptions, -1, _(u"Rappel à l'ouverture de la fiche famille"))
-        self.ctrl_rappel = wx.CheckBox(self.stbOptions, -1, _("Rappel à l'ouverture du fichier"))
+        self.ctrl_rappel_famille = wx.CheckBox(self.stbOptions, -1, _(u"Rappel Ã  l'ouverture de la fiche famille"))
+        self.ctrl_rappel = wx.CheckBox(self.stbOptions, -1, _("Rappel Ã  l'ouverture du fichier"))
 
         self.label_parution = wx.StaticText(self.stbOptions, -1, _("Date de parution :"))
         self.ctrl_parution = CTRL_Saisie_date.Date(self.stbOptions)
         self.ctrl_parution.SetDate(datetime.date.today())
         
-        self.label_priorite = wx.StaticText(self.stbOptions, -1, _("Priorité :"))
+        self.label_priorite = wx.StaticText(self.stbOptions, -1, _("PrioritÃ© :"))
         self.ctrl_priorite = wx.Choice(self.stbOptions, -1, choices=[_("Normale"), _("Haute")])
         self.ctrl_priorite.SetSelection(0)
         
@@ -165,15 +165,15 @@ class Dialog(wx.Dialog):
         wx.CallLater(0, self.ctrl_texte.SetFocus)
 
     def __set_properties(self):
-        self.ctrl_categorie.SetToolTip(wx.ToolTip(_("Sélectionnez une catégorie")))
-        self.bouton_categorie.SetToolTip(wx.ToolTip(_("Cliquez ici pour accéder à la gestion des catégories de messages")))
+        self.ctrl_categorie.SetToolTip(wx.ToolTip(_("SÃ©lectionnez une catÃ©gorie")))
+        self.bouton_categorie.SetToolTip(wx.ToolTip(_("Cliquez ici pour accÃ©der Ã  la gestion des catÃ©gories de messages")))
         self.ctrl_afficher_accueil.SetToolTip(wx.ToolTip(_("Cochez cette case pour afficher ce message sur la page d'accueil")))
         self.ctrl_afficher_factures.SetToolTip(wx.ToolTip(_("Cochez cette case pour afficher ce message sur les futures factures de la famille")))
         self.ctrl_parution.SetToolTip(wx.ToolTip(_("Saisissez ici la date de parution du message")))
         self.ctrl_afficher_liste.SetToolTip(wx.ToolTip(_("Cochez cette case pour afficher ce message sur la liste des consommations")))
-        self.ctrl_priorite.SetToolTip(wx.ToolTip(_("Sélectionnez ici la priorité du message")))
-        self.ctrl_rappel.SetToolTip(wx.ToolTip(_("Cochez cette case pour afficher un rappel du message à l'ouverture du logiciel")))
-        self.ctrl_rappel_famille.SetToolTip(wx.ToolTip(_(u"Cochez cette case pour afficher un rappel du message à l'ouverture de la fiche famille")))
+        self.ctrl_priorite.SetToolTip(wx.ToolTip(_("SÃ©lectionnez ici la prioritÃ© du message")))
+        self.ctrl_rappel.SetToolTip(wx.ToolTip(_("Cochez cette case pour afficher un rappel du message Ã  l'ouverture du logiciel")))
+        self.ctrl_rappel_famille.SetToolTip(wx.ToolTip(_(u"Cochez cette case pour afficher un rappel du message Ã  l'ouverture de la fiche famille")))
         self.bouton_aide.SetToolTip(wx.ToolTip(_("Cliquez ici pour obtenir de l'aide")))
         self.bouton_ok.SetToolTip(wx.ToolTip(_("Cliquez ici pour valider")))
         self.bouton_annuler.SetToolTip(wx.ToolTip(_("Cliquez ici pour annuler")))
@@ -182,7 +182,7 @@ class Dialog(wx.Dialog):
     def __do_layout(self):
         grid_sizer_base = wx.FlexGridSizer(rows=4, cols=1, vgap=10, hgap=10)
         
-        # Catégorie
+        # CatÃ©gorie
         staticbox_categorie = wx.StaticBoxSizer(self.stbCategorie, wx.VERTICAL)
         grid_sizer_categorie = wx.FlexGridSizer(rows=1, cols=2, vgap=5, hgap=5)
         grid_sizer_categorie.Add(self.ctrl_categorie, 0, wx.EXPAND, 0)
@@ -251,7 +251,7 @@ class Dialog(wx.Dialog):
         UTILS_Aide.Aide("Lesmessages")
 
     def OnBoutonOk(self, event): 
-        # Vérification des données
+        # VÃ©rification des donnÃ©es
         if len(self.ctrl_texte.GetValue()) == 0 :
             dlg = wx.MessageDialog(self, _("Vous devez obligatoirement saisir un texte !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
@@ -269,7 +269,7 @@ class Dialog(wx.Dialog):
         # Sauvegarde
         self.Sauvegarde()
         
-        # Fermeture de la fenêtre
+        # Fermeture de la fenÃªtre
         self.EndModal(wx.ID_OK)
 
     def GetIDmessage(self):
@@ -309,7 +309,7 @@ class Dialog(wx.Dialog):
 
     def Sauvegarde(self):
         """ Sauvegarde """
-        # Récupération des données
+        # RÃ©cupÃ©ration des donnÃ©es
         IDcategorie = self.ctrl_categorie.GetID()
         texte = self.ctrl_texte.GetValue()
         if self.ctrl_priorite.GetSelection() == 1 :
@@ -355,7 +355,7 @@ class Dialog(wx.Dialog):
             DB.ReqMAJ("messages", listeDonnees, "IDmessage", self.IDmessage)
         DB.Close()
         
-        # Mémorise l'action dans l'historique
+        # MÃ©morise l'action dans l'historique
         if nouveauMessage == True :
             type = _("Saisie")
             IDcategorie = 24

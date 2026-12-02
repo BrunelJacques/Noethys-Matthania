@@ -1,7 +1,7 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #-----------------------------------------------------------
-# Application :    Noethys, gestion multi-activités
+# Application :    Noethys, gestion multi-activitÃ©s
 # Site internet :  www.noethys.com
 # Auteur:           Ivan LUCAS
 # Copyright:       (c) 2010-11 Ivan LUCAS
@@ -27,7 +27,7 @@ class CTRL_archive(wx.CheckListBox):
         self.parent = parent
         self.data = []
         self.date = None
-        self.SetToolTip(wx.ToolTip(_("Cochez les activités à afficher")))
+        self.SetToolTip(wx.ToolTip(_("Cochez les activitÃ©s Ã  afficher")))
         self.listeActivites = []
         self.dictActivites = {}
         # Binds
@@ -47,7 +47,7 @@ class CTRL_archive(wx.CheckListBox):
         dictActivites = {}
         if self.date is None:
             return listeActivites, dictActivites
-        # Récupération des activités disponibles le jour sélectionné
+        # RÃ©cupÃ©ration des activitÃ©s disponibles le jour sÃ©lectionnÃ©
         DB = GestionDB.DB()
         req = """SELECT activites.IDactivite, nom, abrege, date_debut, date_fin
         FROM activites
@@ -103,7 +103,7 @@ class CTRL_archive(wx.CheckListBox):
             index += 1
 
     def OnCheck(self, event):
-        """ Quand une sélection d'activités est effectuée... """
+        """ Quand une sÃ©lection d'activitÃ©s est effectuÃ©e... """
         listeSelections = self.GetIDcoches()
         try:
             self.parent.SetActivites(listeSelections)
@@ -135,11 +135,11 @@ class CTRL(HTL.HyperTreeList):
         self.EnableSelectionVista(True)
 
         self.SetToolTip(wx.ToolTip(
-            _("Cochez les activités et groupes à afficher"))
+            _("Cochez les activitÃ©s et groupes Ã  afficher"))
         )
 
-        # Création des colonnes
-        self.AddColumn(_("Activité/groupe"))
+        # CrÃ©ation des colonnes
+        self.AddColumn(_("ActivitÃ©/groupe"))
         self.SetColumnWidth(0, 185)
 
         # Binds
@@ -168,7 +168,7 @@ class CTRL(HTL.HyperTreeList):
                     cochesGroupes.add(data["ID"])
                 else:
                     cochesGroupes.discard(data["ID"])
-            # Envoie les données aux contrôle parent
+            # Envoie les donnÃ©es aux contrÃ´le parent
             self.parent.MAJactivites()
 
     def GetCoches(self):
@@ -176,10 +176,10 @@ class CTRL(HTL.HyperTreeList):
         parent = self.root
         for index in range(0, self.GetChildrenCount(self.root)):
             parent = self.GetNext(parent)
-            # Recherche des activités cochées
+            # Recherche des activitÃ©s cochÃ©es
             if self.IsItemChecked(parent):
                 IDactivite = self.GetPyData(parent)["ID"]
-                # Recherche des groupes cochés
+                # Recherche des groupes cochÃ©s
                 listeGroupes = []
                 item, cookie = self.GetFirstChild(parent)
                 for index in range(0, self.GetChildrenCount(parent)):
@@ -205,19 +205,19 @@ class CTRL(HTL.HyperTreeList):
         self.cocherParDefaut = etat
 
     def MAJ(self):
-        """ Met à jour (redessine) tout le contrôle """
+        """ Met Ã  jour (redessine) tout le contrÃ´le """
         self.dictActivites = self.Importation()
 #        self.Freeze()
         self.MAJenCours = True
         self.DeleteAllItems()
-        # Création de la racine
+        # CrÃ©ation de la racine
         self.root = self.AddRoot(_("Racine"))
         self.Remplissage()
         self.MAJenCours = False
 #        self.Thaw()
 
     def Remplissage(self):
-        # Tri des activités par nom
+        # Tri des activitÃ©s par nom
         listeActivites = []
         for IDactivite, dictActivite in self.dictActivites.items():
             listeActivites.append((dictActivite["nom"], IDactivite))
@@ -227,7 +227,7 @@ class CTRL(HTL.HyperTreeList):
         for nomActivite, IDactivite in listeActivites:
             dictActivite = self.dictActivites[IDactivite]
 
-            # Initialise l'état des coches pour l'activité
+            # Initialise l'Ã©tat des coches pour l'activitÃ©
             if IDactivite not in self.cochesActives:
                 if self.cocherParDefaut is True:
                     self.cochesActivitesActives.add(IDactivite)
@@ -237,7 +237,7 @@ class CTRL(HTL.HyperTreeList):
                 else:
                     self.cochesActives[IDactivite] = set()
 
-            # Niveau Activité
+            # Niveau ActivitÃ©
             niveauActivite = self.AppendItem(self.root, nomActivite, ct_type=1)
             self.SetPyData(niveauActivite, {
                 "type": "activite",
@@ -260,7 +260,7 @@ class CTRL(HTL.HyperTreeList):
                 if IDgroupe in self.cochesActives[IDactivite]:
                     self.CheckItem(niveauGroupe)
 
-            # Coche l'activité et active ses groupes
+            # Coche l'activitÃ© et active ses groupes
             if IDactivite in self.cochesActivitesActives:
                 self.CheckItem(niveauActivite)
                 self.EnableChildren(niveauActivite, True)
@@ -269,14 +269,14 @@ class CTRL(HTL.HyperTreeList):
 
         self.ExpandAllChildren(self.root)
 
-#        # Pour éviter le bus de positionnement des contrôles
+#        # Pour Ã©viter le bus de positionnement des contrÃ´les
 #        self.GetMainWindow().CalculatePositions()
 
     def Importation(self):
         dictActivites = {}
         if self.date is None:
             return dictActivites
-        # Récupération des activités disponibles le jour sélectionné
+        # RÃ©cupÃ©ration des activitÃ©s disponibles le jour sÃ©lectionnÃ©
         DB = GestionDB.DB()
         req = """SELECT
         activites.IDactivite, activites.nom, activites.abrege,
@@ -300,14 +300,14 @@ class CTRL(HTL.HyperTreeList):
                 if date_fin is not None:
                     date_fin = DateEngEnDateDD(date_fin)
 
-                # Mémorisation de l'activité
+                # MÃ©morisation de l'activitÃ©
                 if IDactivite not in dictActivites:
                     dictActivites[IDactivite] = {
                         "nom": nom, "abrege": abrege,
                         "date_debut": date_debut, "date_fin": date_fin,
                         "groupes": [],
                     }
-                # Mémorisation du groupe
+                # MÃ©morisation du groupe
                 dictActivites[IDactivite]["groupes"].append({
                     "IDgroupe": IDgroupe, "nom": nomGroupe,
                 })

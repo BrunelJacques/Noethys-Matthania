@@ -1,8 +1,8 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #-----------------------------------------------------------
 # Application :    Noethys, branche Matthania
-# Module : Items du Menu principal déporté de mainFrame
+# Module : Items du Menu principal dÃ©portÃ© de mainFrame
 # Auteur:          Ivan LUCAS, JB
 # Copyright:       (c) 2010-12 Ivan LUCAS, JB
 # Licence:         Licence GNU GPL
@@ -37,8 +37,8 @@ def GetListItemsMenu(self,menuTransports):
         # Fichier
         {"code": "menu_fichier", "label": _("Fichier"), "items": [
             {"code": "nouveau_fichier",
-             "label": _("Créer un nouveau fichier"),
-             "infobulle": _("Créer un nouveau fichier"),
+             "label": _("CrÃ©er un nouveau fichier"),
+             "infobulle": _("CrÃ©er un nouveau fichier"),
              "image": "Images/16x16/Fichier_nouveau.png",
              "action": self.parent.On_fichier_Nouveau},
             {"code": "ouvrir_fichier", "label": _("Ouvrir un fichier"),
@@ -51,14 +51,14 @@ def GetListItemsMenu(self,menuTransports):
              "action": self.On_fichier_Fermer, "actif": False},
             "-",
             {"code": "fichier_informations",
-             "label": _("Informations base de données"),
+             "label": _("Informations base de donnÃ©es"),
              "infobulle": _("Informations sur le fichier"),
              "image": "Images/16x16/Information.png",
              "action": self.On_fichier_Informations, "actif": False},
             "-",
             {"code": "creer_sauvegarde",
-             "label": _("Créer une sauvegarde"),
-             "infobulle": _("Créer une sauvegarde"),
+             "label": _("CrÃ©er une sauvegarde"),
+             "infobulle": _("CrÃ©er une sauvegarde"),
              "image": "Images/16x16/Sauvegarder.png",
              "action": self.On_fichier_Sauvegarder},
             {"code": "restaurer_sauvegarde",
@@ -68,13 +68,13 @@ def GetListItemsMenu(self,menuTransports):
              "action": self.On_fichier_Restaurer},
             {"code": "sauvegardes_auto",
              "label": _("Sauvegardes automatiques"),
-             "infobulle": _("Paramétrage des sauvegardes automatiques"),
+             "infobulle": _("ParamÃ©trage des sauvegardes automatiques"),
              "image": "Images/16x16/Sauvegarder_param.png",
              "action": self.On_fichier_Sauvegardes_auto},
             "-",
             {"code": "convertir_fichier_reseau",
-             "label": _("Convertir en fichier réseau"),
-             "infobulle": _("Convertir le fichier en mode réseau"),
+             "label": _("Convertir en fichier rÃ©seau"),
+             "infobulle": _("Convertir le fichier en mode rÃ©seau"),
              "image": "Images/16x16/Conversion_reseau.png",
              "action": self.On_fichier_Convertir_reseau, "actif": False},
             {"code": "convertir_fichier_local",
@@ -84,8 +84,8 @@ def GetListItemsMenu(self,menuTransports):
              "action": self.On_fichier_Convertir_local, "actif": False},
             "-",
             {"code": "upgrade_modules",
-             "label": _("Mise à jour Noethys"),
-             "infobulle": _("Cet outil met à jour les programmes par la base de donnée"),
+             "label": _("Mise Ã  jour Noethys"),
+             "infobulle": _("Cet outil met Ã  jour les programmes par la base de donnÃ©e"),
              "image": "Images/16x16/Outils.png",
              "action": self.On_upgrade_modules, "actif": True},
             {"code": "upgrade_github",
@@ -102,10 +102,10 @@ def GetListItemsMenu(self,menuTransports):
         ],
          },
 
-        # Paramétrage
-        {"code": "menu_parametrage", "label": _("Paramétrage"), "items": [
-            {"code": "preferences", "label": _("Préférences"),
-             "infobulle": _("Préférences"),
+        # ParamÃ©trage
+        {"code": "menu_parametrage", "label": _("ParamÃ©trage"), "items": [
+            {"code": "preferences", "label": _("PrÃ©fÃ©rences"),
+             "infobulle": _("PrÃ©fÃ©rences"),
              "image": "Images/16x16/Mecanisme.png",
              "action": self.On_param_preferences},
             "-",
@@ -114,74 +114,74 @@ def GetListItemsMenu(self,menuTransports):
              "image": "Images/16x16/Cadenas.png",
              "action": self.On_param_change_mdp},
             {"code": "utilisateurs", "label": _("Utilisateurs"),
-             "infobulle": _("Paramétrage des utilisateurs"),
+             "infobulle": _("ParamÃ©trage des utilisateurs"),
              "image": "Images/16x16/Personnes.png",
              "action": self.On_param_utilisateurs},
-            {"code": "modeles_droits", "label": _("Modèles de droits"),
-             "infobulle": _("Paramétrage des modèles de droits"),
+            {"code": "modeles_droits", "label": _("ModÃ¨les de droits"),
+             "infobulle": _("ParamÃ©trage des modÃ¨les de droits"),
              "image": "Images/16x16/Droits.png",
              "action": self.On_param_modeles_droits},
             "-",
             {"code": "organisateur", "label": _("Organisateur"),
-             "infobulle": _("Paramétrage des données sur l'organisateur"),
+             "infobulle": _("ParamÃ©trage des donnÃ©es sur l'organisateur"),
              "image": "Images/16x16/Organisateur.png",
              "action": self.On_param_organisateur},
             {"code": "groupes_activites",
-             "label": _("Groupes d'activités"),
-             "infobulle": _("Paramétrage des groupes d'activités"),
+             "label": _("Groupes d'activitÃ©s"),
+             "infobulle": _("ParamÃ©trage des groupes d'activitÃ©s"),
              "image": "Images/16x16/Groupe_activite.png",
              "action": self.On_param_groupes_activites},
-            {"code": "activites", "label": _("Activités"),
-             "infobulle": _("Paramétrage des activités"),
+            {"code": "activites", "label": _("ActivitÃ©s"),
+             "infobulle": _("ParamÃ©trage des activitÃ©s"),
              "image": "Images/16x16/Activite.png",
              "action": self.On_param_activites},
             "-",
-            {"code": "menu_parametrage_modeles", "label": _(u"Modèles"),
+            {"code": "menu_parametrage_modeles", "label": _(u"ModÃ¨les"),
              "items": [
                  {"code": "modeles_documents",
-                  "label": _(u"Modèles de documents"),
-                  "infobulle": _(u"Paramétrage des modèles de documents"),
+                  "label": _(u"ModÃ¨les de documents"),
+                  "infobulle": _(u"ParamÃ©trage des modÃ¨les de documents"),
                   "image": "Images/16x16/Document.png",
                   "action": self.On_param_documents},
-                 {"code": "modeles_emails", "label": _(u"Modèles d'Emails"),
-                  "infobulle": _(u"Paramétrage des modèles d'Emails"),
+                 {"code": "modeles_emails", "label": _(u"ModÃ¨les d'Emails"),
+                  "infobulle": _(u"ParamÃ©trage des modÃ¨les d'Emails"),
                   "image": "Images/16x16/Emails_modele.png",
                   "action": self.On_param_modeles_emails},
-                 {"code": "modeles_tickets", "label": _(u"Modèles de tickets"),
-                  "infobulle": _(u"Paramétrage des modèles de tickets"),
+                 {"code": "modeles_tickets", "label": _(u"ModÃ¨les de tickets"),
+                  "infobulle": _(u"ParamÃ©trage des modÃ¨les de tickets"),
                   "image": "Images/16x16/Ticket.png",
                   "action": self.On_param_modeles_tickets},
                  {"code": "modeles_contrats",
-                  "label": _(u"Modèles de contrats"),
-                  "infobulle": _(u"Paramétrage des modèles de contrats"),
+                  "label": _(u"ModÃ¨les de contrats"),
+                  "infobulle": _(u"ParamÃ©trage des modÃ¨les de contrats"),
                   "image": "Images/16x16/Contrat.png",
                   "action": self.On_param_modeles_contrats},
                  {"code": "modeles_plannings",
-                  "label": _(u"Modèles de plannings"),
-                  "infobulle": _(u"Paramétrage des modèles de plannings"),
+                  "label": _(u"ModÃ¨les de plannings"),
+                  "infobulle": _(u"ParamÃ©trage des modÃ¨les de plannings"),
                   "image": "Images/16x16/Calendrier.png",
                   "action": self.On_param_modeles_plannings},
                  {"code": "modeles_aides",
-                  "label": _(u"Modèles d'aides journalières"), "infobulle": _(
-                     u"Paramétrage des modèles d'aides journalières"),
+                  "label": _(u"ModÃ¨les d'aides journaliÃ¨res"), "infobulle": _(
+                     u"ParamÃ©trage des modÃ¨les d'aides journaliÃ¨res"),
                   "image": "Images/16x16/Mecanisme.png",
                   "action": self.On_param_modeles_aides},
                  {"code": "modeles_prestations",
-                  "label": _(u"Modèles de prestations"),
-                  "infobulle": _(u"Paramétrage des modèles de prestations"),
+                  "label": _(u"ModÃ¨les de prestations"),
+                  "infobulle": _(u"ParamÃ©trage des modÃ¨les de prestations"),
                   "image": "Images/16x16/Euro.png",
                   "action": self.On_param_modeles_prestations},
                  {"code": "modeles_commandes",
-                  "label": _(u"Modèles de commandes de repas"), "infobulle": _(
-                     u"Paramétrage des modèles de commandes de repas"),
+                  "label": _(u"ModÃ¨les de commandes de repas"), "infobulle": _(
+                     u"ParamÃ©trage des modÃ¨les de commandes de repas"),
                   "image": "Images/16x16/Repas.png",
                   "action": self.On_param_modeles_commandes},
              ],
              },
             "-",
             {"code": "procedures_badgeage",
-             "label": _("Procédures de badgeage"),
-             "infobulle": _("Paramétrage des procédures de badgeage"),
+             "label": _("ProcÃ©dures de badgeage"),
+             "infobulle": _("ParamÃ©trage des procÃ©dures de badgeage"),
              "image": "Images/16x16/Badgeage.png",
              "action": self.On_param_badgeage},
             "-",
@@ -189,61 +189,61 @@ def GetListItemsMenu(self,menuTransports):
              "label": _("Facturation"), "items": [
                 {"code": "gestion_articles",
                  "label": _("Gestion des articles"), "infobulle": _(
-                    "Paramétrage des articles possibles sur les lignes de factures"),
+                    "ParamÃ©trage des articles possibles sur les lignes de factures"),
                  "image": "Images/16x16/Activite.png",
                  "action": self.On_param_gestion_articles},
                 {"code": "gestion_tarifs",
                  "label": _("Gestion des tarifs"), "infobulle": _(
-                    "Paramétrage des associations d'articles par tarifs"),
+                    "ParamÃ©trage des associations d'articles par tarifs"),
                  "image": "Images/16x16/Mecanisme.png",
                  "action": self.On_param_gestion_tarifs},
                 {"code": "lots_factures", "label": _("Lots de factures"),
-                 "infobulle": _("Paramétrage des lots de factures"),
+                 "infobulle": _("ParamÃ©trage des lots de factures"),
                  "image": "Images/16x16/Lot_factures.png",
                  "action": self.On_param_lots_factures},
                 {"code": "lots_rappels", "label": _("Lots de rappels"),
-                 "infobulle": _("Paramétrage des lots de rappels"),
+                 "infobulle": _("ParamÃ©trage des lots de rappels"),
                  "image": "Images/16x16/Lot_factures.png",
                  "action": self.On_param_lots_rappels},
             ],
              },
             {"code": "menu_parametrage_reglements",
-             "label": _("Comptabilité"), "items": [
+             "label": _("ComptabilitÃ©"), "items": [
                 {"code": "comptes_bancaires",
                  "label": _("Comptes bancaires"),
-                 "infobulle": _("Paramétrage des comptes bancaires"),
+                 "infobulle": _("ParamÃ©trage des comptes bancaires"),
                  "image": "Images/16x16/Reglement.png",
                  "action": self.On_param_comptes},
                 {"code": "compta_comptes",
                  "label": _("Comptes comptables des articles"),
                  "infobulle": _(
-                     "Paramétrage des comptes comptables des articles"),
+                     "ParamÃ©trage des comptes comptables des articles"),
                  "image": "Images/16x16/Reglement.png",
                  "action": self.On_param_comptes_comptables},
                 "-",
                 {"code": "modes_reglements",
-                 "label": _("Modes de règlements"),
-                 "infobulle": _("Paramétrage des modes de règlements"),
+                 "label": _("Modes de rÃ¨glements"),
+                 "infobulle": _("ParamÃ©trage des modes de rÃ¨glements"),
                  "image": "Images/16x16/Mode_reglement.png",
                  "action": self.On_param_modes_reglements},
                 {"code": "emetteurs",
-                 "label": _("Emetteurs de règlements"),
-                 "infobulle": _("Paramétrage des émetteurs de règlements"),
+                 "label": _("Emetteurs de rÃ¨glements"),
+                 "infobulle": _("ParamÃ©trage des Ã©metteurs de rÃ¨glements"),
                  "image": "Images/16x16/Mode_reglement.png",
                  "action": self.On_param_emetteurs},
                 "-",
                 {"code": "compta_exercices",
                  "label": _("Exercices comptables"),
-                 "infobulle": _("Paramétrage des exercices comptables"),
+                 "infobulle": _("ParamÃ©trage des exercices comptables"),
                  "image": "Images/16x16/Reglement.png",
                  "action": self.On_param_exercices},
             ],
              },
             {"code": "menu_parametrage_prelevements",
-             "label": _("Prélèvement automatique"), "items": [
+             "label": _("PrÃ©lÃ¨vement automatique"), "items": [
                 {"code": "etablissements_bancaires",
                  "label": _("Etablissements bancaires"), "infobulle": _(
-                    "Paramétrage des établissements bancaires"),
+                    "ParamÃ©trage des Ã©tablissements bancaires"),
                  "image": "Images/16x16/Banque.png",
                  "action": self.On_param_banques},
             ],
@@ -252,49 +252,49 @@ def GetListItemsMenu(self,menuTransports):
             {"code": "menu_parametrage_renseignements",
              "label": _("Renseignements"), "items": [
                 {"code": "questionnaires", "label": _("Questionnaires"),
-                 "infobulle": _("Paramétrage des questionnaires"),
+                 "infobulle": _("ParamÃ©trage des questionnaires"),
                  "image": "Images/16x16/Questionnaire.png",
                  "action": self.On_param_questionnaires},
-                {"code": "types_pieces", "label": _("Types de pièces"),
-                 "infobulle": _("Paramétrage des types de pièces"),
+                {"code": "types_pieces", "label": _("Types de piÃ¨ces"),
+                 "infobulle": _("ParamÃ©trage des types de piÃ¨ces"),
                  "image": "Images/16x16/Piece.png",
                  "action": self.On_param_pieces},
-                {"code": "regimes_sociaux", "label": _("Régimes sociaux"),
-                 "infobulle": _("Paramétrage des régimes sociaux"),
+                {"code": "regimes_sociaux", "label": _("RÃ©gimes sociaux"),
+                 "infobulle": _("ParamÃ©trage des rÃ©gimes sociaux"),
                  "image": "Images/16x16/Mecanisme.png",
                  "action": self.On_param_regimes},
                 {"code": "caisses", "label": _("Caisses"),
-                 "infobulle": _("Paramétrage des caisses"),
+                 "infobulle": _("ParamÃ©trage des caisses"),
                  "image": "Images/16x16/Mecanisme.png",
                  "action": self.On_param_caisses},
                 {"code": "categories_travail",
-                 "label": _("Catégories socio-professionnelles"),
+                 "label": _("CatÃ©gories socio-professionnelles"),
                  "infobulle": _(
-                     "Paramétrage des catégories socio-professionnelles"),
+                     "ParamÃ©trage des catÃ©gories socio-professionnelles"),
                  "image": "Images/16x16/Camion.png",
                  "action": self.On_param_categories_travail},
                 {"code": "villes", "label": _("Villes et codes postaux"),
-                 "infobulle": _("Paramétrage des villes et codes postaux"),
+                 "infobulle": _("ParamÃ©trage des villes et codes postaux"),
                  "image": "Images/16x16/Carte.png",
                  "action": self.On_param_villes},
                 {"code": "secteurs", "label": _("Pays postaux"),
-                 "infobulle": _("Paramétrage des pays des adresses"),
+                 "infobulle": _("ParamÃ©trage des pays des adresses"),
                  "image": "Images/16x16/Secteur.png",
                  "action": self.On_param_secteurs},
                 {"code": "types_sieste", "label": _("Types de sieste"),
-                 "infobulle": _("Paramétrage des types de sieste"),
+                 "infobulle": _("ParamÃ©trage des types de sieste"),
                  "image": "Images/16x16/Reveil.png",
                  "action": self.On_param_types_sieste},
                 {"code": "maladies", "label": _("Maladies"),
-                 "infobulle": _("Paramétrage des maladies"),
+                 "infobulle": _("ParamÃ©trage des maladies"),
                  "image": "Images/16x16/Medical.png",
                  "action": self.On_param_maladies},
                 {"code": "vaccins", "label": _("Vaccins"),
-                 "infobulle": _("Paramétrage des vaccins"),
+                 "infobulle": _("ParamÃ©trage des vaccins"),
                  "image": "Images/16x16/Seringue.png",
                  "action": self.On_param_vaccins},
-                {"code": "medecins", "label": _("Médecins"),
-                 "infobulle": _("Paramétrage des médecins"),
+                {"code": "medecins", "label": _("MÃ©decins"),
+                 "infobulle": _("ParamÃ©trage des mÃ©decins"),
                  "image": "Images/16x16/Medecin.png",
                  "action": self.On_param_medecins},
             ],
@@ -302,56 +302,56 @@ def GetListItemsMenu(self,menuTransports):
             menuTransports,
             "-",
             {"code": "categories_messages",
-             "label": _("Catégories de messages"),
-             "infobulle": _("Paramétrage des catégories de messages"),
+             "label": _("CatÃ©gories de messages"),
+             "infobulle": _("ParamÃ©trage des catÃ©gories de messages"),
              "image": "Images/16x16/Mail.png",
              "action": self.On_param_categories_messages},
             {"code": "adresses_exp_mails",
-             "label": _("Adresses d'expédition d'Emails"), "infobulle": _(
-                "Paramétrage des adresses d'expédition d'Emails"),
+             "label": _("Adresses d'expÃ©dition d'Emails"), "infobulle": _(
+                "ParamÃ©trage des adresses d'expÃ©dition d'Emails"),
              "image": "Images/16x16/Emails_exp.png",
              "action": self.On_param_emails_exp},
             {"code": "listes_diffusion", "label": _("Listes de diffusion"),
-             "infobulle": _("Paramétrage des listes de diffusion"),
+             "infobulle": _("ParamÃ©trage des listes de diffusion"),
              "image": "Images/16x16/Liste_diffusion.png",
              "action": self.On_param_listes_diffusion},
             "-",
             {"code": "menu_parametrage_calendrier",
              "label": _("Calendrier"), "items": [
                 {"code": "vacances", "label": _("Vacances"),
-                 "infobulle": _("Paramétrage des vacances"),
+                 "infobulle": _("ParamÃ©trage des vacances"),
                  "image": "Images/16x16/Calendrier.png",
                  "action": self.On_param_vacances},
-                {"code": "feries", "label": _("Jours fériés"),
-                 "infobulle": _("Paramétrage des jours fériés"),
+                {"code": "feries", "label": _("Jours fÃ©riÃ©s"),
+                 "infobulle": _("ParamÃ©trage des jours fÃ©riÃ©s"),
                  "image": "Images/16x16/Jour.png",
                  "action": self.On_param_feries},
             ],
              },
             "-",
             {"code": "menu_parametrage_complements",
-             "label": _("Compléments d'origine"), "items": [
+             "label": _("ComplÃ©ments d'origine"), "items": [
                 {"code": "types_cotisations", "label": _(u"Cotisations"),
-                 "infobulle": _(u"Paramétrage des types de cotisations"),
+                 "infobulle": _(u"ParamÃ©trage des types de cotisations"),
                  "image": "Images/16x16/Identite.png",
                  "action": self.On_param_types_cotisations},
                 {"code": "menu_parametrage_locations",
                  "label": _(u"Locations"), "items": [
                     {"code": "categories_produits",
-                     "label": _(u"Catégories de produits"),
-                     "infobulle": _(u"Paramétrage des catégories de produits"),
+                     "label": _(u"CatÃ©gories de produits"),
+                     "infobulle": _(u"ParamÃ©trage des catÃ©gories de produits"),
                      "image": "Images/16x16/Categorie_produits.png",
                      "action": self.On_param_categories_produits},
                     {"code": "produits", "label": _(u"Produits"),
-                     "infobulle": _(u"Paramétrage des produits"),
+                     "infobulle": _(u"ParamÃ©trage des produits"),
                      "image": "Images/16x16/Produit.png",
                      "action": self.On_param_produits},
                 ],
                  },
                 "-",
                 {"code": "periodes_gestion",
-                 "label": _(u"Périodes de gestion"),
-                 "infobulle": _(u"Paramétrage des périodes de gestion"),
+                 "label": _(u"PÃ©riodes de gestion"),
+                 "infobulle": _(u"ParamÃ©trage des pÃ©riodes de gestion"),
                  "image": "Images/16x16/Mecanisme.png",
                  "action": self.On_param_periodes_gestion},
                 "-",
@@ -359,17 +359,17 @@ def GetListItemsMenu(self,menuTransports):
                  "items": [
                      {"code": "restaurateurs",
                       "label": _(u"Restaurateurs"),
-                      "infobulle": _(u"Paramétrage des restaurateurs"),
+                      "infobulle": _(u"ParamÃ©trage des restaurateurs"),
                       "image": "Images/16x16/Restaurateur.png",
                       "action": self.On_param_restaurateurs},
                      {"code": "menus_categories",
-                      "label": _(u"Catégories de menus"), "infobulle": _(
-                         u"Paramétrage des catégories de menus"),
+                      "label": _(u"CatÃ©gories de menus"), "infobulle": _(
+                         u"ParamÃ©trage des catÃ©gories de menus"),
                       "image": "Images/16x16/Menu.png",
                       "action": self.On_param_menus_categories},
                      {"code": "menus_legendes",
-                      "label": _(u"Légendes de menus"),
-                      "infobulle": _(u"Paramétrage des légendes de menus"),
+                      "label": _(u"LÃ©gendes de menus"),
+                      "infobulle": _(u"ParamÃ©trage des lÃ©gendes de menus"),
                       "image": "Images/16x16/Etiquettes.png",
                       "action": self.On_param_menus_legendes},
                  ],
@@ -384,8 +384,8 @@ def GetListItemsMenu(self,menuTransports):
         # Affichage
         {"code": "menu_affichage", "label": _("Affichage"), "items": [
             {"code": "perspective_defaut",
-             "label": _("Disposition par défaut"),
-             "infobulle": _("Afficher la disposition par défaut"),
+             "label": _("Disposition par dÃ©faut"),
+             "infobulle": _("Afficher la disposition par dÃ©faut"),
              "action": self.On_affichage_perspective_defaut,
              "genre": wx.ITEM_CHECK},
             "-",
@@ -396,7 +396,7 @@ def GetListItemsMenu(self,menuTransports):
              "action": self.On_affichage_perspective_save},
             {"code": "perspective_suppr",
              "label": _("Supprimer des dispositions"),
-             "infobulle": _("Supprimer des dispositions enregistrées"),
+             "infobulle": _("Supprimer des dispositions enregistrÃ©es"),
              "image": "Images/16x16/Perspective_supprimer.png",
              "action": self.On_affichage_perspective_suppr},
             "-",
@@ -472,8 +472,8 @@ def GetListItemsMenu(self,menuTransports):
              "infobulle": _(u"Villes et codes postaux"),
              "image": "Images/16x16/Carte.png",
              "action": self.On_outils_villes},
-            {"code": "geolocalisation", "label": _(u"Géolocalisation GPS"),
-             "infobulle": _(u"Géolocalisation GPS"),
+            {"code": "geolocalisation", "label": _(u"GÃ©olocalisation GPS"),
+             "infobulle": _(u"GÃ©olocalisation GPS"),
              "image": "Images/16x16/Carte.png", "action": self.On_outils_gps},
             {"code": "horaires_soleil", "label": _(u"Horaires du soleil"),
              "infobulle": _(u"Horaires du soleil"),
@@ -481,8 +481,8 @@ def GetListItemsMenu(self,menuTransports):
              "action": self.On_outils_horaires_soleil},
             "-",
             {"code": "connexions_reseau",
-             "label": _(u"Liste des connexions réseau"),
-             "infobulle": _(u"Liste des connexions réseau"),
+             "label": _(u"Liste des connexions rÃ©seau"),
+             "infobulle": _(u"Liste des connexions rÃ©seau"),
              "image": "Images/16x16/Connexion.png",
              "action": self.On_outils_connexions},
             "-",
@@ -502,25 +502,25 @@ def GetListItemsMenu(self,menuTransports):
                  "infobulle": _("Correcteur d'anomalies"),
                  "image": "Images/16x16/Depannage.png",
                  "action": self.On_outils_correcteur},
-                {"code": "coherence", "label": _("Vérification cohérence"),
+                {"code": "coherence", "label": _("VÃ©rification cohÃ©rence"),
                  "infobulle": _(
-                     "Vérification cohérence des tables Noethys"),
+                     "VÃ©rification cohÃ©rence des tables Noethys"),
                  "image": "Images/16x16/Smile.png",
                  "action": self.On_outils_coherence},
                 "-",
                 {"code": "outils_informations",
-                 "label": _("Informations base de données"),
+                 "label": _("Informations base de donnÃ©es"),
                  "infobulle": _("Informations sur le fichier"),
                  "image": "Images/16x16/Information.png",
                  "action": self.On_fichier_Informations, "actif": True},
                 {"code": "outils_upgrade_base",
-                 "label": _("Upgrade de la Base de donnée"),
+                 "label": _("Upgrade de la Base de donnÃ©e"),
                  "infobulle": _(
                      "Cet outil ajoute les tables et champs manquants"),
                  "image": "Images/16x16/Outils.png",
                  "action": self.On_upgrade_base, "actif": True},
                 {"code": "outils_upgrade_modules",
-                 "label": _("Mise à jour Noethys"),
+                 "label": _("Mise Ã  jour Noethys"),
                  "infobulle": _(
                      "Cet outil permet d'importer un nouvelle version des programmes "),
                  "image": "Images/16x16/Outils.png",
@@ -536,14 +536,14 @@ def GetListItemsMenu(self,menuTransports):
                  "image": "Images/16x16/Poubelle.png",
                  "action": self.On_outils_purger_journal_badgeage},
                 {"code": "purger_archives_badgeage",
-                 "label": _("Purger les archives des badgeages importés"),
+                 "label": _("Purger les archives des badgeages importÃ©s"),
                  "infobulle": _(
-                     "Purger les archives des badgeages importés"),
+                     "Purger les archives des badgeages importÃ©s"),
                  "image": "Images/16x16/Poubelle.png",
                  "action": self.On_outils_purger_archives_badgeage},
                 {"code": "purger_repertoire_updates",
-                 "label": _("Purger le répertoire Updates"),
-                 "infobulle": _("Purger le répertoire Updates"),
+                 "label": _("Purger le rÃ©pertoire Updates"),
+                 "infobulle": _("Purger le rÃ©pertoire Updates"),
                  "image": "Images/16x16/Poubelle.png",
                  "action": self.On_outils_purger_rep_updates},
                 "-",
@@ -551,51 +551,51 @@ def GetListItemsMenu(self,menuTransports):
                  "infobulle": _("Extensions"),
                  "image": "Images/16x16/Terminal.png",
                  "action": self.On_outils_extensions},
-                {"code": "procedures", "label": _("Procédures"),
-                 "infobulle": _("Procédures"),
+                {"code": "procedures", "label": _("ProcÃ©dures"),
+                 "infobulle": _("ProcÃ©dures"),
                  "image": "Images/16x16/Outils.png",
                  "action": self.On_outils_procedures},
                 {"code": "reinitialisation", "label": _(
-                    "Réinitialisation du fichier de configuration"),
+                    "RÃ©initialisation du fichier de configuration"),
                  "infobulle": _(
-                     "Réinitialisation du fichier de configuration"),
+                     "RÃ©initialisation du fichier de configuration"),
                  "image": "Images/16x16/Outils.png",
                  "action": self.On_outils_reinitialisation},
                 {"code": "transfert_tables",
-                 "label": _("Transférer des tables"),
-                 "infobulle": _("Transférer des tables de données"),
+                 "label": _("TransfÃ©rer des tables"),
+                 "infobulle": _("TransfÃ©rer des tables de donnÃ©es"),
                  "image": "Images/16x16/Outils.png",
                  "action": self.On_outils_transfert_tables},
                 "-",
                 {"code": "liste_prestations_sans_conso", "label": _(
-                    "Liste des prestations sans consommations associées"),
+                    "Liste des prestations sans consommations associÃ©es"),
                  "infobulle": _(
-                     "Liste des prestations sans conso. associées"),
+                     "Liste des prestations sans conso. associÃ©es"),
                  "image": "Images/16x16/Medecin3.png",
                  "action": self.On_outils_prestations_sans_conso},
                 {"code": "liste_conso_sans_prestations", "label": _(
-                    "Liste des consommations sans prestations associées"),
+                    "Liste des consommations sans prestations associÃ©es"),
                  "infobulle": _(
-                     "Liste des conso. sans prestations associées"),
+                     "Liste des conso. sans prestations associÃ©es"),
                  "image": "Images/16x16/Medecin3.png",
                  "action": self.On_outils_conso_sans_prestations},
                 {"code": "deverrouillage_forfaits", "label": _(
-                    "Déverrouillage des consommations de forfaits"),
+                    "DÃ©verrouillage des consommations de forfaits"),
                  "infobulle": _(
-                     "Déverrouillage des consommations de forfaits"),
+                     "DÃ©verrouillage des consommations de forfaits"),
                  "image": "Images/16x16/Medecin3.png",
                  "action": self.On_outils_deverrouillage_forfaits},
                 "-",
                 {"code": "appliquer_tva", "label": _(
-                    "Appliquer un taux de TVA à un lot de prestations"),
+                    "Appliquer un taux de TVA Ã  un lot de prestations"),
                  "infobulle": _(
-                     "Appliquer un taux de TVA à un lot de prestations"),
+                     "Appliquer un taux de TVA Ã  un lot de prestations"),
                  "image": "Images/16x16/Outils.png",
                  "action": self.On_outils_appliquer_tva},
                 {"code": "appliquer_code_comptable", "label": _(
-                    "Appliquer un code comptable à un lot de prestations"),
+                    "Appliquer un code comptable Ã  un lot de prestations"),
                  "infobulle": _(
-                     "Appliquer un code comptable à des prestations"),
+                     "Appliquer un code comptable Ã  des prestations"),
                  "image": "Images/16x16/Outils.png",
                  "action": self.On_outils_appliquer_code_comptable},
                 {"code": "conversion_rib_sepa",
@@ -605,9 +605,9 @@ def GetListItemsMenu(self,menuTransports):
                  "image": "Images/16x16/Outils.png",
                  "action": self.On_outils_conversion_rib_sepa},
                 {"code": "creation_titulaires_helios",
-                 "label": _("Création automatique des titulaires Hélios"),
+                 "label": _("CrÃ©ation automatique des titulaires HÃ©lios"),
                  "infobulle": _(
-                     "Création automatique des titulaires Hélios"),
+                     "CrÃ©ation automatique des titulaires HÃ©lios"),
                  "image": "Images/16x16/Outils.png",
                  "action": self.On_outils_creation_titulaires_helios},
                 "-",
@@ -620,8 +620,8 @@ def GetListItemsMenu(self,menuTransports):
                  "image": "Images/16x16/Sql.png",
                  "action": self.On_outils_console_sql},
                 {"code": "liste_perso",
-                 "label": _("Liste personnalisée SQL"),
-                 "infobulle": _("Liste personnalisée SQL"),
+                 "label": _("Liste personnalisÃ©e SQL"),
+                 "infobulle": _("Liste personnalisÃ©e SQL"),
                  "image": "Images/16x16/Sql.png",
                  "action": self.On_outils_liste_perso},
             ],
@@ -637,21 +637,21 @@ def GetListItemsMenu(self,menuTransports):
         # Individus
         {"code": "menu_individus", "label": _("Individus"), "items": [
             {"code": "liste_inscriptions",
-             "label": _("Liste inscriptions aux activités"),
+             "label": _("Liste inscriptions aux activitÃ©s"),
              "infobulle": _(
-                 "Editer une liste des inscriptions pluri-activités et paramétrable"),
+                 "Editer une liste des inscriptions pluri-activitÃ©s et paramÃ©trable"),
              "image": "Images/16x16/Smile.png",
              "action": self.On_individus_inscriptions},
             {"code": "liste_inscriptions_Y",
-             "label": _("Liste inscriptions à une activité"),
+             "label": _("Liste inscriptions Ã  une activitÃ©"),
              "infobulle": _(
-                 "Editer une liste simple des inscriptions mono activité"),
+                 "Editer une liste simple des inscriptions mono activitÃ©"),
              "image": "Images/16x16/Activite.png",
              "action": self.On_individus_inscriptions_Y},
             {"code": "export_remplissage",
-             "label": _("Export vers synthèse remplissage"),
+             "label": _("Export vers synthÃ¨se remplissage"),
              "infobulle": _(
-                 "Export d'un fichier excel à copier-coller dans de la bureautique"),
+                 "Export d'un fichier excel Ã  copier-coller dans de la bureautique"),
              "image": "Images/16x16/Smile.png",
              "action": self.On_export_remplissage},
             "-",
@@ -668,22 +668,22 @@ def GetListItemsMenu(self,menuTransports):
              "image": "Images/16x16/Famille.png",
              "action": self.On_individus_familles},
             {"code": "individus_edition_etiquettes",
-             "label": _("Edition d'étiquettes Matthania"), "infobulle": _(
-                "Edition d'étiquettes et de badges au format PDF"),
+             "label": _("Edition d'Ã©tiquettes Matthania"), "infobulle": _(
+                "Edition d'Ã©tiquettes et de badges au format PDF"),
              "image": "Images/16x16/Smile.png",
              "action": self.On_individus_edition_etiquettes},
             "-",
             {"code": "menu_individus_transports",
              "label": _(u"Liste des transports"), "items": [
                 {"code": "liste_detail_transports",
-                 "label": _(u"Liste récapitulative des transports"),
+                 "label": _(u"Liste rÃ©capitulative des transports"),
                  "infobulle": _(
-                     u"Editer une liste récapitulative des transports"),
+                     u"Editer une liste rÃ©capitulative des transports"),
                  "image": "Images/16x16/Transport.png",
                  "action": self.On_individus_transports_recap},
                 {"code": "liste_recap_transports",
-                 "label": _(u"Liste détaillée des transports"),
-                 "infobulle": _(u"Editer une liste détaillée des transports"),
+                 "label": _(u"Liste dÃ©taillÃ©e des transports"),
+                 "infobulle": _(u"Editer une liste dÃ©taillÃ©e des transports"),
                  "image": "Images/16x16/Transport.png",
                  "action": self.On_individus_transports_detail},
                 "-",
@@ -702,24 +702,24 @@ def GetListItemsMenu(self,menuTransports):
              "image": "Images/16x16/Anniversaire.png",
              "action": self.On_individus_anniversaires},
             {"code": "liste_infos_medicales",
-             "label": _(u"Liste des informations médicales"),
-             "infobulle": _(u"Editer une liste des informations médicales"),
+             "label": _(u"Liste des informations mÃ©dicales"),
+             "infobulle": _(u"Editer une liste des informations mÃ©dicales"),
              "image": "Images/16x16/Medical.png",
              "action": self.On_individus_infos_med},
             {"code": "liste_pieces_fournies",
-             "label": _(u"Liste des pièces fournies"),
-             "infobulle": _(u"Editer la liste des pièces fournies"),
+             "label": _(u"Liste des piÃ¨ces fournies"),
+             "infobulle": _(u"Editer la liste des piÃ¨ces fournies"),
              "image": "Images/16x16/Piece.png",
              "action": self.On_individus_pieces_fournies},
             {"code": "liste_pieces_fournies",
-             "label": _(u"Liste des pièces manquantes"),
-             "infobulle": _(u"Editer la liste des pièces manquantes"),
+             "label": _(u"Liste des piÃ¨ces manquantes"),
+             "infobulle": _(u"Editer la liste des piÃ¨ces manquantes"),
              "image": "Images/16x16/Piece.png",
              "action": self.On_individus_pieces_manquantes},
             {"code": "liste_regimes_caisses",
-             "label": _(u"Liste des régimes et caisses des familles"),
+             "label": _(u"Liste des rÃ©gimes et caisses des familles"),
              "infobulle": _(
-                 u"Editer la liste des régimes et caisses des familles"),
+                 u"Editer la liste des rÃ©gimes et caisses des familles"),
              "image": "Images/16x16/Mecanisme.png",
              "action": self.On_individus_regimes_caisses},
             {"code": "liste_quotients",
@@ -777,8 +777,8 @@ def GetListItemsMenu(self,menuTransports):
              "action": self.On_individus_archiver_individus},
             "-",
             {"code": "individus_edition_etiquettes",
-             "label": _(u"Edition d'étiquettes et de badges"), "infobulle": _(
-                u"Edition d'étiquettes et de badges au format PDF"),
+             "label": _(u"Edition d'Ã©tiquettes et de badges"), "infobulle": _(
+                u"Edition d'Ã©tiquettes et de badges au format PDF"),
              "image": "Images/16x16/Etiquette2.png",
              "action": self.On_individus_etiquettes_original},
         ],
@@ -809,8 +809,8 @@ def GetListItemsMenu(self,menuTransports):
               "image": "Images/16x16/Liste_attente.png",
               "action": self.On_conso_attente},
              {"code": "liste_refus",
-              "label": _("Liste des places refusées"),
-              "infobulle": _("Liste des places refusées"),
+              "label": _("Liste des places refusÃ©es"),
+              "infobulle": _("Liste des places refusÃ©es"),
               "image": "Images/16x16/Places_refus.png",
               "action": self.On_conso_refus},
              {"code": "liste_absences", "label": _("Liste des absences"),
@@ -819,8 +819,8 @@ def GetListItemsMenu(self,menuTransports):
               "action": self.On_conso_absences},
              "-",
              {"code": "synthese_conso",
-              "label": _("Synthèse des consommations"),
-              "infobulle": _("Synthèse des consommations"),
+              "label": _("SynthÃ¨se des consommations"),
+              "infobulle": _("SynthÃ¨se des consommations"),
               "image": "Images/16x16/Diagramme.png",
               "action": self.On_conso_synthese_conso},
              {"code": "etat_global", "label": _("Etat global"),
@@ -846,15 +846,15 @@ def GetListItemsMenu(self,menuTransports):
         # Facturation
         {"code": "menu_facturation", "label": _("Facturation"), "items": [
             {"code": "facturation_verification_ventilation",
-             "label": _("Vérifier la ventilation"),
-             "infobulle": _("Vérifier la ventilation des règlements"),
+             "label": _("VÃ©rifier la ventilation"),
+             "infobulle": _("VÃ©rifier la ventilation des rÃ¨glements"),
              "image": "Images/16x16/Repartition.png",
              "action": self.On_reglements_ventilation},
             "-",
             {"code": "menu_facturation_rappels",
              "label": _("Lettres de rappel"), "items": [
-                {"code": "rappels_generation", "label": _("Génération"),
-                 "infobulle": _("Génération des lettres de rappel"),
+                {"code": "rappels_generation", "label": _("GÃ©nÃ©ration"),
+                 "infobulle": _("GÃ©nÃ©ration des lettres de rappel"),
                  "image": "Images/16x16/Generation.png",
                  "action": self.On_facturation_rappels_generation},
                 "-",
@@ -876,23 +876,23 @@ def GetListItemsMenu(self,menuTransports):
             ],
              },
             {"code": "menu_facturation_attestations",
-             "label": _("Attestations de présence"), "items": [
+             "label": _("Attestations de prÃ©sence"), "items": [
                 {"code": "attestations_generation",
-                 "label": _("Génération attestations de présence"),
-                 "infobulle": _("Génération des attestations de présence"),
+                 "label": _("GÃ©nÃ©ration attestations de prÃ©sence"),
+                 "infobulle": _("GÃ©nÃ©ration des attestations de prÃ©sence"),
                  "image": "Images/16x16/Generation.png",
                  "action": self.On_facturation_attestations_generation},
                 {"code": "attestations_liste",
-                 "label": _("Liste des attestations de présence"),
+                 "label": _("Liste des attestations de prÃ©sence"),
                  "infobulle": _(
-                     "Liste des attestations de présence générées"),
+                     "Liste des attestations de prÃ©sence gÃ©nÃ©rÃ©es"),
                  "image": "Images/16x16/Facture.png",
                  "action": self.On_facturation_attestations_liste},
             ],
              },
             {"code": "attestations_cerfa_generation",
              "label": _("CERFA Dons aux oeuvres"), "infobulle": _(
-                "Génération des attestations fiscale pour les dons"),
+                "GÃ©nÃ©ration des attestations fiscale pour les dons"),
              "image": "Images/16x16/Smile.png",
              "action": self.On_facturation_attestations_cerfa_generation},
             "-",
@@ -909,12 +909,12 @@ def GetListItemsMenu(self,menuTransports):
             "-",
             {"code": "liste_parrainages",
              "label": _("Liste des parrainages"),
-             "infobulle": _("Liste de contrôle des parrainages"),
+             "infobulle": _("Liste de contrÃ´le des parrainages"),
              "image": "Images/16x16/Smile.png",
              "action": self.On_facturation_liste_parrainages},
             "-",
-            {"code": "liste_soldes_familles", "label": _("Balance âgée"),
-             "infobulle": _("Liste des soldes avec antériorité"),
+            {"code": "liste_soldes_familles", "label": _("Balance Ã¢gÃ©e"),
+             "infobulle": _("Liste des soldes avec antÃ©rioritÃ©"),
              "image": "Images/16x16/Smile.png",
              "action": self.On_facturation_soldes},
             {"code": "liste_soldes_individus",
@@ -924,18 +924,18 @@ def GetListItemsMenu(self,menuTransports):
              "action": self.On_facturation_soldes_individuels},
             "-",
             {"code": "synthese_impayes",
-             "label": _("Synthèse des impayés"),
-             "infobulle": _("Synthèse des impayés"),
+             "label": _("SynthÃ¨se des impayÃ©s"),
+             "infobulle": _("SynthÃ¨se des impayÃ©s"),
              "image": "Images/16x16/Diagramme.png",
              "action": self.On_facturation_synthese_impayes},
-            {"code": "solder_impayes", "label": _("Solder les impayés"),
-             "infobulle": _("Solder les impayés"),
+            {"code": "solder_impayes", "label": _("Solder les impayÃ©s"),
+             "infobulle": _("Solder les impayÃ©s"),
              "image": "Images/16x16/Impayes.png",
              "action": self.On_facturation_solder_impayes},
             "-",
             {"code": "synthese_prestations",
-             "label": _("Synthèse des prestations"),
-             "infobulle": _("Synthèse des prestations"),
+             "label": _("SynthÃ¨se des prestations"),
+             "infobulle": _("SynthÃ¨se des prestations"),
              "image": "Images/16x16/Diagramme.png",
              "action": self.On_facturation_synthese_prestations},
             {"code": "prestations_villes",
@@ -946,31 +946,31 @@ def GetListItemsMenu(self,menuTransports):
             "-",
             {"code": "factures_analyse", "label": _("Analyse facturation"),
              "infobulle": _(
-                 "Analyser les transferts comptables ou le reste à transférer"),
+                 "Analyser les transferts comptables ou le reste Ã  transfÃ©rer"),
              "image": "Images/16x16/Smile.png",
              "action": self.On_facturation_analyse_facturation},
 
             {"code": "factures_liste",
-             "label": _(u"Liste récapitulative de factures"),
-             "infobulle": _(u"Liste d'un récapitulatif de factures existantes"),
+             "label": _(u"Liste rÃ©capitulative de factures"),
+             "infobulle": _(u"Liste d'un rÃ©capitulatif de factures existantes"),
              "image": "Images/16x16/Facture.png",
              "action": self.On_facturation_factures_liste},
 
             {"code": "factures_imprimer",
-             "label": _(u"Réimprimer des factures"),
+             "label": _(u"RÃ©imprimer des factures"),
              "infobulle": _(u"Imprimer des factures existantes en lot"),
              "image": "Images/16x16/Imprimante.png",
              "action": self.On_facturation_factures_imprimer},
 
             {"code": "export_compta",
-             "label": _("Export des écritures comptables"),
-             "infobulle": _("Exporter les écritures comptables"),
+             "label": _("Export des Ã©critures comptables"),
+             "infobulle": _("Exporter les Ã©critures comptables"),
              "image": "Images/16x16/Smile.png",
              "action": self.On_facturation_export_compta},
 
             "-",
             {"code": "menu_facturation_complements",
-             "label": _("Compléments d'origine"), "items": [
+             "label": _("ComplÃ©ments d'origine"), "items": [
                 # Cotisations
                 {"code": "menu_cotisations", "label": _(u"Cotisations"),
                  "items": [
@@ -1003,8 +1003,8 @@ def GetListItemsMenu(self,menuTransports):
                       "action": self.On_cotisations_imprimer},
                      "-",
                      {"code": "cotisations_depots",
-                      "label": _(u"Gestion des dépôts de cotisations"),
-                      "infobulle": _(u"Gestion des dépôts de cotisations"),
+                      "label": _(u"Gestion des dÃ©pÃ´ts de cotisations"),
+                      "infobulle": _(u"Gestion des dÃ©pÃ´ts de cotisations"),
                       "image": "Images/16x16/Depot_cotisations.png",
                       "action": self.On_cotisations_depots},
                  ],
@@ -1067,8 +1067,8 @@ def GetListItemsMenu(self,menuTransports):
                      "action": self.On_locations_tableau},
                     "-",
                     {"code": "synthese_locations",
-                     "label": _(u"Synthèse des locations"),
-                     "infobulle": _(u"Synthèse des locations"),
+                     "label": _(u"SynthÃ¨se des locations"),
+                     "infobulle": _(u"SynthÃ¨se des locations"),
                      "image": "Images/16x16/Diagramme.png",
                      "action": self.On_locations_synthese},
                     "-",
@@ -1101,8 +1101,8 @@ def GetListItemsMenu(self,menuTransports):
                       "action": self.On_conso_traitement_lot},
                      "-",
                      {"code": "liste_detail_consommations",
-                      "label": _(u"Liste détaillée des consommations"),
-                      "infobulle": _(u"Liste détaillée des consommations"),
+                      "label": _(u"Liste dÃ©taillÃ©e des consommations"),
+                      "infobulle": _(u"Liste dÃ©taillÃ©e des consommations"),
                       "image": "Images/16x16/Calendrier.png",
                       "action": self.On_conso_liste_detail_conso},
                      {"code": "liste_attente", "label": _(u"Liste d'attente"),
@@ -1110,8 +1110,8 @@ def GetListItemsMenu(self,menuTransports):
                       "image": "Images/16x16/Liste_attente.png",
                       "action": self.On_conso_attente},
                      {"code": "liste_refus",
-                      "label": _(u"Liste des places refusées"),
-                      "infobulle": _(u"Liste des places refusées"),
+                      "label": _(u"Liste des places refusÃ©es"),
+                      "infobulle": _(u"Liste des places refusÃ©es"),
                       "image": "Images/16x16/Places_refus.png",
                       "action": self.On_conso_refus},
                      {"code": "liste_absences",
@@ -1121,8 +1121,8 @@ def GetListItemsMenu(self,menuTransports):
                       "action": self.On_conso_absences},
                      "-",
                      {"code": "synthese_conso",
-                      "label": _(u"Synthèse des consommations"),
-                      "infobulle": _(u"Synthèse des consommations"),
+                      "label": _(u"SynthÃ¨se des consommations"),
+                      "infobulle": _(u"SynthÃ¨se des consommations"),
                       "image": "Images/16x16/Diagramme.png",
                       "action": self.On_conso_synthese_conso},
                      {"code": "etat_global", "label": _(u"Etat global"),
@@ -1145,29 +1145,29 @@ def GetListItemsMenu(self,menuTransports):
                 {"code": "menu_facturation", "label": _(u"Facturation"),
                  "items": [
                      {"code": "facturation_verification_ventilation",
-                      "label": _(u"Vérifier la ventilation"), "infobulle": _(
-                         u"Vérifier la ventilation des règlements"),
+                      "label": _(u"VÃ©rifier la ventilation"), "infobulle": _(
+                         u"VÃ©rifier la ventilation des rÃ¨glements"),
                       "image": "Images/16x16/Repartition.png",
                       "action": self.On_reglements_ventilation},
                      "-",
                      {"code": "menu_facturation_factures",
                       "label": _(u"Factures"), "items": [
                          {"code": "factures_generation",
-                          "label": _(u"Génération"),
-                          "infobulle": _(u"Génération des factures"),
+                          "label": _(u"GÃ©nÃ©ration"),
+                          "infobulle": _(u"GÃ©nÃ©ration des factures"),
                           "image": "Images/16x16/Generation.png",
                           "action": self.On_facturation_factures_generation},
                          "-",
                          {"code": "factures_helios",
-                          "label": _(u"Export vers le Trésor Public"),
+                          "label": _(u"Export vers le TrÃ©sor Public"),
                           "infobulle": _(
-                              u"Exporter les factures vers le Trésor Public"),
+                              u"Exporter les factures vers le TrÃ©sor Public"),
                           "image": "Images/16x16/Helios.png",
                           "action": self.On_facturation_factures_helios},
                          {"code": "factures_prelevement",
-                          "label": _(u"Prélèvement automatique"),
+                          "label": _(u"PrÃ©lÃ¨vement automatique"),
                           "infobulle": _(
-                              u"Gestion du prélèvement automatique"),
+                              u"Gestion du prÃ©lÃ¨vement automatique"),
                           "image": "Images/16x16/Prelevement.png",
                           "action": self.On_facturation_factures_prelevement},
                          {"code": "factures_email",
@@ -1180,8 +1180,8 @@ def GetListItemsMenu(self,menuTransports):
                      {"code": "menu_facturation_rappels",
                       "label": _(u"Lettres de rappel"), "items": [
                          {"code": "rappels_generation",
-                          "label": _(u"Génération"),
-                          "infobulle": _(u"Génération des lettres de rappel"),
+                          "label": _(u"GÃ©nÃ©ration"),
+                          "infobulle": _(u"GÃ©nÃ©ration des lettres de rappel"),
                           "image": "Images/16x16/Generation.png",
                           "action": self.On_facturation_rappels_generation},
                          "-",
@@ -1203,16 +1203,16 @@ def GetListItemsMenu(self,menuTransports):
                      ],
                       },
                      {"code": "menu_facturation_attestations",
-                      "label": _(u"Attestations de présence"), "items": [
+                      "label": _(u"Attestations de prÃ©sence"), "items": [
                          {"code": "attestations_generation",
-                          "label": _(u"Génération"), "infobulle": _(
-                             u"Génération des attestations de présence"),
+                          "label": _(u"GÃ©nÃ©ration"), "infobulle": _(
+                             u"GÃ©nÃ©ration des attestations de prÃ©sence"),
                           "image": "Images/16x16/Generation.png",
                           "action": self.On_facturation_attestations_generation},
                          {"code": "attestations_liste",
-                          "label": _(u"Liste des attestations de présence"),
+                          "label": _(u"Liste des attestations de prÃ©sence"),
                           "infobulle": _(
-                              u"Liste des attestations de présence générées"),
+                              u"Liste des attestations de prÃ©sence gÃ©nÃ©rÃ©es"),
                           "image": "Images/16x16/Facture.png",
                           "action": self.On_facturation_attestations_liste},
                      ],
@@ -1220,15 +1220,15 @@ def GetListItemsMenu(self,menuTransports):
                      {"code": "menu_facturation_attestations_fiscales",
                       "label": _(u"Attestations fiscales"), "items": [
                          {"code": "attestations_fiscales_generation",
-                          "label": _(u"Génération"), "infobulle": _(
-                             u"Génération des attestations fiscales"),
+                          "label": _(u"GÃ©nÃ©ration"), "infobulle": _(
+                             u"GÃ©nÃ©ration des attestations fiscales"),
                           "image": "Images/16x16/Generation.png",
                           "action": self.On_facturation_attestations_fiscales_generation},
                      ],
                       },
                      "-",
                      {"code": "liste_tarifs", "label": _(u"Liste des tarifs"),
-                      "infobulle": _(u"Liste des tarifs des activités"),
+                      "infobulle": _(u"Liste des tarifs des activitÃ©s"),
                       "image": "Images/16x16/Euro.png",
                       "action": self.On_facturation_liste_tarifs},
                      "-",
@@ -1251,29 +1251,29 @@ def GetListItemsMenu(self,menuTransports):
                      {"code": "verrou_prestations",
                       "label": _(u"Verrouiller les prestations"),
                       "infobulle": _(
-                          u"Verrouillage des prestations grâce aux périodes de gestion"),
+                          u"Verrouillage des prestations grÃ¢ce aux pÃ©riodes de gestion"),
                       "image": "Images/16x16/Cadenas.png",
                       "action": self.On_param_periodes_gestion},
                      "-",
                      {"code": "synthese_deductions",
-                      "label": _(u"Synthèse des déductions"),
-                      "infobulle": _(u"Synthèse des déductions"),
+                      "label": _(u"SynthÃ¨se des dÃ©ductions"),
+                      "infobulle": _(u"SynthÃ¨se des dÃ©ductions"),
                       "image": "Images/16x16/Diagramme.png",
                       "action": self.On_facturation_synthese_deductions},
                      {"code": "liste_deductions",
-                      "label": _(u"Liste des déductions"),
-                      "infobulle": _(u"Liste des déductions"),
+                      "label": _(u"Liste des dÃ©ductions"),
+                      "infobulle": _(u"Liste des dÃ©ductions"),
                       "image": "Images/16x16/Euro.png",
                       "action": self.On_facturation_liste_deductions},
                      {"code": "saisir_lot_deductions",
-                      "label": _(u"Saisir un lot de déductions"),
-                      "infobulle": _(u"Saisir un lot de déductions"),
+                      "label": _(u"Saisir un lot de dÃ©ductions"),
+                      "infobulle": _(u"Saisir un lot de dÃ©ductions"),
                       "image": "Images/16x16/Impayes.png",
                       "action": self.On_facturation_saisir_deductions},
                      "-",
                      {"code": "saisir_lot_forfaits_credits",
-                      "label": _(u"Saisir un lot de forfaits-crédits"),
-                      "infobulle": _(u"Saisir un lot de forfaits-crédits"),
+                      "label": _(u"Saisir un lot de forfaits-crÃ©dits"),
+                      "infobulle": _(u"Saisir un lot de forfaits-crÃ©dits"),
                       "image": "Images/16x16/Euro.png",
                       "action": self.On_facturation_saisir_lot_forfaits_credits},
                      "-",
@@ -1289,19 +1289,19 @@ def GetListItemsMenu(self,menuTransports):
                       "action": self.On_facturation_soldes_individuels},
                      "-",
                      {"code": "synthese_impayes",
-                      "label": _(u"Synthèse des impayés"),
-                      "infobulle": _(u"Synthèse des impayés"),
+                      "label": _(u"SynthÃ¨se des impayÃ©s"),
+                      "infobulle": _(u"SynthÃ¨se des impayÃ©s"),
                       "image": "Images/16x16/Diagramme.png",
                       "action": self.On_facturation_synthese_impayes},
                      {"code": "solder_impayes",
-                      "label": _(u"Solder les impayés"),
-                      "infobulle": _(u"Solder les impayés"),
+                      "label": _(u"Solder les impayÃ©s"),
+                      "infobulle": _(u"Solder les impayÃ©s"),
                       "image": "Images/16x16/Impayes.png",
                       "action": self.On_facturation_solder_impayes},
                      "-",
                      {"code": "synthese_prestations",
-                      "label": _(u"Synthèse des prestations"),
-                      "infobulle": _(u"Synthèse des prestations"),
+                      "label": _(u"SynthÃ¨se des prestations"),
+                      "infobulle": _(u"SynthÃ¨se des prestations"),
                       "image": "Images/16x16/Diagramme.png",
                       "action": self.On_facturation_synthese_prestations},
                      {"code": "prestations_villes",
@@ -1313,70 +1313,70 @@ def GetListItemsMenu(self,menuTransports):
                  ],
                  },
 
-                # Règlements
-                {"code": "menu_reglements", "label": _(u"Règlements"),
+                # RÃ¨glements
+                {"code": "menu_reglements", "label": _(u"RÃ¨glements"),
                  "items": [
                      {"code": "regler_facture",
-                      "label": _(u"Régler une facture\tF4"), "infobulle": _(
-                         u"Régler une facture à partir de son numéro"),
+                      "label": _(u"RÃ©gler une facture\tF4"), "infobulle": _(
+                         u"RÃ©gler une facture Ã  partir de son numÃ©ro"),
                       "image": "Images/16x16/Codebarre.png",
                       "action": self.On_reglements_regler_facture},
                      "-",
                      {"code": "liste_recus_reglements",
-                      "label": _(u"Liste des reçus de règlements"),
+                      "label": _(u"Liste des reÃ§us de rÃ¨glements"),
                       "infobulle": _(
-                          u"Consulter la liste des reçus de règlements"),
+                          u"Consulter la liste des reÃ§us de rÃ¨glements"),
                       "image": "Images/16x16/Note.png",
                       "action": self.On_reglements_recus},
                      {"code": "liste_reglements",
-                      "label": _(u"Liste des règlements"),
-                      "infobulle": _(u"Consulter la liste des règlements"),
+                      "label": _(u"Liste des rÃ¨glements"),
+                      "infobulle": _(u"Consulter la liste des rÃ¨glements"),
                       "image": "Images/16x16/Reglement.png",
                       "action": self.On_reglements_recherche},
                      {"code": "liste_reglements_detail",
-                      "label": _(u"Liste détaillée des règlements"),
+                      "label": _(u"Liste dÃ©taillÃ©e des rÃ¨glements"),
                       "infobulle": _(
-                          u"Consulter la liste détaillée des règlements"),
+                          u"Consulter la liste dÃ©taillÃ©e des rÃ¨glements"),
                       "image": "Images/16x16/Reglement.png",
                       "action": self.On_reglements_detail},
                      "-",
                      {"code": "reglements_verification_ventilation",
-                      "label": _(u"Vérifier la ventilation"), "infobulle": _(
-                         u"Vérifier la ventilation des règlements"),
+                      "label": _(u"VÃ©rifier la ventilation"), "infobulle": _(
+                         u"VÃ©rifier la ventilation des rÃ¨glements"),
                       "image": "Images/16x16/Repartition.png",
                       "action": self.On_reglements_ventilation},
                      {"code": "depot_prestations",
-                      "label": _(u"Détail des prestations d'un dépôt"),
-                      "infobulle": _(u"Détail des prestations d'un dépôt"),
+                      "label": _(u"DÃ©tail des prestations d'un dÃ©pÃ´t"),
+                      "infobulle": _(u"DÃ©tail des prestations d'un dÃ©pÃ´t"),
                       "image": "Images/16x16/Diagramme.png",
                       "action": self.On_reglements_depot_prestations},
                      {"code": "analyse_ventilation", "label": _(
-                         u"Tableau d'analyse croisée ventilation/dépôts"),
+                         u"Tableau d'analyse croisÃ©e ventilation/dÃ©pÃ´ts"),
                       "infobulle": _(
-                          u"Tableau d'analyse croisée ventilation/dépôts"),
+                          u"Tableau d'analyse croisÃ©e ventilation/dÃ©pÃ´ts"),
                       "image": "Images/16x16/Diagramme.png",
                       "action": self.On_reglements_analyse_ventilation},
                      {"code": "syntheses_modes_reglements",
-                      "label": _(u"Synthèse des modes de règlements"),
-                      "infobulle": _(u"Synthèse des modes de règlements"),
+                      "label": _(u"SynthÃ¨se des modes de rÃ¨glements"),
+                      "infobulle": _(u"SynthÃ¨se des modes de rÃ¨glements"),
                       "image": "Images/16x16/Diagramme.png",
                       "action": self.On_reglements_synthese_modes},
                      "-",
                      {"code": "reglements_prelevement",
-                      "label": _(u"Prélèvement automatique"),
-                      "infobulle": _(u"Gestion du prélèvement automatique"),
+                      "label": _(u"PrÃ©lÃ¨vement automatique"),
+                      "infobulle": _(u"Gestion du prÃ©lÃ¨vement automatique"),
                       "image": "Images/16x16/Prelevement.png",
                       "action": self.On_facturation_factures_prelevement},
                      {"code": "reglements_depots",
-                      "label": _(u"Gestion des dépôts"),
-                      "infobulle": _(u"Gestion des dépôts de règlements"),
+                      "label": _(u"Gestion des dÃ©pÃ´ts"),
+                      "infobulle": _(u"Gestion des dÃ©pÃ´ts de rÃ¨glements"),
                       "image": "Images/16x16/Banque.png",
                       "action": self.On_reglements_depots},
                  ],
                  },
 
-                # Comptabilité
-                {"code": "menu_comptabilite", "label": _(u"Comptabilité"),
+                # ComptabilitÃ©
+                {"code": "menu_comptabilite", "label": _(u"ComptabilitÃ©"),
                  "items": [
                      {"code": "liste_comptes",
                       "label": _(u"Liste des comptes"), "infobulle": _(
@@ -1384,15 +1384,15 @@ def GetListItemsMenu(self,menuTransports):
                       "image": "Images/16x16/Operations.png",
                       "action": self.On_Comptabilite_comptes},
                      {"code": "liste_operations_tresorerie",
-                      "label": _(u"Liste des opérations de trésorerie"),
+                      "label": _(u"Liste des opÃ©rations de trÃ©sorerie"),
                       "infobulle": _(
-                          u"Consulter ou modifier la liste des opérations de trésorerie"),
+                          u"Consulter ou modifier la liste des opÃ©rations de trÃ©sorerie"),
                       "image": "Images/16x16/Operations.png",
                       "action": self.On_Comptabilite_operations_tresorerie},
                      {"code": "liste_operations_budgetaires",
-                      "label": _(u"Liste des opérations budgétaires"),
+                      "label": _(u"Liste des opÃ©rations budgÃ©taires"),
                       "infobulle": _(
-                          u"Consulter ou modifier la liste des opérations budgétaires"),
+                          u"Consulter ou modifier la liste des opÃ©rations budgÃ©taires"),
                       "image": "Images/16x16/Operations.png",
                       "action": self.On_Comptabilite_operations_budgetaires},
                      {"code": "liste_virements",
@@ -1408,8 +1408,8 @@ def GetListItemsMenu(self,menuTransports):
                       "action": self.On_Comptabilite_rapprochement},
                      "-",
                      {"code": "suivi_tresorerie",
-                      "label": _(u"Suivi de la trésorerie"),
-                      "infobulle": _(u"Suivre la trésorerie"),
+                      "label": _(u"Suivi de la trÃ©sorerie"),
+                      "infobulle": _(u"Suivre la trÃ©sorerie"),
                       "image": "Images/16x16/Tresorerie.png",
                       "action": self.On_Comptabilite_tresorerie},
                      {"code": "suivi_budgets",
@@ -1429,49 +1429,49 @@ def GetListItemsMenu(self,menuTransports):
         ],
          },
 
-        # Règlements
-        {"code": "menu_reglements", "label": _("Règlements"), "items": [
+        # RÃ¨glements
+        {"code": "menu_reglements", "label": _("RÃ¨glements"), "items": [
             {"code": "regler_facture",
-             "label": _("Régler une facture\tF4"),
-             "infobulle": _("Régler une facture à partir de son numéro"),
+             "label": _("RÃ©gler une facture\tF4"),
+             "infobulle": _("RÃ©gler une facture Ã  partir de son numÃ©ro"),
              "image": "Images/16x16/Codebarre.png",
              "action": self.On_reglements_regler_facture},
             "-",
             {"code": "liste_recus_reglements",
-             "label": _("Liste des reçus de règlements"),
-             "infobulle": _("Consulter la liste des reçus de règlements"),
+             "label": _("Liste des reÃ§us de rÃ¨glements"),
+             "infobulle": _("Consulter la liste des reÃ§us de rÃ¨glements"),
              "image": "Images/16x16/Note.png",
              "action": self.On_reglements_recus},
             {"code": "liste_reglements",
-             "label": _("Liste des règlements"),
-             "infobulle": _("Consulter la liste des règlements"),
+             "label": _("Liste des rÃ¨glements"),
+             "infobulle": _("Consulter la liste des rÃ¨glements"),
              "image": "Images/16x16/Reglement.png",
              "action": self.On_reglements_recherche},
             "-",
             {"code": "reglements_verification_ventilation",
-             "label": _("Vérifier la ventilation"),
-             "infobulle": _("Vérifier la ventilation des règlements"),
+             "label": _("VÃ©rifier la ventilation"),
+             "infobulle": _("VÃ©rifier la ventilation des rÃ¨glements"),
              "image": "Images/16x16/Repartition.png",
              "action": self.On_reglements_ventilation},
             {"code": "analyse_ventilation",
-             "label": _("Tableau d'analyse croisée ventilation/dépôts"),
+             "label": _("Tableau d'analyse croisÃ©e ventilation/dÃ©pÃ´ts"),
              "infobulle": _(
-                 "Tableau d'analyse croisée ventilation/dépôts"),
+                 "Tableau d'analyse croisÃ©e ventilation/dÃ©pÃ´ts"),
              "image": "Images/16x16/Diagramme.png",
              "action": self.On_reglements_analyse_ventilation},
             {"code": "syntheses_modes_reglements",
-             "label": _("Synthèse des modes de règlements"),
-             "infobulle": _("Synthèse des modes de règlements"),
+             "label": _("SynthÃ¨se des modes de rÃ¨glements"),
+             "infobulle": _("SynthÃ¨se des modes de rÃ¨glements"),
              "image": "Images/16x16/Diagramme.png",
              "action": self.On_reglements_synthese_modes},
             "-",
             {"code": "reglements_prelevement",
-             "label": _("Prélèvement automatique"),
-             "infobulle": _("Gestion du prélèvement automatique"),
+             "label": _("PrÃ©lÃ¨vement automatique"),
+             "infobulle": _("Gestion du prÃ©lÃ¨vement automatique"),
              "image": "Images/16x16/Prelevement.png",
              "action": self.On_facturation_factures_prelevement},
-            {"code": "reglements_depots", "label": _("Gestion des dépôts"),
-             "infobulle": _("Gestion des dépôts de règlements"),
+            {"code": "reglements_depots", "label": _("Gestion des dÃ©pÃ´ts"),
+             "infobulle": _("Gestion des dÃ©pÃ´ts de rÃ¨glements"),
              "image": "Images/16x16/Banque.png",
              "action": self.On_reglements_depots},
         ],
@@ -1544,14 +1544,14 @@ class Menu(object):
             if dlg.ShowModal() == wx.ID_OK:
                 listeFichiersRestaures = dlg.GetFichiersRestaures()
             dlg.Destroy()
-            # Ferme le fichier ouvert si c'est celui-ci qui est restauré
+            # Ferme le fichier ouvert si c'est celui-ci qui est restaurÃ©
             nomFichier = self.parent.userConfig["nomFichier"]
             if "[RESEAU]" in nomFichier:
                 nomFichier = nomFichier[nomFichier.index("[RESEAU]") + 8:]
             if nomFichier in listeFichiersRestaures:
                 dlg = wx.MessageDialog(self.parent,
-                                       _("Redémarrage du fichier restauré.\n\nAfin de finaliser la restauration, le fichier de données ouvert va être fermé puis ré-ouvert."),
-                                       _("Redémarrage du fichier restauré"),
+                                       _("RedÃ©marrage du fichier restaurÃ©.\n\nAfin de finaliser la restauration, le fichier de donnÃ©es ouvert va Ãªtre fermÃ© puis rÃ©-ouvert."),
+                                       _("RedÃ©marrage du fichier restaurÃ©"),
                                        wx.OK | wx.ICON_INFORMATION)
                 dlg.ShowModal()
                 dlg.Destroy()
@@ -1634,7 +1634,7 @@ class Menu(object):
         if ret == wx.ID_OK:
             dlg.SaveModifPassword()
         else:
-            mess = "Abandon à votre demande!\n\nVous conservez l'ancien mot de passe"
+            mess = "Abandon Ã  votre demande!\n\nVous conservez l'ancien mot de passe"
             wx.MessageBox(mess, 'ABANDON du Changement MDP', style=wx.ICON_ERROR)
         dlg.Destroy()
 
@@ -1661,8 +1661,8 @@ class Menu(object):
     def On_param_utilisateurs_reseau(self, event):
         if "[RESEAU]" not in self.parent.userConfig["nomFichier"]:
             dlg = wx.MessageDialog(self.parent,
-                                   _("Cette fonction n'est accessible que si vous utilisez un fichier réseau !"),
-                                   _("Accès non autorisé"),
+                                   _("Cette fonction n'est accessible que si vous utilisez un fichier rÃ©seau !"),
+                                   _("AccÃ¨s non autorisÃ©"),
                                    wx.OK | wx.ICON_ERROR)
             dlg.ShowModal()
             dlg.Destroy()
@@ -1976,7 +1976,7 @@ class Menu(object):
     def On_param_releves_bancaires(self, event):
         from Dlg import DLG_Releves_compta
         dlg = DLG_Releves_compta.Dialog(self.parent, titre=_(
-            "Gestion des relevés bancaires"))
+            "Gestion des relevÃ©s bancaires"))
         dlg.ShowModal()
         dlg.Destroy()
 
@@ -2352,7 +2352,7 @@ class Menu(object):
         dlg.Destroy()
 
     def MAJmenuAffichage(self, event):
-        """ Met à jour la liste des panneaux ouverts du menu Affichage """
+        """ Met Ã  jour la liste des panneaux ouverts du menu Affichage """
         menuOuvert = event.GetMenu()
         if menuOuvert == self.parent.dictInfosMenu["menu_affichage"]["ctrl"] :
             for dictPanneau in self.parent.listePanneaux :
@@ -2385,7 +2385,7 @@ class Menu(object):
     def On_affichage_perspective_save(self, event):
         newIDperspective = len(self.parent.perspectives)
         dlg = wx.TextEntryDialog(self.parent,
-                                 _("Veuillez saisir un intitulé pour cette disposition :"),
+                                 _("Veuillez saisir un intitulÃ© pour cette disposition :"),
                                  "Sauvegarde d'une disposition")
         dlg.SetValue(_("Disposition %d") % (newIDperspective + 1))
         reponse = dlg.ShowModal()
@@ -2395,11 +2395,11 @@ class Menu(object):
         label = dlg.GetValue()
         dlg.Destroy()
 
-        # Vérifie que ce nom n'est pas déjà attribué
+        # VÃ©rifie que ce nom n'est pas dÃ©jÃ  attribuÃ©
         for dictPerspective in self.parent.perspectives:
             if label == dictPerspective["label"]:
                 dlg = wx.MessageDialog(self.parent,
-                                       _("Ce nom est déjà attribué à une autre disposition !"),
+                                       _("Ce nom est dÃ©jÃ  attribuÃ© Ã  une autre disposition !"),
                                        _("Erreur de saisie"),
                                        wx.OK | wx.ICON_EXCLAMATION)
                 dlg.ShowModal()
@@ -2443,7 +2443,7 @@ class Menu(object):
         self.parent._mgr.Update()
 
     def On_affichage_barres_outils(self, event):
-        # Récupère la liste des codes des barres actuelles
+        # RÃ©cupÃ¨re la liste des codes des barres actuelles
         texteBarres = self.parent.userConfig["barres_outils_perso"]
         if len(texteBarres) > 0:
             listeTextesBarresActuelles = texteBarres.split("@@@@")
@@ -2464,7 +2464,7 @@ class Menu(object):
         dlg.Destroy()
         self.parent.userConfig["barres_outils_perso"] = texteBarres
 
-        # Met à jour chaque barre d'outils
+        # Met Ã  jour chaque barre d'outils
         if len(texteBarres) > 0:
             listeTextesBarres = texteBarres.split("@@@@")
         else:
@@ -2477,7 +2477,7 @@ class Menu(object):
             panneau = self.parent._mgr.GetPane(code)
 
             if panneau.IsOk():
-                # Si la barre existe déjà
+                # Si la barre existe dÃ©jÃ 
                 tb = self.parent.dictBarresOutils[code]["ctrl"]
 
                 # Modification de la barre
@@ -2496,7 +2496,7 @@ class Menu(object):
                 # Si la barre n'existe pas
                 self.parent.CreerBarreOutils(texte)
 
-        # Suppression des barres supprimées
+        # Suppression des barres supprimÃ©es
         for code in listeCodesBarresActuelles:
             if code not in listeCodesBarresNouvelles:
                 tb = self.parent.dictBarresOutils[code]["ctrl"]
@@ -2558,7 +2558,7 @@ class Menu(object):
 
     def On_outils_meteo(self, event):
         dlg = wx.MessageDialog(self.parent,
-                               _("Cette fonction n'est plus accessible pour le moment car Noethys utilisait une API Météo que Google vient de supprimer définitivement. Je dois donc prendre le temps de trouver une API équivalente.\n\nMerci de votre compréhension.\n\nIvan"),
+                               _("Cette fonction n'est plus accessible pour le moment car Noethys utilisait une API MÃ©tÃ©o que Google vient de supprimer dÃ©finitivement. Je dois donc prendre le temps de trouver une API Ã©quivalente.\n\nMerci de votre comprÃ©hension.\n\nIvan"),
                                _("Fonction indisponible"),
                                wx.OK | wx.ICON_EXCLAMATION)
         dlg.ShowModal()
@@ -2606,11 +2606,11 @@ class Menu(object):
         dlg.Destroy()
 
     def On_outils_connexions(self, event):
-        """ Connexions réseau """
+        """ Connexions rÃ©seau """
         if "[RESEAU]" not in self.parent.userConfig["nomFichier"]:
             dlg = wx.MessageDialog(self.parent,
-                                   _("Cette fonction n'est accessible que si vous utilisez un fichier réseau !"),
-                                   _("Accès non autorisé"),
+                                   _("Cette fonction n'est accessible que si vous utilisez un fichier rÃ©seau !"),
+                                   _("AccÃ¨s non autorisÃ©"),
                                    wx.OK | wx.ICON_ERROR)
             dlg.ShowModal()
             dlg.Destroy()
@@ -2647,7 +2647,7 @@ class Menu(object):
         dlg.Destroy()
 
     def On_outils_coherence(self, event):
-        """ recherche et correction de cohérence tables matthania """
+        """ recherche et correction de cohÃ©rence tables matthania """
         if UTILS_Utilisateurs.VerificationDroitsUtilisateurActuel(
             "outils_utilitaires", "consulter") == False: return
         from Gest import GestionCoherence
@@ -2671,18 +2671,18 @@ class Menu(object):
         OL_Badgeage_log.Purger()
 
     def On_outils_purger_archives_badgeage(self, event):
-        """ Purger les archives de badgeage importés """
+        """ Purger les archives de badgeage importÃ©s """
         if UTILS_Utilisateurs.VerificationDroitsUtilisateurActuel(
             "outils_utilitaires", "consulter") == False: return
         from Dlg import DLG_Badgeage_importation
         DLG_Badgeage_importation.Purger()
 
     def On_outils_purger_rep_updates(self, event):
-        """ Purger le répertoire Updates """
+        """ Purger le rÃ©pertoire Updates """
         if UTILS_Utilisateurs.VerificationDroitsUtilisateurActuel(
             "outils_utilitaires", "consulter") == False: return
         dlg = wx.MessageDialog(self.parent,
-                               _("Souhaitez-vous vraiment purger le répertoire Updates ?"),
+                               _("Souhaitez-vous vraiment purger le rÃ©pertoire Updates ?"),
                                _("Purger"),
                                wx.YES_NO | wx.NO_DEFAULT | wx.CANCEL | wx.ICON_INFORMATION)
         if dlg.ShowModal() == wx.ID_YES:
@@ -2690,11 +2690,11 @@ class Menu(object):
         dlg.Destroy()
 
     def On_outils_ouvrir_rep_utilisateur(self, event):
-        """ Ouvrir le répertoire Utilisateur """
+        """ Ouvrir le rÃ©pertoire Utilisateur """
         UTILS_Fichiers.OuvrirRepertoire(UTILS_Fichiers.GetRepUtilisateur())
 
     def On_outils_ouvrir_rep_donnees(self, event):
-        """ Ouvrir le répertoire Utilisateur """
+        """ Ouvrir le rÃ©pertoire Utilisateur """
         UTILS_Fichiers.OuvrirRepertoire(UTILS_Fichiers.GetRepData())
 
     def On_outils_extensions(self, event):
@@ -2706,13 +2706,13 @@ class Menu(object):
         dlg.Destroy()
 
     def On_outils_procedures(self, event):
-        """ Commande spéciale """
+        """ Commande spÃ©ciale """
         if UTILS_Utilisateurs.VerificationDroitsUtilisateurActuel(
             "outils_utilitaires", "consulter") == False: return
         from Utils import UTILS_Procedures
         dlg = wx.TextEntryDialog(self,
-                                 _("Entrez le code de procédure qui vous a été communiqué :"),
-                                 _("Procédure"), "")
+                                 _("Entrez le code de procÃ©dure qui vous a Ã©tÃ© communiquÃ© :"),
+                                 _("ProcÃ©dure"), "")
         if dlg.ShowModal() == wx.ID_OK:
             code = dlg.GetValue()
             UTILS_Procedures.Procedure(code)
@@ -2731,12 +2731,12 @@ class Menu(object):
         UTILS_Procedures.A7650()
 
     def On_outils_reinitialisation(self, event):
-        """ Réinitialisation du fichier de configuration """
+        """ RÃ©initialisation du fichier de configuration """
         if UTILS_Utilisateurs.VerificationDroitsUtilisateurActuel(
             "outils_utilitaires", "consulter") == False: return
         message = _(
-            "Pour réinitialiser votre fichier configuration, vous devez quitter Noethys et le relancer en conservant la touche ALT gauche de votre clavier enfoncée.\n\nCette fonctionnalité est sans danger : Seront par exemple réinitialisés la liste des derniers fichiers ouverts, les périodes de références, les affichages personnalisés, etc...")
-        dlg = wx.MessageDialog(self.parent, message, _("Réinitialisation"),
+            "Pour rÃ©initialiser votre fichier configuration, vous devez quitter Noethys et le relancer en conservant la touche ALT gauche de votre clavier enfoncÃ©e.\n\nCette fonctionnalitÃ© est sans danger : Seront par exemple rÃ©initialisÃ©s la liste des derniers fichiers ouverts, les pÃ©riodes de rÃ©fÃ©rences, les affichages personnalisÃ©s, etc...")
+        dlg = wx.MessageDialog(self.parent, message, _("RÃ©initialisation"),
                                wx.OK | wx.ICON_INFORMATION)
         dlg.ShowModal()
         dlg.Destroy()
@@ -2886,7 +2886,7 @@ class Menu(object):
         dlg.Destroy()
 
     def On_reglements_analyse_ventilation(self, event):
-        # Vérification de la ventilation
+        # VÃ©rification de la ventilation
         if UTILS_Utilisateurs.VerificationDroitsUtilisateurActuel(
             "facturation_ventilation", "consulter") == False: return
         if self.VerificationVentilation() == False: return
@@ -2896,7 +2896,7 @@ class Menu(object):
         dlg.Destroy()
 
     def On_reglements_synthese_modes(self, event):
-        # Vérification de la ventilation
+        # VÃ©rification de la ventilation
         if self.VerificationVentilation() == False: return
         from Dlg import DLG_Synthese_modes_reglements
         dlg = DLG_Synthese_modes_reglements.Dialog(self.parent)
@@ -2918,12 +2918,12 @@ class Menu(object):
         dlg.Destroy()
 
     def VerificationVentilation(self):
-        # Vérification de la ventilation
+        # VÃ©rification de la ventilation
         from Dlg import DLG_Verification_ventilation
         tracks = DLG_Verification_ventilation.Verification()
         if len(tracks) > 0:
             dlg = wx.MessageDialog(self.parent,
-                                   _("Un ou plusieurs règlements peuvent être ventilés.\n\nSouhaitez-vous le faire maintenant (conseillé) ?"),
+                                   _("Un ou plusieurs rÃ¨glements peuvent Ãªtre ventilÃ©s.\n\nSouhaitez-vous le faire maintenant (conseillÃ©) ?"),
                                    _("Ventilation"),
                                    wx.YES_NO | wx.YES_DEFAULT | wx.CANCEL | wx.ICON_EXCLAMATION)
             reponse = dlg.ShowModal()
@@ -2969,7 +2969,7 @@ class Menu(object):
         if self.VerificationVentilation() == False: return
         from Utils import UTILS_Pes
 
-        # Obsolète, donc PES imposé
+        # ObsolÃ¨te, donc PES imposÃ©
         choix = "pes"  # UTILS_Pes.DemanderChoix(self.parent)
 
         if choix == "rolmre":
@@ -3674,22 +3674,22 @@ class Menu(object):
         UTILS_Aide.Aide(None)
 
     def On_aide_guide_demarrage(self, event):
-        """ Accéder à la page de téléchargement du guide de démarrage rapide """
+        """ AccÃ©der Ã  la page de tÃ©lÃ©chargement du guide de dÃ©marrage rapide """
         FonctionsPerso.LanceFichierExterne(
             "https://www.noethys.com/index.php?option=com_content&view=article&id=118&Itemid=45")
 
     def On_aide_forum(self, event):
-        """ Accéder au forum d'entraide """
+        """ AccÃ©der au forum d'entraide """
         FonctionsPerso.LanceFichierExterne(
             "https://www.noethys.com/index.php?option=com_kunena&Itemid=7")
 
     def On_aide_videos(self, event):
-        """ Accéder au tutoriels vidéos """
+        """ AccÃ©der au tutoriels vidÃ©os """
         FonctionsPerso.LanceFichierExterne(
             "https://www.noethys.com/index.php?option=com_content&view=article&id=27&Itemid=16")
 
     def On_aide_telechargements(self, event):
-        """ Accéder à la plate-forme de téléchargements communautaire """
+        """ AccÃ©der Ã  la plate-forme de tÃ©lÃ©chargements communautaire """
         FonctionsPerso.LanceFichierExterne(
             "https://www.noethys.com/index.php?option=com_phocadownload&view=section&id=2&Itemid=21")
 
@@ -3701,7 +3701,7 @@ class Menu(object):
         dlg.Destroy()
 
     def On_aide_auteur(self, event):
-        """ Envoyer un email à l'auteur """
+        """ Envoyer un email Ã  l'auteur """
         FonctionsPerso.LanceFichierExterne(
             "https://www.noethys.com/index.php?option=com_contact&view=contact&id=1&Itemid=13")
 

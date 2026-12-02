@@ -1,7 +1,7 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
-# Application :    Noethys, gestion multi-activitÈs
+# Application :    Noethys, gestion multi-activit√©s
 # Site internet :  www.noethys.com
 # Auteur:           Ivan LUCAS
 # Copyright:       (c) 2010-11 Ivan LUCAS
@@ -17,13 +17,13 @@ import GestionDB
 from Dlg import DLG_Saisie_depot
 
 from Utils import UTILS_Config
-SYMBOLE = UTILS_Config.GetParametre("monnaie_symbole", "§")
+SYMBOLE = UTILS_Config.GetParametre("monnaie_symbole", "‚Ç¨")
 
 from Utils import UTILS_Gestion
 from Utils import UTILS_Interface
 from Utils.UTILS_Dates import DateEngEnDateDD
 
-from Ctrl.CTRL_ObjectListView import FastObjectListView, ColumnDefn, PanelAvecFooter, CTRL_Outils # utilisÈ par parent
+from Ctrl.CTRL_ObjectListView import FastObjectListView, ColumnDefn, PanelAvecFooter, CTRL_Outils # utilis√© par parent
 import Olv.Filter as Filter
 from Utils import UTILS_Utilisateurs
 
@@ -36,9 +36,9 @@ def DateEngFr(textDate):
     return text
 
 def DateComplete(dateDD):
-    """ Transforme une date DD en date complËte : Ex : Lun 15 janv 2008 """
+    """ Transforme une date DD en date compl√®te : Ex : Lun 15 janv 2008 """
     listeJours = ("Lun", "Mar", "Mer", "Jeu", "Ven", "Sam", "Dim")
-    listeMois = ("janv", "fÈv", "mars", "avr", "mai", "juin", "juil", "ao˚t", "sept", "oct", "nov", "dÈc")
+    listeMois = ("janv", "f√©v", "mars", "avr", "mai", "juin", "juil", "ao√ªt", "sept", "oct", "nov", "d√©c")
     dateComplete = listeJours[dateDD.weekday()] + " " + str(dateDD.day) + " " + listeMois[dateDD.month-1] + " " + str(dateDD.year)
     return dateComplete
         
@@ -57,13 +57,13 @@ class Track(object):
         self.numero_compte = donnees[6]
         self.observations = donnees[7]
         
-        # DÈtails
+        # D√©tails
         if self.IDdepot in DICT_DETAILS_DEPOTS :
             dictDetails = DICT_DETAILS_DEPOTS[self.IDdepot]
-            # Totaux du dÈpÙt
+            # Totaux du d√©p√¥t
             self.nbre = dictDetails["nbre"]
             self.total = dictDetails["montant"]
-            # CrÈation du texte du dÈtail
+            # Cr√©ation du texte du d√©tail
             texte = ""
             for IDmode, dictDetail in dictDetails.items() :
                 if IDmode != "nbre" and IDmode != "montant" :
@@ -75,12 +75,12 @@ class Track(object):
         else:
             self.nbre = 0
             self.total = 0.0
-            self.detail = _("Aucun rËglement")
+            self.detail = _("Aucun r√®glement")
 
     
 class ListView(FastObjectListView):
     def __init__(self, *args, **kwds):
-        # RÈcupÈration des paramËtres perso
+        # R√©cup√©ration des param√®tres perso
         self.selectionID = None
         self.selectionTrack = None
         self.criteres = ""
@@ -137,7 +137,7 @@ class ListView(FastObjectListView):
                 DICT_DETAILS_DEPOTS[IDdepot]["montant"] += montant
                 
     def GetTracks(self):
-        """ RÈcupÈration des donnÈes """
+        """ R√©cup√©ration des donn√©es """
         listeID = None
         db = GestionDB.DB()
         try:
@@ -205,12 +205,12 @@ class ListView(FastObjectListView):
                 ColumnDefn(_("Observations"), 'left', 100, "observations", typeDonnee="texte"),
                 ColumnDefn(_("Nbre"), 'centre', 40, "nbre", typeDonnee="entier"),
                 ColumnDefn(_("Total"), 'right', 75, "total", typeDonnee="montant", stringConverter=FormateMontant),
-                ColumnDefn(_("DÈtail"), 'left', 300, "detail", typeDonnee="texte"),
+                ColumnDefn(_("D√©tail"), 'left', 300, "detail", typeDonnee="texte"),
                 #ColumnDefn(_("User"), 'left', 300, "user", typeDonnee="texte"),
             ]
 
             self.SetColumns(liste_Colonnes)
-            self.SetEmptyListMsg(_("Aucun dÈpÙt"))
+            self.SetEmptyListMsg(_("Aucun d√©p√¥t"))
             self.SetEmptyListMsgFont(wx.FFont(11, wx.DEFAULT, False, "Tekton"))
         self.SetObjects(self.donnees)
 
@@ -223,7 +223,7 @@ class ListView(FastObjectListView):
             self.selectionTrack = None
         self.InitModel()
         self.InitObjectListView()
-        # SÈlection d'un item
+        # S√©lection d'un item
         if self.selectionTrack != None :
             self.SelectObject(self.selectionTrack, deselectOthers=True, ensureVisible=True)
         self.selectionID = None
@@ -242,7 +242,7 @@ class ListView(FastObjectListView):
             noSelection = False
             ID = self.Selection()[0].IDdepot
                 
-        # CrÈation du menu contextuel
+        # Cr√©ation du menu contextuel
         menuPop = UTILS_Adaptations.Menu()
 
         # Item Modifier
@@ -273,7 +273,7 @@ class ListView(FastObjectListView):
         menuPop.AppendSeparator()
     
         # Item Apercu avant impression
-        item = wx.MenuItem(menuPop, 40, _("AperÁu avant impression"))
+        item = wx.MenuItem(menuPop, 40, _("Aper√ßu avant impression"))
         bmp = wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Apercu.png"), wx.BITMAP_TYPE_PNG)
         item.SetBitmap(bmp)
         menuPop.AppendItem(item)
@@ -307,21 +307,21 @@ class ListView(FastObjectListView):
 
     def Apercu(self, event=None):
         from Utils import UTILS_Printer
-        prt = UTILS_Printer.ObjectListViewPrinter(self, titre=_("Liste des dÈpÙts"), format="A", orientation=wx.LANDSCAPE)
+        prt = UTILS_Printer.ObjectListViewPrinter(self, titre=_("Liste des d√©p√¥ts"), format="A", orientation=wx.LANDSCAPE)
         prt.Preview()
 
     def Imprimer(self, event=None):
         from Utils import UTILS_Printer
-        prt = UTILS_Printer.ObjectListViewPrinter(self, titre=_("Liste des dÈpÙts"), format="A", orientation=wx.LANDSCAPE)
+        prt = UTILS_Printer.ObjectListViewPrinter(self, titre=_("Liste des d√©p√¥ts"), format="A", orientation=wx.LANDSCAPE)
         prt.Print()
 
     def ExportTexte(self, event=None):
         from Utils import UTILS_Export
-        UTILS_Export.ExportTexte(self, titre=_("Liste des dÈpÙts"))
+        UTILS_Export.ExportTexte(self, titre=_("Liste des d√©p√¥ts"))
         
     def ExportExcel(self, event=None):
         from Utils import UTILS_Export
-        UTILS_Export.ExportExcel(self, titre=_("Liste des dÈpÙts"))
+        UTILS_Export.ExportExcel(self, titre=_("Liste des d√©p√¥ts"))
 
     def Ajouter(self, event):
         if UTILS_Utilisateurs.VerificationDroitsUtilisateurActuel("reglements_depots", "creer") == False : return
@@ -337,7 +337,7 @@ class ListView(FastObjectListView):
     def Modifier(self, event):
         if UTILS_Utilisateurs.VerificationDroitsUtilisateurActuel("reglements_depots", "modifier") == False : return
         if len(self.Selection()) == 0 :
-            dlg = wx.MessageDialog(self, _("Vous n'avez sÈlectionnÈ aucun dÈpÙt ‡ modifier dans la liste !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Vous n'avez s√©lectionn√© aucun d√©p√¥t √† modifier dans la liste !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return
@@ -352,7 +352,7 @@ class ListView(FastObjectListView):
     def Supprimer(self, event):
         if UTILS_Utilisateurs.VerificationDroitsUtilisateurActuel("reglements_depots", "supprimer") == False : return
         if len(self.Selection()) == 0 :
-            dlg = wx.MessageDialog(self, _("Vous n'avez sÈlectionnÈ aucun dÈpÙt ‡ supprimer dans la liste"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Vous n'avez s√©lectionn√© aucun d√©p√¥t √† supprimer dans la liste"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return
@@ -360,17 +360,17 @@ class ListView(FastObjectListView):
         IDdepot = self.Selection()[0].IDdepot
         nbre_reglements = self.Selection()[0].nbre
         if nbre_reglements > 0 :
-            dlg = wx.MessageDialog(self, _("Des rËglements sont dÈj‡ associÈs ‡ ce dÈpÙt. Vous ne pouvez donc pas le supprimer !"), _("Suppression impossible"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Des r√®glements sont d√©j√† associ√©s √† ce d√©p√¥t. Vous ne pouvez donc pas le supprimer !"), _("Suppression impossible"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return
 
-        # PÈriodes de gestion
+        # P√©riodes de gestion
         gestion = UTILS_Gestion.Gestion(None)
         if gestion.Verification("depots", track.date) == False: return False
 
         # Confirmation
-        dlg = wx.MessageDialog(self, _("Souhaitez-vous vraiment supprimer ce dÈpÙt ?"), _("Suppression"), wx.YES_NO|wx.NO_DEFAULT|wx.CANCEL|wx.ICON_INFORMATION)
+        dlg = wx.MessageDialog(self, _("Souhaitez-vous vraiment supprimer ce d√©p√¥t ?"), _("Suppression"), wx.YES_NO|wx.NO_DEFAULT|wx.CANCEL|wx.ICON_INFORMATION)
         if dlg.ShowModal() == wx.ID_YES :
             DB = GestionDB.DB()
             DB.ReqDEL("depots", "IDdepot", IDdepot)
@@ -387,7 +387,7 @@ class BarreRecherche(wx.SearchCtrl):
         self.parent = parent
         self.rechercheEnCours = False
         
-        self.SetDescriptiveText(_("Rechercher un dÈpÙt..."))
+        self.SetDescriptiveText(_("Rechercher un d√©p√¥t..."))
         self.ShowSearchButton(True)
         
         self.listView = self.parent.ctrl_depots
@@ -426,7 +426,7 @@ class ListviewAvecFooter(PanelAvecFooter):
     def __init__(self, parent, kwargs=None):
         if not kwargs: kwargs = {}
         dictColonnes = {
-            "nom" : {"mode" : "nombre", "singulier" : _("dÈpÙt"), "pluriel" : _("dÈpÙts"), "alignement" : wx.ALIGN_CENTER},
+            "nom" : {"mode" : "nombre", "singulier" : _("d√©p√¥t"), "pluriel" : _("d√©p√¥ts"), "alignement" : wx.ALIGN_CENTER},
             "nbre" : {"mode" : "total"},
             "total" : {"mode" : "total"},
             }

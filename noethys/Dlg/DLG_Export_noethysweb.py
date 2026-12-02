@@ -1,7 +1,7 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
-# Application :    Noethys, gestion multi-activités
+# Application :    Noethys, gestion multi-activitÃ©s
 # Site internet :  www.noethys.com
 # Auteur:          Ivan LUCAS
 # Copyright:       (c) 2010-20 Ivan LUCAS
@@ -27,8 +27,8 @@ class Dialog(wx.Dialog):
         self.parent = parent
 
         # Bandeau
-        intro = _("Utilisez cette fonctionnalité pour convertir votre base de données au format Noethysweb. Saisissez un mot de passe deux fois et cliquez sur le bouton Générer.")
-        titre = _("Exporter les données vers Noethysweb")
+        intro = _("Utilisez cette fonctionnalitÃ© pour convertir votre base de donnÃ©es au format Noethysweb. Saisissez un mot de passe deux fois et cliquez sur le bouton GÃ©nÃ©rer.")
+        titre = _("Exporter les donnÃ©es vers Noethysweb")
         self.SetTitle(titre)
         self.ctrl_bandeau = CTRL_Bandeau.Bandeau(self, titre=titre, texte=intro, hauteurHtml=30, nomImage="Images/32x32/Document_export.png")
 
@@ -38,7 +38,7 @@ class Dialog(wx.Dialog):
         nom_fichier = _("Noethysweb_%s") % datetime.datetime.now().strftime("%Y%m%d_%H%M")
         self.ctrl_nom = wx.TextCtrl(self, -1, nom_fichier)
 
-        self.label_repertoire = wx.StaticText(self, -1, "Répertoire :")
+        self.label_repertoire = wx.StaticText(self, -1, "RÃ©pertoire :")
         sp = wx.StandardPaths.Get()
         cheminDefaut = sp.GetDocumentsDir()
         self.ctrl_repertoire = wx.TextCtrl(self, -1, cheminDefaut)
@@ -51,12 +51,12 @@ class Dialog(wx.Dialog):
         self.label_confirmation = wx.StaticText(self, -1, _("Confirmation :"))
         self.ctrl_confirmation = wx.TextCtrl(self, -1, "", style=wx.TE_PASSWORD)
 
-        # CTRL Editeur d'Emails pour récupérer la version HTML d'un texte XML
+        # CTRL Editeur d'Emails pour rÃ©cupÃ©rer la version HTML d'un texte XML
         self.ctrl_editeur = CTRL_Editeur_email.CTRL(self)
         self.ctrl_editeur.Show(False)
 
         self.bouton_aide = CTRL_Bouton_image.CTRL(self, texte=_("Aide"), cheminImage="Images/32x32/Aide.png")
-        self.bouton_generer = CTRL_Bouton_image.CTRL(self, texte=_("Générer"), cheminImage="Images/32x32/Sauvegarder.png")
+        self.bouton_generer = CTRL_Bouton_image.CTRL(self, texte=_("GÃ©nÃ©rer"), cheminImage="Images/32x32/Sauvegarder.png")
         self.bouton_annuler = CTRL_Bouton_image.CTRL(self, id=wx.ID_CANCEL, texte=_("Fermer"), cheminImage="Images/32x32/Annuler.png")
 
         self.__set_properties()
@@ -68,11 +68,11 @@ class Dialog(wx.Dialog):
 
     def __set_properties(self):
         self.ctrl_nom.SetToolTip(wx.ToolTip(_("Saisissez ici le nom du fichier de sauvegarde")))
-        self.ctrl_mdp.SetToolTip(wx.ToolTip(_("Saisissez le mot de passe qui sera utilisée pour crypter la sauvegarde")))
+        self.ctrl_mdp.SetToolTip(wx.ToolTip(_("Saisissez le mot de passe qui sera utilisÃ©e pour crypter la sauvegarde")))
         self.ctrl_confirmation.SetToolTip(wx.ToolTip(_("Confirmez le mot de passe")))
         self.ctrl_repertoire.SetMinSize((350, -1))
-        self.ctrl_repertoire.SetToolTip(wx.ToolTip(_("Saisissez ici le répertoire de destination")))
-        self.bouton_repertoire.SetToolTip(wx.ToolTip(_("Cliquez ici pour sélectionner un répertoire de destination")))
+        self.ctrl_repertoire.SetToolTip(wx.ToolTip(_("Saisissez ici le rÃ©pertoire de destination")))
+        self.bouton_repertoire.SetToolTip(wx.ToolTip(_("Cliquez ici pour sÃ©lectionner un rÃ©pertoire de destination")))
 
         self.bouton_aide.SetToolTip(wx.ToolTip(_("Obtenir de l'aide")))
         self.bouton_annuler.SetToolTip(wx.ToolTip(_("Annuler")))
@@ -145,7 +145,7 @@ class Dialog(wx.Dialog):
                 cheminDefaut = ""
         else:
             cheminDefaut = ""
-        dlg = wx.DirDialog(self, _("Veuillez sélectionner un répertoire de destination :"), defaultPath=cheminDefaut, style=wx.DD_DEFAULT_STYLE | wx.DD_DIR_MUST_EXIST)
+        dlg = wx.DirDialog(self, _("Veuillez sÃ©lectionner un rÃ©pertoire de destination :"), defaultPath=cheminDefaut, style=wx.DD_DEFAULT_STYLE | wx.DD_DIR_MUST_EXIST)
         if dlg.ShowModal() == wx.ID_OK:
             self.ctrl_repertoire.SetValue(dlg.GetPath())
         dlg.Destroy()
@@ -170,35 +170,35 @@ class Dialog(wx.Dialog):
             self.ctrl_mdp.SetFocus()
             return False
         if motdepasse != confirmation:
-            dlg = wx.MessageDialog(self, _("Le mot de passe n'a pas été confirmé à l'identique !"), _("Erreur"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Le mot de passe n'a pas Ã©tÃ© confirmÃ© Ã  l'identique !"), _("Erreur"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             self.ctrl_confirmation.SetFocus()
             return False
 
-        # Répertoire
+        # RÃ©pertoire
         repertoire = self.ctrl_repertoire.GetValue()
         if repertoire == "":
-            dlg = wx.MessageDialog(self, _("Vous devez obligatoirement sélectionner un répertoire de destination !"), _("Erreur"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Vous devez obligatoirement sÃ©lectionner un rÃ©pertoire de destination !"), _("Erreur"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             self.ctrl_repertoire.SetFocus()
             return False
-        # Vérifie que le répertoire existe
+        # VÃ©rifie que le rÃ©pertoire existe
         if not os.path.isdir(repertoire):
-            dlg = wx.MessageDialog(self, _("Le répertoire de destination que vous avez saisi n'existe pas !"), _("Erreur"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Le rÃ©pertoire de destination que vous avez saisi n'existe pas !"), _("Erreur"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             self.ctrl_repertoire.SetFocus()
             return False
 
-        # Générer du fichier de données
-        dlgAttente = wx.BusyInfo(_("Cette opération peut prendre quelques minutes. Veuillez patienter..."), self)
+        # GÃ©nÃ©rer du fichier de donnÃ©es
+        dlgAttente = wx.BusyInfo(_("Cette opÃ©ration peut prendre quelques minutes. Veuillez patienter..."), self)
         UTILS_Export_noethysweb.Export_all(dlg=self, nom_fichier=os.path.join(repertoire, nom + ".nweb"), mdp=motdepasse)
         del dlgAttente
 
-        # Confirmation de réussite
-        dlg = wx.MessageDialog(self, _("Le fichier a été généré avec succès."), _("Confirmation"), wx.OK | wx.ICON_INFORMATION)
+        # Confirmation de rÃ©ussite
+        dlg = wx.MessageDialog(self, _("Le fichier a Ã©tÃ© gÃ©nÃ©rÃ© avec succÃ¨s."), _("Confirmation"), wx.OK | wx.ICON_INFORMATION)
         dlg.ShowModal()
         dlg.Destroy()
         return True

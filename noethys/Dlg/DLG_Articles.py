@@ -1,10 +1,10 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
 # Application :    Noethys, Matthania
 # Auteur:          Ivan LUCAS, JB
 # Licence:         Licence GNU GPL
-# Gestion de la table Articles définissant les lignes de tarification
+# Gestion de la table Articles dÃ©finissant les lignes de tarification
 #------------------------------------------------------------------------
 
 
@@ -44,8 +44,8 @@ class Dialog(wx.Dialog):
     def __set_properties(self):
         self.SetTitle(_("DLG_Articles"))
         self.bouton_ajouter.SetToolTip(_("Cliquez ici pour ajouter un article"))
-        self.bouton_modifier.SetToolTip(_("Cliquez ici pour modifier l'article sélectionné dans la liste"))
-        self.bouton_supprimer.SetToolTip(_("Cliquez ici pour supprimer l'article sélectionné dans la liste"))
+        self.bouton_modifier.SetToolTip(_("Cliquez ici pour modifier l'article sÃ©lectionnÃ© dans la liste"))
+        self.bouton_supprimer.SetToolTip(_("Cliquez ici pour supprimer l'article sÃ©lectionnÃ© dans la liste"))
         self.bouton_aide.SetToolTip(_("Cliquez ici pour obtenir de l'aide"))
         self.bouton_fermer.SetToolTip(_("Cliquez ici pour fermer"))
         self.SetMinSize((850, 600))

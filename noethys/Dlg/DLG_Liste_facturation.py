@@ -1,7 +1,7 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
-# Application :    Noethys, suivi de facturation des pièces
+# Application :    Noethys, suivi de facturation des piÃ¨ces
 # Site internet :  www.noethys.com
 # Auteur:           Ivan LUCAS, JB
 # Copyright:       (c) 2019-10
@@ -67,23 +67,23 @@ class Dialog(wx.Dialog):
     def __init__(self, parent):
         wx.Dialog.__init__(self, parent, -1, style=wx.DEFAULT_DIALOG_STYLE|wx.RESIZE_BORDER|wx.MAXIMIZE_BOX|wx.MINIMIZE_BOX)
         self.parent = parent
-        intro = _("Vous trouvez ici le contrôle des facturations de pièces faites ou à faire, avec choix possible du détail par ligne")
-        titre = _("Liste des facturations - Lignes de Pièces")
+        intro = _("Vous trouvez ici le contrÃ´le des facturations de piÃ¨ces faites ou Ã  faire, avec choix possible du dÃ©tail par ligne")
+        titre = _("Liste des facturations - Lignes de PiÃ¨ces")
         self.ctrl_bandeau = CTRL_Bandeau.Bandeau(self, titre=titre, texte=intro, hauteurHtml=30, nomImage="Images/22x22/Smiley_nul.png")
 
-        # Paramètres
+        # ParamÃ¨tres
         self.stbOptions = wx.StaticBox(self, -1, _("Filtres"))
 
-        self.label_annee = wx.StaticText(self.stbOptions, -1, _("Exercice se clôturant au :"))
+        self.label_annee = wx.StaticText(self.stbOptions, -1, _("Exercice se clÃ´turant au :"))
         self.ctrl_cloture = CTRL_Cloture(self.stbOptions)
         self.ctrl_cloture.SetMinSize((90, -1))
 
 
-        self.label_facture = wx.StaticText(self.stbOptions, -1, _("Détail/Total :"))
-        self.ctrl_facture = wx.Choice(self.stbOptions, -1, choices = (_("Détail lignes"), _("Total prestations"), _("Prest.HorsConsos")))
+        self.label_facture = wx.StaticText(self.stbOptions, -1, _("DÃ©tail/Total :"))
+        self.ctrl_facture = wx.Choice(self.stbOptions, -1, choices = (_("DÃ©tail lignes"), _("Total prestations"), _("Prest.HorsConsos")))
         self.ctrl_facture.Select(1)
                 
-        self.label_compta = wx.StaticText(self.stbOptions, -1, _("Transféré en compta :"))
+        self.label_compta = wx.StaticText(self.stbOptions, -1, _("TransfÃ©rÃ© en compta :"))
         self.ctrl_compta = wx.CheckBox(self.stbOptions)
 
         # Liste
@@ -116,13 +116,13 @@ class Dialog(wx.Dialog):
         self.Bind(wx.EVT_CHOICE, self.MAJfacture, self.ctrl_facture)
         self.Bind(wx.EVT_CHECKBOX, self.MAJcompta, self.ctrl_compta)
 
-        # Init contrôles
+        # Init contrÃ´les
         wx.CallAfter(self.MAJinit)
 
     def __set_properties(self):
         self.SetTitle(_("Liste facturations"))
-        self.bouton_ouvrir_fiche.SetToolTip(_("Cliquez ici pour ouvrir la fiche famille de la prestation sélectionnée dans la liste"))
-        self.bouton_apercu.SetToolTip(_("Cliquez ici pour créer un aperçu avant impression de la liste"))
+        self.bouton_ouvrir_fiche.SetToolTip(_("Cliquez ici pour ouvrir la fiche famille de la prestation sÃ©lectionnÃ©e dans la liste"))
+        self.bouton_apercu.SetToolTip(_("Cliquez ici pour crÃ©er un aperÃ§u avant impression de la liste"))
         self.bouton_imprimer.SetToolTip(_("Cliquez ici pour imprimer directement la liste"))
         self.bouton_liste_export_texte.SetToolTip(_("Cliquez ici pour exporter cette liste au format Texte"))
         self.bouton_liste_export_excel.SetToolTip(_("Cliquez ici pour exporter cette liste au format Excel"))
@@ -134,7 +134,7 @@ class Dialog(wx.Dialog):
         grid_sizer_base = wx.FlexGridSizer(rows=4, cols=1, vgap=5, hgap=10)
         grid_sizer_base.Add(self.ctrl_bandeau, 0, wx.EXPAND, 0)
 
-        # Paramètres
+        # ParamÃ¨tres
         staticbox_options = wx.StaticBoxSizer(self.stbOptions, wx.VERTICAL)
         
         grid_sizer_options = wx.FlexGridSizer(rows=1, cols=16, vgap=0, hgap=5)
@@ -196,7 +196,7 @@ class Dialog(wx.Dialog):
         self.MAJ()
 
     def MAJcloture(self, event=None):
-        # Filtre Année
+        # Filtre AnnÃ©e
         cloture = self.ctrl_cloture.GetCloture()
         ddcloture = DateSQLenDD(cloture)
         DB = GestionDB.DB()
@@ -211,7 +211,7 @@ class Dialog(wx.Dialog):
             self.MAJ()
 
     def MAJfacture(self, event=None):
-        # Filtre Facturé
+        # Filtre FacturÃ©
         facture = self.ctrl_facture.GetSelection()
         if facture == 0 :
             self.ctrl_listview.dictFiltres["COMPLEXE"] = "detail"
@@ -231,7 +231,7 @@ class Dialog(wx.Dialog):
 
     def MAJ(self, event=None):
         # MAJ de la liste
-        attente = wx.BusyInfo(_("Recherche des données..."), self)
+        attente = wx.BusyInfo(_("Recherche des donnÃ©es..."), self)
         self.ctrl_listview.MAJ() 
         del attente
         

@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
 # Application :    Noethys, Matthania
 # Site internet :  www.noethys.com
@@ -17,9 +17,9 @@ from Data import DATA_Civilites as Civilites
 DICT_CIVILITES = Civilites.GetDictCivilites()
 
 def Ajout(part1, part2, sep="; "):
-    # Concaténation de deux parties si non nulles avec un séparateur
+    # ConcatÃ©nation de deux parties si non nulles avec un sÃ©parateur
     final = ""
-    # ajour d'un séparateur si part1 non vide
+    # ajour d'un sÃ©parateur si part1 non vide
     if part1 and (len(part1.strip()) > 0):
         final = part1.strip()
     if part2 and (len(part2.strip()) > 0):
@@ -28,20 +28,20 @@ def Ajout(part1, part2, sep="; "):
     return final
 
 def AjoutContacts(dFamille, dIndividu):
-    # insère dans dFamille, les mails et téléphones présents dans dIndividu
+    # insÃ¨re dans dFamille, les mails et tÃ©lÃ©phones prÃ©sents dans dIndividu
     if not "telephones" in dFamille:
         dFamille["telephones"] = ""
     nb = 0
     for key in ("tel_mobile","tel_mobile2","tel_domicile","tel_travail"):
         if key in dIndividu and dIndividu[key]:
-            # le champ mobile2 est l'ancien travail_fax, il contient des numéros de fax à éviter
+            # le champ mobile2 est l'ancien travail_fax, il contient des numÃ©ros de fax Ã  Ã©viter
             if key == "tel_mobile2" and not dIndividu[key][:2] in ("06","07"):
                 continue
             lg = len(dFamille["telephones"])
             dFamille["telephones"] = Ajout(dFamille["telephones"],dIndividu[key])
             if lg != len(dFamille["telephones"]):
                 nb +=1
-        # deux numéros de téléphone maxi
+        # deux numÃ©ros de tÃ©lÃ©phone maxi
         if nb == 2:
             break
     dFamille["telephones"] = dFamille["telephones"].replace('.', ' ')
@@ -52,7 +52,7 @@ def AjoutContacts(dFamille, dIndividu):
 
     for key in ("mail","travail_mail"):
             dFamille["mails"] = Ajout(dFamille["mails"],dIndividu[key])
-    # cas du correspondant mail et téléphone seront ceux de la famille
+    # cas du correspondant mail et tÃ©lÃ©phone seront ceux de la famille
     if not "correspondant" in list(dFamille.keys()):
         dFamille["correspondant"] = None
 
@@ -98,7 +98,7 @@ def GetFamillesEtiq(listeIDfamille=[]):
 
     DB = GestionDB.DB()
 
-    # Récupération de tous les titulaires des familles ou des correspondants
+    # RÃ©cupÃ©ration de tous les titulaires des familles ou des correspondants
     req = """
     SELECT rattachements.IDfamille,rattachements.IDindividu, rattachements.IDcategorie, 
             individus.IDcivilite, individus.nom, individus.prenom, individus.date_naiss, individus.adresse_auto, 
@@ -147,7 +147,7 @@ def GetFamillesEtiq(listeIDfamille=[]):
         if not cp_resid: cp_resid = ''
         if not prenom:  prenom = ""
         if not nom:  nom = ""
-        # priorité des refus actés sur les non actés
+        # prioritÃ© des refus actÃ©s sur les non actÃ©s
         if refus_pub_fam:
             refus_pub_ind = refus_pub_fam
         if refus_mel_fam:
@@ -188,10 +188,10 @@ def GetFamillesEtiq(listeIDfamille=[]):
             dictFamilles[IDfamille]["titulaires"] += lstTitulaires
             dictFamilles[IDfamille]["IDtitulaires"] += lstIDtitulaires
 
-    # Reprise pour détermination des adresses principales et secondaires
+    # Reprise pour dÃ©termination des adresses principales et secondaires
     dictBis = {}
     for IDfamille in list(dictFamilles.keys()):
-        # recherche des coordonnées du correspondant de la famille
+        # recherche des coordonnÃ©es du correspondant de la famille
         dictFamille = dictFamilles[IDfamille]
         correspondant = dictFamille["correspondant"]
         if (not correspondant) or (not correspondant in dictFamille["IDtitulaires"]):
@@ -216,11 +216,11 @@ def GetFamillesEtiq(listeIDfamille=[]):
         # traitement des titulaires non correspondants.
         for IDindividu, IDfamilleTmp, IDcategorie, in dictFamille["titulaires"]:
             if IDindividu in list(dictBis.keys()):
-                # reçoit déjà un courrier à son adresse perso
+                # reÃ§oit dÃ©jÃ  un courrier Ã  son adresse perso
                 continue
             dictIndividu = dictIndividus[IDindividu]
             dictAdresse = dictFamilles[IDfamille]["adresse"]
-            # cas d'une adresse commune on enrichit les données de la famille par cumuls des noms,civilité,mel,téléphone
+            # cas d'une adresse commune on enrichit les donnÃ©es de la famille par cumuls des noms,civilitÃ©,mel,tÃ©lÃ©phone
             if dictAdresse["rue"] + dictAdresse["cp"] == dictIndividu["rue"] + dictIndividu["cp"]:
                 IDcivilite2 = dictIndividu["IDcivilite"]
                 lstCivilites = dictFamille["IDcivilite"].split(' ')
@@ -231,11 +231,11 @@ def GetFamillesEtiq(listeIDfamille=[]):
                     dictFamille["civilite"] += nomCivilite2
                 nom, prenom = dictIndividu["nom"], dictIndividu["prenom"]
                 if dictFamille["nom"] == nom:
-                    # même nom pour le nouveau titulaire
+                    # mÃªme nom pour le nouveau titulaire
                     if not prenom in dictFamille['prenom']:
                         dictFamille["prenom"] += " et " + prenom
                 else:
-                    # nom différent pour le nouveau titulaire
+                    # nom diffÃ©rent pour le nouveau titulaire
                     nomprenom1 = dictFamille["nom"] + ' ' + dictFamille["prenom"]
                     nomprenom2 = nom + ' ' + prenom
                     dictFamille["prenom"] = ""
@@ -248,15 +248,15 @@ def GetFamillesEtiq(listeIDfamille=[]):
                     dictFamille["IDtitulaires"].append(IDindividu)
                 AjoutContacts(dictFamille, dictIndividu) # ajoute les telephones et mail de l'individu
 
-            # le nouveau titulaire à une adresse différente on crée une occurence de type I
+            # le nouveau titulaire Ã  une adresse diffÃ©rente on crÃ©e une occurence de type I
             else:
-                # son étiquette sera sous le numéro de l'individu (crée un famille virtuelle Ixxxx)
+                # son Ã©tiquette sera sous le numÃ©ro de l'individu (crÃ©e un famille virtuelle Ixxxx)
                 titulaire = "I" + str(IDindividu)
-                # reprend les éléments de la famille
+                # reprend les Ã©lÃ©ments de la famille
                 dictBis[titulaire] = copy.deepcopy(dictFamilles[IDfamille])
                 dest = dictBis[titulaire]
 
-                # personnalise les éléments de base
+                # personnalise les Ã©lÃ©ments de base
                 AjoutNomAdresse(dest, dictIndividu)
                 AjoutContacts(dest, dictIndividu)
                 # adapte comme une pseudo famille
@@ -267,7 +267,7 @@ def GetFamillesEtiq(listeIDfamille=[]):
                 dest["correspondant"] = IDindividu
                 dest["designation_famille"] = dest["nom"] + " " + dest["prenom"]
 
-    # Fusion des titulaires aux adresses différentes
+    # Fusion des titulaires aux adresses diffÃ©rentes
     for cle, dict in dictBis.items():
         dictFamilles[cle] = dict
     return dictFamilles
@@ -289,7 +289,7 @@ def GetTitulaires(listeIDfamille=[], mode_adresse_facturation=False,
 
     DB = GestionDB.DB()
 
-    # Récupération des familles
+    # RÃ©cupÃ©ration des familles
     req = """
     SELECT IDfamille, IDcompte_payeur,adresse_intitule,adresse_individu
     FROM familles
@@ -300,7 +300,7 @@ def GetTitulaires(listeIDfamille=[], mode_adresse_facturation=False,
         dictFamilles[IDfamille] = {"IDcompte_payeur": IDcompte_payeur, "designation": designation,
                                    "correspondant": individu}
 
-    # Récupération des rattachements
+    # RÃ©cupÃ©ration des rattachements
     req = """SELECT IDrattachement, IDindividu, IDfamille, IDcategorie, titulaire
     FROM rattachements
     %s;""" % conditionFamilles
@@ -315,7 +315,7 @@ def GetTitulaires(listeIDfamille=[], mode_adresse_facturation=False,
         else:
             dictRattachements[IDfamille].append((IDrattachement, IDindividu, IDfamille, IDcategorie, titulaire))
 
-    # Récupération des individus rattachés
+    # RÃ©cupÃ©ration des individus rattachÃ©s
 
     def compacte(adresse):
         compactee = ""
@@ -363,9 +363,9 @@ def GetTitulaires(listeIDfamille=[], mode_adresse_facturation=False,
 
     dictIndividus = getDictIndividus(lstIDindividus)
 
-    # Recherche des noms des titulaires pour composer un dictFamilles envoyé en return
+    # Recherche des noms des titulaires pour composer un dictFamilles envoyÃ© en return
     for IDfamille, dictFamille in dictFamilles.items():
-        # Il y a au moins un titulaire rattaché à la famille
+        # Il y a au moins un titulaire rattachÃ© Ã  la famille
         if IDfamille in dictRattachements:
             listeRattachementsFamille = dictRattachements[IDfamille]
             listeTitulaires = []
@@ -408,7 +408,7 @@ def GetTitulaires(listeIDfamille=[], mode_adresse_facturation=False,
                         listeTitulaires.append(dictTemp)
                         nbreTitulaires += 1
 
-            # gestion de l'absence de titulaire en prenant l'ainé
+            # gestion de l'absence de titulaire en prenant l'ainÃ©
             if nbreTitulaires == 0 and IDolderInd > 0:
                 nbreTitulaires = 1
                 IDcivilite = dictIndividus[IDolderInd]["IDcivilite"]
@@ -425,7 +425,7 @@ def GetTitulaires(listeIDfamille=[], mode_adresse_facturation=False,
                 dictIndividus[IDolderInd]["IDindividu"] = IDolderInd
                 listeTitulaires.append(dictIndividus[IDolderInd])
 
-            # Gestion de la désignation et adresse de la famille
+            # Gestion de la dÃ©signation et adresse de la famille
             civilite = ComposeCivilites(listeTitulaires)
 
             if nbreTitulaires == 1:
@@ -449,7 +449,7 @@ def GetTitulaires(listeIDfamille=[], mode_adresse_facturation=False,
                         "civilite": civilite
                     }
                 else:
-                    # chacun a gardé son nom
+                    # chacun a gardÃ© son nom
                     nomsTitulaires = {
                         "IDcivilite": listeTitulaires[0]["IDcivilite"],
                         "sansCivilite": "%s et %s" % (
@@ -478,7 +478,7 @@ def GetTitulaires(listeIDfamille=[], mode_adresse_facturation=False,
                     "civilite": civilite
                 }
 
-            # récup du correspondant dans la table famille qui va écraser les test précédents sauf si désignation null
+            # rÃ©cup du correspondant dans la table famille qui va Ã©craser les test prÃ©cÃ©dents sauf si dÃ©signation null
             if dictFamille["designation"] and len(dictFamille["designation"]) > 0:
                 dictFamille["nom"] = dictFamille["designation"]
                 designation = dictFamille["designation"]
@@ -502,17 +502,17 @@ def GetTitulaires(listeIDfamille=[], mode_adresse_facturation=False,
             lstClesAdr = ["rue", "cp", "ville", "IDsecteur", "nomSecteur" ]
 
             def getAdresse(ID):
-                # récupére l'adresse d'un individu
+                # rÃ©cupÃ©re l'adresse d'un individu
                 if ID in list(dictIndividus.keys()):
                     dictTemp = {ID:dictIndividus[ID]}
                 else:
-                    # l'adresse cherchée est hors des familles en liste
+                    # l'adresse cherchÃ©e est hors des familles en liste
                     dictTemp = getDictIndividus([ID,])
-                adresse = {'rue_residence':"Adresse non trouvée"}
+                adresse = {'rue_residence':"Adresse non trouvÃ©e"}
                 if ID in list(dictTemp.keys()) and  len(list(dictTemp[ID].keys()))>= len(lstClesAdr):
                     for ix in range(len(lstClesAdr)):
                         adresse[lstClesAdr[ix]] = dictTemp[ID][lstChampsAdr[ix]]
-                    # boucle jusqu'à trouver une adresse non auto
+                    # boucle jusqu'Ã  trouver une adresse non auto
                     if dictTemp[ID]['adresse_auto'] and dictTemp[ID]['adresse_auto'] > 0 and dictTemp[ID]['adresse_auto'] != ID:
                         adresse = getAdresse(dictTemp[ID]['adresse_auto'])
                 return adresse
@@ -525,7 +525,7 @@ def GetTitulaires(listeIDfamille=[], mode_adresse_facturation=False,
             for dictTemp in listeTitulaires:
                 AjoutContacts(dictFamille,dictTemp)
 
-            # Définit les noms des titulaires
+            # DÃ©finit les noms des titulaires
             dictFamille["IDcivilite"] = nomsTitulaires["IDcivilite"]
             dictFamille["titulairesAvecCivilite"] = nomsTitulaires["avecCivilite"]
             dictFamille["titulairesSansCivilite"] = nomsTitulaires["sansCivilite"]
@@ -550,7 +550,7 @@ def GetTitulaires(listeIDfamille=[], mode_adresse_facturation=False,
             dictFamille["telephones"] = ""
             dictFamille["listeMembres"] = []
 
-        # pour la compatibilité avec Noethys original
+        # pour la compatibilitÃ© avec Noethys original
         lstMails =  dictFamille["mails"].split(";")
 
         if len(dictFamille["mail_famille"]) > 0:
@@ -563,7 +563,7 @@ def GetTitulaires(listeIDfamille=[], mode_adresse_facturation=False,
     return dictFamilles
 
 def GetIndividus(listeIDindividus=[]):
-    # retourne un dictionnaire de dictionnaires des cordonnées des individus de la liste
+    # retourne un dictionnaire de dictionnaires des cordonnÃ©es des individus de la liste
     if len(listeIDindividus) == 0:
         conditionIndividus = ""
     elif len(listeIDindividus) == 1:
@@ -598,7 +598,7 @@ def GetIndividus(listeIDindividus=[]):
     dictIndividus = {}
     for IDindividu, dictIndividu in dictTemp.items():
 
-        # Civilité
+        # CivilitÃ©
         IDcivilite = dictIndividu["IDcivilite"]
         if IDcivilite == None:
             IDcivilite = 1
@@ -633,28 +633,28 @@ def CutCivilite(designation):
     lstmots = designation.split(' ')
     if len(lstmots) > 1:
         nom = ''
-        # Extraction d'un radical de civilité dans chaque mot
+        # Extraction d'un radical de civilitÃ© dans chaque mot
         for ix in range(len(lstmots)):
             mot = lstmots[ix]
-            # Repère les mots commençant par une civilité
+            # RepÃ¨re les mots commenÃ§ant par une civilitÃ©
             if lstmots[ix][:2] in ('Mr', 'MM', 'Mm', 'M.', 'Ml', 'M&','Fa',"M"):
                 isCivil = False
-                # Tronque les mots commençant par l'une de ces civilités
+                # Tronque les mots commenÃ§ant par l'une de ces civilitÃ©s
                 for item in ('MrMme', 'MmeMr', 'Mmes', 'Mlle', 'MM.','MMr','Mme', 'Famille'):
-                    # l'item est entier au début, on le prend
+                    # l'item est entier au dÃ©but, on le prend
                     if mot[:len(item)] == item:
                         rad = item
                         isCivil = True
                         break
-                # Le radical peut se limiter aux deux premiers caractères repérés
+                # Le radical peut se limiter aux deux premiers caractÃ¨res repÃ©rÃ©s
                 if not isCivil and mot[:2]!= 'Fa':
                     rad = mot[:2]
                     isCivil = True               
                 if isCivil:
-                    # découpe du radical
+                    # dÃ©coupe du radical
                     civilite += rad + ' '
                     mot = mot[len(rad):]
-                    # Suppression des liaisons ramenées en début
+                    # Suppression des liaisons ramenÃ©es en dÃ©but
                     for sep in ('&', ',', 'et', '-', '.'):
                         if mot[:len(sep)] == sep:
                             civilite += sep + ' '
@@ -677,7 +677,7 @@ def CutCivilite(designation):
     return civilite.strip(), nom.strip()
 
 def ComposeCivilites(lstTitulaires=[]):
-    # ajoute les civilités dans l'ordre des clés croissante des individus
+    # ajoute les civilitÃ©s dans l'ordre des clÃ©s croissante des individus
     civilite = ""
     lstCivilites = []
     for dict in lstTitulaires:
@@ -700,7 +700,7 @@ def GetCorrespondants(listeIDfamille=[]):
 
     DB = GestionDB.DB()
 
-    # Récupération coordonnées des correspondants
+    # RÃ©cupÃ©ration coordonnÃ©es des correspondants
     champs = ["IDfamille","IDindividu","designation","IDcivilite", "nom", "prenom", "date_naiss", "adresse_auto",
               "rue_resid", "cp_resid", "ville_resid", "mail", "travail_mail",
               "tel_domicile", "tel_mobile","tel_mobile2", "travail_tel", "refus_pub", "refus_mel"]
@@ -732,7 +732,7 @@ def GetCorrespondants(listeIDfamille=[]):
 
     # Constitution du dictionnaire famille
 
-    # alimenentation des coordonnées du représentant, (un record maxi)
+    # alimenentation des coordonnÃ©es du reprÃ©sentant, (un record maxi)
     for record in listeDonnees:
         dRepres = {}
         for champ in champs:
@@ -743,7 +743,7 @@ def GetCorrespondants(listeIDfamille=[]):
         dRepres["prenomNom"] = dRepres["prenom"] + " " + dRepres["nom"]
         AjoutContacts(dRepres,dRepres)
 
-        # Civilité
+        # CivilitÃ©
         IDcivilite = dRepres["IDcivilite"]
         if IDcivilite == None:
             IDcivilite = 1
@@ -757,18 +757,18 @@ def GetCorrespondants(listeIDfamille=[]):
         else:
             dRepres["nom_complet"] = dRepres["nom"]
         dictFamilles[dRepres["IDfamille"]] = dRepres
-    # Reprise pour détermination des adresses pricipales et secondaires
+    # Reprise pour dÃ©termination des adresses pricipales et secondaires
     DB.Close()
     return dictFamilles
 
 def GetCorrespondant(IDfamille=None, IDindividu=None):
-    # retourne un dictionnaire avec les coordonnées postales, téléphones, mails du représentant de la famille
+    # retourne un dictionnaire avec les coordonnÃ©es postales, tÃ©lÃ©phones, mails du reprÃ©sentant de la famille
     if not (IDfamille or IDindividu): return None
     DB = GestionDB.DB()
     IDrepresentant = None
     dict = None
     # recherche de la famille si ID individu
-    designation = "non trouvé"
+    designation = "non trouvÃ©"
     if not IDfamille:
         req = """SELECT rattachements.IDfamille
                 FROM rattachements
@@ -777,12 +777,12 @@ def GetCorrespondant(IDfamille=None, IDindividu=None):
         ;""" % IDindividu
         DB.ExecuterReq(req, MsgBox="UTILS_Titulaires.GetCorrespondant(IDindividu=%d)" % IDindividu)
         recordset = DB.ResultatReq()
-        # si pas de famille en tant qu'enfant ou parent l'individu se représente lui-même
+        # si pas de famille en tant qu'enfant ou parent l'individu se reprÃ©sente lui-mÃªme
         if len(recordset) < 1:
             IDrepresentant = IDindividu
         else:
             IDfamille = recordset[0][0]
-    # recherche du représentant de la famille
+    # recherche du reprÃ©sentant de la famille
     isRepres = False
     if IDindividu:
         designation = "!!! %d "%IDindividu
@@ -793,14 +793,14 @@ def GetCorrespondant(IDfamille=None, IDindividu=None):
         ;""" % IDfamille
         DB.ExecuterReq(req, MsgBox="UTILS_Titulaires.GetCorrespondant(IDfamille=%d)" % IDfamille)
         recordset = DB.ResultatReq()
-        # si pas représentant de sa famille l'individu se representera lui-même
+        # si pas reprÃ©sentant de sa famille l'individu se representera lui-mÃªme
         if len(recordset) < 1 or recordset[0][0] == None:
             IDrepresentant = IDindividu
         else:
             IDrepresentant = recordset[0][0]
             designation = recordset[0][1]
             isRepres = True
-    # appel des coordonnées du représentant
+    # appel des coordonnÃ©es du reprÃ©sentant
     if IDrepresentant:
         champs = ["IDcivilite", "nom", "prenom", "date_naiss", "adresse_auto", "rue_resid",
                   "cp_resid", "ville_resid", "mail", "travail_mail",
@@ -815,12 +815,12 @@ def GetCorrespondant(IDfamille=None, IDindividu=None):
         DB.ExecuterReq(req, MsgBox="UTILS_Titulaires.GetCorrespondant(IDrepresentat=%d)" % IDrepresentant)
         listeDonnees = DB.ResultatReq()
 
-        # alimenentation des coordonnées du représentant, (un record maxi)
+        # alimenentation des coordonnÃ©es du reprÃ©sentant, (un record maxi)
         for record in listeDonnees:
             dict = {}
             for champ in champs:
                 dict[champ] = record[champs.index(champ)]
-            # cas improbable d'un représentant sans adresse perso
+            # cas improbable d'un reprÃ©sentant sans adresse perso
             if dict["adresse_auto"]:
                 req = """
                 SELECT individus.nom, individus.prenom, individus.date_naiss, individus.adresse_auto, individus.rue_resid,
@@ -839,7 +839,7 @@ def GetCorrespondant(IDfamille=None, IDindividu=None):
             dict["prenomNom"] = dict["prenom"] + " " + dict["nom"]
             AjoutContacts(dict,dict)
 
-            # Civilité
+            # CivilitÃ©
             IDcivilite = dict["IDcivilite"]
             if IDcivilite == None:
                 IDcivilite = 1

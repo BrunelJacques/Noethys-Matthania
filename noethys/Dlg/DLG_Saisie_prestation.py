@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
 # Application :    Noethys branche Matthania
 # Module:  De cotisations vers dons
@@ -21,7 +21,7 @@ from Ctrl import CTRL_Saisie_euros
 
 from Data import DATA_Types_prestations
 from Utils import UTILS_Config
-SYMBOLE = UTILS_Config.GetParametre("monnaie_symbole", "¤")
+SYMBOLE = UTILS_Config.GetParametre("monnaie_symbole", "â‚¬")
 
 
 def ConvertStrToListe(texte=None):
@@ -41,7 +41,7 @@ class Ctrl_compte(wx.Choice):
         self.parent = parent
 
         DB = GestionDB.DB()
-        self.planCpte = [('',"___ Saisir le début d'un compte ____",""),]
+        self.planCpte = [('',"___ Saisir le dÃ©but d'un compte ____",""),]
         self.planCpte += DATA_Types_prestations.GetLstComptes(DB)
         DB.Close()
         self.SetListeDonnees()
@@ -71,18 +71,18 @@ class Ctrl_compte(wx.Choice):
         self.SetValue("")
 
     def CompteCptToCode(self,compte):
-        # renvoie le code d'un compte fourni son numéro cpt
+        # renvoie le code d'un compte fourni son numÃ©ro cpt
         if not compte or len(compte) <3:
             return
         compte = compte.strip("0 ")
         try: # teste si l'item est l'ancienne version en numero de compte
             int(compte[:3])
-        except (Exception,): # supposé être déjà en code alpha
+        except (Exception,): # supposÃ© Ãªtre dÃ©jÃ  en code alpha
             return compte
-        # teste si l'item est répertorié dans les numéros de compte
+        # teste si l'item est rÃ©pertoriÃ© dans les numÃ©ros de compte
         lstIndex = [ self.lstComptes.index(x) for x in self.lstComptes if x == compte]
 
-        if not lstIndex: # deuxième essai recherche floue
+        if not lstIndex: # deuxiÃ¨me essai recherche floue
             lstIndex = [self.lstComptes.index(x) for x in self.lstComptes if x.startswith(compte)]
 
         if len(lstIndex) > 0:
@@ -212,14 +212,14 @@ class Dialog(wx.Dialog):
             prestation = self.__Importation()
 
         # Construction de la trame
-        intro = "Vous pouvez saisir ou modifier ici une prestation qui ne fait pas l'objet d'une facture (ex.: Dons, frais de dossier, pénalité, report...)."
+        intro = "Vous pouvez saisir ou modifier ici une prestation qui ne fait pas l'objet d'une facture (ex.: Dons, frais de dossier, pÃ©nalitÃ©, report...)."
         if self.mode == 'saisie':
             self.SetTitle("DLG_Saisie_prestation")
             titre = "Saisie d'une prestation"
         else:
             self.SetTitle("DLG_Saisie_prestation")
             intro = "Vous pouvez consulter une prestation sans pouvoir la modifier "
-            intro += "car transférée en compta, facturée ou simplement issue d'une pièce"
+            intro += "car transfÃ©rÃ©e en compta, facturÃ©e ou simplement issue d'une piÃ¨ce"
             titre = "Gestion d'une prestation"
         self.ctrl_bandeau = CTRL_Bandeau.Bandeau(self,titre=titre,texte=intro,hauteurHtml=30,
                                                  nomImage="Images/22x22/Smiley_nul.png")
@@ -237,7 +237,7 @@ class Dialog(wx.Dialog):
         self.EnableCtrl()
 
     def __Importation(self): # cas d'un ID prestation fourni
-        """ Importation des données  de la prestation """
+        """ Importation des donnÃ©es  de la prestation """
         DB = GestionDB.DB()
         req = """
         SELECT IDprestation, IDfamille, date, categorie, label, IDcontrat, compta, 
@@ -249,7 +249,7 @@ class Dialog(wx.Dialog):
         DB.ExecuterReq(req, MsgBox="DLG_Saisie_prestation.Importation")
         listeDonnees = DB.ResultatReq()
         if len(listeDonnees) == 0:
-            mess = "Prestations %d dans le lancement introuvable par la requête\n\n"% self.IDprestation
+            mess = "Prestations %d dans le lancement introuvable par la requÃªte\n\n"% self.IDprestation
             mess += req
             self.Message(mess, "ANOMALIE INATTENDUE")
             self.IDprestation = None
@@ -258,20 +258,20 @@ class Dialog(wx.Dialog):
         prestation = listeDonnees[0]
         IDfamille = prestation[1]
         if IDfamille != self.IDfamille:
-            mess = "Problème avec le code famille\n\n"
+            mess = "ProblÃ¨me avec le code famille\n\n"
             mess += "le lanceur appelle %d la prestation est de %d"%(self.IDfamille, IDfamille)
             self.Message(mess,"ANOMALIE INATTENDUE")
             self.mode = 'visu'
-        categorie = prestation[3] # sera utililsé pour filtrer les types de compte
+        categorie = prestation[3] # sera utililsÃ© pour filtrer les types de compte
         IDcontrat = prestation[5]
         compta = prestation[6]
         numFacture = prestation[7]
 
-        # les consos sont passées en read only
+        # les consos sont passÃ©es en read only
         if categorie and  categorie.lower().startswith("conso"):
             self.mode = 'visu'
 
-        # blocage des dons cerfatés
+        # blocage des dons cerfatÃ©s
         if categorie.startswith("don") and self.mode == "saisie":
             req = """SELECT crlIDcerfa
                     FROM matCerfasLignes
@@ -281,23 +281,23 @@ class Dialog(wx.Dialog):
             if len(listeCerfas) > 0:
                 IDcerfa = listeCerfas[0][0]
                 mess = "Cette prestation a fait l'objet d'un Cerfa\n\n"
-                mess += "numéro cerfa %d"%IDcerfa
+                mess += "numÃ©ro cerfa %d"%IDcerfa
                 self.Message(mess,"MODIF IMPOSSIBLE")
                 self.mode = "visu"
 
-        # empécher la modif d'une pièce par sa prestation, ce qui créerait une anomalie
+        # empÃ©cher la modif d'une piÃ¨ce par sa prestation, ce qui crÃ©erait une anomalie
         if IDcontrat or compta or numFacture:
             self.mode = 'visu'
         DB.Close()
         return prestation
 
-    def __CreateCtrl(self): # Création des controls affichés
-        self.staticbox_generalites_staticbox = wx.StaticBox(self, -1, "Généralites")
+    def __CreateCtrl(self): # CrÃ©ation des controls affichÃ©s
+        self.staticbox_generalites_staticbox = wx.StaticBox(self, -1, "GÃ©nÃ©ralites")
         self.label_date = wx.StaticText(self, -1, "Date :")
         self.ctrl_date = CTRL_Saisie_date.Date2(self)
-        self.label_categorie = wx.StaticText(self, -1, "Catégorie :")
+        self.label_categorie = wx.StaticText(self, -1, "CatÃ©gorie :")
         self.ctrl_categorie = Ctrl_categorie(self)
-        self.label_label = wx.StaticText(self, -1, "Intitulé :")
+        self.label_label = wx.StaticText(self, -1, "IntitulÃ© :")
         self.ctrl_label = wx.TextCtrl(self, -1, "")
         self.label_type = wx.StaticText(self, -1, "Type :")
         self.radio_type_familiale = wx.RadioButton(self, -1, "Prestation familiale",
@@ -308,10 +308,10 @@ class Dialog(wx.Dialog):
 
         # Facturation
         self.staticbox_facturation_staticbox = wx.StaticBox(self, -1, "Facturation")
-        self.label_activite = wx.StaticText(self, -1, "Activité :")
+        self.label_activite = wx.StaticText(self, -1, "ActivitÃ© :")
         self.ctrl_activite = Ctrl_activite(self)
         self.label_facture = wx.StaticText(self, -1, "Facture :")
-        self.ctrl_facture = wx.StaticText(self, -1, "Non facturé")
+        self.ctrl_facture = wx.StaticText(self, -1, "Non facturÃ©")
 
         # Code comptable
         self.label_compte = wx.StaticText(self, -1, "Code compta :")
@@ -344,21 +344,21 @@ class Dialog(wx.Dialog):
 
     def __set_properties(self):
         self.ctrl_date.SetToolTip("Saisissez ici la date de la prestation")
-        self.ctrl_categorie.SetToolTip("Sélectionnez ici la catégorie de la prestation")
-        self.ctrl_label.SetToolTip("Saisissez un intitulé pour cette prestation")
+        self.ctrl_categorie.SetToolTip("SÃ©lectionnez ici la catÃ©gorie de la prestation")
+        self.ctrl_label.SetToolTip("Saisissez un intitulÃ© pour cette prestation")
         self.radio_type_familiale.SetToolTip("Selectionnez cette case si la prestation concerne toute la famille")
         self.radio_type_individuelle.SetToolTip("Selectionnez cette case si la prestation ne concerne qu'un individu")
-        self.ctrl_individu.SetToolTip("Selectionnez l'individu associé à la prestation")
-        self.ctrl_activite.SetToolTip("Selectionnez ici l'activité concernée par la prestation")
+        self.ctrl_individu.SetToolTip("Selectionnez l'individu associÃ© Ã  la prestation")
+        self.ctrl_activite.SetToolTip("Selectionnez ici l'activitÃ© concernÃ©e par la prestation")
         self.ctrl_montant_initial.SetToolTip("Saisissez ici le montant en Euros")
         self.ctrl_montant.SetToolTip("Montant en Euros")
-        self.ctrl_facture.SetToolTip("Quand une prestation a été facturée, le numéro de facture apparait ici")
+        self.ctrl_facture.SetToolTip("Quand une prestation a Ã©tÃ© facturÃ©e, le numÃ©ro de facture apparait ici")
         self.bouton_aide.SetToolTip("Cliquez ici pour obtenir de l'aide")
         self.bouton_ok.SetToolTip("Cliquez ici pour valider")
         self.bouton_annuler.SetToolTip("Cliquez ici pour annuler et fermer")
         self.ctrl_compte.SetToolTip("Saisissez le code comptable de cette prestation")
 
-        # Event sur contrôles
+        # Event sur contrÃ´les
         self.Bind(wx.EVT_CHOICE, self.OnChoixCompte, self.ctrl_compte)
         self.Bind(wx.EVT_CHOICE, self.OnChoixCategorie, self.ctrl_categorie)
         self.Bind(wx.EVT_KILL_FOCUS, self.OnChoixCategorie, self.ctrl_label)
@@ -439,7 +439,7 @@ class Dialog(wx.Dialog):
         self.CenterOnScreen()
 
     def __ChargePrestation(self,prestation):
-        # La prestation a été importée
+        # La prestation a Ã©tÃ© importÃ©e
         (IDprestation, IDfamille, date, categorie, label, IDcontrat, compta,
         numFacture, montant, IDactivite, IDindividu, code_cpte) = prestation
 
@@ -455,7 +455,7 @@ class Dialog(wx.Dialog):
         # Label
         self.ctrl_label.SetValue(label)
 
-        # Catégorie
+        # CatÃ©gorie
         if categorie:
             IDtype = categorie
             if IDtype.startswith('conso'):
@@ -481,8 +481,8 @@ class Dialog(wx.Dialog):
         self.ctrl_montant_initial.SetMontant(montant)
         # Facture
         if numFacture:
-            self.ctrl_facture.SetLabel("Facture n°%d" % numFacture)
-        return IDactivite # pour ajour à l'importation si hors année en cours
+            self.ctrl_facture.SetLabel("Facture nÂ°%d" % numFacture)
+        return IDactivite # pour ajour Ã  l'importation si hors annÃ©e en cours
 
     def EnableCtrl(self):
         if self.mode == "visu":
@@ -534,16 +534,16 @@ class Dialog(wx.Dialog):
             }
             dictIndividus[IDindividu]["inscriptions"].append(dictTemp)
 
-        # Cloture de la base de données
+        # Cloture de la base de donnÃ©es
         DB.Close()
 
-        # Remplissage du contrôle
+        # Remplissage du contrÃ´le
         self.ctrl_individu.SetListeDonnees(dictIndividus)
 
     def Importation_activites(self,IDactivite=None):
         DB = GestionDB.DB()
         IDaCharger = IDactivite
-        # Recherche les activités
+        # Recherche les activitÃ©s
         where = ""
         if self.date or IDactivite:
             where += "WHERE"
@@ -558,7 +558,7 @@ class Dialog(wx.Dialog):
             %s
             ORDER BY nom;"""%where
         DB.ExecuterReq(req, MsgBox="Importation_activites")
-        listeDonnees = [(0,"___Affecter à un camp ___(facultatif)","","")]
+        listeDonnees = [(0,"___Affecter Ã  un camp ___(facultatif)","","")]
         listeDonnees += DB.ResultatReq()
         DB.Close()
         listeActivites = []
@@ -567,7 +567,7 @@ class Dialog(wx.Dialog):
                         "abrege": abrege, "compte": compte}
             listeActivites.append(dictTemp)
 
-        # Remplissage du contrôle
+        # Remplissage du contrÃ´le
         self.ctrl_activite.SetListeDonnees(listeActivites)
         if IDactivite:
             self.ctrl_activite.SetID(IDaCharger)
@@ -595,7 +595,7 @@ class Dialog(wx.Dialog):
         else:
             mess = "Veuillez choisir une date dans un exercie ouvert"
             self.message(mess)
-            # on remet la date précédente et pointe le controle
+            # on remet la date prÃ©cÃ©dente et pointe le controle
             self.ctrl_date.SetDate(self.date)
             self.ctrl_date.SetFocus()
         DB.Close()
@@ -603,19 +603,19 @@ class Dialog(wx.Dialog):
     def OnChoixCompte(self,event):
         ix = self.ctrl_compte.GetSelection()
         if ix == 0:
-            mess = "Veuillez choisir un libellé des codes comptables proposés"
+            mess = "Veuillez choisir un libellÃ© des codes comptables proposÃ©s"
             self.message(mess)
             self.ctrl_compte.SetFocus()
 
     def OnChoixCategorie(self, event):
         ix = self.ctrl_categorie.GetSelection()
         if ix == 0 and event:
-            mess = "Veuillez choisir une des catégories de prestations proposées"
+            mess = "Veuillez choisir une des catÃ©gories de prestations proposÃ©es"
             self.Message(mess)
             self.ctrl_categorie.SetFocus()
         else:
             # actualisation des choix de compte selon le type
-            filtre = 'autres' # choix par défaut
+            filtre = 'autres' # choix par dÃ©faut
             IDtype = self.ctrl_categorie.lstIDtypes[ix]
             if IDtype.startswith('conso'): filtre = 'consos'
             if IDtype.startswith('don'): filtre = 'dons'
@@ -627,7 +627,7 @@ class Dialog(wx.Dialog):
         self.EnableCtrl()
 
     def OnChoixActivite(self, event):
-        # MAJ du contrôle des catégories de tarifs
+        # MAJ du contrÃ´le des catÃ©gories de tarifs
         pass
 
     def OnTextMontant(self, event):
@@ -640,7 +640,7 @@ class Dialog(wx.Dialog):
         return self.IDprestation
 
     def Final(self):
-        # Récupération et vérification des données saisies
+        # RÃ©cupÃ©ration et vÃ©rification des donnÃ©es saisies
         date = self.ctrl_date.GetDate()
         if not date:
             mess = "Vous devez obligatoirement saisir une date !"
@@ -650,14 +650,14 @@ class Dialog(wx.Dialog):
 
         label = self.ctrl_label.GetValue()
         if label == "":
-            mess = "Vous devez obligatoirement saisir un intitulé !"
+            mess = "Vous devez obligatoirement saisir un intitulÃ© !"
             self.Message(mess)
             self.ctrl_label.SetFocus()
             return
 
         categorie = self.ctrl_categorie.GetCategorie()
         if categorie == "":
-            mess = "Vous devez obligatoirement choisir une catégorie !"
+            mess = "Vous devez obligatoirement choisir une catÃ©gorie !"
             self.Message(mess)
             self.ctrl_categorie.SetFocus()
             return
@@ -675,8 +675,8 @@ class Dialog(wx.Dialog):
         if self.radio_type_individuelle.GetValue():
             IDindividu = self.ctrl_individu.GetID()
             if not IDindividu:
-                mess = "Etant donné que vous avez sélectionné le type 'prestation individuelle',\n"
-                mess += "vous devez obligatoirement sélectionner un individu dans la liste !"
+                mess = "Etant donnÃ© que vous avez sÃ©lectionnÃ© le type 'prestation individuelle',\n"
+                mess += "vous devez obligatoirement sÃ©lectionner un individu dans la liste !"
                 self.ctrl_individu.SetFocus()
                 return
         else:
@@ -690,7 +690,7 @@ class Dialog(wx.Dialog):
 
         DB = GestionDB.DB()
 
-        # Recherche modif si cette prestation a déjà été ventilée sur un règlement
+        # Recherche modif si cette prestation a dÃ©jÃ  Ã©tÃ© ventilÃ©e sur un rÃ¨glement
         if self.IDprestation:
             req = """SELECT IDventilation, ventilation.montant
             FROM ventilation
@@ -703,7 +703,7 @@ class Dialog(wx.Dialog):
             for IDventilation, montantTmp in listeVentilations:
                 montantVentilation += montantTmp
             if montantVentilation > montant:
-                # Si le montant total ventilé est supérieur à celui de la prestation :
+                # Si le montant total ventilÃ© est supÃ©rieur Ã  celui de la prestation :
                 montantVentilationTmp = 0.0
                 for IDventilation, montantTmp in listeVentilations:
                     montantVentilationTmp += montantTmp
@@ -734,12 +734,12 @@ class Dialog(wx.Dialog):
             self.IDprestation = DB.ReqInsert("prestations", listeDonnees)
             if isinstance(self.IDprestation,int):
                 ret = 'ok'
-            else: ret = self.IDprestation # l'échec d'insertion renvoie l'erreur
+            else: ret = self.IDprestation # l'Ã©chec d'insertion renvoie l'erreur
         else:
             ret = DB.ReqMAJ("prestations", listeDonnees, "IDprestation",
                       self.IDprestation)
         if not ret == 'ok':
-            mess = "L'enregistrement a échoué\n\n" + ret
+            mess = "L'enregistrement a Ã©chouÃ©\n\n" + ret
             self.Message(mess,"ECHEC ECRITURE")
         DB.Close()
         return ret

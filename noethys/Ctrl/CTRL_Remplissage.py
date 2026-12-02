@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #-----------------------------------------------------------
 # Application :    Noethys branche Matthania
 # Site internet :  www.noethys.com
@@ -24,12 +24,12 @@ from Utils import UTILS_Config
 from Utils import UTILS_Texte
 from Utils.UTILS_Dates import CalculeAge
 from Utils.UTILS_Dates import  DateEngEnDateDD, DateComplete
-# Colonnes unités
+# Colonnes unitÃ©s
 LARGEUR_COLONNE_UNITE = 60
 ABREGE_GROUPES = 0
 AFFICHE_TOTAUX = 1
 
-# Colonnes Activités
+# Colonnes ActivitÃ©s
 LARGEUR_COLONNE_ACTIVITE = 18
 COULEUR_COLONNE_ACTIVITE = (205, 144, 233)
 
@@ -63,7 +63,7 @@ class CaseSeparationActivite():
             if grid.dictActivites != None :
                 labelActivite = grid.dictActivites[IDactivite]["nom"]
             else:
-                labelActivite = _("Activité ID%d") % IDactivite
+                labelActivite = _("ActivitÃ© ID%d") % IDactivite
         grid.SetCellValue(numLigne, numColonne, labelActivite)
         grid.SetCellAlignment(numLigne, numColonne, wx.ALIGN_RIGHT, wx.ALIGN_CENTRE)
         grid.SetCellRenderer(numLigne, numColonne, self.renderer)
@@ -92,13 +92,13 @@ class Case():
         self.estTotal = estTotal
         self.total = total
                 
-        # Recherche si l'activité est ouverte
+        # Recherche si l'activitÃ© est ouverte
         self.ouvert = self.EstOuvert()
 
-        # Récupère les infos de remplissage de la case
+        # RÃ©cupÃ¨re les infos de remplissage de la case
         self.dictInfosPlaces = self.GetInfosPlaces() 
         
-        # Définition des couleurs de la case
+        # DÃ©finition des couleurs de la case
         self.couleurFond = self.GetCouleur()
 
         # Dessin de la case
@@ -145,7 +145,7 @@ class Case():
             nbreAttente = 0
 
 
-        # Récupère le nombre de places restantes pour l'ensemble des groupes
+        # RÃ©cupÃ¨re le nombre de places restantes pour l'ensemble des groupes
         nbrePlacesInitialTousGroupes = 0
         try :
             nbrePlacesInitialTousGroupes = self.grid.dictRemplissage[IDunite_remplissage][self.date][None]["nbrePlacesInitial"]
@@ -166,7 +166,7 @@ class Case():
                 #nbrePlacesPrises = nbrePlacesPrisesTousGroupes
                 nbrePlacesRestantes = nbrePlacesRestantesTousGroupes
 
-        # Création d'un dictionnaire de réponses
+        # CrÃ©ation d'un dictionnaire de rÃ©ponses
         dictInfosPlaces = {
             "nbrePlacesInitial" : nbrePlacesInitial, 
             "nbrePlacesPrises" : nbrePlacesPrises, 
@@ -177,11 +177,11 @@ class Case():
         return dictInfosPlaces
                 
     def GetCouleur(self):
-        """ Obtient la couleur à appliquer à la case """    
+        """ Obtient la couleur Ã  appliquer Ã  la case """    
         if self.estTotal == True :
             return COULEUR_COLONNE_TOTAL
 
-        # Si fermée
+        # Si fermÃ©e
         if self.ouvert == False : return COULEUR_FERME
 
         if self.dictInfosPlaces["nbrePlacesInitial"] != None :
@@ -194,7 +194,7 @@ class Case():
         return COULEUR_NORMAL
         
     def EstOuvert(self):
-        """ Recherche si l'unité est ouverte à cette date """
+        """ Recherche si l'unitÃ© est ouverte Ã  cette date """
         ouvert = False
         if self.date in self.grid.dictOuvertures:
             if self.IDgroupe in self.grid.dictOuvertures[self.date]:
@@ -215,15 +215,15 @@ class Case():
         # Heures de la consommation
         if self.etat in ("reservation", "attente", "present") :
             if self.heure_debut == None or self.heure_fin == None :
-                texte += _("Horaire de la consommation non spécifié\n")
+                texte += _("Horaire de la consommation non spÃ©cifiÃ©\n")
             else:
-                texte += _("De %s à %s\n") % (self.heure_debut.replace(":","h"), self.heure_fin.replace(":","h"))
+                texte += _("De %s Ã  %s\n") % (self.heure_debut.replace(":","h"), self.heure_fin.replace(":","h"))
             texte += _("Sur le groupe %s \n") % self.grid.dictGroupes[self.IDgroupe]["nom"]
         texte += "-------------------------------------------------------------------\n"
         
-        # Si unité fermée
+        # Si unitÃ© fermÃ©e
         if self.ouvert == False :
-            return _("Unité fermée")
+            return _("UnitÃ© fermÃ©e")
         # Nbre de places
         if self.dictInfosPlaces != None :
             nbrePlacesInitial = self.dictInfosPlaces["nbrePlacesInitial"]
@@ -242,7 +242,7 @@ class Case():
         texte += "-------------------------------------------------------------------\n"
         if self.etat in ("reservation", "attente", "present") :
             date_saisie_FR = DateComplete(self.date_saisie)
-            if self.etat == "reservation" or self.etat == "present" : texte += _("Consommation réservée le %s\n") % date_saisie_FR
+            if self.etat == "reservation" or self.etat == "present" : texte += _("Consommation rÃ©servÃ©e le %s\n") % date_saisie_FR
             if self.etat == "attente" : texte += _("Consommation mise en attente le %s\n") % date_saisie_FR
             if self.IDutilisateur != None :
                 texte += _("Par l'utilisateur ID%d\n") % self.IDutilisateur
@@ -264,7 +264,7 @@ class Case():
         nom_categorie_tarif = self.dictInfosInscriptions["nom_categorie_tarif"]
         if self.etat in ("reservation", "absent", "present") :
             texte += "-------------------------------------------------------------------\n"
-            texte += _("Catégorie de tarif : '%s'\n") % nom_categorie_tarif
+            texte += _("CatÃ©gorie de tarif : '%s'\n") % nom_categorie_tarif
         
         return texte
     
@@ -272,7 +272,7 @@ class Case():
         if self.ouvert == False :
             return
         
-        # Création du menu contextuel
+        # CrÃ©ation du menu contextuel
         menuPop = wx.Menu()
 
         # Item IDENTIFICATION DE LA CASE
@@ -290,7 +290,7 @@ class Case():
             menuPop.Append(item)
             if self.etat == "reservation" : item.Check(True)
             self.grid.Bind(wx.EVT_MENU, self.SetPresentAbsent, id=60)
-            item = wx.MenuItem(menuPop, 70, _("Présent"), kind=wx.ITEM_RADIO)
+            item = wx.MenuItem(menuPop, 70, _("PrÃ©sent"), kind=wx.ITEM_RADIO)
             menuPop.Append(item)
             if self.etat == "present" : item.Check(True)
             self.grid.Bind(wx.EVT_MENU, self.SetPresentAbsent, id=70)
@@ -301,7 +301,7 @@ class Case():
         
         if self.etat in ("reservation", "attente", "refus") :
             menuPop.AppendSeparator()
-            item = wx.MenuItem(menuPop, 30, _("Réservation"), kind=wx.ITEM_RADIO)
+            item = wx.MenuItem(menuPop, 30, _("RÃ©servation"), kind=wx.ITEM_RADIO)
             menuPop.Append(item)
             if self.etat == "reservation" : item.Check(True)
             self.grid.Bind(wx.EVT_MENU, self.SetEtat, id=30)
@@ -329,10 +329,10 @@ class Case():
                 if self.IDgroupe == IDgroupe : item.Check(True)
                 self.grid.Bind(wx.EVT_MENU, self.SetGroupe, id=IDitem)
                 
-        # Détail de la consommation
+        # DÃ©tail de la consommation
         if self.etat in ("reservation", "present", "absent", "attente", "refus") :
             menuPop.AppendSeparator()
-            item = wx.MenuItem(menuPop, 20, _("Détail de la consommation"))
+            item = wx.MenuItem(menuPop, 20, _("DÃ©tail de la consommation"))
             bmp = wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Calendrier_zoom.png"), wx.BITMAP_TYPE_PNG)
             item.SetBitmap(bmp)
             menuPop.Append(item)
@@ -346,7 +346,7 @@ class Case():
 ##            menuPop.Append(item)
 ##            self.grid.Bind(wx.EVT_MENU, self.Verrouillage, id=10)
 ##        if self.verrouillage == 1 and self.etat != None :
-##            item = wx.MenuItem(menuPop, 10, _("Déverrouiller cette consommation"))
+##            item = wx.MenuItem(menuPop, 10, _("DÃ©verrouiller cette consommation"))
 ##            bmp = wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Cadenas.png"), wx.BITMAP_TYPE_PNG)
 ##            item.SetBitmap(bmp)
 ##            menuPop.Append(item)
@@ -372,7 +372,7 @@ class Ligne():
         self.couleurFermeture = "#F7ACB2"
         couleurVacances = "#F3FD89"
         
-        # Création du label de ligne
+        # CrÃ©ation du label de ligne
         hauteurLigne = 30
         self.grid.SetRowLabelValue(numLigne, self.labelLigne)
         self.grid.SetRowSize(numLigne, hauteurLigne)
@@ -384,19 +384,19 @@ class Ligne():
         self.grid.SetRowLabelRenderer(numLigne, self.renderer)
         self.grid.dictLignes[numLigne] = self.renderer
         
-        # Création des cases
+        # CrÃ©ation des cases
         self.dictCases = {}
         self.dictTotaux = {}
         numColonne = 0
         for IDactivite in self.grid.listeActivites :
             
-            # Création de la colonne activité
+            # CrÃ©ation de la colonne activitÃ©
             if len(self.grid.listeActivites) > 1 and IDactivite in dictGroupeTemp :
                 case = CaseSeparationActivite(self, self.grid, self.numLigne, numColonne, IDactivite)
                 self.dictCases[numColonne] = case
                 numColonne += 1
                 
-            # Création des cases unités de remplissage
+            # CrÃ©ation des cases unitÃ©s de remplissage
             if IDactivite in dictGroupeTemp:
                 for IDgroupe in dictGroupeTemp[IDactivite] :
                     if IDactivite in dictListeRemplissage :
@@ -409,7 +409,7 @@ class Ligne():
                             self.dictCases[numColonne] = case
                             numColonne += 1
                         
-            # Création des colonnes totaux
+            # CrÃ©ation des colonnes totaux
             if AFFICHE_TOTAUX == 1 and IDactivite in dictListeRemplissage and IDactivite in dictGroupeTemp :
                 if len(dictListeRemplissage[IDactivite]) > 0 and len(dictGroupeTemp[IDactivite]) > 0 :
                     for ordre, IDunite_remplissage in dictListeRemplissage[IDactivite] :
@@ -431,7 +431,7 @@ class Ligne():
         return False
 
     def OnContextMenu(self):
-        # Création du menu contextuel
+        # CrÃ©ation du menu contextuel
         menuPop = wx.Menu()
 
         # Item IDENTIFICATION DE LA LIGNE
@@ -448,7 +448,7 @@ class Ligne():
 ##        menuPop.Append(item)
 ##        self.grid.Bind(wx.EVT_MENU, self.Verrouillage, id=10)
 ##        
-##        item = wx.MenuItem(menuPop, 20, _("Déverrouiller toutes les consommations"))
+##        item = wx.MenuItem(menuPop, 20, _("DÃ©verrouiller toutes les consommations"))
 ##        bmp = wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Cadenas.png"), wx.BITMAP_TYPE_PNG)
 ##        item.SetBitmap(bmp)
 ##        menuPop.Append(item)
@@ -462,10 +462,10 @@ class Ligne():
                     nbreCasesReservations += 1
                     
         if nbreCasesReservations > 0 :
-            item = wx.MenuItem(menuPop, 30, _("Définir toutes les pointages de la ligne comme 'Pointage en attente'"))
+            item = wx.MenuItem(menuPop, 30, _("DÃ©finir toutes les pointages de la ligne comme 'Pointage en attente'"))
             menuPop.Append(item)
             self.grid.Bind(wx.EVT_MENU, self.SetPresentAbsent, id=30)
-            item = wx.MenuItem(menuPop, 40, _("Pointer toutes les consommations de la ligne sur 'Présent'"))
+            item = wx.MenuItem(menuPop, 40, _("Pointer toutes les consommations de la ligne sur 'PrÃ©sent'"))
             bmp = wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Ok.png"), wx.BITMAP_TYPE_PNG)
             item.SetBitmap(bmp)
             menuPop.Append(item)
@@ -533,12 +533,12 @@ class RendererCase(GridCellRenderer):
         dc.DrawLine(left+1, top, right, top)
     
     def AdapteTailleTexte(self, dc, texte, tailleMaxi):
-        """ Raccourcit le texte de l'intitulé en fonction de la taille donnée """
-        # Pas de retouche nécessaire
+        """ Raccourcit le texte de l'intitulÃ© en fonction de la taille donnÃ©e """
+        # Pas de retouche nÃ©cessaire
         if dc.GetTextExtent(texte)[0] < tailleMaxi : return texte
         # Renvoie aucun texte si tailleMaxi trop petite
         if tailleMaxi <= dc.GetTextExtent("W...")[0] : return "..."
-        # Retouche nécessaire
+        # Retouche nÃ©cessaire
         tailleTexte = dc.GetTextExtent(texte)[0]
         texteTemp = ""
         texteTemp2 = ""
@@ -650,7 +650,7 @@ class CTRL(gridlib.Grid, glr.GridWithLabelRenderersMixin):
         global AFFICHE_TOTAUX
         AFFICHE_TOTAUX = UTILS_Config.GetParametre("remplissage_affiche_totaux", 1)
 
-        # Création initiale de la grille
+        # CrÃ©ation initiale de la grille
         self.CreateGrid(0, 0)
         self.SetRowLabelSize(180)
         self.EnableGridLines(False)
@@ -658,7 +658,7 @@ class CTRL(gridlib.Grid, glr.GridWithLabelRenderersMixin):
         self.DisableDragRowSize()
         self.SetDefaultCellBackgroundColour(self.GetBackgroundColour())
 
-        # Dict de données de sélection
+        # Dict de donnÃ©es de sÃ©lection
         self.dictDonnees = dictDonnees
         self.MAJ()
         if self.GetNumberCols() == 0:
@@ -672,7 +672,7 @@ class CTRL(gridlib.Grid, glr.GridWithLabelRenderersMixin):
             self.SetModeAffichage(self.dictDonnees["modeAffichage"])
 
     def GetDonneesDefaut(self):
-        """ Commande de test pour le développement """
+        """ Commande de test pour le dÃ©veloppement """
         DB = GestionDB.DB()
         req = """SELECT IDactivite
         FROM activites
@@ -706,7 +706,7 @@ class CTRL(gridlib.Grid, glr.GridWithLabelRenderersMixin):
     def MAJ_donnees(self):
         if self.dictDonnees != None :
             self.SetDictDonnees(self.dictDonnees)
-        # Récupération des données
+        # RÃ©cupÃ©ration des donnÃ©es
         self.DB = GestionDB.DB() 
         self.dictActivites = self.Importation_activites()
         self.dictOuvertures, listeUnitesUtilisees, self.listeGroupesUtilises = self.GetDictOuvertures(self.listeActivites, self.listePeriodes)
@@ -725,8 +725,8 @@ class CTRL(gridlib.Grid, glr.GridWithLabelRenderersMixin):
         self.Refresh()
                 
     def InitGrid(self):
-        # ----------------- Création des colonnes -------------------------
-        # Récupération des groupes
+        # ----------------- CrÃ©ation des colonnes -------------------------
+        # RÃ©cupÃ©ration des groupes
         dictGroupeTemp = {}
         for IDgroupe, dictGroupe in self.dictGroupes.items() : 
             IDactivite = dictGroupe["IDactivite"]
@@ -742,7 +742,7 @@ class CTRL(gridlib.Grid, glr.GridWithLabelRenderersMixin):
                 listeTemp.append(IDgroupe)
             dictGroupeTemp[IDactivite] = listeTemp
             
-        # Récupération des unités de remplissage
+        # RÃ©cupÃ©ration des unitÃ©s de remplissage
         dictListeRemplissage = {}
         for IDunite_remplissage, dictRemplissage in self.dictRemplissage.items() :
             if "IDactivite" in dictRemplissage :
@@ -757,7 +757,7 @@ class CTRL(gridlib.Grid, glr.GridWithLabelRenderersMixin):
         
         nbreColonnes = 0
         for IDactivite in self.listeActivites :
-            # Compte colonne titre activité
+            # Compte colonne titre activitÃ©
             if len(self.listeActivites) > 1 and IDactivite in dictGroupeTemp :
                 nbreColonnes += 1
             if IDactivite in dictGroupeTemp :
@@ -777,7 +777,7 @@ class CTRL(gridlib.Grid, glr.GridWithLabelRenderersMixin):
         numColonne = 0
         listeColonnesActivites = []
         for IDactivite in self.listeActivites :
-            # Création de la colonne activité
+            # CrÃ©ation de la colonne activitÃ©
             if len(self.listeActivites) > 1 and IDactivite in dictGroupeTemp :
                 renderer = MyColLabelRenderer("activite", COULEUR_COLONNE_ACTIVITE)
                 self.SetColLabelRenderer(numColonne, renderer)
@@ -785,7 +785,7 @@ class CTRL(gridlib.Grid, glr.GridWithLabelRenderersMixin):
                 self.SetColLabelValue(numColonne, "")
                 listeColonnesActivites.append(numColonne)
                 numColonne += 1
-            # Création des colonnes unités
+            # CrÃ©ation des colonnes unitÃ©s
             if IDactivite in dictGroupeTemp:
                 # Parcours des groupes
                 if IDactivite in dictListeRemplissage :
@@ -803,7 +803,7 @@ class CTRL(gridlib.Grid, glr.GridWithLabelRenderersMixin):
                             self.SetColSize(numColonne, largeurColonne)
                             self.SetColLabelValue(numColonne, labelColonne)
                             numColonne += 1
-                    # Création des colonnes totaux
+                    # CrÃ©ation des colonnes totaux
                     if len(dictListeRemplissage[IDactivite]) > 1 and len(dictGroupeTemp[IDactivite]) > 1 :
                         for ordre, IDunite_remplissage in dictListeRemplissage[IDactivite] :
                             renderer = MyColLabelRenderer("unite", None)
@@ -814,7 +814,7 @@ class CTRL(gridlib.Grid, glr.GridWithLabelRenderersMixin):
                             self.SetColLabelValue(numColonne, labelColonne)
                             numColonne += 1
         
-        # ------------------ Création des lignes -----------------------------
+        # ------------------ CrÃ©ation des lignes -----------------------------
         
         # Tri des dates
         listeDatesTmp = list(self.dictOuvertures.keys())
@@ -827,12 +827,12 @@ class CTRL(gridlib.Grid, glr.GridWithLabelRenderersMixin):
         # Calcul du nombre de lignes
         self.AppendRows(nbreDates)
         
-        # Span des colonnes Activités
+        # Span des colonnes ActivitÃ©s
         if nbreDates > 0 :
             for numColonneActivite in listeColonnesActivites :
                 self.SetCellSize(0, numColonneActivite, nbreDates, 1)
         
-        # Création des lignes
+        # CrÃ©ation des lignes
         self.dictLignes = {}
         numLigne = 0
         for dateDD in listeDates :
@@ -925,7 +925,7 @@ class CTRL(gridlib.Grid, glr.GridWithLabelRenderersMixin):
         if len(listeUnitesUtilisees) == 0 : conditionSQL = "()"
         elif len(listeUnitesUtilisees) == 1 : conditionSQL = "(%d)" % listeUnitesUtilisees[0]
         else : conditionSQL = str(tuple(listeUnitesUtilisees))
-        # Récupère la liste des unités
+        # RÃ©cupÃ¨re la liste des unitÃ©s
         req = """SELECT IDunite, IDactivite, nom, abrege, type, heure_debut, heure_fin, date_debut, date_fin, ordre, touche_raccourci
         FROM unites 
         WHERE IDunite IN %s %s
@@ -997,7 +997,7 @@ class CTRL(gridlib.Grid, glr.GridWithLabelRenderersMixin):
         elif len(listeActivites) == 1 : conditionActivites = "(%d)" % listeActivites[0]
         else : conditionActivites = str(tuple(listeActivites))
         
-        # Récupération des unités de remplissage
+        # RÃ©cupÃ©ration des unitÃ©s de remplissage
         req = """SELECT IDunite_remplissage_unite, IDunite_remplissage, IDunite
         FROM unites_remplissage_unites; """ 
         self.DB.ExecuterReq(req,MsgBox="CTRL_Remplissage")
@@ -1008,7 +1008,7 @@ class CTRL(gridlib.Grid, glr.GridWithLabelRenderersMixin):
             else:
                 dictUnitesRemplissage[IDunite].append(IDunite_remplissage)
                                 
-        # Récupération des unités de remplissage
+        # RÃ©cupÃ©ration des unitÃ©s de remplissage
         req = """SELECT IDunite_remplissage, IDactivite, ordre, nom, abrege, date_debut, date_fin, seuil_alerte, heure_min, heure_max, etiquettes
         FROM unites_remplissage 
         WHERE IDactivite IN %s %s
@@ -1030,7 +1030,7 @@ class CTRL(gridlib.Grid, glr.GridWithLabelRenderersMixin):
                                                                         "etiquettes" : etiquettes,
                                                                         }
                                                                         
-        # Récupération des paramètres de remplissage
+        # RÃ©cupÃ©ration des paramÃ¨tres de remplissage
         req = """SELECT IDremplissage, IDactivite, IDunite_remplissage, IDgroupe, date, places
         FROM remplissage 
         WHERE IDactivite IN %s %s
@@ -1048,7 +1048,7 @@ class CTRL(gridlib.Grid, glr.GridWithLabelRenderersMixin):
             if (IDgroupe in dictRemplissage[IDunite_remplissage][dateDD]) == False:
                 dictRemplissage[IDunite_remplissage][dateDD][IDgroupe] = dictValeursTemp
 
-        # Récupération des consommations existantes 
+        # RÃ©cupÃ©ration des consommations existantes 
         req = """SELECT IDactivite, date, IDunite, IDgroupe, heure_debut, heure_fin, etat, quantite, etiquettes
         FROM consommations 
         WHERE IDactivite IN %s %s; """ % (conditionActivites, conditionDates)
@@ -1058,11 +1058,11 @@ class CTRL(gridlib.Grid, glr.GridWithLabelRenderersMixin):
             dateDD = DateEngEnDateDD(date)
             etiquettesConso = UTILS_Texte.ConvertStrToListe(etiquettesConso)
 
-            # Quantité
+            # QuantitÃ©
             if quantite == None :
                 quantite = 1
                         
-            # Mémorisation des nbre de places
+            # MÃ©morisation des nbre de places
             if IDunite in dictUnitesRemplissage :
                 for IDunite_remplissage in dictUnitesRemplissage[IDunite] :
                     if (IDunite_remplissage in dictRemplissage) == False :
@@ -1074,11 +1074,11 @@ class CTRL(gridlib.Grid, glr.GridWithLabelRenderersMixin):
                     if ("nbrePlacesPrises" in dictRemplissage[IDunite_remplissage][dateDD][IDgroupe]) == False :
                         dictRemplissage[IDunite_remplissage][dateDD][IDgroupe]["nbrePlacesPrises"] = 0
 
-                    # Réservations
+                    # RÃ©servations
                     if etat in ["reservation", "present"] :
                         valide = True
                         
-                        # Vérifie s'il y a une plage horaire conditionnelle :
+                        # VÃ©rifie s'il y a une plage horaire conditionnelle :
                         try :
                             heure_min = dictRemplissage[IDunite_remplissage]["heure_min"]
                             heure_max = dictRemplissage[IDunite_remplissage]["heure_max"]
@@ -1095,7 +1095,7 @@ class CTRL(gridlib.Grid, glr.GridWithLabelRenderersMixin):
                         except :
                             pass
                         
-                        # Vérifie si condition étiquettes
+                        # VÃ©rifie si condition Ã©tiquettes
                         if "etiquettes" in dictRemplissage[IDunite_remplissage] :
                             etiquettes = dictRemplissage[IDunite_remplissage]["etiquettes"]
                             if len(etiquettes) > 0 :
@@ -1103,11 +1103,11 @@ class CTRL(gridlib.Grid, glr.GridWithLabelRenderersMixin):
                                 if len(etiquettesCommunes) == 0 :
                                     valide = False
 
-                        # Mémorisation de la place prise
+                        # MÃ©morisation de la place prise
                         if valide == True :
                             dictRemplissage[IDunite_remplissage][dateDD][IDgroupe]["nbrePlacesPrises"] += quantite
 
-                    # Mémorisation des places sur liste d'attente
+                    # MÃ©morisation des places sur liste d'attente
                     if etat == "attente" :
                         if (dateDD in dictConsoAttente) == False :
                             dictConsoAttente[dateDD] = {}
@@ -1176,7 +1176,7 @@ class CTRL(gridlib.Grid, glr.GridWithLabelRenderersMixin):
         return dictActivites
     
     def GetEtatPlaces(self):
-        """ Fonction qui sert au DLG_Attente pour savoir si des places se sont libérées """
+        """ Fonction qui sert au DLG_Attente pour savoir si des places se sont libÃ©rÃ©es """
         dictEtatPlaces = {}
         # Parcours les lignes
         for numLigne, ligne in self.dictLignes.items() :
@@ -1188,7 +1188,7 @@ class CTRL(gridlib.Grid, glr.GridWithLabelRenderersMixin):
                     IDgroupe = case.IDgroupe
                     IDuniteRemplissage = case.IDunite
                     IDactivite = case.IDactivite
-                    # Mémorisation dans un dict
+                    # MÃ©morisation dans un dict
                     dictEtatPlaces[(date, IDactivite, IDgroupe, IDuniteRemplissage)] = dictInfosPlaces
         return dictEtatPlaces
     
@@ -1227,7 +1227,7 @@ class CTRL(gridlib.Grid, glr.GridWithLabelRenderersMixin):
         nbreLignes = self.GetNumberRows()
         nbreColonnes = self.GetNumberCols()
         if nbreLignes == 0 or nbreColonnes == 0 :
-            dlg = wx.MessageDialog(self, _("Il n'y a rien à imprimer !"), "Erreur", wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Il n'y a rien Ã  imprimer !"), "Erreur", wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return None
@@ -1292,11 +1292,11 @@ class CTRL(gridlib.Grid, glr.GridWithLabelRenderersMixin):
         printout2 = prt.GetPrintout()
         preview = wx.PrintPreview(printout, printout2, data)
         if not preview.Ok():
-            wx.MessageBox(_("Désolé, un problème a été rencontré dans l'aperçu avant impression..."), "Erreur", wx.OK)
+            wx.MessageBox(_("DÃ©solÃ©, un problÃ¨me a Ã©tÃ© rencontrÃ© dans l'aperÃ§u avant impression..."), "Erreur", wx.OK)
             return
 ##        frm = UTILS_Printer.PreviewFrame(preview, None)
         frame = wx.GetApp().GetTopWindow() 
-        frm = wx.PreviewFrame(preview, None, _("Aperçu avant impression"))
+        frm = wx.PreviewFrame(preview, None, _("AperÃ§u avant impression"))
         frm.Initialize()
         frm.MakeModal(False)
         frm.SetPosition(frame.GetPosition())
@@ -1343,7 +1343,7 @@ class MyFrame(wx.Frame):
         self.grille = CTRL(panel)
         sizer_2 = wx.BoxSizer(wx.VERTICAL)
         if self.grille.GetNumberCols() == 0:
-            self.grille = wx.StaticText(self, -1,"Aucune activité remontée...")
+            self.grille = wx.StaticText(self, -1,"Aucune activitÃ© remontÃ©e...")
         sizer_2.Add(self.grille, 1, wx.EXPAND, 0)
         panel.SetSizer(sizer_2)
         self.SetSize((750, 400))

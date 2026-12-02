@@ -1,7 +1,7 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #-----------------------------------------------------------
-# Application :    Noethys, gestion multi-activités
+# Application :    Noethys, gestion multi-activitÃ©s
 # Site internet :  www.noethys.com
 # Auteur:           Ivan LUCAS
 # Copyright:       (c) 2010-11 Ivan LUCAS
@@ -13,7 +13,7 @@ from Dlg import DLG_Saisie_utilisateur
 from Ctrl import CTRL_Bouton_image
 from hashlib import sha256
 
-# L'attribut TE_PASSWORD ne fonctionnait pas sous Ubuntu, SearchCtrl remplacé par TextCtrl
+# L'attribut TE_PASSWORD ne fonctionnait pas sous Ubuntu, SearchCtrl remplacÃ© par TextCtrl
 #class CTRL(wx.SearchCtrl):
 class CTRL(wx.TextCtrl):
     def __init__(self, parent, listeUtilisateurs=[], size=(-1, -1), modeDLG=False):
@@ -63,26 +63,26 @@ class CTRL(wx.TextCtrl):
         okMdp = False
         dictUtilisateur = None
         for dictUtilisateur in listeUtilisateurs :
-            if (txtSearch == dictUtilisateur["mdp"] or mdpcrypt == dictUtilisateur["mdpcrypt"]) : # txtSearch == dictUtilisateur["mdp"] or à retirer plus tard
+            if (txtSearch == dictUtilisateur["mdp"] or mdpcrypt == dictUtilisateur["mdpcrypt"]) : # txtSearch == dictUtilisateur["mdp"] or Ã  retirer plus tard
                 okMdp = True
                 break
 
-        # Fin de la recherche si ok, on contrôle la validité
+        # Fin de la recherche si ok, on contrÃ´le la validitÃ©
         if okMdp and dictUtilisateur:
             IDutilisateur = dictUtilisateur['IDutilisateur']
             titre = "CHANGEZ VOTRE MOT DE PASSE"
             intro = "Veuillez saisir un NOUVEAU mot de passe plus complexe:"
-            intro += "\n\n (minima: %d caractères, %d majuscule, %d minuscule, %d chiffre)"%DLG_Saisie_utilisateur.EXIGEMDP
+            intro += "\n\n (minima: %d caractÃ¨res, %d majuscule, %d minuscule, %d chiffre)"%DLG_Saisie_utilisateur.EXIGEMDP
             dlg = DLG_Saisie_utilisateur.DLG_Saisie_mdp(self,IDutilisateur,titre,intro)
             if not dlg.Security(txtSearch,mute=True):
-                mess = ("La sécurité a été renforcée\n\nCe mot de passe est trop simple")
+                mess = ("La sÃ©curitÃ© a Ã©tÃ© renforcÃ©e\n\nCe mot de passe est trop simple")
                 wx.MessageBox(mess,"CHANGEMENT",style=wx.ICON_INFORMATION)
                 dlg.ctrl_mdp.SetValue(txtSearch)
                 ret = dlg.ShowModal()
                 if ret == wx.ID_OK:
                     dlg.SaveModifPassword()
                 else:
-                    mess = "Abandon non encore bloquant!\n\nLe process sera redemandé à la prochaine connection"
+                    mess = "Abandon non encore bloquant!\n\nLe process sera redemandÃ© Ã  la prochaine connection"
                     wx.MessageBox(mess, 'ABANDON du Changement MDP', style=wx.ICON_ERROR)
             dlg.Destroy()
             # Version pour la DLG du dessous
@@ -165,13 +165,13 @@ class Dialog(wx.Dialog):
         self.CentreOnScreen()
 
     def GetListeUtilisateurs(self):
-        """ Récupère la liste des utilisateurs dans la base """
+        """ RÃ©cupÃ¨re la liste des utilisateurs dans la base """
         from Utils import UTILS_Utilisateurs
         return UTILS_Utilisateurs.GetListeUtilisateurs()
 
     def ChargeUtilisateur(self, dictUtilisateur={}):
         self.dictUtilisateur = dictUtilisateur
-        # Fermeture de la fenêtre
+        # Fermeture de la fenÃªtre
         self.EndModal(wx.ID_OK)
     
     def GetDictUtilisateur(self):

@@ -1,7 +1,7 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
-# Application :    Noethys, gestion multi-activités
+# Application :    Noethys, gestion multi-activitÃ©s
 # Site internet :  www.noethys.com
 # Auteur:           Ivan LUCAS
 # Copyright:       (c) 2010-11 Ivan LUCAS
@@ -19,7 +19,7 @@ from Utils.UTILS_Decimal import FloatToDecimal as FloatToDecimal
 
 from Utils import UTILS_Config
 
-SYMBOLE = UTILS_Config.GetParametre("monnaie_symbole", "¤")
+SYMBOLE = UTILS_Config.GetParametre("monnaie_symbole", "â‚¬")
 
 import GestionDB
 from Utils import UTILS_Utilisateurs
@@ -94,12 +94,12 @@ class Panel(wx.Panel):
         self.Bind(wx.EVT_BUTTON, self.OnBoutonModifier, self.bouton_modifier)
         self.Bind(wx.EVT_BUTTON, self.OnBoutonSupprimer, self.bouton_supprimer)
         
-        # Propriétés
+        # PropriÃ©tÃ©s
         mess ="Les observations concernant un individu se font dans sa fiche\n\n"
-        mess += "Cliquez ici seulement pour saisir un mémo familial"
+        mess += "Cliquez ici seulement pour saisir un mÃ©mo familial"
         self.bouton_ajouter.SetToolTip(wx.ToolTip(_(mess)))
-        self.bouton_modifier.SetToolTip(wx.ToolTip(_("Cliquez ici pour modifier le mémo familial sélectionné")))
-        self.bouton_supprimer.SetToolTip(wx.ToolTip(_("Cliquez ici pour supprimer le mémo familial sélectionné")))
+        self.bouton_modifier.SetToolTip(wx.ToolTip(_("Cliquez ici pour modifier le mÃ©mo familial sÃ©lectionnÃ©")))
+        self.bouton_supprimer.SetToolTip(wx.ToolTip(_("Cliquez ici pour supprimer le mÃ©mo familial sÃ©lectionnÃ©")))
 
         # Layout
         grid_sizer_base = wx.FlexGridSizer(rows=1, cols=2, vgap=5, hgap=5)
@@ -165,7 +165,7 @@ class Panel(wx.Panel):
         if UTILS_Utilisateurs.VerificationDroitsUtilisateurActuel("familles_messages", "modifier") == False : return
         item = self.ctrl_infos.GetSelection()
         if not item or self.ctrl_infos.GetItemData(item)  == None or self.ctrl_infos.GetItemData(item)["type"] != "message":
-            dlg = wx.MessageDialog(self, _("Vous n'avez sélectionné aucun message à modifier dans la liste !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Vous n'avez sÃ©lectionnÃ© aucun message Ã  modifier dans la liste !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return
@@ -180,7 +180,7 @@ class Panel(wx.Panel):
         if UTILS_Utilisateurs.VerificationDroitsUtilisateurActuel("familles_messages", "supprimer") == False : return
         item = self.ctrl_infos.GetSelection()
         if not item or self.ctrl_infos.GetItemData(item)  == None or self.ctrl_infos.GetItemData(item)["type"] != "message":
-            dlg = wx.MessageDialog(self, _("Vous n'avez sélectionné aucun message à supprimer dans la liste !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Vous n'avez sÃ©lectionnÃ© aucun message Ã  supprimer dans la liste !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return
@@ -200,12 +200,12 @@ class Panel(wx.Panel):
         """ MAJ integrale du controle avec MAJ des donnees """
         self.ctrl_infos.MAJ() 
         self.ctrl_facturation.MAJ() 
-        # Remplit le contrôle solde
+        # Remplit le contrÃ´le solde
         solde = self.ctrl_facturation.GetSolde()
         self.ctrl_solde.SetSolde(solde)
                 
     def ValidationData(self):
-        """ Return True si les données sont valides et pretes à être sauvegardées """
+        """ Return True si les donnÃ©es sont valides et pretes Ã  Ãªtre sauvegardÃ©es """
         return True
     
     def Sauvegarde(self):

@@ -1,7 +1,7 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #-----------------------------------------------------------
-# Application :    Noethys, gestion multi-activités
+# Application :    Noethys, gestion multi-activitÃ©s
 # Site internet :  www.noethys.com
 # Auteur:           Ivan LUCAS
 # Copyright:       (c) 2010-11 Ivan LUCAS
@@ -9,7 +9,7 @@
 #-----------------------------------------------------------
 
 
-""" Liste des civilités d'individus (pour la fiche individu)"""
+""" Liste des civilitÃ©s d'individus (pour la fiche individu)"""
 
 LISTE_CIVILITES = (
     ("ADULTE",
@@ -21,18 +21,18 @@ LISTE_CIVILITES = (
         )),
     ("ENFANT",
         (
-        (4, "Garçon", "Mr", "Garcon.png", "M"),
+        (4, "GarÃ§on", "Mr", "Garcon.png", "M"),
         (5, "Fille", "Melle", "Fille.png", "F"),
         )),
     ("AUTRE",
         (
-        (6, "Collectivité/Foyer", "", "Organisme.png", ""),
+        (6, "CollectivitÃ©/Foyer", "", "Organisme.png", ""),
         (7, "Asso/Orga/Mission", "",  "Organisme.png", ""),
         (8, "Eglise", "", "Organisme.png", ""),
-        (9, "Asso laïque", "", "Organisme.png", ""),
+        (9, "Asso laÃ¯que", "", "Organisme.png", ""),
         (90, "Fournisseur", "", "Organisme.png", ""),
         )),
-    ) # Rubrique > (ID, CiviliteLong, CiviliteAbrege, nomImage, Masculin/Féminin)
+    ) # Rubrique > (ID, CiviliteLong, CiviliteAbrege, nomImage, Masculin/FÃ©minin)
 
 
 def GetDictCivilites():

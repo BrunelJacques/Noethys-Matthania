@@ -1,7 +1,7 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
-# Application :    Noethys, Matthania données sur selection IDfamilles
+# Application :    Noethys, Matthania donnÃ©es sur selection IDfamilles
 # Site internet :  www.noethys.com
 # Auteur:           Ivan LUCAS, JB
 # Copyright:       (c) 2010-13 Ivan LUCAS, JB
@@ -30,7 +30,7 @@ from Dlg.DLG_Saisie_texte_rappel import MOTSCLES
 
 DICT_CIVILITES = Civilites.GetDictCivilites()
 
-SYMBOLE = UTILS_Config.GetParametre("monnaie_symbole", "¤")
+SYMBOLE = UTILS_Config.GetParametre("monnaie_symbole", "â‚¬")
 MONNAIE_SINGULIER = UTILS_Config.GetParametre("monnaie_singulier", _("Euro"))
 MONNAIE_DIVISION = UTILS_Config.GetParametre("monnaie_division", _("Centime"))
 
@@ -42,11 +42,11 @@ def Nz(valeur):
 
 class Facturation():
     def __init__(self,lstIDfamilles=[]):
-        """ Récupération de toutes les données de base """
+        """ RÃ©cupÃ©ration de toutes les donnÃ©es de base """
         self.lstIDfamilles = lstIDfamilles
         DB = GestionDB.DB()
             
-        # Récupération des infos sur l'organisme
+        # RÃ©cupÃ©ration des infos sur l'organisme
         req = """SELECT nom, rue, cp, ville, tel, fax, mail, site, num_agrement, num_siret, code_ape
         FROM organisateur
         WHERE IDorganisateur=1;""" 
@@ -68,7 +68,7 @@ class Facturation():
             self.dictOrganisme["code_ape"] = code_ape
 
 
-        # Récupération des textes de rappels
+        # RÃ©cupÃ©ration des textes de rappels
         req = """SELECT IDtexte, titre, texte_pdf
         FROM textes_rappels;""" 
         DB.ExecuterReq(req,MsgBox="ExecuterReq")
@@ -82,11 +82,11 @@ class Facturation():
         # Get noms Titulaires
         self.dictTitulaires = UTILS_Titulaires.GetTitulaires(listeIDfamille=lstIDfamilles)
 
-        # Récupération des infos de base familles
+        # RÃ©cupÃ©ration des infos de base familles
         self.infosIndividus = UTILS_Infos_individus.Informations(lstIDfamilles=lstIDfamilles)
 
     def Supprime_accent(self, texte):
-        liste = [ ("é", "e"), ("è", "e"), ("ê", "e"), ("ë", "e"), ("à", "a"), ("û", "u"), ("ô", "o"), ("ç", "c"), ("î", "i"), ("ï", "i"),]
+        liste = [ ("Ã©", "e"), ("Ã¨", "e"), ("Ãª", "e"), ("Ã«", "e"), ("Ã ", "a"), ("Ã»", "u"), ("Ã´", "o"), ("Ã§", "c"), ("Ã®", "i"), ("Ã¯", "i"),]
         for a, b in liste :
             texte = texte.replace(a, b)
             texte = texte.replace(a.upper(), b.upper())
@@ -100,7 +100,7 @@ class Facturation():
             pass
 
     def GetDonnees(self, listeIDfamilles=[], date_reference=None, date_edition=None):
-        """ Recherche des rappels à créer """
+        """ Recherche des rappels Ã  crÃ©er """
         DB = GestionDB.DB()
         if listeIDfamilles == None : listeIDfamilles = []
         if len(listeIDfamilles) == 0:
@@ -138,7 +138,7 @@ class Facturation():
                     dictPrestations[IDcompte_payeur]["date_min"] = date
                     dictPrestations[IDcompte_payeur]["date_max"] = date
 
-        # Récupération des règlements
+        # RÃ©cupÃ©ration des rÃ¨glements
         if len(listeIDfamilles) == 0:
             condition = ""
         elif listeIDfamilles == 1:
@@ -158,7 +158,7 @@ class Facturation():
             dictReglement[IDcompte_payeur] = float(totalReglement)
         DB.Close() 
 
-        # constitution des comptes à relancer
+        # constitution des comptes Ã  relancer
         dictComptes = {}
         for IDcompte_payeur in listeIDfamilles :
             montant = 0.0
@@ -190,7 +190,7 @@ class Facturation():
                     "{SOLDE_LETTRES}" : UTILS_Conversion.trad(-solde, MONNAIE_SINGULIER, MONNAIE_DIVISION),
                     "select" : True,
                     "num_codeBarre" :  "%07d" % numero,
-                    "numero" : _("Rappel n°%07d") % numero,
+                    "numero" : _("Rappel nÂ°%07d") % numero,
                     "{CODEBARRES_NUM_RAPPEL}" : "F%06d" % numero,
                     "date_min" : UTILS_Dates.DateEngEnDateDD(date_min),
                     "date_max" : UTILS_Dates.DateEngEnDateDD(date_max),
@@ -214,10 +214,10 @@ class Facturation():
         # Get noms Titulaires
         self.dictTitulaires = UTILS_Titulaires.GetTitulaires(listeIDfamille=listeIDfamilles)
 
-        # Récupération des questionnaires
+        # RÃ©cupÃ©ration des questionnaires
         #self.Questionnaires = UTILS_Questionnaires.ChampsEtReponses(type="famille")
 
-        # Analyse et regroupement des données
+        # Analyse et regroupement des donnÃ©es
         for IDfamille in list(dictComptes.keys()) :
             if IDfamille in self.dictTitulaires:
                 dictTemp= {
@@ -244,10 +244,10 @@ class Facturation():
         if len(lstIDfamilles) == 0:
             lstIDfamilles = self.lstIDfamilles
         """ Impression des factures """
-        #dlgAttente = PBI.PyBusyInfo(_("Recherche des données de facturation..."), parent=None, title=_("Veuillez patienter..."), icon=wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Logo.png"), wx.BITMAP_TYPE_ANY))
+        #dlgAttente = PBI.PyBusyInfo(_("Recherche des donnÃ©es de facturation..."), parent=None, title=_("Veuillez patienter..."), icon=wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Logo.png"), wx.BITMAP_TYPE_ANY))
         #wx.Yield()
         
-        # Récupère les données de la facture
+        # RÃ©cupÃ¨re les donnÃ©es de la facture
         if len(lstIDfamilles) == 0 : conditions = "()"
         elif len(lstIDfamilles) == 1 : conditions = "(%d)" % lstIDfamilles[0]
         else : conditions = str(tuple(lstIDfamilles))
@@ -274,7 +274,7 @@ class Facturation():
             #del dlgAttente
             return False
         
-        # Création des dictRappels
+        # CrÃ©ation des dictRappels
         dictRappels = {}
         dictChampsFusion = {}
         for IDrappel, numero, IDcompte_payeur, date_edition, activites, IDutilisateur, IDtexte, date_reference, \
@@ -305,7 +305,7 @@ class Facturation():
                 "{SOLDE_LETTRES}" : UTILS_Conversion.trad(-solde, MONNAIE_SINGULIER, MONNAIE_DIVISION),
                 "select" : True,
                 "num_codeBarre" :  "%07d" % numero,
-                "numero" : _("Rappel n°%07d") % numero,
+                "numero" : _("Rappel nÂ°%07d") % numero,
                 "{CODEBARRES_NUM_RAPPEL}" : "F%06d" % numero,
 
                 "date_min" : date_min,
@@ -334,11 +334,11 @@ class Facturation():
 
             dictRappel["texte"] = self.Fusion(IDtexte, dictRappel)
 
-            # Ajout les données de base familles
+            # Ajout les donnÃ©es de base familles
             dictRappel.update(self.infosIndividus.GetDictValeurs(mode="famille", ID=IDfamille, formatChamp=True))
 
             """
-            # Ajoute les réponses des questionnaires
+            # Ajoute les rÃ©ponses des questionnaires
             for dictReponse in self.Questionnaires.GetDonnees(IDfamille) :
                 dictRappel[dictReponse["champ"]] = dictReponse["reponse"]
                 if dictReponse["controle"] == "codebarres" :
@@ -376,16 +376,16 @@ class Facturation():
     def Impression(self, nomDoc=None, afficherDoc=True, dictOptions=None, repertoire=None,
                    repertoireTemp=False):
         """ Impression des factures """
-        # Récupération des données à partir des IDrappel
+        # RÃ©cupÃ©ration des donnÃ©es Ã  partir des IDrappel
         resultat = self.GetDonneesImpression(self.lstIDfamilles)
         if resultat == False :
             return False
         dictRappels, dictChampsFusion = resultat
         
-        # Récupération des paramètres d'affichage
+        # RÃ©cupÃ©ration des paramÃ¨tres d'affichage
         if dictOptions == None :
             if afficherDoc == False :
-                dlg = DLG_Apercu_rappel.Dialog(None, titre=_("Sélection des paramètres de la lettre de rappel"), intro=_("Sélectionnez ici les paramètres d'affichage du rappel à envoyer par Email."))
+                dlg = DLG_Apercu_rappel.Dialog(None, titre=_("SÃ©lection des paramÃ¨tres de la lettre de rappel"), intro=_("SÃ©lectionnez ici les paramÃ¨tres d'affichage du rappel Ã  envoyer par Email."))
                 dlg.bouton_ok.SetImageEtTexte("Images/32x32/Valider.png", _("Ok"))
             else :
                 dlg = DLG_Apercu_rappel.Dialog(None)
@@ -396,10 +396,10 @@ class Facturation():
                 dlg.Destroy()
                 return False
 
-        # Création des PDF à l'unité
+        # CrÃ©ation des PDF Ã  l'unitÃ©
         def CreationPDFeclates(repertoireCible=""):
             dictPieces = {}
-            dlgAttente = PBI.PyBusyInfo(_("Génération des lettres de rappel à l'unité au format PDF..."), parent=None, title=_("Veuillez patienter..."), icon=wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Logo.png"), wx.BITMAP_TYPE_ANY))
+            dlgAttente = PBI.PyBusyInfo(_("GÃ©nÃ©ration des lettres de rappel Ã  l'unitÃ© au format PDF..."), parent=None, title=_("Veuillez patienter..."), icon=wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Logo.png"), wx.BITMAP_TYPE_ANY))
             wx.Yield() 
             try :
                 index = 0
@@ -420,18 +420,18 @@ class Facturation():
             except Exception as err:
                 del dlgAttente
                 traceback.print_exc(file=sys.stdout)
-                dlg = wx.MessageDialog(None, _("Désolé, le problème suivant a été rencontré dans l'édition des lettres de rappel : \n\n%s") % err, _("Erreur"), wx.OK | wx.ICON_ERROR)
+                dlg = wx.MessageDialog(None, _("DÃ©solÃ©, le problÃ¨me suivant a Ã©tÃ© rencontrÃ© dans l'Ã©dition des lettres de rappel : \n\n%s") % err, _("Erreur"), wx.OK | wx.ICON_ERROR)
                 dlg.ShowModal()
                 dlg.Destroy()
                 return False
         
-        # Répertoire souhaité par l'utilisateur
+        # RÃ©pertoire souhaitÃ© par l'utilisateur
         if repertoire != None :
             resultat = CreationPDFeclates(repertoire)
             if resultat == False :
                 return False
 
-        # Répertoire TEMP (pour Emails)
+        # RÃ©pertoire TEMP (pour Emails)
         dictPieces = {}
         if repertoireTemp == True :
             dictPieces = CreationPDFeclates("Temp")
@@ -440,9 +440,9 @@ class Facturation():
 
         # Fabrication du PDF global
         if repertoireTemp == False :
-            dlgAttente = PBI.PyBusyInfo(_("Création du PDF des lettres de rappel..."), parent=None, title=_("Veuillez patienter..."), icon=wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Logo.png"), wx.BITMAP_TYPE_ANY))
+            dlgAttente = PBI.PyBusyInfo(_("CrÃ©ation du PDF des lettres de rappel..."), parent=None, title=_("Veuillez patienter..."), icon=wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Logo.png"), wx.BITMAP_TYPE_ANY))
             #wx.Yield()
-            self.EcritStatusbar(_("Création du PDF des lettres de rappel en cours... veuillez patienter..."))
+            self.EcritStatusbar(_("CrÃ©ation du PDF des lettres de rappel en cours... veuillez patienter..."))
             try :
                 UTILS_Impression_rappel.Impression(dictRappels, dictOptions, IDmodele=dictOptions["IDmodele"], ouverture=afficherDoc, nomFichier=nomDoc)
                 self.EcritStatusbar("")
@@ -451,7 +451,7 @@ class Facturation():
                 del dlgAttente
                 traceback.print_exc(file=sys.stdout)
                 err = str(err).decode('cp1252')
-                dlg = wx.MessageDialog(None, _("Désolé, le problème suivant a été rencontré dans l'édition des lettres de rappel : \n\n%s") % err, _("Erreur"), wx.OK | wx.ICON_ERROR)
+                dlg = wx.MessageDialog(None, _("DÃ©solÃ©, le problÃ¨me suivant a Ã©tÃ© rencontrÃ© dans l'Ã©dition des lettres de rappel : \n\n%s") % err, _("Erreur"), wx.OK | wx.ICON_ERROR)
                 dlg.ShowModal()
                 dlg.Destroy()
                 return False

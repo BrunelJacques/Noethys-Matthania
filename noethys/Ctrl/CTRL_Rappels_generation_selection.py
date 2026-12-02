@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #-----------------------------------------------------------
 # Application :    Noethys branche Matthania
 # Site internet :  www.noethys.com
@@ -23,7 +23,7 @@ import decimal
 import wx.lib.agw.pybusyinfo as PBI
 
 from Utils import UTILS_Config
-SYMBOLE = UTILS_Config.GetParametre("monnaie_symbole", "¤")
+SYMBOLE = UTILS_Config.GetParametre("monnaie_symbole", "â‚¬")
 MONNAIE_SINGULIER = UTILS_Config.GetParametre("monnaie_singulier", _("Euro"))
 MONNAIE_DIVISION = UTILS_Config.GetParametre("monnaie_division", _("Centime"))
 
@@ -84,7 +84,7 @@ class CTRL_document(wx.Choice):
     def OnChoice(self, event):
         dictDocument = self.GetDictDocument() 
         if dictDocument != None :
-            # Attribue la couleur de fond à la ligne
+            # Attribue la couleur de fond Ã  la ligne
             self.GetGrandParent().SetCouleurLigne(self.branche, dictDocument["couleur"])
     
     def GetDictDocument(self):
@@ -103,7 +103,7 @@ class CTRL(HTL.HyperTreeList):
         self.dictParametres = {}
         self.dictComptes = {}
                 
-        # Création des colonnes
+        # CrÃ©ation des colonnes
         listeColonnes = [
             ( _("Famille/Individu"), 200, wx.ALIGN_LEFT),
             ( "Du", 70, wx.ALIGN_CENTER),
@@ -133,19 +133,19 @@ class CTRL(HTL.HyperTreeList):
 
     def AfficheNbreComptes(self, nbreComptes=0):
         if self.parent.GetName() == "DLG_Rappels_generation_selection" :
-            if nbreComptes == 0 : label = _("Aucune lettre de rappel sélectionnée")
-            elif nbreComptes == 1 : label = _("1 lettre de rappel sélectionnée")
-            else: label = _("%d lettres de rappel sélectionnées") % nbreComptes
+            if nbreComptes == 0 : label = _("Aucune lettre de rappel sÃ©lectionnÃ©e")
+            elif nbreComptes == 1 : label = _("1 lettre de rappel sÃ©lectionnÃ©e")
+            else: label = _("%d lettres de rappel sÃ©lectionnÃ©es") % nbreComptes
             self.parent.box_rappels_staticbox.SetLabel(label)
         
     def OnCheckItem(self, event):
         if self.MAJenCours == False :
             item = event.GetItem()
             if self.GetItemData(item)["type"] == "individu" :
-                # Récupère les données sur le compte payeur
+                # RÃ©cupÃ¨re les donnÃ©es sur le compte payeur
                 itemParent = self.GetItemParent(item)
                 IDcompte_payeur = self.GetItemData(itemParent)["valeur"]
-                # Récupère les données sur l'individu
+                # RÃ©cupÃ¨re les donnÃ©es sur l'individu
                 IDindividu = self.GetItemData(item)["valeur"]
             self.AfficheNbreComptes(len(self.GetCoches()))
                 
@@ -179,7 +179,7 @@ class CTRL(HTL.HyperTreeList):
         return dictCoches
     
     def MAJ(self):
-        """ Met à jour (redessine) tout le contrôle """
+        """ Met Ã  jour (redessine) tout le contrÃ´le """
         self.DeleteAllItems()
         self.root = self.AddRoot(_("Racine"))
         self.Remplissage()
@@ -187,7 +187,7 @@ class CTRL(HTL.HyperTreeList):
     
     def Remplissage(self):
         lstIDfamilles = self.dictParametres["listeIDfamilles"]
-        dlgAttente = PBI.PyBusyInfo(_("Recherche des impayés en cours..."), parent=None, title=_("Veuillez patienter..."), icon=wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Logo.png"), wx.BITMAP_TYPE_ANY))
+        dlgAttente = PBI.PyBusyInfo(_("Recherche des impayÃ©s en cours..."), parent=None, title=_("Veuillez patienter..."), icon=wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Logo.png"), wx.BITMAP_TYPE_ANY))
         try :
             facturation = UTILS_Rappels.Facturation(lstIDfamilles)
             self.dictComptes = facturation.GetDonnees(date_reference=self.dictParametres["date_reference"],
@@ -198,7 +198,7 @@ class CTRL(HTL.HyperTreeList):
         except Exception as err:
             del dlgAttente
             traceback.print_exc(file=sys.stdout)
-            dlg = wx.MessageDialog(self, _("Désolé, le problème suivant a été rencontré dans la recherche des rappels : \n\n%s") % err, _("Erreur"), wx.OK | wx.ICON_ERROR)
+            dlg = wx.MessageDialog(self, _("DÃ©solÃ©, le problÃ¨me suivant a Ã©tÃ© rencontrÃ© dans la recherche des rappels : \n\n%s") % err, _("Erreur"), wx.OK | wx.ICON_ERROR)
             dlg.ShowModal()
             dlg.Destroy()
             return False
@@ -210,7 +210,7 @@ class CTRL(HTL.HyperTreeList):
             listeNomsSansCivilite.append((dictCompte["nomSansCivilite"], IDcompte_payeur))
         listeNomsSansCivilite.sort() 
         
-        dlgAttente = PBI.PyBusyInfo(_("Calcul des selectionnés en cours..."), parent=None, title=_("Veuillez patienter..."), icon=wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Logo.png"), wx.BITMAP_TYPE_ANY))
+        dlgAttente = PBI.PyBusyInfo(_("Calcul des selectionnÃ©s en cours..."), parent=None, title=_("Veuillez patienter..."), icon=wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Logo.png"), wx.BITMAP_TYPE_ANY))
         wx.Yield()
         index = 0
         for nomSansCivilite, IDcompte_payeur in listeNomsSansCivilite :
@@ -236,7 +236,7 @@ class CTRL(HTL.HyperTreeList):
             self.SetItemText(niveauCompte, texteRetard, 3)
             self.SetItemText(niveauCompte, solde, 4)
 
-            ctrl_document = CTRL_document(self.GetMainWindow(), -1, branche=niveauCompte, IDcompte_payeur=IDcompte_payeur, nbreJoursRetard=nbreJoursRetard, infobulle=_("Sélectionnez un document"))
+            ctrl_document = CTRL_document(self.GetMainWindow(), -1, branche=niveauCompte, IDcompte_payeur=IDcompte_payeur, nbreJoursRetard=nbreJoursRetard, infobulle=_("SÃ©lectionnez un document"))
             self.SetItemWindow(niveauCompte, ctrl_document, 5)
             self.dictControles[IDcompte_payeur] = ctrl_document
 
@@ -268,11 +268,11 @@ class CTRL(HTL.HyperTreeList):
         if type != "compte" : return
         nomIndividu = dictItem["nom"]
         
-        # Création du menu contextuel
+        # CrÃ©ation du menu contextuel
         menuPop = wx.Menu()
 
         # Item Ouvrir fiche famille
-        item = wx.MenuItem(menuPop, 10, _("Afficher un aperçu PDF"))
+        item = wx.MenuItem(menuPop, 10, _("Afficher un aperÃ§u PDF"))
         bmp = wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Apercu.png"), wx.BITMAP_TYPE_PNG)
         item.SetBitmap(bmp)
         menuPop.Append(item)
@@ -286,37 +286,37 @@ class CTRL(HTL.HyperTreeList):
         item = self.GetSelection()
         dictItem = self.GetMainWindow().GetItemPyData(item)
         if dictItem == None :
-            dlg = wx.MessageDialog(self, _("Vous n'avez sélectionné aucune lettre dans la liste !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Vous n'avez sÃ©lectionnÃ© aucune lettre dans la liste !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return
         type = dictItem["type"]
         if type != "compte" : 
-            dlg = wx.MessageDialog(self, _("Vous n'avez sélectionné aucune lettre dans la liste !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Vous n'avez sÃ©lectionnÃ© aucune lettre dans la liste !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return
         IDfamille = dictItem["IDfamille"]
         IDcompte_payeur = dictItem["IDfamille"]
         dictDocument = dictItem["ctrl_document"].GetDictDocument()
-        # Vérifie qu'un texte a été attribué
+        # VÃ©rifie qu'un texte a Ã©tÃ© attribuÃ©
         if dictDocument["IDtexte"] == 0 :
-            dlg = wx.MessageDialog(self, _("Vous devez obligatoirement attribuer un texte à cette lettre !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Vous devez obligatoirement attribuer un texte Ã  cette lettre !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return
         
-        # Récupération des données
+        # RÃ©cupÃ©ration des donnÃ©es
         dictCompte = self.dictComptes[IDcompte_payeur]
         
         dictCompte["titre"] = dictDocument["titre"] 
         dictCompte["IDtexte"] = dictDocument["IDtexte"] 
         
-        # Fusion des mots-clés
+        # Fusion des mots-clÃ©s
         facturation = UTILS_Rappels.Facturation()
         dictCompte["texte"] = facturation.Fusion(dictDocument["IDtexte"] , dictCompte)
 
-        # Récupération des paramètres d'affichage
+        # RÃ©cupÃ©ration des paramÃ¨tres d'affichage
         dlg = DLG_Apercu_rappel.Dialog(self, provisoire=True)
         if dlg.ShowModal() == wx.ID_OK:
             dictOptions = dlg.GetParametres()
@@ -326,7 +326,7 @@ class CTRL(HTL.HyperTreeList):
             return False
                    
         # Fabrication du PDF
-        dlgAttente = PBI.PyBusyInfo(_("Création de l'aperçu au format PDF..."), parent=None, title=_("Veuillez patienter..."), icon=wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Logo.png"), wx.BITMAP_TYPE_ANY))
+        dlgAttente = PBI.PyBusyInfo(_("CrÃ©ation de l'aperÃ§u au format PDF..."), parent=None, title=_("Veuillez patienter..."), icon=wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Logo.png"), wx.BITMAP_TYPE_ANY))
         wx.Yield() 
         try :
             UTILS_Impression_rappel.Impression({IDcompte_payeur : dictCompte}, dictOptions, IDmodele=dictOptions["IDmodele"])
@@ -334,7 +334,7 @@ class CTRL(HTL.HyperTreeList):
         except Exception as err:
             del dlgAttente
             traceback.print_exc(file=sys.stdout)
-            dlg = wx.MessageDialog(self, _("Désolé, le problème suivant a été rencontré dans la création de l'aperçu de la lettre de rappel : \n\n%s") % err, _("Erreur"), wx.OK | wx.ICON_ERROR)
+            dlg = wx.MessageDialog(self, _("DÃ©solÃ©, le problÃ¨me suivant a Ã©tÃ© rencontrÃ© dans la crÃ©ation de l'aperÃ§u de la lettre de rappel : \n\n%s") % err, _("Erreur"), wx.OK | wx.ICON_ERROR)
             dlg.ShowModal()
             dlg.Destroy()
             return False
@@ -351,7 +351,7 @@ class MyFrame(wx.Frame):
         sizer_1.Add(panel, 1, wx.ALL|wx.EXPAND)
         self.SetSizer(sizer_1)
         
-        # Données pour les tests        
+        # DonnÃ©es pour les tests        
         self.myOlv = CTRL(panel)
         dictParametres = {
             "date_reference" : datetime.date.today(),

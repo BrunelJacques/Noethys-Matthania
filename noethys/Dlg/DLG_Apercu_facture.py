@@ -1,7 +1,7 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
-# Application :    Noethys, gestion multi-activités
+# Application :    Noethys, gestion multi-activitÃ©s
 # Site internet :  www.noethys.com
 # Auteur:           Ivan LUCAS
 # Copyright:       (c) 2010-13 Ivan LUCAS
@@ -23,7 +23,7 @@ class Dialog(wx.Dialog):
     def __init__(self, parent,
                  provisoire=False,
                  titre="Options d'impression des factures",
-                 intro="Vous pouvez ici créer un aperçu PDF de factures sélectionnées.",
+                 intro="Vous pouvez ici crÃ©er un aperÃ§u PDF de factures sÃ©lectionnÃ©es.",
                  mail=True):
         wx.Dialog.__init__(self, parent, -1, style=wx.DEFAULT_DIALOG_STYLE|wx.RESIZE_BORDER|wx.MAXIMIZE_BOX|wx.MINIMIZE_BOX)
 
@@ -31,21 +31,21 @@ class Dialog(wx.Dialog):
         if provisoire == True :
             intro += " <FONT COLOR = '#FF0000'>Attention, il ne s'agit que d'une exemple !</FONT>"
         else:
-            intro += "pour l'imprimer où l'envoyer par mail"
+            intro += "pour l'imprimer oÃ¹ l'envoyer par mail"
 
         parentName = "Test"
         if parent and parent.Name: parentName = parent.Name
         self.SetTitle(parentName + "-DLG_Apercu_facture")
         self.ctrl_bandeau = CTRL_Bandeau.Bandeau(self, titre=titre, texte=intro, hauteurHtml=30, nomImage="Images/32x32/Apercu.png")
         
-        # Paramètres
+        # ParamÃ¨tres
         self.ctrl_parametres = CTRL_Factures_options.CTRL(self, affichage="vertical",mail=mail)
                 
         # Boutons
         self.bouton_aide = CTRL_Bouton_image.CTRL(self, texte=_("Aide"), cheminImage="Images/32x32/Aide.png")
         if mail:
             label = "Envoi mail"
-        else: label = "Aperçu Impression"
+        else: label = "AperÃ§u Impression"
         self.bouton_ok = CTRL_Bouton_image.CTRL(self, texte=label, cheminImage="Images/32x32/Apercu.png")
         self.bouton_annuler = CTRL_Bouton_image.CTRL(self, texte=_("Annuler"), cheminImage="Images/32x32/Annuler.png")
 
@@ -66,7 +66,7 @@ class Dialog(wx.Dialog):
         grid_sizer_base = wx.FlexGridSizer(rows=3, cols=1, vgap=10, hgap=10)
         grid_sizer_base.Add(self.ctrl_bandeau, 0, wx.EXPAND, 0)
         
-        # Paramètres
+        # ParamÃ¨tres
         grid_sizer_base.Add(self.ctrl_parametres, 1, wx.LEFT|wx.RIGHT|wx.EXPAND, 10)
         
         # Boutons
@@ -92,7 +92,7 @@ class Dialog(wx.Dialog):
         self.EndModal(wx.ID_CANCEL)
 
     def GetParametres(self):
-        """ Retourne les paramètres sélectionnés dans le ProperGrid """
+        """ Retourne les paramÃ¨tres sÃ©lectionnÃ©s dans le ProperGrid """
         dictOptions = self.ctrl_parametres.GetOptions()
         if dictOptions == False :
             return False

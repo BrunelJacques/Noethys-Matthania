@@ -1,9 +1,9 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 # -----------------------------------------------------------
 # Application :    Noethys, Matthania
 # Auteur:          Ivan LUCAS, JB, Jacques Brunel
-# Ecran de tarification derriËre une inscription en cours
+# Ecran de tarification derri√®re une inscription en cours
 #  Derive de DLG_Appliquer_forfait.py
 # -----------------------------------------------------------
 
@@ -26,7 +26,7 @@ from Gest import GestionArticle
 
 from Utils.UTILS_Decimal import FloatToDecimal as FloatToDecimal
 
-SYMBOLE = UTILS_Config.GetParametre("monnaie_symbole", "§")
+SYMBOLE = UTILS_Config.GetParametre("monnaie_symbole", "‚Ç¨")
 
 def Fmt2d(montant):
     # Convert the given montant into a string with zero null
@@ -36,7 +36,7 @@ def Fmt2d(montant):
         return " "
 
 def FmtXd(montant):
-    # Convert the given montant into dÈcimales variables
+    # Convert the given montant into d√©cimales variables
     fmt = "%.4f" % montant
     if (1000*montant) % 1 < 0.01: fmt = "%.3f" % montant
     if (100*montant) % 1 < 0.001: fmt = "%.2f" % montant
@@ -116,7 +116,7 @@ class CTRL_Solde(wx.Panel):
         self.Layout()
         self.Refresh()
 
-# ---Gestion Ècran tarification --------------------------------------------------------------
+# ---Gestion √©cran tarification --------------------------------------------------------------
 class OLVtarification(FastObjectListView):
     def __init__(self,parent,dictDonnees,*args, **kwds):
         self.parent = parent
@@ -124,7 +124,7 @@ class OLVtarification(FastObjectListView):
         self.objectSelected = None
         FastObjectListView.__init__(self, parent, *args, **kwds)
         if UTILS_Utilisateurs.VerificationDroitsUtilisateurActuel("familles_factures", "creer") == False :
-            GestionDB.MessageBox(self,"Vous n'avez pas les droits pour crÈer des factures")
+            GestionDB.MessageBox(self,"Vous n'avez pas les droits pour cr√©er des factures")
             self.cellEditMode = FastObjectListView.CELLEDIT_NONE
         else :
             self.cellEditMode = FastObjectListView.CELLEDIT_SINGLECLICK
@@ -151,12 +151,12 @@ class OLVtarification(FastObjectListView):
         liste_Colonnes = [
             ColumnDefn("Code", "center", 100, "codeArticle",typeDonnee="texte",isEditable=False),
             ColumnDefn("Libelle (libelles modifiables)", "left", 300,"libelle",typeDonnee="texte",isSpaceFilling = True ),
-            ColumnDefn("QtÈ", "right", 50, "qte",typeDonnee="montant",stringConverter=FmtXd ),
-            ColumnDefn("CalculÈ", "right", 100, "montantCalcul",typeDonnee="montant",stringConverter="%.2f",isEditable=False),
-            ColumnDefn("ForcÈ", "right", 100, "montant",typeDonnee="montant",stringConverter=Fmt2d),
+            ColumnDefn("Qt√©", "right", 50, "qte",typeDonnee="montant",stringConverter=FmtXd ),
+            ColumnDefn("Calcul√©", "right", 100, "montantCalcul",typeDonnee="montant",stringConverter="%.2f",isEditable=False),
+            ColumnDefn("Forc√©", "right", 100, "montant",typeDonnee="montant",stringConverter=Fmt2d),
             ]
         self.SetColumns(liste_Colonnes)
-        self.SetEmptyListMsg("Aucun tarif dÈfini")
+        self.SetEmptyListMsg("Aucun tarif d√©fini")
         self.SetEmptyListMsgFont(wx.FFont(11, wx.DEFAULT, faceName="Tekton"))
         self.CreateCheckStateColumn()
         #self.SetSortColumn(self.columns[1])
@@ -164,7 +164,7 @@ class OLVtarification(FastObjectListView):
         #fin InitObjectListView
 
     def AppelDonneesTarifs(self):
-        """ RÈcupÈration des donnÈes en mode ajout """
+        """ R√©cup√©ration des donn√©es en mode ajout """
         DB = self.dictDonnees['db']
         #self.listeChampsTrack = ["codeArticle", "libelle", "montant", "prix1", "prix2",
         #                        "typeLigne","condition", "modeCalcul","force"]
@@ -201,12 +201,12 @@ class OLVtarification(FastObjectListView):
             listeOLV = self.AjoutDonneesOLV(recordset,listeOLV)
             listeOLV = self.AjoutArticles_x(listeOLV)
         else:
-                DB.AfficheErr(self,"Aucun articles ne s'affiche car aucun tarif n'est associÈ ‡ ce camp\n Les tarifs se gÈrent ‡ partir de l'ajout de ligne en bas de l'Ècran.")
+                DB.AfficheErr(self,"Aucun articles ne s'affiche car aucun tarif n'est associ√© √† ce camp\n Les tarifs se g√©rent √† partir de l'ajout de ligne en bas de l'√©cran.")
         return listeOLV
         #fin AppelDonneesTarifs
 
     def AppelDonneesAnte(self):
-        # Ressortir les lignes des saisies prÈcÈdentes provenant de table PieceLignes
+        # Ressortir les lignes des saisies pr√©c√©dentes provenant de table PieceLignes
         listeLignes= self.dictDonnees["lignes_piece"]
         listeOLV = self.EnrichirDonnees(listeLignes,forcer = True)
         # Ajout des articles communs
@@ -215,7 +215,7 @@ class OLVtarification(FastObjectListView):
 
     def AjoutArticles_x(self,listeOLV):
             DB = self.dictDonnees['db']
-            # Ajout des articles communs prfixÈs '$'
+            # Ajout des articles communs prfix√©s '$'
             req = """SELECT matArticles.artCodeArticle, matArticles.artLibelle, matArticles.artPrix1, 
                 matArticles.artPrix1, matArticles.artPrix2, matArticles.artCodeBlocFacture, 
                 matArticles.artConditions, matArticles.artModeCalcul, 1 as foorce
@@ -231,7 +231,7 @@ class OLVtarification(FastObjectListView):
             return listeOLV
 
     def AjoutDonneesOLV(self,recordset,listeOLV):
-        # Ajoute le contenu de recordset ‡ listeOLV avec Ètape intermÈdiaire en liste de dictionnaires
+        # Ajoute le contenu de recordset √† listeOLV avec √©tape interm√©diaire en liste de dictionnaires
         donnees= []
         for item in recordset:
             i = 0
@@ -244,19 +244,19 @@ class OLVtarification(FastObjectListView):
             else: record['ordre'] = 99
             record["quantite"] = 1
             record["prixUnit"] = record["montant"]
-            # test de prÈsence pour Èviter les doubles
+            # test de pr√©sence pour √©viter les doubles
             ok = True
             for ligne in listeOLV:
                 if ligne.codeArticle == record["codeArticle"]: ok = False
             if ok:
                 donnees.append(record)
-        #Transpose les donnÈes de type listes avec clÈs en objets tracks avec attributs pour OLV
+        #Transpose les donn√©es de type listes avec cl√©s en objets tracks avec attributs pour OLV
         aCond= GestionArticle.ActionsConditions(self.dictDonnees)
         for item in donnees:
-            # prioritÈ au tarif renseignÈ dans le tarif pour les articles sÈjour
+            # priorit√© au tarif renseign√© dans le tarif pour les articles s√©jour
             if "trfPrix" in list(self.dictDonnees.keys()) and item["typeLigne"] == "Sejour":
                 item["prix1"] = self.dictDonnees["trfPrix"]
-            # inclu dans l'olv seulement si la condition est respectÈe
+            # inclu dans l'olv seulement si la condition est respect√©e
             if aCond.Condition(item["condition"],item["codeArticle"]):
                 item["origine"]="articles"
                 track = Track(item)
@@ -266,12 +266,12 @@ class OLVtarification(FastObjectListView):
         # fin AjoutDonneesOLV
 
     def EnrichirDonnees(self,listeLignes, forcer = False):
-        # Complete les articles simples en lignes-piece pour les champs liste2 liÈs ‡ l'article et bascule en track la liste de dictionnaire
+        # Complete les articles simples en lignes-piece pour les champs liste2 li√©s √† l'article et bascule en track la liste de dictionnaire
         donnees = []
         listeChamps=["codeArticle","libelle","quantite","prixUnit","montant"]
         liste2=["prix1","prix2", "typeLigne", "condition", "modeCalcul", "force"]
         DB = self.dictDonnees['db']
-        # Transposition des donnÈes SQL avec les noms de champs utilisÈs en track
+        # Transposition des donn√©es SQL avec les noms de champs utilis√©s en track
         if listeLignes != None:
             for dictLigne in listeLignes:
                 record = {}
@@ -299,7 +299,7 @@ class OLVtarification(FastObjectListView):
                 else: record['ordre'] = 99
                 donnees.append(record)
 
-        #Transpose les donnÈes de type listes avec clÈs en objets tracks avec attributs pour OLV
+        #Transpose les donn√©es de type listes avec cl√©s en objets tracks avec attributs pour OLV
         listeOLV = []
         aCond= GestionArticle.ActionsConditions(self.dictDonnees)
         for item in donnees:
@@ -328,7 +328,7 @@ class OLVtarification(FastObjectListView):
             else:
                 recordset = DB.ResultatReq()
                 if len(recordset) > 0:
-                    # suppression d'une Èventuelle ligne prÈcÈdente
+                    # suppression d'une √©ventuelle ligne pr√©c√©dente
                     self.parent.data = [x for x in self.parent.data if x.codeArticle != "$$PARRAIN"]
                     lignes = []
                     lignes = self.AjoutDonneesOLV(recordset,lignes)
@@ -355,16 +355,16 @@ class DlgTarification(wx.Dialog):
             self.rw = False
         self.parent = parent
         self.listeLignesPiece=[]
-        # dicDonnees ne sera mis ‡ jour qu'en cas de succÈs
+        # dicDonnees ne sera mis √† jour qu'en cas de succ√©s
         self.dDonneesOrig = dictDonnees
         self.dictDonnees = {}
         for key, don in dictDonnees.items():
             self.dictDonnees[key] = don          
         self.dictDonnees = dictDonnees
-        # DB sera utilisÈ dans tous les enfants via dictDonnees
+        # DB sera utilis√© dans tous les enfants via dictDonnees
         self.DB = GestionDB.DB()
         self.dictDonnees['db'] = self.DB
-        self.GetTrfPrix() # alimente la clÈ trfPrix dans dictDonnees
+        self.GetTrfPrix() # alimente la cl√© trfPrix dans dictDonnees
         self.SetTitle("DLG_PrixActivite")
         self.IDfamille = dictDonnees["IDfamille"]
         self.IDindividu = dictDonnees["IDindividu"]
@@ -385,13 +385,13 @@ class DlgTarification(wx.Dialog):
         if  dictDonnees["nom_activite"] == None : dictDonnees["nom_activite"] = "-"
         if  dictDonnees["nom_groupe"] == None : dictDonnees["nom_groupe"] = "-"
         if  dictDonnees["nom_categorie_tarif"] == None : dictDonnees["nom_categorie_tarif"] = "-"
-        ligneInfo = "ActivitÈ: " + dictDonnees["nom_activite"] + " | Groupe: " + dictDonnees["nom_groupe"]+ " | Tarif: " + dictDonnees["nom_categorie_tarif"]
+        ligneInfo = "Activit√©: " + dictDonnees["nom_activite"] + " | Groupe: " + dictDonnees["nom_groupe"]+ " | Tarif: " + dictDonnees["nom_categorie_tarif"]
         soustitreFenetre = "Campeur : " + dictDonnees["nom_individu"] + " | Famille : " + dictDonnees["nom_famille"]
         self.ctrl_bandeau = CTRL_Bandeau.Bandeau(self, titre=ligneInfo, texte=soustitreFenetre, hauteurHtml=10,nomImage="Images/22x22/Smiley_nul.png")
         # Verrouillage utilisateurs
         if UTILS_Utilisateurs.VerificationDroitsUtilisateurActuel("individus_inscriptions", "creer", IDactivite=dictDonnees["IDactivite"]) == False :
             self.rw = False
-        # conteneur des donnÈes
+        # conteneur des donn√©es
         self.resultsOlv = OLVtarification(self, dictDonnees, id=-1, name="DLG_PrixActivite", style=wx.LC_REPORT )
         self.resultsOlv.InitObjectListView()
         if 'coches' in self.dictDonnees:
@@ -406,13 +406,13 @@ class DlgTarification(wx.Dialog):
         self.label_parrain = wx.StaticText(self.stbParrain, -1,  "Parrain :")
         self.ctrl_nom_parrain = wx.TextCtrl(self.stbParrain, -1, "",size=(80, 20))
         self.bouton_parrain = wx.Button(self.stbParrain, -1, "...", size=(20, 20))
-        self.label_abandon = wx.StaticText(self.stbParrain, -1, "Abandon ‡ filleul :")
+        self.label_abandon = wx.StaticText(self.stbParrain, -1, "Abandon √† filleul :")
         self.ctrl_abandon = wx.CheckBox(self.stbParrain)
-        # pour conteneur des actions en pied d'Ècran
+        # pour conteneur des actions en pied d'√©cran
         self.stbPied = wx.StaticBox(self, -1, "Actions")
         self.hyper_tout = Hyperlien(self.stbPied, label="Tout cocher", infobulle="Cliquez ici pour tout cocher",
                                     URL="tout")
-        self.hyper_rien = Hyperlien(self.stbPied, label="Tout dÈcocher", infobulle="Cliquez ici pour tout dÈcocher",
+        self.hyper_rien = Hyperlien(self.stbPied, label="Tout d√©cocher", infobulle="Cliquez ici pour tout d√©cocher",
                                     URL="rien")
         self.hyper_ajoutArticle = Hyperlien(self.stbPied, label="| Ajouter Ligne", infobulle="Ajouter un article", URL="article")
         self.hyper_ajoutCommentaire = Hyperlien(self.stbPied, label="| Commentaire", infobulle="En Projet : ajouter un commentaire Libre", URL="commentaire")
@@ -446,11 +446,11 @@ class DlgTarification(wx.Dialog):
         if len(recordset)>0:
             for (creationIndividu,nom,prenom) in recordset:
                 if creationIndividu ==None:
-                    #crÈation ancienne
+                    #cr√©ation ancienne
                     self.isParrainable = False
                     self.prenomNom = prenom+" "+nom
                 elif creationIndividu[:4] < annee :
-                    #individu de la famille pas de l'annÈe de crÈation de la piËce
+                    #individu de la famille pas de l'ann√©e de cr√©ation de la pi√®ce
                     self.prenomNom = prenom+" "+nom
                     self.isParrainable = False
 
@@ -483,15 +483,15 @@ class DlgTarification(wx.Dialog):
             self.hyper_tout.Enable(False)
         if self.dictDonnees["origine"] in ("ajout","compl"):
             self.bouton_oj.Enable(False)
-        self.bouton_ok.SetToolTip("Cliquez ici pour chaÓner sur le type de piËce")
-        self.bouton_oj.SetToolTip("Cliquez ici pour valider sans changer le type de piËce")
+        self.bouton_ok.SetToolTip("Cliquez ici pour cha√Æner sur le type de pi√®ce")
+        self.bouton_oj.SetToolTip("Cliquez ici pour valider sans changer le type de pi√®ce")
         self.bouton_annuler.SetToolTip("Cliquez ici pour annuler")
-        self.ctrl_solde.SetToolTip("Ne Saisissez pas le montant ici, mais sur les lignes cochÈes")
-        self.ctrl_solde.ctrl_solde.SetToolTip("Ne Saisissez pas le montant ici, mais sur les lignes cochÈes")
-        self.ctrl_nom_parrain.SetToolTip("Choisir le parrain avec le bouton ‡ droite")
+        self.ctrl_solde.SetToolTip("Ne Saisissez pas le montant ici, mais sur les lignes coch√©es")
+        self.ctrl_solde.ctrl_solde.SetToolTip("Ne Saisissez pas le montant ici, mais sur les lignes coch√©es")
+        self.ctrl_nom_parrain.SetToolTip("Choisir le parrain avec le bouton √† droite")
         self.bouton_parrain.SetToolTip("Choix du parrain prescripteur")
-        self.label_abandon.SetToolTip("Cocher si le parrain renonce ‡ son crÈdit au profit du filleul")
-        self.ctrl_abandon.SetToolTip("Cocher si le parrain renonce ‡ son crÈdit au profit du filleul")
+        self.label_abandon.SetToolTip("Cocher si le parrain renonce √† son cr√©dit au profit du filleul")
+        self.ctrl_abandon.SetToolTip("Cocher si le parrain renonce √† son cr√©dit au profit du filleul")
 
     def __do_layout(self):
         grid_sizer_base = wx.FlexGridSizer(rows=5, cols=1, vgap=5, hgap=5)
@@ -541,11 +541,11 @@ class DlgTarification(wx.Dialog):
         self.CenterOnScreen()
 
     def OnBoutonOk(self, event):
-        # Choix de la nature de la piËce
+        # Choix de la nature de la pi√®ce
         if self.dictDonnees["origine"] != "modif" :
             testSejour = True
         else : testSejour = False
-        # ComplËte l'info en cas de crÈation
+        # Compl√®te l'info en cas de cr√©ation
         if not "IDinscription" in self.dictDonnees:
             self.dictDonnees["IDinscription"] = None
         if not "IDnumPiece" in self.dDonneesOrig:
@@ -571,11 +571,11 @@ class DlgTarification(wx.Dialog):
             self.Sortie(endModal)
 
     def OnBoutonOj(self, event):
-        # Piece idem, la nature reste en l'Ètat, cas de modification pas de crÈation
+        # Piece idem, la nature reste en l'√©tat, cas de modification pas de cr√©ation
         if self.dictDonnees["origine"] != "compl" :
             testSejour = True
         else : testSejour = False
-        # ComplËte l'info en cas de crÈation
+        # Compl√®te l'info en cas de cr√©ation
         if not "IDinscription" in self.dictDonnees:
             self.dictDonnees["IDinscription"] = None
         if not "IDnumPiece" in self.dDonneesOrig:
@@ -604,13 +604,13 @@ class DlgTarification(wx.Dialog):
         #fin FinSaisie
 
     def SauveDonnees(self):
-        # sauvegarde des donnÈes qui seront enregistrÈes par le parent
+        # sauvegarde des donn√©es qui seront enregistr√©es par le parent
         listeCodesNature = []
         for item in GestionArticle.LISTEnaturesPieces :
             listeCodesNature.append(item[0])
         etatPiece = "00000"
         i = listeCodesNature.index(self.codeNature)
-        # Mise ‡ "1" du caractËre en la position correspondant ‡ la nature de la piËce (ex: FAC = 4eme)
+        # Mise √† "1" du caract√®re en la position correspondant √† la nature de la pi√®ce (ex: FAC = 4eme)
         etatPiece = etatPiece[:i] + "1" + etatPiece[i + 1:]
         self.dictDonnees["nature"] = self.codeNature
         self.dictDonnees["etat"] = etatPiece
@@ -618,7 +618,7 @@ class DlgTarification(wx.Dialog):
         self.dictDonnees["nbreJours"] = self.nbreJours
         if not "IDprestation" in self.dictDonnees:
             self.dictDonnees["IDprestation"] = None
-        # enrichi le dictinnaire reÁu
+        # enrichi le dictinnaire re√ßu
         self.dDonneesOrig.update(self.dictDonnees)
 
     def Sortie(self, endModal):
@@ -629,7 +629,7 @@ class DlgTarification(wx.Dialog):
         self.EndModal(endModal)
 
     def ListeDict(self,olv,):
-        # Permet de rÈcupÈrer le format liste de dictionnaires pour les lignes de la piËce
+        # Permet de r√©cup√©rer le format liste de dictionnaires pour les lignes de la pi√®ce
         objects = olv.GetObjects()
         listeLignesPiece = []
         for obj in objects:
@@ -655,8 +655,8 @@ class DlgTarification(wx.Dialog):
 
     def OnParrain(self, typeLigne):
         if not self.isParrainable:
-            wx.MessageBox("%s pas 'nouveau client'\n\nLe parrainage n'est pas sensÈ Ítre appliquÈ"%self.prenomNom +
-                          " quand un reprÈsentant ou un enfant de la famille est connu, mais ce n'est pas bloquant")
+            wx.MessageBox("%s pas 'nouveau client'\n\nLe parrainage n'est pas sens√© √™tre appliqu√©"%self.prenomNom +
+                          " quand un repr√©sentant ou un enfant de la famille est connu, mais ce n'est pas bloquant")
         dlg = DLG_ChoixLigne.DlgChoixFamille(self)
         choix= False
         self.IDparrain = None
@@ -677,7 +677,7 @@ class DlgTarification(wx.Dialog):
         if self.ctrl_abandon.IsChecked() and testok:
             if len(self.ctrl_nom_parrain.Value) < 3:
                 GestionDB.MessageBox(self,
-                                     "Pas de Parrain, pas de crÈdit ‡ son filleul...",
+                                     "Pas de Parrain, pas de cr√©dit √† son filleul...",
                                      titre="Refus d'action")
                 self.ctrl_abandon.SetValue(False)
                 self.parrainAbandon = False
@@ -694,7 +694,7 @@ class DlgTarification(wx.Dialog):
     def AjouteLigne(self, typeLigne):
         if typeLigne == "article":
             self.listeLignes = []
-            # la liste est alimentÈe par le ok du dlg
+            # la liste est aliment√©e par le ok du dlg
             dlg = DLG_ChoixLigne.DlgChoixArticle(self,niveau='activite')
             if dlg.ShowModal() == wx.ID_OK:
                 # incorpation des articles dans l'olv
@@ -730,26 +730,26 @@ class DlgTarification(wx.Dialog):
             self.lastBind = "select"
             self.lastLigne = 0
 
-        #  reprise d'un ÈlÈments si nouvelle coche
+        #  reprise d'un √©l√©ments si nouvelle coche
         if self.resultsOlv.IsChecked(self.obj) == True:
             for objOrigine in self.dataorigine:
                 if objOrigine.codeArticle == self.obj.codeArticle:
                     self.obj.prixUnit = objOrigine.prixUnit
                     self.obj.saisie = True
 
-        # une saisie texte a eu lieu des contrÙles et actions sont nÈcessaires
+        # une saisie texte a eu lieu des contr√¥les et actions sont n√©cessaires
         if self.lastBind == "texte" :
             objects = self.resultsOlv.GetObjects()
             i = 0
             for obj in objects :
                 if self.lastLigne == i:
-                    # la quantitÈ a ÈtÈ modifiÈe
+                    # la quantit√© a √©t√© modifi√©e
                     if (self.lastObj.quantite != obj.quantite) and (self.lastObj.codeArticle == obj.codeArticle) :
                         if obj.codeArticle:
                             self.modifJours = True
                             self.quantite = obj.quantite
                             self.nbreJours=self.quantite
-                    # le zÈro saisi en montant doit dÈsactiver la ligne
+                    # le z√©ro saisi en montant doit d√©sactiver la ligne
                     if obj.montant == 0 and self.lastObj.montant != 0:
                         self.resultsOlv.SetCheckState(obj, False)
                     obj.saisie = True
@@ -761,10 +761,10 @@ class DlgTarification(wx.Dialog):
     def CalculSolde(self):
         if self.modifJours:
             self.modifJours = False
-            texte1 = "La quantitÈ saisie " + str(self.quantite) + " correspond ‡ un nombre de jours de l'activitÈ"
-            texte2 = "Avec " + str(self.quantite) + " nuits, l'activitÈ court sur " + str(self.quantite +1 ) + " jours"
-            texte3 = "La quantitÈ ne concerne pas la durÈe de l'activitÈ"
-            retour = GestionDB.Messages().Choix(listeTuples=[(1,texte1),(2,texte2),(3,texte3),], titre = ("Quel est le sens de cette quantitÈ modifiÈe "), intro = "QuantitÈ de " + str(self.lastObj.quantite)+" -> " + str(self.quantite))
+            texte1 = "La quantit√© saisie " + str(self.quantite) + " correspond √† un nombre de jours de l'activit√©"
+            texte2 = "Avec " + str(self.quantite) + " nuits, l'activit√© court sur " + str(self.quantite +1 ) + " jours"
+            texte3 = "La quantit√© ne concerne pas la dur√©e de l'activit√©"
+            retour = GestionDB.Messages().Choix(listeTuples=[(1,texte1),(2,texte2),(3,texte3),], titre = ("Quel est le sens de cette quantit√© modifi√©e "), intro = "Quantit√© de " + str(self.lastObj.quantite)+" -> " + str(self.quantite))
             if retour[0] == 1 :
                 self.nbreJours = self.quantite
             if retour[0] == 2 :
@@ -774,7 +774,7 @@ class DlgTarification(wx.Dialog):
         aCalc= GestionArticle.ActionsModeCalcul(self.dictDonnees)
 
         objects = self.resultsOlv.GetObjects()
-        # ajout de l'attribut cochÈ
+        # ajout de l'attribut coch√©
         for obj in objects:
             obj.isChecked = self.resultsOlv.IsChecked(obj)
 
@@ -794,7 +794,7 @@ class DlgTarification(wx.Dialog):
                     if not obj.saisie :
                         obj.quantite = qte
                     obj.montantCalcul = round(float(obj.prixUnit) * float(obj.quantite),2)
-                # calcul du total avec lignes cochÈes et prioritÈ au montants saisis
+                # calcul du total avec lignes coch√©es et priorit√© au montants saisis
                 if obj.montant != 0:
                     total += obj.montant
                 else: total += (obj.montantCalcul)
@@ -829,7 +829,7 @@ class DlgTarification(wx.Dialog):
     def GetDictParrain(self):
         if not 'IDinscription' in self.dictDonnees or not self.dictDonnees['IDinscription']:
             self.dictDonnees['IDinscription'] = 0
-        #prÈparation des seuls paramËtres parrainage
+        #pr√©paration des seuls param√®tres parrainage
         lstOldIDpar = []
         req = """SELECT matPieces.pieIDfamille, matParrainages.parIDligneParr
                 FROM matParrainages 
@@ -843,7 +843,7 @@ class DlgTarification(wx.Dialog):
             for IDparrain, IDligne in recordset:
                 if IDparrain != self.dictDonnees['IDfamille']:
                     dlgErr = wx.MessageDialog(self,
-                        "Cette inscription a dÈj‡ fait l'objet d'une rÈduction pour la famille %d,\n supprimez-la d'abord."%IDparrain ,
+                        "Cette inscription a d√©j√† fait l'objet d'une r√©duction pour la famille %d,\n supprimez-la d'abord."%IDparrain ,
                         "MODIFCATION IMPOSSIBLE !", wx.ICON_EXCLAMATION)
                     self.dictDonnees['parrainAbandon'] = False
                     self.ctrl_abandon.SetValue(False)
@@ -863,7 +863,7 @@ class DlgTarification(wx.Dialog):
         return True
 
     def GetTrfPrix(self):
-        # rÈcupÈration du prix de base sÈjour dans matTarifs, mis dans dictDonnees
+        # r√©cup√©ration du prix de base s√©jour dans matTarifs, mis dans dictDonnees
         req = """
                 SELECT trfPrix
                 FROM matTarifs
@@ -926,10 +926,10 @@ class Hyperlien(Hyperlink.HyperLinkCtrl):
         self.URL = URL
         self.AutoBrowse(False)
 
-        # SetColours(1,2,3 )1'link':‡ l'ouverture, 2`visited`: survol avant clic, 3`rollover`: aprËs le clic,
+        # SetColours(1,2,3 )1'link':√† l'ouverture, 2`visited`: survol avant clic, 3`rollover`: apr√®s le clic,
         self.SetColours("BLUE", "BLUE", "PURPLE")
 
-        # SetUnderlines(1,2,3 ) 1'link':`True` underlined(‡ l'ouverture),2`visited`:'True` underlined(lors du survol avant clic), 3`rollover`:`True` (trace aprËs le clic),
+        # SetUnderlines(1,2,3 ) 1'link':`True` underlined(√† l'ouverture),2`visited`:'True` underlined(lors du survol avant clic), 3`rollover`:`True` (trace apr√®s le clic),
         self.SetUnderlines(False, True, False)
         self.SetBold(False)
         self.EnableRollover(True)
@@ -965,7 +965,7 @@ if __name__ == "__main__":
         ("nom_groupe", "Groupe Pasto Plus"),
         ("nom_categorie_tarif", "Tarif Normal"),
         ("nom_individu", "nom de  l'individu"),
-        ("lignes_piece", [{'utilisateur': 'NoName', 'quantite': 3, 'montant': 480.5, 'codeArticle': 'SEJ_CORSE_S1', 'libelle': 'SÈjour Jeunes Corse S1', 'IDnumPiece': 5, 'prixUnit': 480.0, 'date': '2016-07-24', 'IDnumLigne': 128}
+        ("lignes_piece", [{'utilisateur': 'NoName', 'quantite': 3, 'montant': 480.5, 'codeArticle': 'SEJ_CORSE_S1', 'libelle': 'S√©jour Jeunes Corse S1', 'IDnumPiece': 5, 'prixUnit': 480.0, 'date': '2016-07-24', 'IDnumLigne': 128}
 ]),
     ]
     dictDonnees = {}

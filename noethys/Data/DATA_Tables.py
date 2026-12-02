@@ -1,7 +1,7 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #-----------------------------------------------------------
-# Application :    Noethys, Matthania ajout des tables spécifiques
+# Application :    Noethys, Matthania ajout des tables spÃ©cifiques
 # Site internet :  www.noethys.com
 # Auteur:           Ivan LUCAS, JB, Jacques Brunel
 # Copyright:       (c) 2010-11 Ivan LUCAS, JB
@@ -9,14 +9,14 @@
 #-----------------------------------------------------------
 
 TABLES_IMPORTATION_OPTIONNELLES = [
-        ["Périodes de vacances, scolarité", ("vacances","scolarite","classes",), True],
-        ["Jours fériés", ("jours_feries",), True],
+        ["PÃ©riodes de vacances, scolaritÃ©", ("vacances","scolarite","classes",), True],
+        ["Jours fÃ©riÃ©s", ("jours_feries",), True],
         ["Vaccins et maladies", ("types_vaccins", "vaccins_maladies", "types_maladies","categories_medicales",), True],
         ["Types de sieste", ("types_sieste",), True],
-        ["Catégories socio-professionnelles", ("categories_travail",), True],
+        ["CatÃ©gories socio-professionnelles", ("categories_travail",), True],
         ["Niveaux scolaires", ("niveaux_scolaires",), True],
         ["Types de quotients", ("types_quotients",), True],
-        ["Eléments de pages du portail", ("portail_elements",), True],
+        ["ElÃ©ments de pages du portail", ("portail_elements",), True],
         ['Aides sociales', ('aides_beneficiaires','aides_combi_unites','aides_combinaisons','aides_montants','deductions',), True],
         ['Badges', ('badgeage_actions','badgeage_archives','badgeage_journal','badgeage_messages','badgeage_procedures',), True],
         ['Budgets', ('compta_budgets','compta_categories_budget','compta_operations_budgetaires',), True],
@@ -27,7 +27,7 @@ TABLES_IMPORTATION_OPTIONNELLES = [
                      'portail_pages','portail_periodes','portail_renseignements',
                      'portail_reservations','portail_reservations_locations','portail_unites',), True],
         ['Tarifs Noethys', ('combi_tarifs','combi_tarifs_unites',), True],
-        ] # [Nom Categorie, (liste des tables...,), Selectionné]
+        ] # [Nom Categorie, (liste des tables...,), SelectionnÃ©]
 
 # ----------------------------------------------------------------------------------------
 
@@ -35,20 +35,20 @@ DB_DATA = {
 
     "individus":[
                 ("IDindividu", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID de la personne"),
-                ("IDcivilite", "INTEGER", "Civilité de la personne"),
+                ("IDcivilite", "INTEGER", "CivilitÃ© de la personne"),
                 ("nom", "VARCHAR(100)", "Nom de famille de la personne"),
                 ("nom_jfille", "VARCHAR(100)", "Nom de jeune fille de la personne"),
-                ("prenom", "VARCHAR(100)", "Prénom de la personne"),
-                ("num_secu", "VARCHAR(21)", "Numéro de sécurité sociale de la personne"),
-                ("IDnationalite", "INTEGER", "Nationalité de la personne"),
+                ("prenom", "VARCHAR(100)", "PrÃ©nom de la personne"),
+                ("num_secu", "VARCHAR(21)", "NumÃ©ro de sÃ©curitÃ© sociale de la personne"),
+                ("IDnationalite", "INTEGER", "NationalitÃ© de la personne"),
                 ("date_naiss", "DATE", "Date de naissance de la personne"),
                 ("IDpays_naiss", "INTEGER", "ID du Pays de naissance de la personne"),
                 ("cp_naiss", "VARCHAR(10)", "Code postal du lieu de naissance de la personne"),
                 ("ville_naiss", "VARCHAR(100)", "Ville du lieu de naissance de la personne"),
-                ("deces", "INTEGER", "Changement de famille (0/1)"),# recyclage notion de décès jamais à jour
-                ("annee_deces", "INTEGER", "Année du changement de la famille"),
+                ("deces", "INTEGER", "Changement de famille (0/1)"),# recyclage notion de dÃ©cÃ¨s jamais Ã  jour
+                ("annee_deces", "INTEGER", "AnnÃ©e du changement de la famille"),
 
-                ("adresse_auto", "INTEGER", "IDindividu dont l'adresse est à reporter"),
+                ("adresse_auto", "INTEGER", "IDindividu dont l'adresse est Ã  reporter"),
                 ("rue_resid", "VARCHAR(255)", "Adresse de la personne"),
                 ("cp_resid", "VARCHAR(10)", "Code postal de la personne"),
                 ("ville_resid", "VARCHAR(100)", "Ville de la personne"),
@@ -58,7 +58,7 @@ DB_DATA = {
                 ("profession", "VARCHAR(100)", "Profession de la personne"),
                 ("employeur", "VARCHAR(100)", "Employeur de la personne"),
                 ("travail_tel", "VARCHAR(50)", "Tel travail de la personne"),
-                ("travail_fax", "VARCHAR(50)", "obsolète n'est plus géré"),
+                ("travail_fax", "VARCHAR(50)", "obsolÃ¨te n'est plus gÃ©rÃ©"),
                 ("travail_mail", "VARCHAR(50)", "Email travail de la personne"),
 
                 ("tel_domicile", "VARCHAR(50)", "Tel domicile de la personne"),
@@ -66,19 +66,19 @@ DB_DATA = {
                 ("tel_fax", "VARCHAR(50)", "Fax perso de la personne"),
                 ("mail", "VARCHAR(200)", "Email perso de la personne"),
 
-                ("travail_tel_sms", "INTEGER", "SMS autorisé (0/1)"),
-                ("tel_domicile_sms", "INTEGER", "SMS autorisé (0/1)"),
-                ("tel_mobile_sms", "INTEGER", "SMS autorisé (0/1)"),
+                ("travail_tel_sms", "INTEGER", "SMS autorisÃ© (0/1)"),
+                ("tel_domicile_sms", "INTEGER", "SMS autorisÃ© (0/1)"),
+                ("tel_mobile_sms", "INTEGER", "SMS autorisÃ© (0/1)"),
         
-                ("IDmedecin", "INTEGER", "ID du médecin traitant de l'individu"),
-                ("memo", "VARCHAR(2000)", "Mémo concernant l'individu"),
+                ("IDmedecin", "INTEGER", "ID du mÃ©decin traitant de l'individu"),
+                ("memo", "VARCHAR(2000)", "MÃ©mo concernant l'individu"),
                 ("IDtype_sieste", "INTEGER", "Type de sieste"),
         
-                ("date_creation", "DATE", "Date de création de la fiche individu"),
+                ("date_creation", "DATE", "Date de crÃ©ation de la fiche individu"),
                 ("etat", "VARCHAR(50)", "Etat"),
-                ("refus_pub", "INTEGER", "Refus de publicités papier"),
-                ("refus_mel", "INTEGER", "Refus de publicités demat"),
-                ("adresse_normee", "INTEGER", "1 normalisation automatique, 2 validée éprouvée, 3 saisie forcée"),
+                ("refus_pub", "INTEGER", "Refus de publicitÃ©s papier"),
+                ("refus_mel", "INTEGER", "Refus de publicitÃ©s demat"),
+                ("adresse_normee", "INTEGER", "1 normalisation automatique, 2 validÃ©e Ã©prouvÃ©e, 3 saisie forcÃ©e"),
             ], # Les individus
 
     "exadresses": [
@@ -86,7 +86,7 @@ DB_DATA = {
                 ("rue_resid", "VARCHAR(255)", "Adresse de la personne"),
                 ("cp_resid", "VARCHAR(10)", "Code postal de la personne"),
                 ("ville_resid", "VARCHAR(100)", "Ville de la personne"),
-                ("adresse_normee", "INTEGER", "1 normalisation automatique, 2 validée éprouvée"),
+                ("adresse_normee", "INTEGER", "1 normalisation automatique, 2 validÃ©e Ã©prouvÃ©e"),
                 ("date_modification", "DATE", "Date de modification de la fiche"),
             ],  # anciennes adresses
 
@@ -101,51 +101,51 @@ DB_DATA = {
                 ], # Les liens entre les individus
 
     "familles":[    ("IDfamille", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID de la famille"),
-                ("date_creation", "DATE", "Date de création de la fiche famille"),
+                ("date_creation", "DATE", "Date de crÃ©ation de la fiche famille"),
                 ("IDcompte_payeur", "INTEGER", "ID du compte payeur"),
                 ("IDcaisse", "INTEGER", "ID de la caisse d'allocation"),
-                ("num_allocataire", "VARCHAR(100)", "Numéro d'allocataire"),
+                ("num_allocataire", "VARCHAR(100)", "NumÃ©ro d'allocataire"),
                 ("allocataire", "INTEGER", "ID de l'individu allocataire principal"),
                 ("internet_actif", "INTEGER", "(0/1) Compte internet actif"),
                 ("internet_identifiant", "VARCHAR(300)", "Code identifiant internet"),
                 ("internet_mdp", "VARCHAR(300)", "Mot de passe internet"),
-                ("memo", "VARCHAR(2000)", "Mémo concernant la famille"),
-                ("prelevement_activation", "INTEGER", "Activation du prélèvement"),
-                ("prelevement_etab", "VARCHAR(50)", "Prélèvement - Code étab"),
-                ("prelevement_guichet", "VARCHAR(50)", "Prélèvement - Code guichet"),
-                ("prelevement_numero", "VARCHAR(50)", "Prélèvement - Numéro de compte"),
-                ("prelevement_cle", "VARCHAR(50)", "Prélèvement - Code clé"),
-                ("prelevement_banque", "INTEGER", "Prélèvement - ID de la Banque"),
-                ("prelevement_individu", "INTEGER", "Prélèvement - ID Individu"),
-                ("prelevement_nom", "VARCHAR(200)", "Prélèvement - nom titulaire"),
-                ("prelevement_rue", "VARCHAR(400)", "Prélèvement - rue titulaire"),
-                ("prelevement_cp", "VARCHAR(50)", "Prélèvement - cp titulaire"),
-                ("prelevement_ville", "VARCHAR(400)", "Prélèvement - ville titulaire"),
-                ("prelevement_cle_iban", "VARCHAR(10)", "Prélèvement - Clé IBAN"),
-                ("prelevement_iban", "VARCHAR(100)", "Prélèvement - Clé IBAN"),
-                ("prelevement_bic", "VARCHAR(100)", "Prélèvement - BIC"),
-                ("prelevement_reference_mandat", "VARCHAR(300)", "Prélèvement - Référence mandat"),
-                ("prelevement_date_mandat", "DATE", "Prélèvement - Date mandat"),
-                ("prelevement_memo", "VARCHAR(450)", "Prélèvement - Mémo"),
+                ("memo", "VARCHAR(2000)", "MÃ©mo concernant la famille"),
+                ("prelevement_activation", "INTEGER", "Activation du prÃ©lÃ¨vement"),
+                ("prelevement_etab", "VARCHAR(50)", "PrÃ©lÃ¨vement - Code Ã©tab"),
+                ("prelevement_guichet", "VARCHAR(50)", "PrÃ©lÃ¨vement - Code guichet"),
+                ("prelevement_numero", "VARCHAR(50)", "PrÃ©lÃ¨vement - NumÃ©ro de compte"),
+                ("prelevement_cle", "VARCHAR(50)", "PrÃ©lÃ¨vement - Code clÃ©"),
+                ("prelevement_banque", "INTEGER", "PrÃ©lÃ¨vement - ID de la Banque"),
+                ("prelevement_individu", "INTEGER", "PrÃ©lÃ¨vement - ID Individu"),
+                ("prelevement_nom", "VARCHAR(200)", "PrÃ©lÃ¨vement - nom titulaire"),
+                ("prelevement_rue", "VARCHAR(400)", "PrÃ©lÃ¨vement - rue titulaire"),
+                ("prelevement_cp", "VARCHAR(50)", "PrÃ©lÃ¨vement - cp titulaire"),
+                ("prelevement_ville", "VARCHAR(400)", "PrÃ©lÃ¨vement - ville titulaire"),
+                ("prelevement_cle_iban", "VARCHAR(10)", "PrÃ©lÃ¨vement - ClÃ© IBAN"),
+                ("prelevement_iban", "VARCHAR(100)", "PrÃ©lÃ¨vement - ClÃ© IBAN"),
+                ("prelevement_bic", "VARCHAR(100)", "PrÃ©lÃ¨vement - BIC"),
+                ("prelevement_reference_mandat", "VARCHAR(300)", "PrÃ©lÃ¨vement - RÃ©fÃ©rence mandat"),
+                ("prelevement_date_mandat", "DATE", "PrÃ©lÃ¨vement - Date mandat"),
+                ("prelevement_memo", "VARCHAR(450)", "PrÃ©lÃ¨vement - MÃ©mo"),
                 ("email_factures", "VARCHAR(450)", "Adresse Email pour envoi des factures"),
-                ("email_recus", "VARCHAR(450)", "Adresse Email pour envoi des reçus de règlements"),
-                ("email_depots", "VARCHAR(450)", "Adresse Email pour avis d'encaissement des règlements"),
-                ("titulaire_helios", "INTEGER", "IDindividu du titulaire Hélios"),
+                ("email_recus", "VARCHAR(450)", "Adresse Email pour envoi des reÃ§us de rÃ¨glements"),
+                ("email_depots", "VARCHAR(450)", "Adresse Email pour avis d'encaissement des rÃ¨glements"),
+                ("titulaire_helios", "INTEGER", "IDindividu du titulaire HÃ©lios"),
                 ("code_comptable", "VARCHAR(450)", "Code comptable pour facturation et export logiciels compta"),
-                ("idtiers_helios", "VARCHAR(300)", "IDtiers pour Hélios"),
-                ("natidtiers_helios", "INTEGER", "Nature IDtiers pour Hélios"),
-                ("reftiers_helios", "VARCHAR(300)", "Référence locale du tiers pour Hélios"),
-                ("cattiers_helios", "INTEGER", "Catégorie de tiers pour Hélios"),
-                ("natjur_helios", "INTEGER", "Nature juridique du tiers pour Hélios"),
+                ("idtiers_helios", "VARCHAR(300)", "IDtiers pour HÃ©lios"),
+                ("natidtiers_helios", "INTEGER", "Nature IDtiers pour HÃ©lios"),
+                ("reftiers_helios", "VARCHAR(300)", "RÃ©fÃ©rence locale du tiers pour HÃ©lios"),
+                ("cattiers_helios", "INTEGER", "CatÃ©gorie de tiers pour HÃ©lios"),
+                ("natjur_helios", "INTEGER", "Nature juridique du tiers pour HÃ©lios"),
                 ("autorisation_cafpro", "INTEGER", "Autorisation de consultation CAFPRO (0/1)"),
                 ("autre_adresse_facturation", "VARCHAR(450)", "Autre adresse de facturation"),
                 ("etat", "VARCHAR(50)", "Etat"),
 
-                ("refus_pub", "INTEGER", "Refus de publicités papier"),
-                ("refus_mel", "INTEGER", "Refus de publicités demat"),
-                ("adresse_intitule", "VARCHAR(40)", "libellé de la famille pour les adresses"),
+                ("refus_pub", "INTEGER", "Refus de publicitÃ©s papier"),
+                ("refus_mel", "INTEGER", "Refus de publicitÃ©s demat"),
+                ("adresse_intitule", "VARCHAR(40)", "libellÃ© de la famille pour les adresses"),
                 ("adresse_individu", "INTEGER", "Individu dont l'adresse est celle de la famille"),
-                ("aides_vacances", "TINYINT", "famille bénéficiaire d'aides par le passé"),
+                ("aides_vacances", "TINYINT", "famille bÃ©nÃ©ficiaire d'aides par le passÃ©"),
                 ], # Les familles
     
     "rattachements":[
@@ -154,7 +154,7 @@ DB_DATA = {
                 ("IDfamille", "INTEGER", "IDfamille objet du rattachement"),
                 ("IDcategorie", "INTEGER", "IDcategorie du rattachement (responsable|enfant|contact)"),
                 ("titulaire", "INTEGER", "=1 si individu est titulaire de la fiche famille"),
-                ], # Les rattachements à une ou plusieurs familles
+                ], # Les rattachements Ã  une ou plusieurs familles
             
     "types_maladies":[     ("IDtype_maladie", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID type_maladie"),
                 ("nom", "VARCHAR(100)", "Nom de la maladie"),
@@ -163,83 +163,83 @@ DB_DATA = {
             
     "types_vaccins":[       ("IDtype_vaccin", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID type_vaccin"),
                 ("nom", "VARCHAR(100)", "Nom du vaccin"),
-                ("duree_validite", "VARCHAR(50)", "Durée de validité"),
+                ("duree_validite", "VARCHAR(50)", "DurÃ©e de validitÃ©"),
                 ], # Les types de vaccins
             
     "vaccins_maladies":[  ("IDvaccins_maladies", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID vaccins_maladies"),
                 ("IDtype_vaccin", "INTEGER", "IDtype_vaccin"),
                 ("IDtype_maladie", "INTEGER", "IDtype_maladie"),
-                ], # Liens entre les vaccins et les maladies concernées
+                ], # Liens entre les vaccins et les maladies concernÃ©es
             
-    "medecins":[              ("IDmedecin", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID du médecin"),
-                ("nom", "VARCHAR(100)", "Nom de famille du médecin"),
-                ("prenom", "VARCHAR(100)", "Prénom du médecin"),
-                ("rue_resid", "VARCHAR(255)", "Adresse du médecin"),
-                ("cp_resid", "VARCHAR(10)", "Code postal du médecin"),
-                ("ville_resid", "VARCHAR(100)", "Ville du médecin"),  
-                ("tel_cabinet", "VARCHAR(50)", "Tel du cabinet du médecin"),  
-                ("tel_mobile", "VARCHAR(50)", "Tel du mobile du médecin"),  
-                ], # Les médecins
+    "medecins":[              ("IDmedecin", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID du mÃ©decin"),
+                ("nom", "VARCHAR(100)", "Nom de famille du mÃ©decin"),
+                ("prenom", "VARCHAR(100)", "PrÃ©nom du mÃ©decin"),
+                ("rue_resid", "VARCHAR(255)", "Adresse du mÃ©decin"),
+                ("cp_resid", "VARCHAR(10)", "Code postal du mÃ©decin"),
+                ("ville_resid", "VARCHAR(100)", "Ville du mÃ©decin"),  
+                ("tel_cabinet", "VARCHAR(50)", "Tel du cabinet du mÃ©decin"),  
+                ("tel_mobile", "VARCHAR(50)", "Tel du mobile du mÃ©decin"),  
+                ], # Les mÃ©decins
             
     "vaccins":[                 ("IDvaccin", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID du vaccin"),
-                ("IDindividu", "INTEGER", "ID de l'individu concerné"),
-                ("IDtype_vaccin", "INTEGER", "ID du vaccin concerné"),
+                ("IDindividu", "INTEGER", "ID de l'individu concernÃ©"),
+                ("IDtype_vaccin", "INTEGER", "ID du vaccin concernÃ©"),
                 ("date", "DATE", "date du vaccin"),
                 ], # Les vaccins des individus    
             
-    "problemes_sante":[   ("IDprobleme", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID du probleme de santé"),
+    "problemes_sante":[   ("IDprobleme", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID du probleme de santÃ©"),
                 ("IDindividu", "INTEGER", "ID de l'individu"),
-                ("IDtype", "INTEGER", "ID du type de problème"),
-                ("intitule", "VARCHAR(100)", "Intitulé du problème"),
-                ("date_debut", "DATE", "Date de début du problème"),
-                ("date_fin", "DATE", "Date de fin du problème"),
-                ("description", "VARCHAR(2000)", "Description du problème"),
-                ("traitement_medical", "INTEGER", "Traitement médical (1/0)"),
-                ("description_traitement", "VARCHAR(2000)", "Description du traitement médical"),
-                ("date_debut_traitement", "DATE", "Date de début du traitement"),
+                ("IDtype", "INTEGER", "ID du type de problÃ¨me"),
+                ("intitule", "VARCHAR(100)", "IntitulÃ© du problÃ¨me"),
+                ("date_debut", "DATE", "Date de dÃ©but du problÃ¨me"),
+                ("date_fin", "DATE", "Date de fin du problÃ¨me"),
+                ("description", "VARCHAR(2000)", "Description du problÃ¨me"),
+                ("traitement_medical", "INTEGER", "Traitement mÃ©dical (1/0)"),
+                ("description_traitement", "VARCHAR(2000)", "Description du traitement mÃ©dical"),
+                ("date_debut_traitement", "DATE", "Date de dÃ©but du traitement"),
                 ("date_fin_traitement", "DATE", "Date de fin du traitement"),
                 ("eviction", "INTEGER", "Eviction (1/0)"),
-                ("date_debut_eviction", "DATE", "Date de début de l'éviction"),
-                ("date_fin_eviction", "DATE", "Date de fin de l'éviction"),
+                ("date_debut_eviction", "DATE", "Date de dÃ©but de l'Ã©viction"),
+                ("date_fin_eviction", "DATE", "Date de fin de l'Ã©viction"),
                 ("diffusion_listing_enfants", "INTEGER", "Diffusion listing enfants (1/0)"),
                 ("diffusion_listing_conso", "INTEGER", "Diffusion listing consommations (1/0)"),
                 ("diffusion_listing_repas", "INTEGER", "Diffusion commande des repas (1/0)"),
-                ], # Les problèmes de santé des individus  
+                ], # Les problÃ¨mes de santÃ© des individus  
             
     "vacances":[              ("IDvacance", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID periode vacances"),
-                ("nom", "VARCHAR(100)", "Nom de la période de vacances"),
-                ("annee", "INTEGER", "Année de la période de vacances"),
-                ("date_debut", "DATE", "Date de début"),
+                ("nom", "VARCHAR(100)", "Nom de la pÃ©riode de vacances"),
+                ("annee", "INTEGER", "AnnÃ©e de la pÃ©riode de vacances"),
+                ("date_debut", "DATE", "Date de dÃ©but"),
                 ("date_fin", "DATE", "Date de fin"),
                 ], # Calendrier des jours de vacances
             
-    "jours_feries":[           ("IDferie", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID jour férié"),
-                ("type", "VARCHAR(10)", "Type de jour férié : fixe ou variable"),
-                ("nom", "VARCHAR(100)", "Nom du jour férié"),
+    "jours_feries":[           ("IDferie", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID jour fÃ©riÃ©"),
+                ("type", "VARCHAR(10)", "Type de jour fÃ©riÃ© : fixe ou variable"),
+                ("nom", "VARCHAR(100)", "Nom du jour fÃ©riÃ©"),
                 ("jour", "INTEGER", "Jour de la DATE"),
                 ("mois", "INTEGER", "Mois de la DATE"),
-                ("annee", "INTEGER", "Année de la DATE"),
-                ], # Calendrier des jours fériés variables et fixes
+                ("annee", "INTEGER", "AnnÃ©e de la DATE"),
+                ], # Calendrier des jours fÃ©riÃ©s variables et fixes
             
-    "categories_travail":[   ("IDcategorie", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID catégorie socio-professionnelle"),
-                ("nom", "VARCHAR(100)", "Nom de la catégorie"),
-                ], # Catégories socio-professionnelles des individus
+    "categories_travail":[   ("IDcategorie", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID catÃ©gorie socio-professionnelle"),
+                ("nom", "VARCHAR(100)", "Nom de la catÃ©gorie"),
+                ], # CatÃ©gories socio-professionnelles des individus
             
-    "types_pieces":[        ("IDtype_piece", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID type pièce"),
-                ("nom", "VARCHAR(100)", "Nom de la pièce"),
+    "types_pieces":[        ("IDtype_piece", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID type piÃ¨ce"),
+                ("nom", "VARCHAR(100)", "Nom de la piÃ¨ce"),
                 ("public", "VARCHAR(12)", "Public (individu ou famille)"),
-                ("duree_validite", "VARCHAR(50)", "Durée de validité"),
-                ("valide_rattachement", "INTEGER", "(0|1) Valide même si individu rattaché à une autre famille"),
-                ], # Types de pièces
+                ("duree_validite", "VARCHAR(50)", "DurÃ©e de validitÃ©"),
+                ("valide_rattachement", "INTEGER", "(0|1) Valide mÃªme si individu rattachÃ© Ã  une autre famille"),
+                ], # Types de piÃ¨ces
             
-    "pieces":[                  ("IDpiece", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID Pièce"),
+    "pieces":[                  ("IDpiece", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID PiÃ¨ce"),
                 ("IDtype_piece", "INTEGER", "IDtype_piece"),
                 ("IDindividu", "INTEGER", "IDindividu"),
                 ("IDfamille", "INTEGER", "IDfamille"),
-                ("date_debut", "DATE", "Date de début"),
+                ("date_debut", "DATE", "Date de dÃ©but"),
                 ("date_fin", "DATE", "Date de fin"),
-                ("titre", "VARCHAR(200)", "Titre de la pièce"),
-                ], # Pièces rattachées aux individus ou familles
+                ("titre", "VARCHAR(200)", "Titre de la piÃ¨ce"),
+                ], # PiÃ¨ces rattachÃ©es aux individus ou familles
             
     "organisateur":[          ("IDorganisateur", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID Organisateur"),
                 ("nom", "VARCHAR(200)", "Nom de l'organisateur"),
@@ -250,26 +250,26 @@ DB_DATA = {
                 ("fax", "VARCHAR(50)", "Fax travail"),  
                 ("mail", "VARCHAR(100)", "Email organisateur"),  
                 ("site", "VARCHAR(100)", "Adresse site internet"),  
-                ("num_agrement", "VARCHAR(100)", "Numéro d'agrément"),  
-                ("num_siret", "VARCHAR(100)", "Numéro SIRET"),  
+                ("num_agrement", "VARCHAR(100)", "NumÃ©ro d'agrÃ©ment"),  
+                ("num_siret", "VARCHAR(100)", "NumÃ©ro SIRET"),  
                 ("code_ape", "VARCHAR(100)", "Code APE"),
                 ("logo", "BLOB", "Logo de l'organisateur en binaire"),
-                ("gps", "VARCHAR(200)", "Coordonnées GPS au format 'lat;long' "),
+                ("gps", "VARCHAR(200)", "CoordonnÃ©es GPS au format 'lat;long' "),
                 ], # Organisateur
             
     "responsables_activite":[("IDresponsable", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID Responsable"),
-                ("IDactivite", "INTEGER", "ID de l'activité concernée"),
+                ("IDactivite", "INTEGER", "ID de l'activitÃ© concernÃ©e"),
                 ("sexe", "VARCHAR(10)", "Sexe de l'individu (H/F)"),
                 ("nom", "VARCHAR(200)", "Nom du responsable"),
                 ("fonction", "VARCHAR(200)", "Fonction"),
-                ("defaut", "INTEGER", "(0/1) Responsable sélectionné par défaut"),
-                ("logo_update", "VARCHAR(50)", "Horodatage de la dernière modification du logo"),
-                ], # Responsables de l'activité
+                ("defaut", "INTEGER", "(0/1) Responsable sÃ©lectionnÃ© par dÃ©faut"),
+                ("logo_update", "VARCHAR(50)", "Horodatage de la derniÃ¨re modification du logo"),
+                ], # Responsables de l'activitÃ©
             
-    "activites":[("IDactivite", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID Activité"),
-                ("nom", "VARCHAR(200)", "Nom complet de l'activité"),
-                ("abrege", "VARCHAR(50)", "Nom abrégé de l'activité"),
-                ("coords_org", "INTEGER", "(0/1) Coordonnées identiques à l'organisateur"),
+    "activites":[("IDactivite", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID ActivitÃ©"),
+                ("nom", "VARCHAR(200)", "Nom complet de l'activitÃ©"),
+                ("abrege", "VARCHAR(50)", "Nom abrÃ©gÃ© de l'activitÃ©"),
+                ("coords_org", "INTEGER", "(0/1) CoordonnÃ©es identiques Ã  l'organisateur"),
                 ("rue", "VARCHAR(200)", "Adresse"),
                 ("cp", "VARCHAR(10)", "Code postal"),
                 ("ville", "VARCHAR(100)", "Ville"),  
@@ -277,45 +277,45 @@ DB_DATA = {
                 ("fax", "VARCHAR(50)", "Fax travail"),  
                 ("mail", "VARCHAR(100)", "Email"),  
                 ("site", "VARCHAR(100)", "Adresse site internet"),
-                ("logo_org", "INTEGER", "(0/1) Logo identique à l'organisateur"),
-                ("logo", "LONGBLOB", "Logo de l'activité en binaire"),
-                ("date_debut", "DATE", "Date de début de validité"),
-                ("date_fin", "DATE", "Date de fin de validité"),
+                ("logo_org", "INTEGER", "(0/1) Logo identique Ã  l'organisateur"),
+                ("logo", "LONGBLOB", "Logo de l'activitÃ© en binaire"),
+                ("date_debut", "DATE", "Date de dÃ©but de validitÃ©"),
+                ("date_fin", "DATE", "Date de fin de validitÃ©"),
                 ("public", "VARCHAR(20)", "Liste du public"),
                 ("vaccins_obligatoires", "INTEGER", "(0/1) Vaccins obligatoires pour l'individu inscrit"),
-                ("date_creation", "DATE", "Date de création de l'activité"),
+                ("date_creation", "DATE", "Date de crÃ©ation de l'activitÃ©"),
                 ("nbre_inscrits_max", "INTEGER", "Nombre d'inscrits max"),
-                ("code_comptable", "VARCHAR(10)", "Code analytique à ajouter au compte lors d'export logiciels compta"),
+                ("code_comptable", "VARCHAR(10)", "Code analytique Ã  ajouter au compte lors d'export logiciels compta"),
                 ("psu_activation", "INTEGER", "Mode PSU : Activation"),
-                ("psu_unite_prevision", "INTEGER", "Mode PSU : IDunite prévision"),
-                ("psu_unite_presence", "INTEGER", "Mode PSU : IDunite présence"),
-                ("psu_tarif_forfait", "INTEGER", "Mode PSU : IDtarif forfait-crédit"),
+                ("psu_unite_prevision", "INTEGER", "Mode PSU : IDunite prÃ©vision"),
+                ("psu_unite_presence", "INTEGER", "Mode PSU : IDunite prÃ©sence"),
+                ("psu_tarif_forfait", "INTEGER", "Mode PSU : IDtarif forfait-crÃ©dit"),
                 ("psu_etiquette_rtt", "INTEGER", "Mode PSU : IDetiquette Absences RTT"),
-                ("portail_inscriptions_affichage", "INTEGER", "Inscriptions autorisées sur le portail (0/1)"),
-                ("portail_inscriptions_date_debut", "DATETIME", "Inscriptions autorisées - début d'affichage"),
-                ("portail_inscriptions_date_fin", "DATETIME", "Inscriptions autorisées - fin d'affichage"),
-                ("portail_reservations_affichage", "INTEGER", "Réservations autorisées sur le portail (0/1)"),
-                ("portail_reservations_limite", "VARCHAR(100)", "Date limite de modification d'une réservation"),
-                ("portail_reservations_absenti", "VARCHAR(100)", "Application d'une absence injustifiée"),
-                ("portail_unites_multiples", "INTEGER", "Sélection multiple d'unités autorisée (0/1)"),
-                ("regie", "INTEGER", "ID de la régie associée"),
+                ("portail_inscriptions_affichage", "INTEGER", "Inscriptions autorisÃ©es sur le portail (0/1)"),
+                ("portail_inscriptions_date_debut", "DATETIME", "Inscriptions autorisÃ©es - dÃ©but d'affichage"),
+                ("portail_inscriptions_date_fin", "DATETIME", "Inscriptions autorisÃ©es - fin d'affichage"),
+                ("portail_reservations_affichage", "INTEGER", "RÃ©servations autorisÃ©es sur le portail (0/1)"),
+                ("portail_reservations_limite", "VARCHAR(100)", "Date limite de modification d'une rÃ©servation"),
+                ("portail_reservations_absenti", "VARCHAR(100)", "Application d'une absence injustifiÃ©e"),
+                ("portail_unites_multiples", "INTEGER", "SÃ©lection multiple d'unitÃ©s autorisÃ©e (0/1)"),
+                ("regie", "INTEGER", "ID de la rÃ©gie associÃ©e"),
                 ("code_produit_local", "VARCHAR(200)", "Code produit local pour export compta"),
                 ("inscriptions_multiples", "INTEGER", "Autoriser les inscriptions multiples (0/1)"),
-                ("code_transport", "VARCHAR(10)", "Code analytique des transports liés à l'activitéà ajouter au compte lors d'export logiciels compta"),
-                ], # Activités
+                ("code_transport", "VARCHAR(10)", "Code analytique des transports liÃ©s Ã  l'activitÃ©Ã  ajouter au compte lors d'export logiciels compta"),
+                ], # ActivitÃ©s
             
-    "agrements":[            ("IDagrement", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID Agrément"),
-                ("IDactivite", "INTEGER", "ID de l'activité concernée"),
-                ("agrement", "VARCHAR(200)", "Numéro d'agrément"),
-                ("date_debut", "DATE", "Date de début de validité"),
-                ("date_fin", "DATE", "Date de fin de validité"),
-                ], # Agréments de l'activité
+    "agrements":[            ("IDagrement", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID AgrÃ©ment"),
+                ("IDactivite", "INTEGER", "ID de l'activitÃ© concernÃ©e"),
+                ("agrement", "VARCHAR(200)", "NumÃ©ro d'agrÃ©ment"),
+                ("date_debut", "DATE", "Date de dÃ©but de validitÃ©"),
+                ("date_fin", "DATE", "Date de fin de validitÃ©"),
+                ], # AgrÃ©ments de l'activitÃ©
 
     "groupes":[
                 ("IDgroupe", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID Groupe"),
-                ("IDactivite", "INTEGER", "ID de l'activité concernée"),
+                ("IDactivite", "INTEGER", "ID de l'activitÃ© concernÃ©e"),
                 ("nom", "VARCHAR(200)", "Nom du groupe"),
-                ("abrege", "VARCHAR(100)", "Nom abrégé du groupe"),
+                ("abrege", "VARCHAR(100)", "Nom abrÃ©gÃ© du groupe"),
                 ("ordre", "INTEGER", "Ordre"),
                 ("nbre_inscrits_max", "INTEGER", "Nombre d'inscrits max"),
                 ("ageMini", "INTEGER", "Age minimum pour le groupe"),
@@ -324,20 +324,20 @@ DB_DATA = {
                 ("campeur","TINYINT", "0 anim, 1 campeur, 2 autre")
                 ], # Groupes
 
-    "pieces_activites":[    ("IDpiece_activite", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID Pièce activité"),
-                ("IDactivite", "INTEGER", "ID de l'activité concernée"),
-                ("IDtype_piece", "INTEGER", "ID du type de pièce à fournir"),
-                ], # Pièces à fournir pour une activité
+    "pieces_activites":[    ("IDpiece_activite", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID PiÃ¨ce activitÃ©"),
+                ("IDactivite", "INTEGER", "ID de l'activitÃ© concernÃ©e"),
+                ("IDtype_piece", "INTEGER", "ID du type de piÃ¨ce Ã  fournir"),
+                ], # PiÃ¨ces Ã  fournir pour une activitÃ©
 
-    "cotisations_activites":[("IDcotisation_activite", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID Cotisation activité"),
-                ("IDactivite", "INTEGER", "ID de l'activité concernée"),
-                ("IDtype_cotisation", "INTEGER", "ID du type de cotisation à fournir"),
-                ], # Cotisations à avoir pour une activité
+    "cotisations_activites":[("IDcotisation_activite", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID Cotisation activitÃ©"),
+                ("IDactivite", "INTEGER", "ID de l'activitÃ© concernÃ©e"),
+                ("IDtype_cotisation", "INTEGER", "ID du type de cotisation Ã  fournir"),
+                ], # Cotisations Ã  avoir pour une activitÃ©
     
     "renseignements_activites":[("IDrenseignement", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID Renseignement"),
-                ("IDactivite", "INTEGER", "ID de l'activité concernée"),
-                ("IDtype_renseignement", "INTEGER", "ID du type de renseignement à fournir"),
-                ], # Informations à renseigner par les individus pour une activité
+                ("IDactivite", "INTEGER", "ID de l'activitÃ© concernÃ©e"),
+                ("IDtype_renseignement", "INTEGER", "ID du type de renseignement Ã  fournir"),
+                ], # Informations Ã  renseigner par les individus pour une activitÃ©
     
     "restaurateurs":[        ("IDrestaurateur", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID Restaurateur"),
                 ("nom", "VARCHAR(200)", "Nom du restaurateur"),
@@ -349,114 +349,114 @@ DB_DATA = {
                 ("mail", "VARCHAR(100)", "Email"),  
                 ], # Restaurateurs
     
-    "unites":[                   ("IDunite", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID Unité"),
-                ("IDactivite", "INTEGER", "ID de l'activité concernée"),
+    "unites":[                   ("IDunite", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID UnitÃ©"),
+                ("IDactivite", "INTEGER", "ID de l'activitÃ© concernÃ©e"),
                 ("ordre", "INTEGER", "Ordre"),
-                ("nom", "VARCHAR(200)", "Nom de l'unité"),
-                ("abrege", "VARCHAR(50)", "Nom abrégé"),
+                ("nom", "VARCHAR(200)", "Nom de l'unitÃ©"),
+                ("abrege", "VARCHAR(50)", "Nom abrÃ©gÃ©"),
                 ("type", "VARCHAR(20)", "Type (unitaire/horaire)"),
                 ("heure_debut", "DATE", "Horaire minimum"),
-                ("heure_debut_fixe", "INTEGER", "Heure de début fixe (0/1)"),
+                ("heure_debut_fixe", "INTEGER", "Heure de dÃ©but fixe (0/1)"),
                 ("heure_fin", "DATE", "Horaire maximal"),  
                 ("heure_fin_fixe", "INTEGER", "Heure de fin fixe (0/1)"),
                 ("repas", "INTEGER", "Repas inclus (0/1)"),  
                 ("IDrestaurateur", "INTEGER", "IDrestaurateur"),
-                ("date_debut", "DATE", "Date de début de validité"),  
-                ("date_fin", "DATE", "Date de fin de validité"),
+                ("date_debut", "DATE", "Date de dÃ©but de validitÃ©"),  
+                ("date_fin", "DATE", "Date de fin de validitÃ©"),
                 ("touche_raccourci", "VARCHAR(30)", "Touche de raccourci pour la grille de saisie"), 
                 ("largeur", "INTEGER", "Largeur de colonne en pixels"),
-                ("coeff", "VARCHAR(50)", "Coeff pour état global"),
-                ("autogen_active", "INTEGER", "Autogénération activée (0/1)"),
-                ("autogen_conditions", "VARCHAR(400)", "Conditions de l'autogénération"),
-                ("autogen_parametres", "VARCHAR(400)", "Paramètres de l'autogénération"),
-                ], # Unités
+                ("coeff", "VARCHAR(50)", "Coeff pour Ã©tat global"),
+                ("autogen_active", "INTEGER", "AutogÃ©nÃ©ration activÃ©e (0/1)"),
+                ("autogen_conditions", "VARCHAR(400)", "Conditions de l'autogÃ©nÃ©ration"),
+                ("autogen_parametres", "VARCHAR(400)", "ParamÃ¨tres de l'autogÃ©nÃ©ration"),
+                ], # UnitÃ©s
     
-    "unites_groupes":[      ("IDunite_groupe", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID Unité_groupe"),
-                ("IDunite", "INTEGER", "ID de l'unité concernée"),
-                ("IDgroupe", "INTEGER", "ID du groupe associé"),  
-                ], # Groupes concernés par l'unité
+    "unites_groupes":[      ("IDunite_groupe", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID UnitÃ©_groupe"),
+                ("IDunite", "INTEGER", "ID de l'unitÃ© concernÃ©e"),
+                ("IDgroupe", "INTEGER", "ID du groupe associÃ©"),  
+                ], # Groupes concernÃ©s par l'unitÃ©
     
-    "unites_incompat":[    ("IDunite_incompat", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID Unité_incompat"),
-                ("IDunite", "INTEGER", "ID de l'unité concernée"),
-                ("IDunite_incompatible", "INTEGER", "ID de l'unité incompatible"),  
-                ], # Unités incompatibles entre elles
+    "unites_incompat":[    ("IDunite_incompat", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID UnitÃ©_incompat"),
+                ("IDunite", "INTEGER", "ID de l'unitÃ© concernÃ©e"),
+                ("IDunite_incompatible", "INTEGER", "ID de l'unitÃ© incompatible"),  
+                ], # UnitÃ©s incompatibles entre elles
     
-    "unites_remplissage":[("IDunite_remplissage", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID Unité_remplissage"),
-                ("IDactivite", "INTEGER", "ID de l'activité concernée"),
+    "unites_remplissage":[("IDunite_remplissage", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID UnitÃ©_remplissage"),
+                ("IDactivite", "INTEGER", "ID de l'activitÃ© concernÃ©e"),
                 ("ordre", "INTEGER", "Ordre"),
-                ("nom", "VARCHAR(200)", "Nom de l'unité de remplissage"),
-                ("abrege", "VARCHAR(50)", "Nom abrégé"),
-                ("date_debut", "DATE", "Date de début de validité"),  
-                ("date_fin", "DATE", "Date de fin de validité"),
+                ("nom", "VARCHAR(200)", "Nom de l'unitÃ© de remplissage"),
+                ("abrege", "VARCHAR(50)", "Nom abrÃ©gÃ©"),
+                ("date_debut", "DATE", "Date de dÃ©but de validitÃ©"),  
+                ("date_fin", "DATE", "Date de fin de validitÃ©"),
                 ("seuil_alerte", "INTEGER", "Seuil d'alerte de remplissage"),
                 ("heure_min", "DATE", "Plage horaire conditionnelle - Heure min"),
                 ("heure_max", "DATE", "Plage horaire conditionnelle - Heure max"),  
                 ("afficher_page_accueil", "INTEGER", "Afficher dans le cadre Effectifs de la page d'accueil"),
                 ("afficher_grille_conso", "INTEGER", "Afficher dans la grille des conso"),
-                ("etiquettes", "VARCHAR(450)", "Etiquettes associées"),
+                ("etiquettes", "VARCHAR(450)", "Etiquettes associÃ©es"),
                 ("largeur", "INTEGER", "Largeur de colonne en pixels"),
-                ], # Unités de remplissage
+                ], # UnitÃ©s de remplissage
     
-    "unites_remplissage_unites":[("IDunite_remplissage_unite", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID Unité_remplissage_unite"),
-                ("IDunite_remplissage", "INTEGER", "ID de l'unité de remplissage concernée"),
-                ("IDunite", "INTEGER", "ID de l'unité associée"),  
-                ], # Unités associées aux unités de remplissage
+    "unites_remplissage_unites":[("IDunite_remplissage_unite", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID UnitÃ©_remplissage_unite"),
+                ("IDunite_remplissage", "INTEGER", "ID de l'unitÃ© de remplissage concernÃ©e"),
+                ("IDunite", "INTEGER", "ID de l'unitÃ© associÃ©e"),  
+                ], # UnitÃ©s associÃ©es aux unitÃ©s de remplissage
                 
     "ouvertures":[             ("IDouverture", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID ouverture"),
-                ("IDactivite", "INTEGER", "ID de l'activité concernée"),
-                ("IDunite", "INTEGER", "ID de l'unité concernée"),
-                ("IDgroupe", "INTEGER", "ID du groupe concerné"),
+                ("IDactivite", "INTEGER", "ID de l'activitÃ© concernÃ©e"),
+                ("IDunite", "INTEGER", "ID de l'unitÃ© concernÃ©e"),
+                ("IDgroupe", "INTEGER", "ID du groupe concernÃ©"),
                 ("date", "DATE", "Date de l'ouverture"),  
-                ], # Jours de fonctionnement des unités
+                ], # Jours de fonctionnement des unitÃ©s
                 
     "remplissage":[          ("IDremplissage", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID remplissage"),
-                ("IDactivite", "INTEGER", "ID de l'activité concernée"),
-                ("IDunite_remplissage", "INTEGER", "ID de l'unité de remplissage concernée"),
-                ("IDgroupe", "INTEGER", "ID du groupe concerné"),
+                ("IDactivite", "INTEGER", "ID de l'activitÃ© concernÃ©e"),
+                ("IDunite_remplissage", "INTEGER", "ID de l'unitÃ© de remplissage concernÃ©e"),
+                ("IDgroupe", "INTEGER", "ID du groupe concernÃ©"),
                 ("date", "DATE", "Date de l'ouverture"),
                 ("places", "INTEGER", "Nbre de places"),  
-                ], # Nbre de places maxi pour chaque unité de remplissage
+                ], # Nbre de places maxi pour chaque unitÃ© de remplissage
     
-    "categories_tarifs":[    ("IDcategorie_tarif", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID Catégorie de tarif"),
-                ("IDactivite", "INTEGER", "ID de l'activité concernée"),
-                ("nom", "VARCHAR(200)", "Nom de la catégorie"),
+    "categories_tarifs":[    ("IDcategorie_tarif", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID CatÃ©gorie de tarif"),
+                ("IDactivite", "INTEGER", "ID de l'activitÃ© concernÃ©e"),
+                ("nom", "VARCHAR(200)", "Nom de la catÃ©gorie"),
                 ("campeur", "TINYINT", "Compter dans les effectifs O anim, 1 campeur, 2 autre(enfants personnel...)"),
-         ], # Catégories de tarifs
+         ], # CatÃ©gories de tarifs
     
     "categories_tarifs_villes":[("IDville", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID Ville"),
-                ("IDcategorie_tarif", "INTEGER", "ID de la catégorie de tarif concernée"),
+                ("IDcategorie_tarif", "INTEGER", "ID de la catÃ©gorie de tarif concernÃ©e"),
                 ("cp", "VARCHAR(10)", "Code postal"),
                 ("nom", "VARCHAR(100)", "Nom de la ville"),
-                ], # Villes rattachées aux catégories de tarifs
+                ], # Villes rattachÃ©es aux catÃ©gories de tarifs
     
     "noms_tarifs":[           ("IDnom_tarif", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID nom tarif"),
-                ("IDactivite", "INTEGER", "ID de l'activité concernée"),
-                ("IDcategorie_tarif", "INTEGER", "ID categorie_tarif rattachée"),
+                ("IDactivite", "INTEGER", "ID de l'activitÃ© concernÃ©e"),
+                ("IDcategorie_tarif", "INTEGER", "ID categorie_tarif rattachÃ©e"),
                 ("nom", "VARCHAR(200)", "Nom du tarif"),
                 ], # Noms des tarifs
     
     "tarifs":[                    ("IDtarif", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID tarif"),
-                ("IDactivite", "INTEGER", "ID de l'activité concernée"),
+                ("IDactivite", "INTEGER", "ID de l'activitÃ© concernÃ©e"),
                 ("type", "VARCHAR(50)", "Type de tarif"),
-                ("IDcategorie_tarif", "INTEGER", "ID categorie_tarif rattachée"),
+                ("IDcategorie_tarif", "INTEGER", "ID categorie_tarif rattachÃ©e"),
                 ("IDnom_tarif", "INTEGER", "ID nom du tarif"),
-                ("date_debut", "DATE", "Date de début de validité"),
-                ("date_fin", "DATE", "Date de fin de validité"),  
+                ("date_debut", "DATE", "Date de dÃ©but de validitÃ©"),
+                ("date_fin", "DATE", "Date de fin de validitÃ©"),  
                 ("condition_nbre_combi", "INTEGER", ""),
-                ("condition_periode", "VARCHAR(100)", "Type de tarif (prédéfini ou automatique)"),
+                ("condition_periode", "VARCHAR(100)", "Type de tarif (prÃ©dÃ©fini ou automatique)"),
                 ("condition_nbre_jours", "INTEGER", ""),
                 ("condition_conso_facturees", "INTEGER", ""),
                 ("condition_dates_continues", "INTEGER", ""),
                 ("forfait_saisie_manuelle", "INTEGER", "Saisie manuelle du forfait possible (0/1)"),
                 ("forfait_saisie_auto", "INTEGER", "Saisie automatique du forfait quand inscription (0/1)"),
                 ("forfait_suppression_auto", "INTEGER", "Suppression manuelle impossible (0/1)"),
-                ("methode", "VARCHAR(50)", "Code de la méthode de calcul"),
-                ("categories_tarifs", "VARCHAR(300)", "Catégories de tarifs rattachées à ce tarif"),
-                ("groupes", "VARCHAR(300)", "Groupes rattachés à ce tarif"),
-                ("forfait_duree", "VARCHAR(50)", "Durée du forfait"),
-                ("forfait_beneficiaire", "VARCHAR(50)", "Bénéficiaire du forfait (famille|individu)"),
-                ("cotisations", "VARCHAR(300)", "Cotisations rattachées à ce tarif"),
-                ("caisses", "VARCHAR(300)", "Caisses rattachées à ce tarif"),
+                ("methode", "VARCHAR(50)", "Code de la mÃ©thode de calcul"),
+                ("categories_tarifs", "VARCHAR(300)", "CatÃ©gories de tarifs rattachÃ©es Ã  ce tarif"),
+                ("groupes", "VARCHAR(300)", "Groupes rattachÃ©s Ã  ce tarif"),
+                ("forfait_duree", "VARCHAR(50)", "DurÃ©e du forfait"),
+                ("forfait_beneficiaire", "VARCHAR(50)", "BÃ©nÃ©ficiaire du forfait (famille|individu)"),
+                ("cotisations", "VARCHAR(300)", "Cotisations rattachÃ©es Ã  ce tarif"),
+                ("caisses", "VARCHAR(300)", "Caisses rattachÃ©es Ã  ce tarif"),
                 ("description", "VARCHAR(450)", "Description du tarif"),
                 ("jours_scolaires", "VARCHAR(100)", "Jours scolaires"),
                 ("jours_vacances", "VARCHAR(100)", "Jours de vacances"),
@@ -465,12 +465,12 @@ DB_DATA = {
                 ("tva", "FLOAT", "Taux TVA"),
                 ("code_compta", "VARCHAR(200)", "Code comptable pour export vers logiciels de compta"),
                 ("date_facturation", "VARCHAR(450)", "Date de facturation de la prestation"),
-                ("etiquettes", "VARCHAR(450)", "Etiquettes rattachées à ce tarif"),
-                ("etats", "VARCHAR(150)", "Etats de consommations rattachés à ce tarif"),
+                ("etiquettes", "VARCHAR(450)", "Etiquettes rattachÃ©es Ã  ce tarif"),
+                ("etats", "VARCHAR(150)", "Etats de consommations rattachÃ©s Ã  ce tarif"),
                 ("IDtype_quotient", "INTEGER", "ID du type de quotient"),
                 ("label_prestation", "VARCHAR(300)", "Label de la prestation"),
-                ("IDevenement", "INTEGER", "ID de l'évènement associé"),
-                ("IDproduit", "INTEGER", "ID du produit associé"),
+                ("IDevenement", "INTEGER", "ID de l'Ã©vÃ¨nement associÃ©"),
+                ("IDproduit", "INTEGER", "ID du produit associÃ©"),
                 ("code_produit_local", "VARCHAR(200)", "Code produit local pour export compta"),
                 ], # Tarifs
     
@@ -478,21 +478,21 @@ DB_DATA = {
                 ("IDtarif", "INTEGER", "ID du tarif"),
                 ("type", "VARCHAR(50)", "Type de combinaison"),
                 ("date", "DATE", "Date si dans forfait"),
-                ("quantite_max", "INTEGER", "Quantité max d'unités"),
-                ("IDgroupe", "INTEGER", "ID du groupe concerné"),
-                ], # Obsolète Combinaisons d'unités pour les tarifs
+                ("quantite_max", "INTEGER", "QuantitÃ© max d'unitÃ©s"),
+                ("IDgroupe", "INTEGER", "ID du groupe concernÃ©"),
+                ], # ObsolÃ¨te Combinaisons d'unitÃ©s pour les tarifs
     
     "combi_tarifs_unites":[("IDcombi_tarif_unite", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID combinaison de tarif"),
                 ("IDcombi_tarif", "INTEGER", "ID du combi_tarif"),
                 ("IDtarif", "INTEGER", "ID du tarif"),
-                ("IDunite", "INTEGER", "ID de l'unité"),
-                ], # Obsolète Combinaisons d'unités pour les tarifs
+                ("IDunite", "INTEGER", "ID de l'unitÃ©"),
+                ], # ObsolÃ¨te Combinaisons d'unitÃ©s pour les tarifs
     
     "tarifs_lignes":          [("IDligne", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID ligne de tarif"),
-                ("IDactivite", "INTEGER", "ID de l'activité concernée"),
+                ("IDactivite", "INTEGER", "ID de l'activitÃ© concernÃ©e"),
                 ("IDtarif", "INTEGER", "ID du tarif"),
-                ("code", "VARCHAR(50)", "Code de la méthode"),
-                ("num_ligne", "INTEGER", "Numéro de ligne"),
+                ("code", "VARCHAR(50)", "Code de la mÃ©thode"),
+                ("num_ligne", "INTEGER", "NumÃ©ro de ligne"),
                 ("tranche", "VARCHAR(10)", "Nom de tranche"),
                 ("qf_min", "FLOAT", "Montant QF min"),
                 ("qf_max", "FLOAT", "Montant QF max"),
@@ -507,190 +507,190 @@ DB_DATA = {
                 ("coefficient", "FLOAT", "Coefficient"),
                 ("montant_min", "FLOAT", "Montant mini pour le calcul par taux d'effort"),
                 ("montant_max", "FLOAT", "Montant maxi pour le calcul par taux d'effort"),
-                ("heure_debut_min", "DATE", "Heure début min pour unités horaires"),  
-                ("heure_debut_max", "DATE", "Heure début max pour unités horaires"),  
-                ("heure_fin_min", "DATE", "Heure fin min pour unités horaires"),  
-                ("heure_fin_max", "DATE", "Heure fin max pour unités horaires"), 
-                ("duree_min", "DATE", "Durée min pour unités horaires"), 
-                ("duree_max", "DATE", "Durée min pour unités horaires"), 
+                ("heure_debut_min", "DATE", "Heure dÃ©but min pour unitÃ©s horaires"),  
+                ("heure_debut_max", "DATE", "Heure dÃ©but max pour unitÃ©s horaires"),  
+                ("heure_fin_min", "DATE", "Heure fin min pour unitÃ©s horaires"),  
+                ("heure_fin_max", "DATE", "Heure fin max pour unitÃ©s horaires"), 
+                ("duree_min", "DATE", "DurÃ©e min pour unitÃ©s horaires"), 
+                ("duree_max", "DATE", "DurÃ©e min pour unitÃ©s horaires"), 
                 ("date", "DATE", "Date conditionnelle"), 
-                ("label", "VARCHAR(300)", "Label personnalisé pour la prestation"), 
-                ("temps_facture", "DATE", "Temps facturé pour la CAF"), 
-                ("unite_horaire", "DATE", "Unité horaire pour base de calcul selon coefficient"), 
-                ("duree_seuil", "DATE", "Durée seuil"), 
-                ("duree_plafond", "DATE", "Durée plafond"), 
+                ("label", "VARCHAR(300)", "Label personnalisÃ© pour la prestation"), 
+                ("temps_facture", "DATE", "Temps facturÃ© pour la CAF"), 
+                ("unite_horaire", "DATE", "UnitÃ© horaire pour base de calcul selon coefficient"), 
+                ("duree_seuil", "DATE", "DurÃ©e seuil"), 
+                ("duree_plafond", "DATE", "DurÃ©e plafond"), 
                 ("taux", "FLOAT", "Taux d'effort"), 
-                ("ajustement", "FLOAT", "Ajustement (majoration/déduction)"), 
+                ("ajustement", "FLOAT", "Ajustement (majoration/dÃ©duction)"), 
                 ("montant_questionnaire", "INTEGER", "IDquestion de la table questionnaires"),
                 ("revenu_min", "FLOAT", "Montant revenu min"),
                 ("revenu_max", "FLOAT", "Montant revenu max"),
                 ("IDmodele", "INTEGER", "IDmodele de prestation"),
-                ], # Obsolète Lignes du tableau de calcul de tarifs
+                ], # ObsolÃ¨te Lignes du tableau de calcul de tarifs
                 
     "inscriptions":[           ("IDinscription", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID inscription"),
                 ("IDindividu", "INTEGER", "ID de l'individu"),
                 ("IDfamille", "INTEGER", "ID de la famille"),
-                ("IDactivite", "INTEGER", "ID de l'activité"),
+                ("IDactivite", "INTEGER", "ID de l'activitÃ©"),
                 ("IDgroupe", "INTEGER", "ID du groupe"),
-                ("IDcategorie_tarif", "INTEGER", "ID de la catégorie de tarif"),
-                ("IDcompte_payeur", "INTEGER", "ID du compte payeur par défaut"), 
+                ("IDcategorie_tarif", "INTEGER", "ID de la catÃ©gorie de tarif"),
+                ("IDcompte_payeur", "INTEGER", "ID du compte payeur par dÃ©faut"), 
                 ("date_inscription", "DATE", "Date de l'inscription"),
                 ("parti", "INTEGER", "(0/1) est parti"),
-                ("date_desinscription", "DATE", "Date de désinscription"),
+                ("date_desinscription", "DATE", "Date de dÃ©sinscription"),
                 ("statut", "VARCHAR(100)", "Statut de l'inscription"),
-                ("jours", "INTEGER", "Nbre de jours forcé"),
-                ], # Inscriptions des individus à des activités
+                ("jours", "INTEGER", "Nbre de jours forcÃ©"),
+                ], # Inscriptions des individus Ã  des activitÃ©s
     
     "consommations":[    ("IDconso", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID consommation"),
                 ("IDindividu", "INTEGER", "ID de l'individu"),
                 ("IDinscription", "INTEGER", "ID de l'inscription"),
-                ("IDactivite", "INTEGER", "ID de l'activité"),
+                ("IDactivite", "INTEGER", "ID de l'activitÃ©"),
                 ("date", "DATE", "Date de la consommation"),
-                ("IDunite", "INTEGER", "ID de l'unité"),
+                ("IDunite", "INTEGER", "ID de l'unitÃ©"),
                 ("IDgroupe", "INTEGER", "ID du groupe"),
-                ("heure_debut", "DATE", "Heure min pour unités horaires"),  
-                ("heure_fin", "DATE", "Heure max pour unités horaires"),  
+                ("heure_debut", "DATE", "Heure min pour unitÃ©s horaires"),  
+                ("heure_fin", "DATE", "Heure max pour unitÃ©s horaires"),  
                 ("etat", "VARCHAR(20)", "Etat"),
-                ("verrouillage", "INTEGER", "1 si la consommation est verrouillée"),
+                ("verrouillage", "INTEGER", "1 si la consommation est verrouillÃ©e"),
                 ("date_saisie", "DATE", "Date de saisie de la consommation"),
                 ("IDutilisateur", "INTEGER", "Utilisateur qui a fait la saisie"),
-                ("IDcategorie_tarif", "INTEGER", "ID de la catégorie de tarif"), 
+                ("IDcategorie_tarif", "INTEGER", "ID de la catÃ©gorie de tarif"), 
                 ("IDcompte_payeur", "INTEGER", "ID du compte payeur"),
                 ("IDprestation", "INTEGER", "ID de la prestation"),
                 ("forfait", "INTEGER", "Type de forfait : 0 : Aucun | 1 : Suppr possible | 2 : Suppr impossible"),
-                ("quantite", "INTEGER", "Quantité de consommations"),
+                ("quantite", "INTEGER", "QuantitÃ© de consommations"),
                 ("etiquettes", "VARCHAR(50)", "Etiquettes"),
-                ("IDevenement", "INTEGER", "ID de l'évènement"),
-                ("badgeage_debut", "DATETIME", "Date et heure de badgeage du début"),
+                ("IDevenement", "INTEGER", "ID de l'Ã©vÃ¨nement"),
+                ("badgeage_debut", "DATETIME", "Date et heure de badgeage du dÃ©but"),
                 ("badgeage_fin", "DATETIME", "Date et heure de badgeage de fin"),
                 ], # Consommations
     
     "memo_journee":[      ("IDmemo", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID memo"),
                 ("IDindividu", "INTEGER", "ID de l'individu"),
                 ("date", "DATE", "Date"),
-                ("texte", "VARCHAR(200)", "Texte du mémo"),
+                ("texte", "VARCHAR(200)", "Texte du mÃ©mo"),
                 ("couleur", "VARCHAR(50)", "Couleur"),
-                ], # Mémo journées
+                ], # MÃ©mo journÃ©es
     
     "prestations":[           ("IDprestation", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID prestation"),
                 ("IDcompte_payeur", "INTEGER", "ID du compte payeur"),
                 ("date", "DATE", "Date de la prestation"),
-                ("categorie", "VARCHAR(50)", "Catégorie de la prestation"),
+                ("categorie", "VARCHAR(50)", "CatÃ©gorie de la prestation"),
                 ("label", "VARCHAR(200)", "Label de la prestation"),
-                ("montant_initial", "FLOAT", "Montant de la prestation AVANT déductions"),
+                ("montant_initial", "FLOAT", "Montant de la prestation AVANT dÃ©ductions"),
                 ("montant", "FLOAT", "Montant de la prestation"),
-                ("IDactivite", "INTEGER", "ID de l'activité"),
+                ("IDactivite", "INTEGER", "ID de l'activitÃ©"),
                 ("IDtarif", "INTEGER", "ID du tarif"),
                 ("IDfacture", "INTEGER", "ID de la facture"),
-                ("IDfamille", "INTEGER", "ID de la famille concernée"),
-                ("IDindividu", "INTEGER", "ID de l'individu concerné"),
+                ("IDfamille", "INTEGER", "ID de la famille concernÃ©e"),
+                ("IDindividu", "INTEGER", "ID de l'individu concernÃ©"),
                 ("forfait", "INTEGER", "Type de forfait : 0 : Aucun | 1 : Suppr possible | 2 : Suppr impossible"),
-                ("temps_facture", "DATE", "Temps facturé format 00:00"),  
-                ("IDcategorie_tarif", "INTEGER", "ID de la catégorie de tarif"),
-                ("forfait_date_debut", "DATE", "Date de début de forfait"),
+                ("temps_facture", "DATE", "Temps facturÃ© format 00:00"),  
+                ("IDcategorie_tarif", "INTEGER", "ID de la catÃ©gorie de tarif"),
+                ("forfait_date_debut", "DATE", "Date de dÃ©but de forfait"),
                 ("forfait_date_fin", "DATE", "Date de fin de forfait"),
-                ("reglement_frais", "INTEGER", "ID du règlement"),
+                ("reglement_frais", "INTEGER", "ID du rÃ¨glement"),
                 ("tva", "FLOAT", "Taux TVA"),
                 ("code_compta", "VARCHAR(200)", "Code comptable pour export vers logiciels de compta"),
-                ("IDcontrat", "INTEGER", "ID du contrat associé"),
+                ("IDcontrat", "INTEGER", "ID du contrat associÃ©"),
                 ("date_valeur", "DATE", "Date de valeur comptable de la prestation"),
-                ("IDdonnee", "INTEGER", "ID d'une donnée associée"),
+                ("IDdonnee", "INTEGER", "ID d'une donnÃ©e associÃ©e"),
                 ("code_produit_local", "VARCHAR(200)", "Code produit local pour export compta"),
                 ("compta", "INTEGER", "Pointeur de transfert en compta"),
                 ], # Prestations
     
     "comptes_payeurs":[  ("IDcompte_payeur", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID compte_payeur"),
-                ("IDfamille", "INTEGER", "ID de la famille concernée"),
-                ("IDindividu", "INTEGER", "ID de l'individu concerné"),
+                ("IDfamille", "INTEGER", "ID de la famille concernÃ©e"),
+                ("IDindividu", "INTEGER", "ID de l'individu concernÃ©"),
                 ], # Comptes payeurs
     
-    "modes_reglements":[("IDmode", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID mode de règlement"),
+    "modes_reglements":[("IDmode", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID mode de rÃ¨glement"),
                 ("label", "VARCHAR(100)", "Label du mode"),
                 ("image", "LONGBLOB", "Image du mode"),
-                ("numero_piece", "VARCHAR(10)", "Numéro de pièce (None|ALPHA|NUM)"),
-                ("nbre_chiffres", "INTEGER", "Nbre de chiffres du numéro"),
+                ("numero_piece", "VARCHAR(10)", "NumÃ©ro de piÃ¨ce (None|ALPHA|NUM)"),
+                ("nbre_chiffres", "INTEGER", "Nbre de chiffres du numÃ©ro"),
                 ("frais_gestion", "VARCHAR(10)", "Frais de gestion None|LIBRE|FIXE|PRORATA"),
                 ("frais_montant", "FLOAT", "Montant fixe des frais"),
                 ("frais_pourcentage", "FLOAT", "Prorata des frais"),
-                ("frais_arrondi", "VARCHAR(20)", "Méthode d'arrondi"),
+                ("frais_arrondi", "VARCHAR(20)", "MÃ©thode d'arrondi"),
                 ("frais_label", "VARCHAR(200)", "Label de la prestation"),
                 ("type_comptable", "VARCHAR(200)", "Type comptable (banque ou caisse)"),
                 ("code_compta", "VARCHAR(200)", "Code comptable pour export vers logiciels de compta"),
-                ("IDcompte", "INTEGER","Code du compte bancaire par défaut pour dépots"),
-           ], # Modes de règlements
+                ("IDcompte", "INTEGER","Code du compte bancaire par dÃ©faut pour dÃ©pots"),
+           ], # Modes de rÃ¨glements
     
     "emetteurs":[             ("IDemetteur", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID Emetteur"),
-                ("IDmode", "INTEGER", "ID du mode concerné"),
-                ("nom", "VARCHAR(200)", "Nom de l'émetteur"),
+                ("IDmode", "INTEGER", "ID du mode concernÃ©"),
+                ("nom", "VARCHAR(200)", "Nom de l'Ã©metteur"),
                 ("image", "LONGBLOB", "Image de l'emetteur"),
-                ], # Emetteurs pour les modes de règlements
+                ], # Emetteurs pour les modes de rÃ¨glements
     
     "payeurs":[                ("IDpayeur", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID Payeur"),
-                ("IDcompte_payeur", "INTEGER", "ID du compte payeur concerné"),
+                ("IDcompte_payeur", "INTEGER", "ID du compte payeur concernÃ©"),
                 ("nom", "VARCHAR(100)", "Nom du payeur"),
                 ], # Payeurs
     
     "comptes_bancaires":[("IDcompte", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID Compte"),
-                ("nom", "VARCHAR(100)", "Intitulé du compte"),
-                ("numero", "VARCHAR(50)", "Numéro du compte"),
-                ("defaut", "INTEGER", "(0/1) Compte sélectionné par défaut"),
+                ("nom", "VARCHAR(100)", "IntitulÃ© du compte"),
+                ("numero", "VARCHAR(50)", "NumÃ©ro du compte"),
+                ("defaut", "INTEGER", "(0/1) Compte sÃ©lectionnÃ© par dÃ©faut"),
                 ("raison", "VARCHAR(400)", "Raison sociale"),
-                ("code_etab", "VARCHAR(400)", "Code établissement"),
+                ("code_etab", "VARCHAR(400)", "Code Ã©tablissement"),
                 ("code_guichet", "VARCHAR(400)", "Code guichet"),
-                ("code_nne", "VARCHAR(400)", "Code NNE pour prélèvements auto."),
-                ("cle_rib", "VARCHAR(400)", "Clé RIB pour prélèvements auto."),
-                ("cle_iban", "VARCHAR(400)", "Clé IBAN pour prélèvements auto."),
-                ("iban", "VARCHAR(400)", "Numéro IBAN pour prélèvements auto."),
-                ("bic", "VARCHAR(400)", "Numéro BIC pour prélèvements auto."),
-                ("code_ics", "VARCHAR(400)", "Code NNE pour prélèvements auto."),
+                ("code_nne", "VARCHAR(400)", "Code NNE pour prÃ©lÃ¨vements auto."),
+                ("cle_rib", "VARCHAR(400)", "ClÃ© RIB pour prÃ©lÃ¨vements auto."),
+                ("cle_iban", "VARCHAR(400)", "ClÃ© IBAN pour prÃ©lÃ¨vements auto."),
+                ("iban", "VARCHAR(400)", "NumÃ©ro IBAN pour prÃ©lÃ¨vements auto."),
+                ("bic", "VARCHAR(400)", "NumÃ©ro BIC pour prÃ©lÃ¨vements auto."),
+                ("code_ics", "VARCHAR(400)", "Code NNE pour prÃ©lÃ¨vements auto."),
                 ("dft_titulaire", "VARCHAR(400)", "Titulaire du compte DFT"),
-                ("dft_iban", "VARCHAR(400)", "Numéro IBAN du compte DFT"),
+                ("dft_iban", "VARCHAR(400)", "NumÃ©ro IBAN du compte DFT"),
                 ], # Comptes bancaires de l'organisateur
                 
-    "reglements":[            ("IDreglement", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID Règlement"),
+    "reglements":[            ("IDreglement", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID RÃ¨glement"),
                 ("IDcompte_payeur", "INTEGER", "ID du compte payeur"),
-                ("date", "DATE", "Date d'émission du règlement"),
-                ("IDmode", "INTEGER", "ID du mode de règlement"),
-                ("IDemetteur", "INTEGER", "ID de l'émetteur du règlement"),
-                ("numero_piece", "VARCHAR(30)", "Numéro de pièce"),
-                ("montant", "FLOAT", "Montant du règlement"),
+                ("date", "DATE", "Date d'Ã©mission du rÃ¨glement"),
+                ("IDmode", "INTEGER", "ID du mode de rÃ¨glement"),
+                ("IDemetteur", "INTEGER", "ID de l'Ã©metteur du rÃ¨glement"),
+                ("numero_piece", "VARCHAR(30)", "NumÃ©ro de piÃ¨ce"),
+                ("montant", "FLOAT", "Montant du rÃ¨glement"),
                 ("IDpayeur", "INTEGER", "ID du payeur"),
                 ("observations", "VARCHAR(200)", "Observations"),
-                ("numero_quittancier", "VARCHAR(30)", "Numéro de quittancier"),
+                ("numero_quittancier", "VARCHAR(30)", "NumÃ©ro de quittancier"),
                 ("IDprestation_frais", "INTEGER", "ID de la prestation de frais de gestion"),
                 ("IDcompte", "INTEGER", "ID du compte bancaire pour l'encaissement"),
-                ("date_differe", "DATE", "Date de l'encaissement différé"),
+                ("date_differe", "DATE", "Date de l'encaissement diffÃ©rÃ©"),
                 ("encaissement_attente", "INTEGER", "(0/1) Encaissement en attente"),
-                ("IDdepot", "INTEGER", "ID du dépôt"),
-                ("date_saisie", "DATE", "Date de saisie du règlement"),
+                ("IDdepot", "INTEGER", "ID du dÃ©pÃ´t"),
+                ("date_saisie", "DATE", "Date de saisie du rÃ¨glement"),
                 ("IDutilisateur", "INTEGER", "Utilisateur qui a fait la saisie"),
-                ("IDprelevement", "INTEGER", "ID du prélèvement"),
-                ("avis_depot", "DATE", "Date de l'envoi de l'avis de dépôt"),
-                ("IDpiece", "INTEGER", "complément à IDdepot, no ligne dans dépôt"),
+                ("IDprelevement", "INTEGER", "ID du prÃ©lÃ¨vement"),
+                ("avis_depot", "DATE", "Date de l'envoi de l'avis de dÃ©pÃ´t"),
+                ("IDpiece", "INTEGER", "complÃ©ment Ã  IDdepot, no ligne dans dÃ©pÃ´t"),
                 ("compta", "INTEGER", "Pointeur de transfert en compta"),
-                ], # Règlements
+                ], # RÃ¨glements
     
     "ventilation":[("IDventilation", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID Ventilation"),
                 ("IDcompte_payeur", "INTEGER", "ID du compte payeur"),
-                ("IDreglement", "INTEGER", "ID du règlement"),
+                ("IDreglement", "INTEGER", "ID du rÃ¨glement"),
                 ("IDprestation", "INTEGER", "ID de la prestation"),
                 ("montant", "FLOAT", "Montant de la ventilation"),
                 ("lettrage", "VARCHAR(64)", "Lettre de l'enregistrement"),
                 ], # Ventilation
     
-    "depots":[                  ("IDdepot", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID Dépôt"),
-                ("date", "DATE", "Date du dépôt"),
-                ("nom", "VARCHAR(200)", "Nom du dépôt"),
-                ("verrouillage", "INTEGER", "(0/1) Verrouillage du dépôt"),
+    "depots":[                  ("IDdepot", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID DÃ©pÃ´t"),
+                ("date", "DATE", "Date du dÃ©pÃ´t"),
+                ("nom", "VARCHAR(200)", "Nom du dÃ©pÃ´t"),
+                ("verrouillage", "INTEGER", "(0/1) Verrouillage du dÃ©pÃ´t"),
                 ("IDcompte", "INTEGER", "ID du compte d'encaissement"),
                 ("observations", "VARCHAR(500)", "Observations"),
                 ("code_compta", "VARCHAR(200)", "Code comptable pour export vers logiciels de compta"),
-                ], # Dépôts
+                ], # DÃ©pÃ´ts
     
     "quotients":[              ("IDquotient", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID Quotient familial"),
                 ("IDfamille", "INTEGER", "ID de la famille"),
-                ("date_debut", "DATE", "Date de début de validité"),
-                ("date_fin", "DATE", "Date de fin de validité"),
+                ("date_debut", "DATE", "Date de dÃ©but de validitÃ©"),
+                ("date_fin", "DATE", "Date de fin de validitÃ©"),
                 ("quotient", "INTEGER", "Quotient familial"),
                 ("observations", "VARCHAR(500)", "Observations"),
                 ("revenu", "FLOAT", "Montant du revenu"),
@@ -699,116 +699,116 @@ DB_DATA = {
     
     "caisses":[                ("IDcaisse", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID Caisse"),
                 ("nom", "VARCHAR(255)", "Nom de la caisse"),
-                ("IDregime", "INTEGER", "Régime social affilié"),
+                ("IDregime", "INTEGER", "RÃ©gime social affiliÃ©"),
                 ], # Caisses d'allocations
     
-    "regimes":[                ("IDregime", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID Régime"),
-                ("nom", "VARCHAR(255)", "Nom du régime social"),
-                ], # Régimes sociaux
+    "regimes":[                ("IDregime", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID RÃ©gime"),
+                ("nom", "VARCHAR(255)", "Nom du rÃ©gime social"),
+                ], # RÃ©gimes sociaux
     
     "aides":[                    ("IDaide", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID Aide"),
                 ("IDfamille", "INTEGER", "ID de la famille"),
-                ("IDactivite", "INTEGER", "ID de l'activité"),
+                ("IDactivite", "INTEGER", "ID de l'activitÃ©"),
                 ("nom", "VARCHAR(200)", "Nom de l'aide"),
-                ("date_debut", "DATE", "Date de début de validité"),
-                ("date_fin", "DATE", "Date de fin de validité"),
+                ("date_debut", "DATE", "Date de dÃ©but de validitÃ©"),
+                ("date_fin", "DATE", "Date de fin de validitÃ©"),
                 ("IDcaisse", "INTEGER", "ID de la caisse"),
                 ("montant_max", "FLOAT", "Montant maximal de l'aide"),
                 ("nbre_dates_max", "INTEGER", "Nbre maximal de DATEs"),
                 ("jours_scolaires", "VARCHAR(50)", "Jours scolaires"),
                 ("jours_vacances", "VARCHAR(50)", "Jours de vacances"),
-                ], # Aides journalières
+                ], # Aides journaliÃ¨res
     
-    "aides_beneficiaires":[("IDaide_beneficiaire", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID bénéficiaire"),
+    "aides_beneficiaires":[("IDaide_beneficiaire", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID bÃ©nÃ©ficiaire"),
                 ("IDaide", "INTEGER", "ID de l'aide"),
                 ("IDindividu", "INTEGER", "ID de l'individu"),
-                ], # Bénéficiaires des aides journalières
+                ], # BÃ©nÃ©ficiaires des aides journaliÃ¨res
     
     "aides_montants":[    ("IDaide_montant", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID Aide montant"),
                 ("IDaide", "INTEGER", "ID de l'aide"),
                 ("montant", "FLOAT", "Montant"),
-                ], # Montants des aides journalières
+                ], # Montants des aides journaliÃ¨res
     
     "aides_combinaisons":[("IDaide_combi", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID Combinaison"),
                 ("IDaide", "INTEGER", "ID de l'aide"),
                 ("IDaide_montant", "INTEGER", "ID de l'aide"),
-                ], # Combinaisons d'unités pour les aides journalières
+                ], # Combinaisons d'unitÃ©s pour les aides journaliÃ¨res
     
-    "aides_combi_unites":[("IDaide_combi_unite", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID unité pour Combinaison"),
+    "aides_combi_unites":[("IDaide_combi_unite", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID unitÃ© pour Combinaison"),
                 ("IDaide", "INTEGER", "ID de l'aide"),
                 ("IDaide_combi", "INTEGER", "ID de la combinaison"),
-                ("IDunite", "INTEGER", "ID de l'unité"),
-                ], # Unités des combinaisons pour les aides journalières
+                ("IDunite", "INTEGER", "ID de l'unitÃ©"),
+                ], # UnitÃ©s des combinaisons pour les aides journaliÃ¨res
     
-    "deductions":[           ("IDdeduction", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID déduction"),
+    "deductions":[           ("IDdeduction", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID dÃ©duction"),
                 ("IDprestation", "INTEGER", "ID de la prestation"),
                 ("IDcompte_payeur", "INTEGER", "IDcompte_payeur"),
-                ("date", "DATE", "Date de la déduction"),
+                ("date", "DATE", "Date de la dÃ©duction"),
                 ("montant", "FLOAT", "Montant"),
-                ("label", "VARCHAR(200)", "Label de la déduction"),
+                ("label", "VARCHAR(200)", "Label de la dÃ©duction"),
                 ("IDaide", "INTEGER", "ID de l'aide"),
-                ], # Déductions pour les prestations
+                ], # DÃ©ductions pour les prestations
     
     "types_cotisations":[  ("IDtype_cotisation", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID type cotisation"),
                 ("nom", "VARCHAR(200)", "Nom de la cotisation"),
                 ("type", "VARCHAR(50)", "Type de cotisation (individu/famille)"),
-                ("carte", "INTEGER", "(0/1) Est une carte d'adhérent"),
-                ("defaut", "INTEGER", "(0/1) Cotisation sélectionnée par défaut"),
+                ("carte", "INTEGER", "(0/1) Est une carte d'adhÃ©rent"),
+                ("defaut", "INTEGER", "(0/1) Cotisation sÃ©lectionnÃ©e par dÃ©faut"),
                 ("code_comptable", "VARCHAR(450)", "Code comptable pour facturation et export logiciels compta"),
                 ("code_produit_local", "VARCHAR(200)", "Code produit local pour export compta"),
                 ], # Types de cotisations
     
-    "unites_cotisations":[ ("IDunite_cotisation", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID unité cotisation"),
+    "unites_cotisations":[ ("IDunite_cotisation", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID unitÃ© cotisation"),
                 ("IDtype_cotisation", "INTEGER", "ID du type de cotisation"),
-                ("date_debut", "DATE", "Date de début de validité"),
-                ("date_fin", "DATE", "Date de fin de validité"),
-                ("nom", "VARCHAR(200)", "Nom de l'unité de cotisation"),
+                ("date_debut", "DATE", "Date de dÃ©but de validitÃ©"),
+                ("date_fin", "DATE", "Date de fin de validitÃ©"),
+                ("nom", "VARCHAR(200)", "Nom de l'unitÃ© de cotisation"),
                 ("montant", "FLOAT", "Montant"),
                 ("label_prestation", "VARCHAR(200)", "Label de la prestation"),
-                ("defaut", "INTEGER", "(0/1) Unité sélectionnée par défaut"),
-                ("duree", "VARCHAR(100)", "Durée de validité"),
-                ], # Unités de cotisation
+                ("defaut", "INTEGER", "(0/1) UnitÃ© sÃ©lectionnÃ©e par dÃ©faut"),
+                ("duree", "VARCHAR(100)", "DurÃ©e de validitÃ©"),
+                ], # UnitÃ©s de cotisation
     
     "cotisations":[            ("IDcotisation", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID cotisation"),
                 ("IDfamille", "INTEGER", "ID de la famille"),
                 ("IDindividu", "INTEGER", "ID de l'individu"),
                 ("IDtype_cotisation", "INTEGER", "ID du type de cotisation"),
-                ("IDunite_cotisation", "INTEGER", "ID de l'unité de cotisation"),
+                ("IDunite_cotisation", "INTEGER", "ID de l'unitÃ© de cotisation"),
                 ("date_saisie", "DATE", "Date de saisie"),
                 ("IDutilisateur", "INTEGER", "ID de l'utilisateur"),
-                ("date_creation_carte", "DATE", "Date de création de la carte"),
-                ("numero", "VARCHAR(50)", "Numéro d'adhérent"),
-                ("IDdepot_cotisation", "INTEGER", "ID du dépôt des cotisations"),
-                ("date_debut", "DATE", "Date de début de validité"),
-                ("date_fin", "DATE", "Date de fin de validité"),
-                ("IDprestation", "INTEGER", "ID de la prestation associée"),
+                ("date_creation_carte", "DATE", "Date de crÃ©ation de la carte"),
+                ("numero", "VARCHAR(50)", "NumÃ©ro d'adhÃ©rent"),
+                ("IDdepot_cotisation", "INTEGER", "ID du dÃ©pÃ´t des cotisations"),
+                ("date_debut", "DATE", "Date de dÃ©but de validitÃ©"),
+                ("date_fin", "DATE", "Date de fin de validitÃ©"),
+                ("IDprestation", "INTEGER", "ID de la prestation associÃ©e"),
                 ("observations", "VARCHAR(1000)", "Observations"),
-                ("activites", "VARCHAR(450)", "Liste d'activités associées"),
+                ("activites", "VARCHAR(450)", "Liste d'activitÃ©s associÃ©es"),
                 ], # Cotisations
     
-    "depots_cotisations":[("IDdepot_cotisation", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID Dépôt Cotisation"),
-                ("date", "DATE", "Date du dépôt"),
-                ("nom", "VARCHAR(200)", "Nom du dépôt"),
-                ("verrouillage", "INTEGER", "(0/1) Verrouillage du dépôt"),
+    "depots_cotisations":[("IDdepot_cotisation", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID DÃ©pÃ´t Cotisation"),
+                ("date", "DATE", "Date du dÃ©pÃ´t"),
+                ("nom", "VARCHAR(200)", "Nom du dÃ©pÃ´t"),
+                ("verrouillage", "INTEGER", "(0/1) Verrouillage du dÃ©pÃ´t"),
                 ("observations", "VARCHAR(1000)", "Observations"),
-                ], # Dépôts de cotisations
+                ], # DÃ©pÃ´ts de cotisations
     
     "parametres":[           ("IDparametre", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID parametre"),
-                ("categorie", "VARCHAR(200)", "Catégorie"),
+                ("categorie", "VARCHAR(200)", "CatÃ©gorie"),
                 ("nom", "VARCHAR(200)", "Nom"),
                 ("parametre", "VARCHAR(100000)", "Parametre"),
-                ], # Paramètres
+                ], # ParamÃ¨tres
     
-    "types_groupes_activites":[("IDtype_groupe_activite", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID type groupe activité"),
+    "types_groupes_activites":[("IDtype_groupe_activite", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID type groupe activitÃ©"),
                 ("nom", "VARCHAR(255)", "Nom"),
                 ("observations", "VARCHAR(500)", "Observations"),
                 ("anaTransports", "VARCHAR(8)", "Analytique Transports"),
-                ], # Types de groupes d'activités
+                ], # Types de groupes d'activitÃ©s
     
-    "groupes_activites":[  ("IDgroupe_activite", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID type groupe activité"),
-                ("IDtype_groupe_activite", "INTEGER", "ID du groupe d'activité"),
-                ("IDactivite", "INTEGER", "ID de l'activité concernée"),
-                ], # Groupes d'activités
+    "groupes_activites":[  ("IDgroupe_activite", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID type groupe activitÃ©"),
+                ("IDtype_groupe_activite", "INTEGER", "ID du groupe d'activitÃ©"),
+                ("IDactivite", "INTEGER", "ID de l'activitÃ© concernÃ©e"),
+                ], # Groupes d'activitÃ©s
     
     "secteurs":[               ("IDsecteur", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID pays postal"),
                 ("nom", "VARCHAR(255)", "Nom du pays postal"),
@@ -824,27 +824,27 @@ DB_DATA = {
                 ], # Messages dans les factures
     
     "factures":[                ("IDfacture", "INTEGER PRIMARY KEY AUTOINCREMENT", "IDfacture"),
-                ("numero", "INTEGER", "Numéro de facture"),
+                ("numero", "INTEGER", "NumÃ©ro de facture"),
                 ("IDcompte_payeur", "INTEGER", "ID du compte payeur"),
-                ("date_edition", "DATE", "Date d'édition de la facture"),
-                ("date_echeance", "DATE", "Date d'échéance de la facture"),
-                ("activites", "VARCHAR(500)", "Liste des IDactivité séparées par ;"),
-                ("individus", "VARCHAR(500)", "Liste des IDindividus séparées par ;"),
-                ("IDutilisateur", "INTEGER", "Utilisateur qui a créé la facture"),
-                ("date_debut", "DATE", "Date de début de période"),
-                ("date_fin", "DATE", "Date de fin de période"),
-                ("total", "FLOAT", "Montant total de la période"),
-                ("regle", "FLOAT", "Montant réglé pour la période"),
-                ("solde", "FLOAT", "Solde à régler pour la période"),
+                ("date_edition", "DATE", "Date d'Ã©dition de la facture"),
+                ("date_echeance", "DATE", "Date d'Ã©chÃ©ance de la facture"),
+                ("activites", "VARCHAR(500)", "Liste des IDactivitÃ© sÃ©parÃ©es par ;"),
+                ("individus", "VARCHAR(500)", "Liste des IDindividus sÃ©parÃ©es par ;"),
+                ("IDutilisateur", "INTEGER", "Utilisateur qui a crÃ©Ã© la facture"),
+                ("date_debut", "DATE", "Date de dÃ©but de pÃ©riode"),
+                ("date_fin", "DATE", "Date de fin de pÃ©riode"),
+                ("total", "FLOAT", "Montant total de la pÃ©riode"),
+                ("regle", "FLOAT", "Montant rÃ©glÃ© pour la pÃ©riode"),
+                ("solde", "FLOAT", "Solde Ã  rÃ©gler pour la pÃ©riode"),
                 ("IDlot", "INTEGER", "ID du lot de factures"),
-                ("prestations", "VARCHAR(500)", "Libellé rappelant l'origine (non exploité)"),
+                ("prestations", "VARCHAR(500)", "LibellÃ© rappelant l'origine (non exploitÃ©)"),
                 ("etat", "VARCHAR(100)", "Etat de la facture"),
-                ("IDprefixe", "INTEGER", "ID du préfixe"),
-                ("IDregie", "INTEGER", "ID de la régie"),
+                ("IDprefixe", "INTEGER", "ID du prÃ©fixe"),
+                ("IDregie", "INTEGER", "ID de la rÃ©gie"),
                 ("mention1", "VARCHAR(300)", "Mention 1"),
                 ("mention2", "VARCHAR(300)", "Mention 2"),
                 ("mention3", "VARCHAR(300)", "Mention 3"),
-                ], # Factures éditées
+                ], # Factures Ã©ditÃ©es
     
     "textes_rappels":[      ("IDtexte", "INTEGER PRIMARY KEY AUTOINCREMENT", "IDtexte"),
                 ("label", "VARCHAR(255)", "Label du texte"),
@@ -857,19 +857,19 @@ DB_DATA = {
                 ], # Textes pour les lettres de rappel
     
     "rappels":[                 ("IDrappel", "INTEGER PRIMARY KEY AUTOINCREMENT", "IDrappel"),
-                ("numero", "INTEGER", "Numéro du rappel"),
+                ("numero", "INTEGER", "NumÃ©ro du rappel"),
                 ("IDcompte_payeur", "INTEGER", "ID du compte payeur"),
-                ("date_edition", "DATE", "Date d'édition du rappel"),
-                ("activites", "VARCHAR(500)", "Liste des IDactivité séparées par ;"),
-                ("IDutilisateur", "INTEGER", "Utilisateur qui a créé le rappel"),
+                ("date_edition", "DATE", "Date d'Ã©dition du rappel"),
+                ("activites", "VARCHAR(500)", "Liste des IDactivitÃ© sÃ©parÃ©es par ;"),
+                ("IDutilisateur", "INTEGER", "Utilisateur qui a crÃ©Ã© le rappel"),
                 ("IDtexte", "INTEGER", "ID du texte de rappel"),
-                ("date_reference", "DATE", "Date de référence"),
-                ("solde", "FLOAT", "Solde à régler"),
+                ("date_reference", "DATE", "Date de rÃ©fÃ©rence"),
+                ("solde", "FLOAT", "Solde Ã  rÃ©gler"),
                 ("date_min", "DATE", "Date min"),
                 ("date_max", "DATE", "Date max"),
                 ("IDlot", "INTEGER", "ID du lot de rappels"),
-                ("prestations", "VARCHAR(500)", "Liste des types de prestations intégrées"),
-                ], # Rappels édités
+                ("prestations", "VARCHAR(500)", "Liste des types de prestations intÃ©grÃ©es"),
+                ], # Rappels Ã©ditÃ©s
     
     "utilisateurs":[            ("IDutilisateur", "INTEGER PRIMARY KEY AUTOINCREMENT", "IDutilisateur"),
                 ("sexe", "VARCHAR(5)", "Sexe utilisateur"),
@@ -879,37 +879,37 @@ DB_DATA = {
                 ("profil", "VARCHAR(100)", "Profil (Administrateur ou utilisateur)"),
                 ("actif", "INTEGER", "Utilisateur actif"),
                 ("image", "VARCHAR(200)", "Images"),
-                ("mdpcrypt", "VARCHAR(200)", "Mot de passe crypté"),
+                ("mdpcrypt", "VARCHAR(200)", "Mot de passe cryptÃ©"),
                 ("internet_actif", "INTEGER", "(0/1) Compte internet actif"),
                 ("internet_identifiant", "VARCHAR(300)", "Code identifiant internet"),
                 ("internet_mdp", "VARCHAR(300)", "Mot de passe internet"),
                 ], # Utilisateurs
     
     "messages":[            ("IDmessage", "INTEGER PRIMARY KEY AUTOINCREMENT", "IDmessage"),
-                ("type", "VARCHAR(30)", "Type (instantané ou programmé)"),
-                ("IDcategorie", "INTEGER", "ID de la catégorie"),
+                ("type", "VARCHAR(30)", "Type (instantanÃ© ou programmÃ©)"),
+                ("IDcategorie", "INTEGER", "ID de la catÃ©gorie"),
                 ("date_saisie", "DATE", "Date de saisie"),
                 ("IDutilisateur", "INTEGER", "ID de l'utilisateur"),
                 ("date_parution", "DATE", "Date de parution"),
-                ("priorite", "VARCHAR(30)", "Priorité"),
+                ("priorite", "VARCHAR(30)", "PrioritÃ©"),
                 ("afficher_accueil", "INTEGER", "Afficher sur la page d'accueil"),
                 ("afficher_liste", "INTEGER", "Afficher sur la liste des conso"),
                 ("afficher_commande", "INTEGER", "Afficher sur la commande des repas"),
-                ("rappel", "INTEGER", "Rappel à l'ouverture du fichier"),
+                ("rappel", "INTEGER", "Rappel Ã  l'ouverture du fichier"),
                 ("IDfamille", "INTEGER", "IDfamille"),
                 ("IDindividu", "INTEGER", "IDindividu"),
                 ("nom", "VARCHAR(255)", "Nom de la famille ou de l'individu"),
                 ("texte", "VARCHAR(500)", "Texte du message"),
                 ("afficher_facture", "INTEGER", "Afficher sur les factures de la famille"),
-                ("rappel_famille", "INTEGER", "Rappel à l'ouverture de la fiche famille"),
+                ("rappel_famille", "INTEGER", "Rappel Ã  l'ouverture de la fiche famille"),
                 ], # Messages
     
     "messages_categories":[("IDcategorie", "INTEGER PRIMARY KEY AUTOINCREMENT", "IDcategorie"),
-                ("nom", "VARCHAR(255)", "Nom de la catégorie"),
-                ("priorite", "VARCHAR(30)", "Priorité"),
+                ("nom", "VARCHAR(255)", "Nom de la catÃ©gorie"),
+                ("priorite", "VARCHAR(30)", "PrioritÃ©"),
                 ("afficher_accueil", "INTEGER", "Afficher sur la page d'accueil"),
                 ("afficher_liste", "INTEGER", "Afficher sur la liste des conso"),
-                ], # Catégories de messages
+                ], # CatÃ©gories de messages
     
     "historique":[              ("IDaction", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID de l'action"),
                 ("date", "DATE", "Date de l'action"),
@@ -917,74 +917,74 @@ DB_DATA = {
                 ("IDutilisateur", "INTEGER", "ID de l'utilisateur"),
                 ("IDfamille", "INTEGER", "ID de la famille"),
                 ("IDindividu", "INTEGER", "ID de l'individu"),
-                ("IDcategorie", "INTEGER", "ID de la catégorie d'action"),
+                ("IDcategorie", "INTEGER", "ID de la catÃ©gorie d'action"),
                 ("action", "VARCHAR(500)", "Action"),
-                ("IDdonnee", "INTEGER", "Donnée associée à l'action"),
+                ("IDdonnee", "INTEGER", "DonnÃ©e associÃ©e Ã  l'action"),
                 ], # Historique
     
     "attestations":[           ("IDattestation", "INTEGER PRIMARY KEY AUTOINCREMENT", "IDattestation"),
-                ("numero", "INTEGER", "Numéro d'attestation"),
+                ("numero", "INTEGER", "NumÃ©ro d'attestation"),
                 ("IDfamille", "INTEGER", "ID de la famille"),
-                ("date_edition", "DATE", "Date d'édition de l'attestation"),
-                ("activites", "VARCHAR(450)", "Liste des IDactivité séparées par ;"),
-                ("individus", "VARCHAR(450)", "Liste des IDindividus séparées par ;"),
-                ("IDutilisateur", "INTEGER", "Utilisateur qui a créé l'attestation"),
-                ("date_debut", "DATE", "Date de début de période"),
-                ("date_fin", "DATE", "Date de fin de période"),
-                ("total", "FLOAT", "Montant total de la période"),
-                ("regle", "FLOAT", "Montant réglé pour la période"),
-                ("solde", "FLOAT", "Solde à régler pour la période"),
-                ], # Attestation de présence éditées
+                ("date_edition", "DATE", "Date d'Ã©dition de l'attestation"),
+                ("activites", "VARCHAR(450)", "Liste des IDactivitÃ© sÃ©parÃ©es par ;"),
+                ("individus", "VARCHAR(450)", "Liste des IDindividus sÃ©parÃ©es par ;"),
+                ("IDutilisateur", "INTEGER", "Utilisateur qui a crÃ©Ã© l'attestation"),
+                ("date_debut", "DATE", "Date de dÃ©but de pÃ©riode"),
+                ("date_fin", "DATE", "Date de fin de pÃ©riode"),
+                ("total", "FLOAT", "Montant total de la pÃ©riode"),
+                ("regle", "FLOAT", "Montant rÃ©glÃ© pour la pÃ©riode"),
+                ("solde", "FLOAT", "Solde Ã  rÃ©gler pour la pÃ©riode"),
+                ], # Attestation de prÃ©sence Ã©ditÃ©es
     
     "recus":[                   ("IDrecu", "INTEGER PRIMARY KEY AUTOINCREMENT", "IDrecu"),
-                ("numero", "INTEGER", "Numéro du recu"),
+                ("numero", "INTEGER", "NumÃ©ro du recu"),
                 ("IDfamille", "INTEGER", "ID de la famille"),
-                ("date_edition", "DATE", "Date d'édition du recu"),
-                ("IDutilisateur", "INTEGER", "Utilisateur qui a créé l'attestation"),
-                ("IDreglement", "INTEGER", "ID du règlement"),
-                ], # Recus de règlements
+                ("date_edition", "DATE", "Date d'Ã©dition du recu"),
+                ("IDutilisateur", "INTEGER", "Utilisateur qui a crÃ©Ã© l'attestation"),
+                ("IDreglement", "INTEGER", "ID du rÃ¨glement"),
+                ], # Recus de rÃ¨glements
     
     "adresses_mail":  [    ("IDadresse", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID"),
                 ("adresse", "VARCHAR(200)", "Adresse de messagerie"),
                 ("nom_adresse", "VARCHAR(200)", "Nom d'affichage de l'adresse de messagerie"),
                 ("motdepasse", "VARCHAR(200)", "Mot de passe si SSL"),
                 ("smtp", "VARCHAR(200)", "Adresse SMTP"),
-                ("port", "INTEGER", "Numéro du port"),
-                ("connexionssl", "INTEGER", "N'est plus utilisé !"),
-                ("defaut", "INTEGER", "Adresse utilisée par défaut (1/0)"),
-                ("connexionAuthentifiee", "INTEGER", "Authentification activée (1/0)"),
-                ("startTLS", "INTEGER", "startTLS activé (1/0)"),
+                ("port", "INTEGER", "NumÃ©ro du port"),
+                ("connexionssl", "INTEGER", "N'est plus utilisÃ© !"),
+                ("defaut", "INTEGER", "Adresse utilisÃ©e par dÃ©faut (1/0)"),
+                ("connexionAuthentifiee", "INTEGER", "Authentification activÃ©e (1/0)"),
+                ("startTLS", "INTEGER", "startTLS activÃ© (1/0)"),
                 ("utilisateur", "VARCHAR(200)", "Nom d'utilisateur"),
                 ("moteur", "VARCHAR(200)", "Moteur d'envoi"),
-                ("parametres", "VARCHAR(1000)", "Autres paramètres"),
-                ], # Adresses d'expéditeur de mail
+                ("parametres", "VARCHAR(1000)", "Autres paramÃ¨tres"),
+                ], # Adresses d'expÃ©diteur de mail
     
     "listes_diffusion":  [    ("IDliste", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID"),
                 ("nom", "VARCHAR(200)", "Nom de la liste de diffusion"),
-                ("abrege", "VARCHAR(8)", "Abrégé de la liste de diffusion"),
+                ("abrege", "VARCHAR(8)", "AbrÃ©gÃ© de la liste de diffusion"),
                 ], # Listes de diffusion
     
     "abonnements":    [    ("IDabonnement", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID"),
                 ("IDliste", "INTEGER", "ID de la liste de diffusion"),
-                ("IDindividu", "INTEGER", "ID de l'individu abonné"),
+                ("IDindividu", "INTEGER", "ID de l'individu abonnÃ©"),
                 ], # Abonnements aux listes de diffusion
     
     "documents_modeles":[("IDmodele", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID"),
-                ("nom", "VARCHAR(200)", "Nom du modèle"),
-                ("categorie", "VARCHAR(200)", "Catégorie du modèle (ex : facture)"),
+                ("nom", "VARCHAR(200)", "Nom du modÃ¨le"),
+                ("categorie", "VARCHAR(200)", "CatÃ©gorie du modÃ¨le (ex : facture)"),
                 ("supprimable", "INTEGER", "Est supprimable (1/0)"),
                 ("largeur", "INTEGER", "Largeur en mm"),
                 ("hauteur", "INTEGER", "Hauteur en mm"),
                 ("observations", "VARCHAR(400)", "Observations"),
-                ("IDfond", "INTEGER", "IDfond du modèle"),
-                ("defaut", "INTEGER", "Modèle utilisé par défaut (1/0)"),
-                ("IDdonnee", "INTEGER", "Donnée associée au document"),
-                ], # Modèles de documents
+                ("IDfond", "INTEGER", "IDfond du modÃ¨le"),
+                ("defaut", "INTEGER", "ModÃ¨le utilisÃ© par dÃ©faut (1/0)"),
+                ("IDdonnee", "INTEGER", "DonnÃ©e associÃ©e au document"),
+                ], # ModÃ¨les de documents
     
     "documents_objets":[ ("IDobjet", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID"),
-                ("IDmodele", "INTEGER", "ID du modèle rattaché"),
+                ("IDmodele", "INTEGER", "ID du modÃ¨le rattachÃ©"),
                 ("nom", "VARCHAR(200)", "Nom de l'objet"),
-                ("categorie", "VARCHAR(200)", "Catégorie d'objet (ex : rectangle)"),
+                ("categorie", "VARCHAR(200)", "CatÃ©gorie d'objet (ex : rectangle)"),
                 ("champ", "VARCHAR(200)", "Champ"),
                 ("ordre", "INTEGER", "Ordre"),
                 ("obligatoire", "INTEGER", "Est obligatoire (0/1)"),
@@ -1007,9 +1007,9 @@ DB_DATA = {
                 ("largeurMax", "INTEGER", "Largeur max"),
                 ("hauteurMin", "INTEGER", "Hauteur min"),
                 ("hauteurMax", "INTEGER", "Hauteur max"),
-                ("verrouillageLargeur", "INTEGER", "Hauteur verrouillée (0/1)"),
-                ("verrouillageHauteur", "INTEGER", "Hauteur verrouillée (0/1)"),
-                ("verrouillageProportions", "INTEGER", "Proportion verrouillée (0/1)"),
+                ("verrouillageLargeur", "INTEGER", "Hauteur verrouillÃ©e (0/1)"),
+                ("verrouillageHauteur", "INTEGER", "Hauteur verrouillÃ©e (0/1)"),
+                ("verrouillageProportions", "INTEGER", "Proportion verrouillÃ©e (0/1)"),
                 ("interditModifProportions", "INTEGER", "Modification proportions interdite (0/1)"),
                 ("couleurTrait", "VARCHAR(100)", "Couleur du trait"),
                 ("styleTrait", "VARCHAR(100)", "Style du trait"),
@@ -1025,61 +1025,61 @@ DB_DATA = {
                 ("familyPolice", "INTEGER", "Famille de la police"),
                 ("stylePolice", "INTEGER", "Style de la police"),
                 ("weightPolice", "INTEGER", "weight de la police"),
-                ("soulignePolice", "INTEGER", "Texte souligné (0/1)"),
+                ("soulignePolice", "INTEGER", "Texte soulignÃ© (0/1)"),
                 ("alignement", "VARCHAR(100)", "Alignement du texte"),
                 ("largeurTexte", "INTEGER", "Largeur du bloc de texte"),
                 ("norme", "VARCHAR(100)", "Norme code-barres"),
-                ("afficheNumero", "INTEGER", "Affiche numéro code-barres"),
-                ("IDdonnee", "INTEGER", "Donnée associée pour zone interactive"),
-                ], # Objets des modèles de documents
+                ("afficheNumero", "INTEGER", "Affiche numÃ©ro code-barres"),
+                ("IDdonnee", "INTEGER", "DonnÃ©e associÃ©e pour zone interactive"),
+                ], # Objets des modÃ¨les de documents
     
     "questionnaire_categories": [("IDcategorie", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID"),
                 ("ordre", "INTEGER", "Ordre"),
                 ("visible", "INTEGER", "Visible (0/1)"),
                 ("type", "VARCHAR(100)", "Individu ou Famille"),
-                ("couleur", "VARCHAR(100)", "Couleur de la catégorie"),
+                ("couleur", "VARCHAR(100)", "Couleur de la catÃ©gorie"),
                 ("label", "VARCHAR(400)", "Label de la question"),
-                ], # Catégories des questionnaires
+                ], # CatÃ©gories des questionnaires
     
     "questionnaire_questions": [("IDquestion", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID"),
-                ("IDcategorie", "INTEGER", "ID de la catégorie"),
+                ("IDcategorie", "INTEGER", "ID de la catÃ©gorie"),
                 ("ordre", "INTEGER", "Ordre"),
                 ("visible", "INTEGER", "Visible (0/1)"),
                 ("label", "VARCHAR(400)", "Label de la question"),
-                ("controle", "VARCHAR(200)", "Nom du contrôle"),
-                ("defaut", "VARCHAR(400)", "Valeur par défaut"),
+                ("controle", "VARCHAR(200)", "Nom du contrÃ´le"),
+                ("defaut", "VARCHAR(400)", "Valeur par dÃ©faut"),
                 ("options", "VARCHAR(400)", "Options de la question"),
                 ], # Questions des questionnaires
     
     "questionnaire_choix": [("IDchoix", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID"),
-                ("IDquestion", "INTEGER", "ID de la question rattachée"),
+                ("IDquestion", "INTEGER", "ID de la question rattachÃ©e"),
                 ("ordre", "INTEGER", "Ordre"),
                 ("visible", "INTEGER", "Visible (0/1)"),
                 ("label", "VARCHAR(400)", "Label de la question"),
-                ], # Choix de réponses des questionnaires
+                ], # Choix de rÃ©ponses des questionnaires
     
     "questionnaire_reponses": [("IDreponse", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID"),
-                ("IDquestion", "INTEGER", "ID de la question rattachée"),
-                ("IDindividu", "INTEGER", "ID de l'individu rattaché"),
-                ("IDfamille", "INTEGER", "ID de la famille rattachée"),
-                ("reponse", "VARCHAR(400)", "Réponse"),
+                ("IDquestion", "INTEGER", "ID de la question rattachÃ©e"),
+                ("IDindividu", "INTEGER", "ID de l'individu rattachÃ©"),
+                ("IDfamille", "INTEGER", "ID de la famille rattachÃ©e"),
+                ("reponse", "VARCHAR(400)", "RÃ©ponse"),
                 ("type", "VARCHAR(100)", "Type : Individu ou Famille, etc..."),
-                ("IDdonnee", "INTEGER", "ID de la donnée rattachée (IDindividu, IDfamille, etc...)"),
-                ], # Réponses des questionnaires
+                ("IDdonnee", "INTEGER", "ID de la donnÃ©e rattachÃ©e (IDindividu, IDfamille, etc...)"),
+                ], # RÃ©ponses des questionnaires
     
     "questionnaire_filtres": [("IDfiltre", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID"),
-                ("IDquestion", "INTEGER", "ID de la question rattachée"),
-                ("categorie", "VARCHAR(100)", "Catégorie (ex: 'TARIF')"),
+                ("IDquestion", "INTEGER", "ID de la question rattachÃ©e"),
+                ("categorie", "VARCHAR(100)", "CatÃ©gorie (ex: 'TARIF')"),
                 ("choix", "VARCHAR(400)", "Choix (ex : 'EGAL'"),
                 ("criteres", "VARCHAR(600)", "Criteres (ex : '4;5')"),
-                ("IDtarif", "INTEGER", "IDtarif rattaché"),
-                ("IDdonnee", "INTEGER", "ID de la donnée rattachée)"),
+                ("IDtarif", "INTEGER", "IDtarif rattachÃ©"),
+                ("IDdonnee", "INTEGER", "ID de la donnÃ©e rattachÃ©e)"),
                 ], # Filtres des questionnaires
     
     "niveaux_scolaires":  [("IDniveau", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID"),
                 ("ordre", "INTEGER", "Ordre"),
-                ("nom", "VARCHAR(400)", "Nom du niveau (ex : Cours préparatoire)"),
-                ("abrege", "VARCHAR(200)", "Abrégé du niveau (ex : CP)"),
+                ("nom", "VARCHAR(400)", "Nom du niveau (ex : Cours prÃ©paratoire)"),
+                ("abrege", "VARCHAR(200)", "AbrÃ©gÃ© du niveau (ex : CP)"),
                 ], # Niveaux scolaires
     
     "ecoles":[                  ("IDecole", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID Ecole"),
@@ -1094,78 +1094,78 @@ DB_DATA = {
                 ], # Ecoles
     
     "classes":[                ("IDclasse", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID Classe"),
-                ("IDecole", "INTEGER", "ID de l'école"),
+                ("IDecole", "INTEGER", "ID de l'Ã©cole"),
                 ("nom", "VARCHAR(400)", "Nom de la classe"),
-                ("date_debut", "DATE", "Date de début de période"),
-                ("date_fin", "DATE", "Date de fin de période"),
+                ("date_debut", "DATE", "Date de dÃ©but de pÃ©riode"),
+                ("date_fin", "DATE", "Date de fin de pÃ©riode"),
                 ("niveaux", "VARCHAR(300)", "Liste des niveaux scolaires de la classe"),  
                 ], # Classes
     
     "scolarite":[               ("IDscolarite", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID Scolarite"),
                 ("IDindividu", "INTEGER", "ID de l'individu"),
-                ("date_debut", "DATE", "Date de début de scolarité"),
-                ("date_fin", "DATE", "Date de fin de scolarité"),
-                ("IDecole", "INTEGER", "ID de l'école"),
+                ("date_debut", "DATE", "Date de dÃ©but de scolaritÃ©"),
+                ("date_fin", "DATE", "Date de fin de scolaritÃ©"),
+                ("IDecole", "INTEGER", "ID de l'Ã©cole"),
                 ("IDclasse", "INTEGER", "ID de la classe"),
                 ("IDniveau", "INTEGER", "ID du niveau scolaire"),
-                ], # Scolarité
+                ], # ScolaritÃ©
     
     "transports_compagnies":[("IDcompagnie", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID Compagnie"),
-                ("categorie", "VARCHAR(200)", "Catégorie de la compagnie (taxi,train,avion,etc...)"),
+                ("categorie", "VARCHAR(200)", "CatÃ©gorie de la compagnie (taxi,train,avion,etc...)"),
                 ("nom", "VARCHAR(300)", "Nom de la compagnie"),
                 ("rue", "VARCHAR(200)", "Rue"),
                 ("cp", "VARCHAR(10)", "Code postal"),
                 ("ville", "VARCHAR(200)", "Ville"),  
-                ("tel", "VARCHAR(50)", "Tél"),  
+                ("tel", "VARCHAR(50)", "TÃ©l"),  
                 ("fax", "VARCHAR(50)", "Fax"),  
                 ("mail", "VARCHAR(100)", "Email"),  
                 ], # Compagnies de transport
     
     "transports_lieux":[    ("IDlieu", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID Lieu"),
-                ("categorie", "VARCHAR(200)", "Catégorie du lieu (gare,aeroport,port,station)"),
+                ("categorie", "VARCHAR(200)", "CatÃ©gorie du lieu (gare,aeroport,port,station)"),
                 ("nom", "VARCHAR(300)", "Nom du lieu"),
                 ("cp", "VARCHAR(10)", "Code postal"),
                 ("ville", "VARCHAR(200)", "Ville"),  
                 ], # Lieux pour les transports
     
     "transports_lignes":[   ("IDligne", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID Ligne"),
-                ("categorie", "VARCHAR(200)", "Catégorie de la ligne (bus, car, métro, etc...)"),
+                ("categorie", "VARCHAR(200)", "CatÃ©gorie de la ligne (bus, car, mÃ©tro, etc...)"),
                 ("nom", "VARCHAR(300)", "Nom de la ligne"),
-                ], # Lignes régulières pour les transports
+                ], # Lignes rÃ©guliÃ¨res pour les transports
     
-    "transports_arrets":[   ("IDarret", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID Arrêt"),
+    "transports_arrets":[   ("IDarret", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID ArrÃªt"),
                 ("IDligne", "INTEGER", "ID de la ligne"),
                 ("ordre", "INTEGER", "Ordre"),
-                ("nom", "VARCHAR(300)", "Nom de l'arrêt"),
-                ], # Arrêts des lignes régulières pour les transports
+                ("nom", "VARCHAR(300)", "Nom de l'arrÃªt"),
+                ], # ArrÃªts des lignes rÃ©guliÃ¨res pour les transports
     
     "transports":[
                 ("IDtransport", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID Transport"),
                 ("IDindividu", "INTEGER", "ID Individu"),
                 ("mode", "VARCHAR(100)", "Mode : TRANSP | PROG | MODELE"),
-                ("categorie", "VARCHAR(100)", "Catégorie du moyen de locomotion"),
+                ("categorie", "VARCHAR(100)", "CatÃ©gorie du moyen de locomotion"),
                 ("IDcompagnie", "INTEGER", "ID Compagnie"),
                 ("IDligne", "INTEGER", "ID Ligne"),
-                ("numero", "VARCHAR(200)", "Numéro du vol ou du train"),
-                ("details", "VARCHAR(300)", "Détails"),
+                ("numero", "VARCHAR(200)", "NumÃ©ro du vol ou du train"),
+                ("details", "VARCHAR(300)", "DÃ©tails"),
                 ("observations", "VARCHAR(400)", "Observations"),
-                ("depart_date", "DATE", "Date du départ"),
-                ("depart_heure", "DATE", "Heure du départ"),
-                ("depart_IDarret", "INTEGER", "ID Arrêt du départ"),
-                ("depart_IDlieu", "INTEGER", "ID Lieu du départ"),
-                ("depart_localisation", "VARCHAR(400)", "Localisation du départ"),
-                ("arrivee_date", "DATE", "Date de l'arrivée"),
-                ("arrivee_heure", "DATE", "Heure de l'arrivée"),
-                ("arrivee_IDarret", "INTEGER", "ID Arrêt de l'arrivée"),
-                ("arrivee_IDlieu", "INTEGER", "ID Lieu de l'arrivée"),
-                ("arrivee_localisation", "VARCHAR(400)", "Localisation de l'arrivée"),
-                ("date_debut", "DATE", "Date de début"),
+                ("depart_date", "DATE", "Date du dÃ©part"),
+                ("depart_heure", "DATE", "Heure du dÃ©part"),
+                ("depart_IDarret", "INTEGER", "ID ArrÃªt du dÃ©part"),
+                ("depart_IDlieu", "INTEGER", "ID Lieu du dÃ©part"),
+                ("depart_localisation", "VARCHAR(400)", "Localisation du dÃ©part"),
+                ("arrivee_date", "DATE", "Date de l'arrivÃ©e"),
+                ("arrivee_heure", "DATE", "Heure de l'arrivÃ©e"),
+                ("arrivee_IDarret", "INTEGER", "ID ArrÃªt de l'arrivÃ©e"),
+                ("arrivee_IDlieu", "INTEGER", "ID Lieu de l'arrivÃ©e"),
+                ("arrivee_localisation", "VARCHAR(400)", "Localisation de l'arrivÃ©e"),
+                ("date_debut", "DATE", "Date de dÃ©but"),
                 ("date_fin", "DATE", "Date de fin"),
                 ("actif", "INTEGER", "Actif (1/0)"),
                 ("jours_scolaires", "VARCHAR(100)", "Jours scolaires"),
                 ("jours_vacances", "VARCHAR(100)", "Jours de vacances"),
-                ("unites", "VARCHAR(480)", "Liste des unités de conso rattachées"),
-                ("prog", "INTEGER", "IDtransport du modèle de programmation"),
+                ("unites", "VARCHAR(480)", "Liste des unitÃ©s de conso rattachÃ©es"),
+                ("prog", "INTEGER", "IDtransport du modÃ¨le de programmation"),
                 ], # Transports
     
     "etat_nomin_champs":[("IDchamp", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID Champ"),
@@ -1173,13 +1173,13 @@ DB_DATA = {
                 ("label", "VARCHAR(400)", "Nom du champ"),
                 ("formule", "VARCHAR(450)", "Formule"),
                 ("titre", "VARCHAR(400)", "Titre"),
-                ], # Champs personnalisés pour Etat Caisse nominatif
+                ], # Champs personnalisÃ©s pour Etat Caisse nominatif
     
-    "etat_nomin_selections":[("IDselection", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID Sélection"),
+    "etat_nomin_selections":[("IDselection", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID SÃ©lection"),
                 ("IDprofil", "VARCHAR(400)", "Nom de profil"),
                 ("code", "VARCHAR(300)", "Code du champ"),
                 ("ordre", "INTEGER", "Ordre"),
-                ], # Sélection des Champs personnalisés pour Etat Nominatif
+                ], # SÃ©lection des Champs personnalisÃ©s pour Etat Nominatif
     
     "etat_nomin_profils":[("IDprofil", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID Profil"),
                 ("label", "VARCHAR(400)", "Nom de profil"),
@@ -1188,68 +1188,68 @@ DB_DATA = {
     "badgeage_actions":   [("IDaction", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID Action"),
                 ("IDprocedure", "INTEGER", "IDprocedure"),
                 ("ordre", "INTEGER", "Ordre"),
-                ("condition_activite", "VARCHAR(400)", "Activité"),
+                ("condition_activite", "VARCHAR(400)", "ActivitÃ©"),
                 ("condition_heure", "VARCHAR(400)", "Heure"),
-                ("condition_periode", "VARCHAR(400)", "Période"),
-                ("condition_poste", "VARCHAR(400)", "Poste réseau"),
+                ("condition_periode", "VARCHAR(400)", "PÃ©riode"),
+                ("condition_poste", "VARCHAR(400)", "Poste rÃ©seau"),
                 ("condition_questionnaire", "VARCHAR(490)", "Questionnaire"),
                 ("action", "VARCHAR(400)", "Code de l'action"),
-                ("action_activite", "VARCHAR(450)", "Activité"),
-                ("action_unite", "VARCHAR(450)", "Unités"),
+                ("action_activite", "VARCHAR(450)", "ActivitÃ©"),
+                ("action_unite", "VARCHAR(450)", "UnitÃ©s"),
                 ("action_etat", "VARCHAR(400)", "Etat de la conso"),
-                ("action_demande", "VARCHAR(40)", "Demande si début ou fin"),
-                ("action_heure_debut", "VARCHAR(450)", "Heure de début"),
+                ("action_demande", "VARCHAR(40)", "Demande si dÃ©but ou fin"),
+                ("action_heure_debut", "VARCHAR(450)", "Heure de dÃ©but"),
                 ("action_heure_fin", "VARCHAR(450)", "Heure de fin"),
                 ("action_message", "VARCHAR(450)", "Message unique"),
                 ("action_icone", "VARCHAR(400)", "Icone pour boite de dialogue"),
-                ("action_duree", "VARCHAR(50)", "Durée d'affichage du message"),
+                ("action_duree", "VARCHAR(50)", "DurÃ©e d'affichage du message"),
                 ("action_frequence", "VARCHAR(450)", "Frequence diffusion message"),
                 ("action_vocal", "VARCHAR(400)", "Synthese vocale activation"),
                 ("action_question", "VARCHAR(450)", "Question"),
-                ("action_date", "VARCHAR(450)", "Date à proposer"),
+                ("action_date", "VARCHAR(450)", "Date Ã  proposer"),
                 ("action_attente", "VARCHAR(450)", "Proposer attente"),
                 ("action_ticket", "VARCHAR(450)", "Impression_ticket"),
                 ], # Badgeage : Actions
     
     "badgeage_messages":[("IDmessage", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID Message"),
                 ("IDprocedure", "INTEGER", "IDprocedure"),
-                ("IDaction", "INTEGER", "IDaction rattachée"),
+                ("IDaction", "INTEGER", "IDaction rattachÃ©e"),
                 ("message", "VARCHAR(480)", "Texte du message"),
                 ], # Badgeage : Messages pour Actions
     
-    "badgeage_procedures":[("IDprocedure", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID Procédure"),
+    "badgeage_procedures":[("IDprocedure", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID ProcÃ©dure"),
                 ("nom", "VARCHAR(450)", "Nom"),
-                ("defaut", "INTEGER", "Défaut (0/1)"),
+                ("defaut", "INTEGER", "DÃ©faut (0/1)"),
                 ("style", "VARCHAR(400)", "Style interface"),
-                ("theme", "VARCHAR(400)", "Thème interface"),
-                ("image", "VARCHAR(400)", "Image personnalisée pour thème"),
-                ("systeme", "VARCHAR(400)", "Système de saisie"),
+                ("theme", "VARCHAR(400)", "ThÃ¨me interface"),
+                ("image", "VARCHAR(400)", "Image personnalisÃ©e pour thÃ¨me"),
+                ("systeme", "VARCHAR(400)", "SystÃ¨me de saisie"),
                 ("activites", "VARCHAR(400)", "Liste ID activites pour saisie par liste d'individus"),
                 ("confirmation", "INTEGER", "Confirmation identification (0/1)"),
-                ("vocal", "INTEGER", "Activation synthèse vocale (0/1)"),
+                ("vocal", "INTEGER", "Activation synthÃ¨se vocale (0/1)"),
                 ("tutoiement", "INTEGER", "Activation du tutoiement dans les messages (0/1)"),
-                ], #  Badgeage : Procédures
+                ], #  Badgeage : ProcÃ©dures
     
     "badgeage_journal":[ ("IDaction", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID Action"),
                 ("date", "DATE", "Date de l'action"),
                 ("heure", "VARCHAR(50)", "Heure"),
                 ("IDindividu", "INTEGER", "ID de l'individu"),
                 ("individu", "VARCHAR(450)", "Nom de l'individu"),
-                ("action", "VARCHAR(450)", "Action réalisée"),
-                ("resultat", "VARCHAR(450)", "Résultat de l'action"),
+                ("action", "VARCHAR(450)", "Action rÃ©alisÃ©e"),
+                ("resultat", "VARCHAR(450)", "RÃ©sultat de l'action"),
                 ], #  Badgeage : Journal
     
     "badgeage_archives":[ ("IDarchive", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID Archive"),
                 ("date_archivage", "DATE", "Date de l'archivage"),
                 ("codebarres", "VARCHAR(200)", "Code-barres"),
-                ("date", "DATE", "Date badgée"),
-                ("heure", "VARCHAR(50)", "Heure badgée"),
+                ("date", "DATE", "Date badgÃ©e"),
+                ("heure", "VARCHAR(50)", "Heure badgÃ©e"),
                 ], #  Badgeage : Archives des importations
     
     "corrections_phoniques":[("IDcorrection", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID Correction"),
-                ("mot", "VARCHAR(400)", "Mot à corriger"),
+                ("mot", "VARCHAR(400)", "Mot Ã  corriger"),
                 ("correction", "VARCHAR(400)", "Correction phonique"),
-                ], # Corrections phoniques pour la synthèse vocale
+                ], # Corrections phoniques pour la synthÃ¨se vocale
     
     "corrections_villes":[("IDcorrection", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID Correction"),
                 ("mode", "VARCHAR(100)", "Mode de correction"),
@@ -1260,21 +1260,21 @@ DB_DATA = {
                 ], # Personnalisation des villes et codes postaux
     
     "modeles_emails":[ ("IDmodele", "INTEGER PRIMARY KEY AUTOINCREMENT", "IDmodele"),
-                ("categorie", "VARCHAR(455)", "Catégorie du modèle"),
-                ("nom", "VARCHAR(455)", "Nom du modèle"),
-                ("description", "VARCHAR(455)", "Description du modèle"),
+                ("categorie", "VARCHAR(455)", "CatÃ©gorie du modÃ¨le"),
+                ("nom", "VARCHAR(455)", "Nom du modÃ¨le"),
+                ("description", "VARCHAR(455)", "Description du modÃ¨le"),
                 ("objet", "VARCHAR(455)", "Texte objet du mail"),
                 ("texte_xml", "VARCHAR(25000)", "Contenu du texte version XML"),
-                ("IDadresse", "INTEGER", "IDadresse d'expédition de mails"),
-                ("defaut", "INTEGER", "Modèle par défaut (0/1)"),
-                ], # Modèles d'Emails
+                ("IDadresse", "INTEGER", "IDadresse d'expÃ©dition de mails"),
+                ("defaut", "INTEGER", "ModÃ¨le par dÃ©faut (0/1)"),
+                ], # ModÃ¨les d'Emails
     
     "banques":[                ("IDbanque", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID de la banque"),
                 ("nom", "VARCHAR(100)", "Nom de la banque"),
                 ("rue_resid", "VARCHAR(255)", "Adresse de la banque"),
                 ("cp_resid", "VARCHAR(10)", "Code postal de la banque"),
                 ("ville_resid", "VARCHAR(100)", "Ville de la banque"),  
-                ], # Les établissements bancaires pour le prélèvement automatique
+                ], # Les Ã©tablissements bancaires pour le prÃ©lÃ¨vement automatique
     
     "lots_factures":[         ("IDlot", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID lot de factures"),
                 ("nom", "VARCHAR(400)", "Nom du lot"),
@@ -1284,77 +1284,77 @@ DB_DATA = {
                 ("nom", "VARCHAR(400)", "Nom du lot"),
                 ], # Lots de rappels
     
-    "prelevements":[         ("IDprelevement", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID prélèvement"),
-                ("IDlot", "INTEGER", "ID du lot de prélèvements"),
+    "prelevements":[         ("IDprelevement", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID prÃ©lÃ¨vement"),
+                ("IDlot", "INTEGER", "ID du lot de prÃ©lÃ¨vements"),
                 ("IDfamille", "INTEGER", "ID de la famille destinataire"),
-                ("prelevement_etab", "VARCHAR(50)", "Prélèvement - Code étab"),
-                ("prelevement_guichet", "VARCHAR(50)", "Prélèvement - Code guichet"),
-                ("prelevement_numero", "VARCHAR(50)", "Prélèvement - Numéro de compte"),
-                ("prelevement_banque", "INTEGER", "Prélèvement - ID de la Banque"),
-                ("prelevement_cle", "VARCHAR(50)", "Prélèvement - Code clé"),
-                ("prelevement_iban", "VARCHAR(100)", "Prélèvement - Clé IBAN"),
-                ("prelevement_bic", "VARCHAR(100)", "Prélèvement - BIC"),
-                ("prelevement_reference_mandat", "VARCHAR(300)", "Prélèvement - Référence mandat"),
-                ("prelevement_date_mandat", "DATE", "Prélèvement - Date mandat"),
+                ("prelevement_etab", "VARCHAR(50)", "PrÃ©lÃ¨vement - Code Ã©tab"),
+                ("prelevement_guichet", "VARCHAR(50)", "PrÃ©lÃ¨vement - Code guichet"),
+                ("prelevement_numero", "VARCHAR(50)", "PrÃ©lÃ¨vement - NumÃ©ro de compte"),
+                ("prelevement_banque", "INTEGER", "PrÃ©lÃ¨vement - ID de la Banque"),
+                ("prelevement_cle", "VARCHAR(50)", "PrÃ©lÃ¨vement - Code clÃ©"),
+                ("prelevement_iban", "VARCHAR(100)", "PrÃ©lÃ¨vement - ClÃ© IBAN"),
+                ("prelevement_bic", "VARCHAR(100)", "PrÃ©lÃ¨vement - BIC"),
+                ("prelevement_reference_mandat", "VARCHAR(300)", "PrÃ©lÃ¨vement - RÃ©fÃ©rence mandat"),
+                ("prelevement_date_mandat", "DATE", "PrÃ©lÃ¨vement - Date mandat"),
                 ("titulaire", "VARCHAR(400)", "Titulaire du compte"),
-                ("type", "VARCHAR(400)", "Type du prélèvement"),
+                ("type", "VARCHAR(400)", "Type du prÃ©lÃ¨vement"),
                 ("IDfacture", "INTEGER", "ID de la facture"),
-                ("libelle", "VARCHAR(400)", "Libellé du prélèvement"),
-                ("montant", "FLOAT", "Montant du prélèvement"),
-                ("statut", "VARCHAR(100)", "Statut du prélèvement"),
+                ("libelle", "VARCHAR(400)", "LibellÃ© du prÃ©lÃ¨vement"),
+                ("montant", "FLOAT", "Montant du prÃ©lÃ¨vement"),
+                ("statut", "VARCHAR(100)", "Statut du prÃ©lÃ¨vement"),
                 ("IDmandat", "INTEGER", "ID du mandat"),
-                ("sequence", "VARCHAR(100)", "Séquence SEPA"),
-                ], # Prélèvement
+                ("sequence", "VARCHAR(100)", "SÃ©quence SEPA"),
+                ], # PrÃ©lÃ¨vement
     
-    "lots_prelevements":[  ("IDlot", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID du lot de prélèvement"),
-                ("nom", "VARCHAR(200)", "Nom du lot de prélèvements"),
-                ("date", "DATE", "Date du prélèvement"),
+    "lots_prelevements":[  ("IDlot", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID du lot de prÃ©lÃ¨vement"),
+                ("nom", "VARCHAR(200)", "Nom du lot de prÃ©lÃ¨vements"),
+                ("date", "DATE", "Date du prÃ©lÃ¨vement"),
                 ("verrouillage", "INTEGER", "(0/1) Verrouillage du lot"),
-                ("IDcompte", "INTEGER", "ID du compte créditeur"),
-                ("IDmode", "INTEGER", "ID du mode de règlement"),
-                ("reglement_auto", "INTEGER", "Règlement automatique (0/1)"),
+                ("IDcompte", "INTEGER", "ID du compte crÃ©diteur"),
+                ("IDmode", "INTEGER", "ID du mode de rÃ¨glement"),
+                ("reglement_auto", "INTEGER", "RÃ¨glement automatique (0/1)"),
                 ("observations", "VARCHAR(500)", "Observations"),
                 ("type", "VARCHAR(100)", "Type (national ou SEPA)"),
-                ("format", "VARCHAR(200)", "Format du prélèvement"),
+                ("format", "VARCHAR(200)", "Format du prÃ©lÃ¨vement"),
                 ("encodage", "VARCHAR(200)", "Encodage du fichier"),
                 ("IDperception", "INTEGER", "ID de la perception"),
-                ("motif", "VARCHAR(300)", "Motif du prélèvement"),
+                ("motif", "VARCHAR(300)", "Motif du prÃ©lÃ¨vement"),
                 ("identifiant_service", "VARCHAR(200)", "Identifiant du service"),
                 ("poste_comptable", "VARCHAR(200)", "Poste comptable ou codique"),
-                ], # Lots de prélèvements
+                ], # Lots de prÃ©lÃ¨vements
     
     "modeles_tickets":[ ("IDmodele", "INTEGER PRIMARY KEY AUTOINCREMENT", "IDmodele"),
-                ("categorie", "VARCHAR(455)", "Catégorie du modèle"),
-                ("nom", "VARCHAR(455)", "Nom du modèle"),
-                ("description", "VARCHAR(455)", "Description du modèle"),
+                ("categorie", "VARCHAR(455)", "CatÃ©gorie du modÃ¨le"),
+                ("nom", "VARCHAR(455)", "Nom du modÃ¨le"),
+                ("description", "VARCHAR(455)", "Description du modÃ¨le"),
                 ("lignes", "VARCHAR(5000)", "lignes du ticket"),
-                ("defaut", "INTEGER", "Modèle par défaut (0/1)"),
+                ("defaut", "INTEGER", "ModÃ¨le par dÃ©faut (0/1)"),
                 ("taille", "INTEGER", "Taille de police"),
                 ("interligne", "INTEGER", "Hauteur d'interligne"),
                 ("imprimante", "VARCHAR(455)", "Nom de l'imprimante"),
-                ], # Modèles de tickets
+                ], # ModÃ¨les de tickets
     
     "sauvegardes_auto":[ ("IDsauvegarde", "INTEGER PRIMARY KEY AUTOINCREMENT", "IDsauvegarde"),
-                ("nom", "VARCHAR(455)", "Nom de la procédure de sauvegarde auto"),
+                ("nom", "VARCHAR(455)", "Nom de la procÃ©dure de sauvegarde auto"),
                 ("observations", "VARCHAR(455)", "Observations"),
-                ("date_derniere", "DATE", "Date de la dernière sauvegarde"),
+                ("date_derniere", "DATE", "Date de la derniÃ¨re sauvegarde"),
                 ("sauvegarde_nom", "VARCHAR(455)", "Sauvegarde Nom"),
                 ("sauvegarde_motdepasse", "VARCHAR(455)", "Sauvegarde mot de passe"),
-                ("sauvegarde_repertoire", "VARCHAR(455)", "sauvegarde Répertoire"),
+                ("sauvegarde_repertoire", "VARCHAR(455)", "sauvegarde RÃ©pertoire"),
                 ("sauvegarde_emails", "VARCHAR(455)", "Sauvegarde Emails"),
                 ("sauvegarde_fichiers_locaux", "VARCHAR(455)", "Sauvegarde fichiers locaux"),
-                ("sauvegarde_fichiers_reseau", "VARCHAR(455)", "Sauvegarde fichiers réseau"),
+                ("sauvegarde_fichiers_reseau", "VARCHAR(455)", "Sauvegarde fichiers rÃ©seau"),
                 ("condition_jours_scolaires", "VARCHAR(455)", "Condition Jours scolaires"),
                 ("condition_jours_vacances", "VARCHAR(455)", "Condition Jours vacances"),
                 ("condition_heure", "VARCHAR(455)", "Condition Heure"),
                 ("condition_poste", "VARCHAR(455)", "Condition Poste"),
-                ("condition_derniere", "VARCHAR(455)", "Condition Date dernière sauvegarde"),
+                ("condition_derniere", "VARCHAR(455)", "Condition Date derniÃ¨re sauvegarde"),
                 ("condition_utilisateur", "VARCHAR(455)", "Condition Utilisateur"),
                 ("option_afficher_interface", "VARCHAR(455)", "Option Afficher interface (0/1)"),
                 ("option_demander", "VARCHAR(455)", "Option Demander (0/1)"),
                 ("option_confirmation", "VARCHAR(455)", "Option Confirmation (0/1)"),
-                ("option_suppression", "VARCHAR(455)", "Option Suppression sauvegardes obsolètes"),
-                ], # procédures de sauvegardes automatiques
+                ("option_suppression", "VARCHAR(455)", "Option Suppression sauvegardes obsolÃ¨tes"),
+                ], # procÃ©dures de sauvegardes automatiques
     
     "droits":[                   ("IDdroit", "INTEGER PRIMARY KEY AUTOINCREMENT", "IDdroit"),
                 ("IDutilisateur", "INTEGER", "IDutilisateur"),
@@ -1365,15 +1365,15 @@ DB_DATA = {
                 ], # Droits des utilisateurs
     
     "modeles_droits":[     ("IDmodele", "INTEGER PRIMARY KEY AUTOINCREMENT", "IDmodele"),
-                ("nom", "VARCHAR(455)", "Nom du modèle"),
+                ("nom", "VARCHAR(455)", "Nom du modÃ¨le"),
                 ("observations", "VARCHAR(455)", "Observations"),
-                ("defaut", "INTEGER", "Modèle par défaut (0/1)"),
-                ], # Modèles de droits
+                ("defaut", "INTEGER", "ModÃ¨le par dÃ©faut (0/1)"),
+                ], # ModÃ¨les de droits
     
     "mandats":[               ("IDmandat", "INTEGER PRIMARY KEY AUTOINCREMENT", "IDmandat"),
-                ("IDfamille", "INTEGER", "Famille rattachée"),
+                ("IDfamille", "INTEGER", "Famille rattachÃ©e"),
                 ("rum", "VARCHAR(100)", "RUM du mandat"),
-                ("type", "VARCHAR(100)", "Type de mandat (récurrent ou ponctuel)"),
+                ("type", "VARCHAR(100)", "Type de mandat (rÃ©current ou ponctuel)"),
                 ("date", "DATE", "Date de signature du mandat"),
                 ("IDbanque", "INTEGER", "ID de la banque"),
                 ("IDindividu", "INTEGER", "ID de l'individu"),
@@ -1383,53 +1383,53 @@ DB_DATA = {
                 ("individu_ville", "VARCHAR(400)", "Ville du titulaire de compte"),
                 ("iban", "VARCHAR(100)", "IBAN"),
                 ("bic", "VARCHAR(100)", "BIC"),
-                ("memo", "VARCHAR(450)", "Mémo"),
-                ("sequence", "VARCHAR(100)", "Prochaine séquence"),
+                ("memo", "VARCHAR(450)", "MÃ©mo"),
+                ("sequence", "VARCHAR(100)", "Prochaine sÃ©quence"),
                 ("actif", "INTEGER", "actif (0/1)"),
                 ], # Mandats SEPA
     
     "pes_pieces":[           ("IDpiece", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID piece"),
                 ("IDlot", "INTEGER", "ID du lot PES"),
                 ("IDfamille", "INTEGER", "ID de la famille destinataire"),
-                ("prelevement", "INTEGER", "Prélèvement activé (0/1)"),
+                ("prelevement", "INTEGER", "PrÃ©lÃ¨vement activÃ© (0/1)"),
                 ("prelevement_iban", "VARCHAR(100)", "IBAN"),
                 ("prelevement_bic", "VARCHAR(100)", "BIC"),
-                ("prelevement_rum", "VARCHAR(300)", "Référence Unique Mandat"),
+                ("prelevement_rum", "VARCHAR(300)", "RÃ©fÃ©rence Unique Mandat"),
                 ("prelevement_date_mandat", "DATE", "Date mandat"),
                 ("prelevement_IDmandat", "INTEGER", "ID du mandat"),
-                ("prelevement_sequence", "VARCHAR(100)", "Séquence SEPA"),
+                ("prelevement_sequence", "VARCHAR(100)", "SÃ©quence SEPA"),
                 ("prelevement_titulaire", "VARCHAR(400)", "Titulaire du compte bancaire"),
-                ("prelevement_statut", "VARCHAR(100)", "Statut du prélèvement"),
-                ("titulaire_helios", "INTEGER", "Tiers Trésor public"),
-                ("type", "VARCHAR(400)", "Type du prélèvement"),
+                ("prelevement_statut", "VARCHAR(100)", "Statut du prÃ©lÃ¨vement"),
+                ("titulaire_helios", "INTEGER", "Tiers TrÃ©sor public"),
+                ("type", "VARCHAR(400)", "Type du prÃ©lÃ¨vement"),
                 ("IDfacture", "INTEGER", "ID de la facture"),
-                ("numero", "INTEGER", "Numéro de facture"),
-                ("libelle", "VARCHAR(400)", "Libellé de la pièce"),
-                ("montant", "FLOAT", "Montant du prélèvement"),
-                ], # Pièces PESV2 ORMC
+                ("numero", "INTEGER", "NumÃ©ro de facture"),
+                ("libelle", "VARCHAR(400)", "LibellÃ© de la piÃ¨ce"),
+                ("montant", "FLOAT", "Montant du prÃ©lÃ¨vement"),
+                ], # PiÃ¨ces PESV2 ORMC
     
     "pes_lots":[               ("IDlot", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID du lot"),
                 ("nom", "VARCHAR(200)", "Nom du lot"),
                 ("verrouillage", "INTEGER", "(0/1) Verrouillage du lot"),
                 ("observations", "VARCHAR(500)", "Observations"),
-                ("reglement_auto", "INTEGER", "Règlement automatique (0/1)"),
-                ("IDcompte", "INTEGER", "ID du compte créditeur"),
-                ("IDmode", "INTEGER", "ID du mode de règlement"),
+                ("reglement_auto", "INTEGER", "RÃ¨glement automatique (0/1)"),
+                ("IDcompte", "INTEGER", "ID du compte crÃ©diteur"),
+                ("IDmode", "INTEGER", "ID du mode de rÃ¨glement"),
                 ("exercice", "INTEGER", "Exercice"),
-                ("mois", "INTEGER", "Numéro de mois"),
+                ("mois", "INTEGER", "NumÃ©ro de mois"),
                 ("objet_dette", "VARCHAR(450)", "Objet de la dette"),
-                ("date_emission", "DATE", "Date d'émission"),
-                ("date_prelevement", "DATE", "Date du prélèvement"),
+                ("date_emission", "DATE", "Date d'Ã©mission"),
+                ("date_prelevement", "DATE", "Date du prÃ©lÃ¨vement"),
                 ("date_envoi", "DATE", "Date d'avis d'envoi"),
                 ("id_bordereau", "VARCHAR(200)", "Identifiant bordereau"),
                 ("id_poste", "VARCHAR(200)", "Poste comptable"),
-                ("id_collectivite", "VARCHAR(200)", "ID budget collectivité"),
-                ("code_collectivite", "VARCHAR(200)", "Code Collectivité"),
+                ("id_collectivite", "VARCHAR(200)", "ID budget collectivitÃ©"),
+                ("code_collectivite", "VARCHAR(200)", "Code CollectivitÃ©"),
                 ("code_budget", "VARCHAR(200)", "Code Budget"),
                 ("code_prodloc", "VARCHAR(200)", "Code Produit Local"),
                 ("code_etab", "VARCHAR(100)", "Code Etablissement"),
-                ("prelevement_libelle", "VARCHAR(450)", "Libellé du prélèvement"),
-                ("objet_piece", "VARCHAR(450)", "Objet de la pièce"),
+                ("prelevement_libelle", "VARCHAR(450)", "LibellÃ© du prÃ©lÃ¨vement"),
+                ("objet_piece", "VARCHAR(450)", "Objet de la piÃ¨ce"),
                 ("format", "VARCHAR(100)", "Format du lot"),
                 ("options", "VARCHAR(1000)", "Options diverses"),
                 ], # Lots PESV2 ORMC
@@ -1437,93 +1437,93 @@ DB_DATA = {
     "contrats":[               ("IDcontrat", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID contrat"),
                 ("IDindividu", "INTEGER", "ID de l'individu"),
                 ("IDinscription", "INTEGER", "ID de l'inscription"),
-                ("date_debut", "DATE", "Date de début"),
+                ("date_debut", "DATE", "Date de dÃ©but"),
                 ("date_fin", "DATE", "Date de fin"),
                 ("observations", "VARCHAR(500)", "Observations"),
                 ("IDtarif", "INTEGER", "ID du tarif"),
-                ("IDactivite", "INTEGER", "ID de l'activité"),
+                ("IDactivite", "INTEGER", "ID de l'activitÃ©"),
                 ("type", "VARCHAR(100)", "Type de contrat"),
-                ("nbre_absences_prevues", "INTEGER", "Nombre d'absences prévues PSU"),
-                ("nbre_heures_regularisation", "INTEGER", "Nombre d'heures de régularisation PSU"),
+                ("nbre_absences_prevues", "INTEGER", "Nombre d'absences prÃ©vues PSU"),
+                ("nbre_heures_regularisation", "INTEGER", "Nombre d'heures de rÃ©gularisation PSU"),
                 ("arrondi_type", "VARCHAR(50)", "Type d'arrondi sur les heures"),
                 ("arrondi_delta", "INTEGER", "Delta en minutes de l'arrondi sur les heures"),
-                ("duree_absences_prevues", "VARCHAR(50)", "Temps d'absences prévues PSU"),
-                ("duree_heures_regularisation", "VARCHAR(50)", "Temps de régularisation PSU"),
-                ("duree_tolerance_depassement", "VARCHAR(50)", "Temps de tolérance dépassements PSU"),
-                ("planning", "VARCHAR(900)", "Données de planning serialisées"),
+                ("duree_absences_prevues", "VARCHAR(50)", "Temps d'absences prÃ©vues PSU"),
+                ("duree_heures_regularisation", "VARCHAR(50)", "Temps de rÃ©gularisation PSU"),
+                ("duree_tolerance_depassement", "VARCHAR(50)", "Temps de tolÃ©rance dÃ©passements PSU"),
+                ("planning", "VARCHAR(900)", "DonnÃ©es de planning serialisÃ©es"),
                 ], # Contrats
     
-    "modeles_contrats":[ ("IDmodele", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID modèle"),
-                ("nom", "VARCHAR(450)", "Nom du modèle"),
-                ("IDactivite", "INTEGER", "ID de l'activité"),
-                ("date_debut", "DATE", "Date de début"),
+    "modeles_contrats":[ ("IDmodele", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID modÃ¨le"),
+                ("nom", "VARCHAR(450)", "Nom du modÃ¨le"),
+                ("IDactivite", "INTEGER", "ID de l'activitÃ©"),
+                ("date_debut", "DATE", "Date de dÃ©but"),
                 ("date_fin", "DATE", "Date de fin"),
                 ("observations", "VARCHAR(500)", "Observations"),
                 ("IDtarif", "INTEGER", "ID du tarif"),
-                ("donnees", "LONGBLOB", "Données en binaire"),
-                ], # Modèles de contrats
+                ("donnees", "LONGBLOB", "DonnÃ©es en binaire"),
+                ], # ModÃ¨les de contrats
     
-    "modeles_plannings":[("IDmodele", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID modèle"),
-                ("IDactivite", "INTEGER", "ID de l'activités concernée"),
-                ("nom", "VARCHAR(450)", "Nom du modèle"),
-                ("donnees", "VARCHAR(900)", "Données serialisées"),
-                ], # Modèles de plannings
+    "modeles_plannings":[("IDmodele", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID modÃ¨le"),
+                ("IDactivite", "INTEGER", "ID de l'activitÃ©s concernÃ©e"),
+                ("nom", "VARCHAR(450)", "Nom du modÃ¨le"),
+                ("donnees", "VARCHAR(900)", "DonnÃ©es serialisÃ©es"),
+                ], # ModÃ¨les de plannings
     
-    "compta_operations":[("IDoperation", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID opération"),
-                ("type", "VARCHAR(200)", "Type de données (debit/crédit)"),
-                ("date", "DATE", "Date de l'opération"),
-                ("libelle", "VARCHAR(400)", "Libellé de l'opération"),
+    "compta_operations":[("IDoperation", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID opÃ©ration"),
+                ("type", "VARCHAR(200)", "Type de donnÃ©es (debit/crÃ©dit)"),
+                ("date", "DATE", "Date de l'opÃ©ration"),
+                ("libelle", "VARCHAR(400)", "LibellÃ© de l'opÃ©ration"),
                 ("IDtiers", "INTEGER", "ID du tiers"),
-                ("IDmode", "INTEGER", "ID du mode de règlement"),
-                ("num_piece", "VARCHAR(200)", "Numéro de pièce"),
-                ("ref_piece", "VARCHAR(200)", "Référence de la pièce"),
+                ("IDmode", "INTEGER", "ID du mode de rÃ¨glement"),
+                ("num_piece", "VARCHAR(200)", "NumÃ©ro de piÃ¨ce"),
+                ("ref_piece", "VARCHAR(200)", "RÃ©fÃ©rence de la piÃ¨ce"),
                 ("IDcompte_bancaire", "INTEGER", "ID du compte bancaire"),
-                ("IDreleve", "INTEGER", "ID du relevé bancaire"),
-                ("montant", "FLOAT", "Montant de l'opération"),
+                ("IDreleve", "INTEGER", "ID du relevÃ© bancaire"),
+                ("montant", "FLOAT", "Montant de l'opÃ©ration"),
                 ("observations", "VARCHAR(450)", "Observations"),
-                ("IDvirement", "INTEGER", "IDvirement associé"),
-                ], # Compta : Opérations
+                ("IDvirement", "INTEGER", "IDvirement associÃ©"),
+                ], # Compta : OpÃ©rations
     
     "compta_virements":[ ("IDvirement", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID virement"),
-                ("IDoperation_debit", "INTEGER", "ID opération débiteur"),
-                ("IDoperation_credit", "INTEGER", "ID opération créditeur"),
+                ("IDoperation_debit", "INTEGER", "ID opÃ©ration dÃ©biteur"),
+                ("IDoperation_credit", "INTEGER", "ID opÃ©ration crÃ©diteur"),
                 ], # Compta : Virements
     
     "compta_ventilation":[("IDventilation", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID ventilation"),
-                ("IDoperation", "INTEGER", "ID de l'opération"),
+                ("IDoperation", "INTEGER", "ID de l'opÃ©ration"),
                 ("IDexercice", "INTEGER", "ID de l'exercice"),
-                ("IDcategorie", "INTEGER", "ID de la catégorie"),
+                ("IDcategorie", "INTEGER", "ID de la catÃ©gorie"),
                 ("IDanalytique", "INTEGER", "ID du poste analytique"),
-                ("libelle", "VARCHAR(400)", "Libellé de la ventilation"),
+                ("libelle", "VARCHAR(400)", "LibellÃ© de la ventilation"),
                 ("montant", "FLOAT", "Montant de la ventilation"),
-                ("date_budget", "DATE", "Date d'impact budgétaire"),
-                ], # Compta : Ventilation des opérations
+                ("date_budget", "DATE", "Date d'impact budgÃ©taire"),
+                ], # Compta : Ventilation des opÃ©rations
                 
     "compta_exercices":[("IDexercice", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID Exercice"),
                 ("nom", "VARCHAR(400)", "Nom de l'exercice"),
-                ("date_debut", "DATE", "Date de début"),
+                ("date_debut", "DATE", "Date de dÃ©but"),
                 ("date_fin", "DATE", "Date de fin"),
-                ("defaut", "INTEGER", "Défaut (0/1)"),
-                ("actif", "INTEGER", "Actif pour écritures nouvelles (0/1)"),
-                ("cloture", "INTEGER", "Clôturé, ne peut plus être actif(0/1)"),
+                ("defaut", "INTEGER", "DÃ©faut (0/1)"),
+                ("actif", "INTEGER", "Actif pour Ã©critures nouvelles (0/1)"),
+                ("cloture", "INTEGER", "ClÃ´turÃ©, ne peut plus Ãªtre actif(0/1)"),
                 ], # Compta : Exercices
 
     "compta_analytiques":[("IDanalytique", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID Analytique"),
                 ("nom", "VARCHAR(400)", "Nom du poste analytique"),
-                ("abrege", "VARCHAR(200)", "Abrégé du poste analytique"),
-                ("defaut", "INTEGER", "Défaut (0/1)"),
+                ("abrege", "VARCHAR(200)", "AbrÃ©gÃ© du poste analytique"),
+                ("defaut", "INTEGER", "DÃ©faut (0/1)"),
                 ], # Compta : Postes analytiques
     
-    "compta_categories":            [("IDcategorie", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID Catégorie"),
-                ("type", "VARCHAR(200)", "Type de données (debit/crédit)"),
-                ("nom", "VARCHAR(400)", "Nom de la catégorie"),
-                ("abrege", "VARCHAR(200)", "Abrégé de la catégorie"),
+    "compta_categories":            [("IDcategorie", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID CatÃ©gorie"),
+                ("type", "VARCHAR(200)", "Type de donnÃ©es (debit/crÃ©dit)"),
+                ("nom", "VARCHAR(400)", "Nom de la catÃ©gorie"),
+                ("abrege", "VARCHAR(200)", "AbrÃ©gÃ© de la catÃ©gorie"),
                 ("journal", "VARCHAR(200)", "Code journal"),
                 ("IDcompte", "INTEGER", "ID du compte comptable"),
-                ], # Compta : Catégories de ventilation
+                ], # Compta : CatÃ©gories de ventilation
     
     "compta_comptes_comptables":    [("IDcompte", "INTEGER PRIMARY KEY AUTOINCREMENT", "IDcompte"),
-                ("numero", "VARCHAR(200)", "Numéro"),
+                ("numero", "VARCHAR(200)", "NumÃ©ro"),
                 ("nom", "VARCHAR(400)", "Nom du code"),
                 ], # Compta : Comptes comptables
     
@@ -1537,33 +1537,33 @@ DB_DATA = {
                 ("IDexercice", "INTEGER", "ID de l'exercice"),
                 ("nom", "VARCHAR(400)", "Nom du budget"),
                 ("observations", "VARCHAR(200)", "Observations sur le budget"),
-                ("analytiques", "VARCHAR(450)", "Liste des postes analytiques associés"),
-                ("date_debut", "DATE", "Date de début de période"),
-                ("date_fin", "DATE", "Date de fin de période"),
+                ("analytiques", "VARCHAR(450)", "Liste des postes analytiques associÃ©s"),
+                ("date_debut", "DATE", "Date de dÃ©but de pÃ©riode"),
+                ("date_fin", "DATE", "Date de fin de pÃ©riode"),
                 ], # Compta : Budgets
     
     "compta_categories_budget":     [("IDcategorie_budget", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID Categorie budget"),
                 ("IDbudget", "INTEGER", "ID du budget"),
-                ("type", "VARCHAR(200)", "Type de données (debit/crédit)"),
-                ("IDcategorie", "INTEGER", "ID de la catégorie rattachée"),
+                ("type", "VARCHAR(200)", "Type de donnÃ©es (debit/crÃ©dit)"),
+                ("IDcategorie", "INTEGER", "ID de la catÃ©gorie rattachÃ©e"),
                 ("valeur", "VARCHAR(450)", "Valeur ou formule"),
-                ], # Compta : Catégories de budget
+                ], # Compta : CatÃ©gories de budget
     
-    "compta_releves":               [("IDreleve", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID Relevé"),
-                ("nom", "VARCHAR(400)", "Nom du relevé"),
-                ("date_debut", "DATE", "Date de début"),
+    "compta_releves":               [("IDreleve", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID RelevÃ©"),
+                ("nom", "VARCHAR(400)", "Nom du relevÃ©"),
+                ("date_debut", "DATE", "Date de dÃ©but"),
                 ("date_fin", "DATE", "Date de fin"),
                 ("IDcompte_bancaire", "INTEGER", "ID du compte bancaire"),
-                ], # Compta : Relevés de comptes
+                ], # Compta : RelevÃ©s de comptes
     
-    "compta_operations_budgetaires":[("IDoperation_budgetaire", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID opération budgétaire"),
-                ("type", "VARCHAR(200)", "Type de données (debit/crédit)"),
-                ("date_budget", "DATE", "Date d'impact budgétaire"),
-                ("IDcategorie", "INTEGER", "ID de la catégorie"),
+    "compta_operations_budgetaires":[("IDoperation_budgetaire", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID opÃ©ration budgÃ©taire"),
+                ("type", "VARCHAR(200)", "Type de donnÃ©es (debit/crÃ©dit)"),
+                ("date_budget", "DATE", "Date d'impact budgÃ©taire"),
+                ("IDcategorie", "INTEGER", "ID de la catÃ©gorie"),
                 ("IDanalytique", "INTEGER", "ID du poste analytique"),
-                ("libelle", "VARCHAR(400)", "Libellé de la ventilation"),
+                ("libelle", "VARCHAR(400)", "LibellÃ© de la ventilation"),
                 ("montant", "FLOAT", "Montant de la ventilation"),
-                ], # Compta : Ventilation des opérations
+                ], # Compta : Ventilation des opÃ©rations
     
     "nomade_archivage":             [("IDarchive", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID Archive"),
                 ("nom_fichier", "VARCHAR(400)", "Nom du fichier"),
@@ -1572,11 +1572,11 @@ DB_DATA = {
                 ], # Synchronisation Nomadhys : Archivage des fichiers
     
     "etiquettes":                   [("IDetiquette", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID Etiquette"),
-                ("label", "VARCHAR(300)", "Label de l'étiquette"),
-                ("IDactivite", "INTEGER", "ID de l'activité"),
-                ("parent", "INTEGER", "Parent de l'étiquette"),
+                ("label", "VARCHAR(300)", "Label de l'Ã©tiquette"),
+                ("IDactivite", "INTEGER", "ID de l'activitÃ©"),
+                ("parent", "INTEGER", "Parent de l'Ã©tiquette"),
                 ("ordre", "INTEGER", "Ordre"),
-                ("couleur", "VARCHAR(30)", "Couleur de l'étiquette"),
+                ("couleur", "VARCHAR(30)", "Couleur de l'Ã©tiquette"),
                 ("active", "INTEGER", "Etiquette active (0/1)"),
                 ], # Etiquettes de consommations
 
@@ -1586,264 +1586,264 @@ DB_DATA = {
         ("trfIDcategorie_tarif", "INTEGER", "noethys.categorie_tarifs.IDcategorie_tarif"),
         ("trfCodeTarif", "VARCHAR(16)", "matTarifsNoms.trnCodeTarif"),
         ("trfPrix", "FLOAT", "Prix de base pour calcul du montant"),
-        ("trfCumul","INTEGER" , "Exclu de la réduction cumul car prix faible"),
+        ("trfCumul","INTEGER" , "Exclu de la rÃ©duction cumul car prix faible"),
     ],  # fin de matTarifs, affectations des tarifs
     "matTarifsNoms":    [
         ("trnCodeTarif", "VARCHAR(16)", "matTarifs.trfCodeTarif"),
         ("trnLibelle", "VARCHAR(128)", "Nom du tarif"),
-    ],  # fin de matTarifsNoms, libellés des tarifs
+    ],  # fin de matTarifsNoms, libellÃ©s des tarifs
     "matTarifsLignes":  [
         ("trlCodeTarif", "VARCHAR(16)", "Code tarif"),
         ("trlNoLigne", "INTEGER", "Ordre"),
-        ("trlCodeArticle", "VARCHAR(16)", "Référence article"),
-        ("trlPreCoche", "INTEGER", "Précoché dans la proposition"),
+        ("trlCodeArticle", "VARCHAR(16)", "RÃ©fÃ©rence article"),
+        ("trlPreCoche", "INTEGER", "PrÃ©cochÃ© dans la proposition"),
     ],  # fin de matTarifsLignes, composition des tarifs
     "matArticles":      [
         ("artCodeArticle", "VARCHAR(16)", "ID_Article"),
         ("artLibelle", "VARCHAR(128)", "Nom de l'article"),
         ("artConditions", "VARCHAR(16)", "Condition de blocage ou d'alerte"),
         ("artModeCalcul", "VARCHAR(16)",
-         "Calcul pour générer des lignes, peut modifier le libellé, et propose une quantité et un prix en fonction du context"),
-        ("artPrix1", "FLOAT", "Prix de base actualisé chaque année"),
-        ("artPrix2", "FLOAT", "Pour les cas ou un deuxième prix est nécessaire au calcul"),
+         "Calcul pour gÃ©nÃ©rer des lignes, peut modifier le libellÃ©, et propose une quantitÃ© et un prix en fonction du context"),
+        ("artPrix1", "FLOAT", "Prix de base actualisÃ© chaque annÃ©e"),
+        ("artPrix2", "FLOAT", "Pour les cas ou un deuxiÃ¨me prix est nÃ©cessaire au calcul"),
         ("artCodeBlocFacture", "VARCHAR(16)",
          "matBlocsFactures.LFA_CodeBlocFacture      Pour Regroupement sur les lignes de facturation"),
         ("artCodeComptable", "VARCHAR(16)",
-         "matPlanComptable.PCT_CodeComptable   Pour Regroupement dans la compta par l'intermédiaire d'une table naturecomptabl"),
-        ("artNiveauFamille", "INTEGER", "Proposé au niveau famille"),
-        ("artNiveauActivite", "INTEGER", "Proposé au niveau de l'inscription"),
+         "matPlanComptable.PCT_CodeComptable   Pour Regroupement dans la compta par l'intermÃ©diaire d'une table naturecomptabl"),
+        ("artNiveauFamille", "INTEGER", "ProposÃ© au niveau famille"),
+        ("artNiveauActivite", "INTEGER", "ProposÃ© au niveau de l'inscription"),
     ],  # fin de matArticles, articles de facturation
     "matPlanComptable": [
         ("pctCodeComptable", "VARCHAR(16)", "Numero compte gescom"),
-        ("pctLibelle", "VARCHAR(128)", "Désignation de la nature comptable"),
-        ("pctCompte", "VARCHAR(16)", "Numéro de compte dans la compa"),
+        ("pctLibelle", "VARCHAR(128)", "DÃ©signation de la nature comptable"),
+        ("pctCompte", "VARCHAR(16)", "NumÃ©ro de compte dans la compa"),
     ],  # fin de matPlanComptable, comptes
     "matPieces":        [
-        ("pieIDnumPiece", "INTEGER PRIMARY KEY AUTOINCREMENT", "Numéro de pièce unique"),
-        ("pieIDinscription", "INTEGER", "Ref inscription ou année pour un niveau famille"),
-        ("pieIDprestation", "INTEGER", "Ref prestation récap"),
+        ("pieIDnumPiece", "INTEGER PRIMARY KEY AUTOINCREMENT", "NumÃ©ro de piÃ¨ce unique"),
+        ("pieIDinscription", "INTEGER", "Ref inscription ou annÃ©e pour un niveau famille"),
+        ("pieIDprestation", "INTEGER", "Ref prestation rÃ©cap"),
         ("pieIDindividu", "INTEGER", "Participant ou 999 pour un niveau famille"),
         ("pieIDfamille", "INTEGER", "Famille qui demande l'inscription"),
         ("pieIDcompte_payeur", "INTEGER", "Famille qui paye"),
-        ("pieIDactivite", "INTEGER", "activité ou 1 pour la cotisation ou x pour autres pièces niveau famille"),
+        ("pieIDactivite", "INTEGER", "activitÃ© ou 1 pour la cotisation ou x pour autres piÃ¨ces niveau famille"),
         ("pieIDgroupe", "INTEGER", "groupe"),
-        ("pieIDcategorie_tarif", "INTEGER", "catégorie de tarification"),
-        ("pieDateCreation", "DATE", "Date de Première action"),
+        ("pieIDcategorie_tarif", "INTEGER", "catÃ©gorie de tarification"),
+        ("pieDateCreation", "DATE", "Date de PremiÃ¨re action"),
         ("pieUtilisateurCreateur", "VARCHAR(32)", "Premier utilisateur"),
-        ("pieDateModif", "DATE", "Date de dernière action"),
+        ("pieDateModif", "DATE", "Date de derniÃ¨re action"),
         ("pieUtilisateurModif", "VARCHAR(32)", "Dernier utilisateur"),
-        ("pieNature", "VARCHAR(8)", "DEVis REServé COMmande FACture AVOir"),
-        ("pieEtat", "VARCHAR(8)", "1=cree, 2=imprimé, 3=transféré 9=supprimé pour 5 positions nature"),
+        ("pieNature", "VARCHAR(8)", "DEVis REServÃ© COMmande FACture AVOir"),
+        ("pieEtat", "VARCHAR(8)", "1=cree, 2=imprimÃ©, 3=transfÃ©rÃ© 9=supprimÃ© pour 5 positions nature"),
         ("pieDateFacturation", "DATE", "Date de la facture"),
-        ("pieNoFacture", "INTEGER", "Numéro de la facture"),
-        ("pieDateEcheance", "DATE", "DATE échéance"),
+        ("pieNoFacture", "INTEGER", "NumÃ©ro de la facture"),
+        ("pieDateEcheance", "DATE", "DATE Ã©chÃ©ance"),
         ("pieDateAvoir", "DATE", "Date de l'annulation"),
-        ("pieNoAvoir", "INTEGER", "Numéro d'avoir"),
+        ("pieNoAvoir", "INTEGER", "NumÃ©ro d'avoir"),
         ("pieIDtranspAller", "INTEGER", "Ref transport aller"),
         ("piePrixTranspAller", "FLOAT", "Prix du transport aller"),
         ("pieIDtranspRetour", "INTEGER", "Ref transport retour"),
         ("piePrixTranspRetour", "FLOAT", "Prix du transport retour"),
         ("pieIDparrain", "INTEGER", "IDindividu du Parrain prescripteur de l'inscription"),
-        ("pieParrainAbandon", "INTEGER", "1- Le Parrain abondonne son crédit au profit du filleul, 2- Neutralisé"),
-        ("pieCommentaire", "BLOB", "Commentaire libre sur vie de la pièce"),
+        ("pieParrainAbandon", "INTEGER", "1- Le Parrain abondonne son crÃ©dit au profit du filleul, 2- NeutralisÃ©"),
+        ("pieCommentaire", "BLOB", "Commentaire libre sur vie de la piÃ¨ce"),
         ("pieComptaFac", "INTEGER", "Pointeur transfert en compta de la facture"),
         ("pieComptaAvo", "INTEGER", "Pointeur transfert en compta de l'avoir"),
-    ],  # fin de matPieces, pièces pour ventes
+    ],  # fin de matPieces, piÃ¨ces pour ventes
     "matPiecesLignes":  [
-        ("ligIDnumLigne", "INTEGER PRIMARY KEY AUTOINCREMENT", "Numéro de ligne pièce unique"),
-        ("ligIDnumPiece", "INTEGER", "référence de la pièe"),
-        ("ligDate", "DATE", "DATE de l'entrée de la ligne"),
+        ("ligIDnumLigne", "INTEGER PRIMARY KEY AUTOINCREMENT", "NumÃ©ro de ligne piÃ¨ce unique"),
+        ("ligIDnumPiece", "INTEGER", "rÃ©fÃ©rence de la piÃ¨e"),
+        ("ligDate", "DATE", "DATE de l'entrÃ©e de la ligne"),
         ("ligUtilisateur", "VARCHAR(32)", "dernier utilisateur"),
         ("ligCodeArticle", "VARCHAR(32)", "article"),
-        ("ligLibelle", "VARCHAR(128)", "libellé article modifié"),
-        ("ligQuantite", "FLOAT", "quantité"),
-        ("ligPrixUnit", "FLOAT", "prix unitaire calculé origine"),
+        ("ligLibelle", "VARCHAR(128)", "libellÃ© article modifiÃ©"),
+        ("ligQuantite", "FLOAT", "quantitÃ©"),
+        ("ligPrixUnit", "FLOAT", "prix unitaire calculÃ© origine"),
         ("ligMontant", "FLOAT", "Montant retenu"),
-    ],  # fin de matPiecesLignes, détail des pièces
+    ],  # fin de matPiecesLignes, dÃ©tail des piÃ¨ces
     "matParams":        [
         ("prmUser", "VARCHAR(16)", "Code de l'utilisateu"),
-        ("prmParam", "VARCHAR(32)", "Code du paramètre pour l'appel"),
-        ("prmInteger", "INTEGER", "Paramétre entier"),
-        ("prmDate", "DATE", "Paramétre DATE"),
-        ("prmString", "VARCHAR(128)", "Paramétre chaîne"),
-        ("prmFloat", "FLOAT", "Paramétre Numérique réel"),
+        ("prmParam", "VARCHAR(32)", "Code du paramÃ¨tre pour l'appel"),
+        ("prmInteger", "INTEGER", "ParamÃ©tre entier"),
+        ("prmDate", "DATE", "ParamÃ©tre DATE"),
+        ("prmString", "VARCHAR(128)", "ParamÃ©tre chaÃ®ne"),
+        ("prmFloat", "FLOAT", "ParamÃ©tre NumÃ©rique rÃ©el"),
     ],  # fin de matParams, stockage alternatif
     "matParrainages":   [
         ("parIDinscription", "INTEGER", "Code ID inscription du filleul"),
-        ("parIDligneParr", "INTEGER", "Code ID de la ligne de pièce imputaion de la réduc parrainage"),
-        ("parSolde", "INTEGER", "7xxxx géré par opérateur xxxx, 999 correction auto"),
+        ("parIDligneParr", "INTEGER", "Code ID de la ligne de piÃ¨ce imputaion de la rÃ©duc parrainage"),
+        ("parSolde", "INTEGER", "7xxxx gÃ©rÃ© par opÃ©rateur xxxx, 999 correction auto"),
         ("parAbandon", "INTEGER", "1 pour abandon au filleul lors de l'affectation"),
     ],  # fin de matParrainages, suivi des parrainages
     "matCerfas":        [
         ("crfIDcerfa", "INTEGER", "IDcerfa"),
         ("crfIDfamille", "INTEGER", "ID de la famille"),
-        ("crfDateEdition", "DATE", "Date d'édition du cerfa"),
-        ("crfIDutilisateur", "INTEGER", "Utilisateur qui a créé le cerfa"),
-        ("crfDateDebut", "DATE", "Date de début des règlements"),
-        ("crfDateFin", "DATE", "Date de fin des règlements"),
-        ("crfTotal", "FLOAT", "Montant total du Cerfa pour contrôle"),
-        ("crfCerfa", "BLOB", "Info complémentaire du Cerfa sous forme de dictionnaire"),
-    ], # matCerfas, Stockage des cerfas édités
+        ("crfDateEdition", "DATE", "Date d'Ã©dition du cerfa"),
+        ("crfIDutilisateur", "INTEGER", "Utilisateur qui a crÃ©Ã© le cerfa"),
+        ("crfDateDebut", "DATE", "Date de dÃ©but des rÃ¨glements"),
+        ("crfDateFin", "DATE", "Date de fin des rÃ¨glements"),
+        ("crfTotal", "FLOAT", "Montant total du Cerfa pour contrÃ´le"),
+        ("crfCerfa", "BLOB", "Info complÃ©mentaire du Cerfa sous forme de dictionnaire"),
+    ], # matCerfas, Stockage des cerfas Ã©ditÃ©s
     "matCerfasLignes":  [
-        ("crlIDcerfa", "INTEGER", "Numéro du cerfa"),
+        ("crlIDcerfa", "INTEGER", "NumÃ©ro du cerfa"),
         ("crlIDprestation", "INTEGER", "ID de la prestation"),
-        ("crlIDligne", "INTEGER", "ID de la ligne de la pièce"),
-        ("crlReglements", "VARCHAR(256)", "liste des règlements de la prestation"),
+        ("crlIDligne", "INTEGER", "ID de la ligne de la piÃ¨ce"),
+        ("crlReglements", "VARCHAR(256)", "liste des rÃ¨glements de la prestation"),
         ("crlIDfamille", "INTEGER", "ID de la famille"),
         ("crlMontant", "FLOAT", "montant du don"),
-        ], # matCerfasLignes, Lignes détail des cerfas
+        ], # matCerfasLignes, Lignes dÃ©tail des cerfas
 
     "contrats_tarifs":              [("IDcontrat_tarif", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID contrat tarif"),
             ("IDcontrat", "INTEGER", "ID du contrat"),
-            ("date_debut", "DATE", "Date de début de validité"),
+            ("date_debut", "DATE", "Date de dÃ©but de validitÃ©"),
             ("revenu", "FLOAT", "Revenu de la famille"),
             ("quotient", "INTEGER", "Quotient familial de la famille"),
             ("taux", "FLOAT", "Taux d'effort"),
             ("tarif_base", "FLOAT", "Montant du tarif de base"),
-            ("tarif_depassement", "FLOAT", "Montant du tarif de dépassement"),
+            ("tarif_depassement", "FLOAT", "Montant du tarif de dÃ©passement"),
             ], # Tarifs de contrats
 
     "types_quotients":              [("IDtype_quotient", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID Type quotient"),
             ("nom", "VARCHAR(255)", "Nom du type de quotient"),
             ], # Types de quotients
 
-    "factures_prefixes":            [("IDprefixe", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID préfixe facture"),
-            ("nom", "VARCHAR(450)", "Nom du préfixe"),
-            ("prefixe", "VARCHAR(100)", "Préfixe de facture"),
-            ], # Préfixes de factures
+    "factures_prefixes":            [("IDprefixe", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID prÃ©fixe facture"),
+            ("nom", "VARCHAR(450)", "Nom du prÃ©fixe"),
+            ("prefixe", "VARCHAR(100)", "PrÃ©fixe de facture"),
+            ], # PrÃ©fixes de factures
 
-    "factures_regies":              [("IDregie", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID régie de facturation"),
-            ("nom", "VARCHAR(450)", "Nom de la régie"),
-            ("numclitipi", "VARCHAR(50)", "Numéro de client TIPI"),
-            ("email_regisseur", "VARCHAR(100)", "email du régisseur"),
-            ("IDcompte_bancaire", "INTEGER", "ID du compte bancaire associé"),
-            ], # RÃ©gies de facturation
+    "factures_regies":              [("IDregie", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID rÃ©gie de facturation"),
+            ("nom", "VARCHAR(450)", "Nom de la rÃ©gie"),
+            ("numclitipi", "VARCHAR(50)", "NumÃ©ro de client TIPI"),
+            ("email_regisseur", "VARCHAR(100)", "email du rÃ©gisseur"),
+            ("IDcompte_bancaire", "INTEGER", "ID du compte bancaire associÃ©"),
+            ], # RÃƒÂ©gies de facturation
 
-    "portail_periodes":             [("IDperiode", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID période"),
-            ("IDactivite", "INTEGER", "ID de l'activité"),
-            ("nom", "VARCHAR(300)", "Nom de la période"),
-            ("date_debut", "DATE", "Date de début de la période"),
-            ("date_fin", "DATE", "Date de fin de la période"),
-            ("affichage", "INTEGER", "Affiché sur le portail (0/1)"),
-            ("affichage_date_debut", "DATETIME", "Date et heure de début d'affichage"),
+    "portail_periodes":             [("IDperiode", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID pÃ©riode"),
+            ("IDactivite", "INTEGER", "ID de l'activitÃ©"),
+            ("nom", "VARCHAR(300)", "Nom de la pÃ©riode"),
+            ("date_debut", "DATE", "Date de dÃ©but de la pÃ©riode"),
+            ("date_fin", "DATE", "Date de fin de la pÃ©riode"),
+            ("affichage", "INTEGER", "AffichÃ© sur le portail (0/1)"),
+            ("affichage_date_debut", "DATETIME", "Date et heure de dÃ©but d'affichage"),
             ("affichage_date_fin", "DATETIME", "Date et heure de fin d'affichage"),
-            ("IDmodele", "INTEGER", "IDmodele d'email rattaché à la période"),
+            ("IDmodele", "INTEGER", "IDmodele d'email rattachÃ© Ã  la pÃ©riode"),
             ("introduction", "VARCHAR(1000)", "Texte d'introduction"),
-            ("prefacturation", "INTEGER", "Préfacturation (0/1)"),
-            ], # Périodes de réservations pour le portail
+            ("prefacturation", "INTEGER", "PrÃ©facturation (0/1)"),
+            ], # PÃ©riodes de rÃ©servations pour le portail
 
-    "portail_unites":               [("IDunite", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID unité"),
-            ("IDactivite", "INTEGER", "ID de l'activité"),
-            ("nom", "VARCHAR(300)", "Nom de l'unité de réservation"),
-            ("unites_principales", "VARCHAR(300)", "Unités de consommation principales"),
-            ("unites_secondaires", "VARCHAR(300)", "Unités de consommation secondaires"),
+    "portail_unites":               [("IDunite", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID unitÃ©"),
+            ("IDactivite", "INTEGER", "ID de l'activitÃ©"),
+            ("nom", "VARCHAR(300)", "Nom de l'unitÃ© de rÃ©servation"),
+            ("unites_principales", "VARCHAR(300)", "UnitÃ©s de consommation principales"),
+            ("unites_secondaires", "VARCHAR(300)", "UnitÃ©s de consommation secondaires"),
             ("ordre", "INTEGER", "Ordre"),
-            ], # Unités de réservations pour le portail
+            ], # UnitÃ©s de rÃ©servations pour le portail
 
     "portail_actions":              [("IDaction", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID action"),
             ("horodatage", "DATETIME", "Horodatage de l'action"),
             ("IDfamille", "INTEGER", "ID de la famille"),
             ("IDindividu", "INTEGER", "ID de l'individu"),
             ("IDutilisateur", "INTEGER", "ID de l'utilisateur"),
-            ("categorie", "VARCHAR(50)", "Catégorie de l'action"),
+            ("categorie", "VARCHAR(50)", "CatÃ©gorie de l'action"),
             ("action", "VARCHAR(50)", "Nom de l'action"),
             ("description", "VARCHAR(300)", "Description de l'action"),
             ("commentaire", "VARCHAR(300)", "Commentaire de l'action"),
-            ("parametres", "VARCHAR(300)", "Paramètres de l'action"),
+            ("parametres", "VARCHAR(300)", "ParamÃ¨tres de l'action"),
             ("etat", "VARCHAR(50)", "Etat de l'action"),
             ("traitement_date", "DATE", "Date du traitement de l'action"),
-            ("IDperiode", "INTEGER", "ID de la période"),
-            ("ref_unique", "VARCHAR(50)", "Référence unique de l'action"),
-            ("reponse", "VARCHAR(450)", "Réponse à l'action"),
-            ("email_date", "DATE", "Date de l'envoi de l'email de réponse"),
+            ("IDperiode", "INTEGER", "ID de la pÃ©riode"),
+            ("ref_unique", "VARCHAR(50)", "RÃ©fÃ©rence unique de l'action"),
+            ("reponse", "VARCHAR(450)", "RÃ©ponse Ã  l'action"),
+            ("email_date", "DATE", "Date de l'envoi de l'email de rÃ©ponse"),
             ("IDpaiement", "INTEGER", "ID du paiement en ligne"),
             ("ventilation", "VARCHAR(5000)", "Ventilation du paiement"),
-            ], # Actions enregistrées sur le portail
+            ], # Actions enregistrÃ©es sur le portail
 
-    "portail_reservations":         [("IDreservation", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID réservation"),
+    "portail_reservations":         [("IDreservation", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID rÃ©servation"),
             ("date", "DATE", "Date de la consommation"),
             ("IDinscription", "INTEGER", "ID de l'inscription"),
-            ("IDunite", "INTEGER", "ID de l'unité"),
+            ("IDunite", "INTEGER", "ID de l'unitÃ©"),
             ("IDaction", "INTEGER", "ID de l'action"),
-            ("etat", "INTEGER", "Ajout ou suppression de la réservation (1/0)"),
-            ], # Réservations enregistrées sur le portail
+            ("etat", "INTEGER", "Ajout ou suppression de la rÃ©servation (1/0)"),
+            ], # RÃ©servations enregistrÃ©es sur le portail
 
     "portail_renseignements":       [("IDrenseignement", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID renseignement"),
              ("champ", "VARCHAR(255)", "Nom du champ"),
              ("valeur", "VARCHAR(255)", "Valeur du renseignement"),
              ("IDaction", "INTEGER", "ID de l'action"),
-             ],  # Renseignements enregistrés sur le portail
+             ],  # Renseignements enregistrÃ©s sur le portail
 
-    "portail_reservations_locations":[("IDreservation", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID réservation"),
-            ("date_debut", "DATETIME", "Date de début de la réservation"),
-            ("date_fin", "DATETIME", "Date de fin de la réservation"),
+    "portail_reservations_locations":[("IDreservation", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID rÃ©servation"),
+            ("date_debut", "DATETIME", "Date de dÃ©but de la rÃ©servation"),
+            ("date_fin", "DATETIME", "Date de fin de la rÃ©servation"),
             ("IDlocation", "VARCHAR(255)", "ID de la location"),
-            ("IDproduit", "INTEGER", "ID du produit associé"),
+            ("IDproduit", "INTEGER", "ID du produit associÃ©"),
             ("IDaction", "INTEGER", "ID de l'action"),
             ("etat", "VARCHAR(100)", "ajouter, modifier ou supprimer"),
-            ("resultat", "VARCHAR(100)", "Résultat du traitement"),
+            ("resultat", "VARCHAR(100)", "RÃ©sultat du traitement"),
             ("partage", "INTEGER", "Partage du produit (0/1)"),
             ("description", "VARCHAR(200)", "Description"),
-            ], # Réservations de locations enregistrées sur le portail
+            ], # RÃ©servations de locations enregistrÃ©es sur le portail
 
     "portail_messages":             [("IDmessage", "INTEGER PRIMARY KEY AUTOINCREMENT", "IDmessage"),
             ("titre", "VARCHAR(255)", "Titre du message"),
             ("texte", "VARCHAR(1000)", "Contenu du message"),
-            ("affichage_date_debut", "DATETIME", "Date et heure de début d'affichage"),
+            ("affichage_date_debut", "DATETIME", "Date et heure de dÃ©but d'affichage"),
             ("affichage_date_fin", "DATETIME", "Date et heure de fin d'affichage"),
              ], # Messages pour la page d'accueil du portail
 
     "profils":                      [("IDprofil", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID Profil"),
             ("label", "VARCHAR(400)", "Nom de profil"),
-            ("categorie", "VARCHAR(200)", "Catégorie du profil"),
-            ("defaut", "INTEGER", "(0/1) Profil sélectionné par défaut"),
-            ],  # Profils de paramètres
+            ("categorie", "VARCHAR(200)", "CatÃ©gorie du profil"),
+            ("defaut", "INTEGER", "(0/1) Profil sÃ©lectionnÃ© par dÃ©faut"),
+            ],  # Profils de paramÃ¨tres
 
     "profils_parametres":           [("IDparametre", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID parametre"),
             ("IDprofil", "INTEGER", "ID du profil"),
             ("nom", "VARCHAR(200)", "Nom"),
             ("parametre", "VARCHAR(10000)", "Parametre"),
-            ("type_donnee", "VARCHAR(200)", "Type de données"),
-            ],  # Paramètres des profils
+            ("type_donnee", "VARCHAR(200)", "Type de donnÃ©es"),
+            ],  # ParamÃ¨tres des profils
 
-    "evenements":                  [("IDevenement", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID évènement"),
-            ("IDactivite", "INTEGER", "ID de l'activité associée"),
-            ("IDunite", "INTEGER", "ID de l'unité de conso associée"),
-            ("IDgroupe", "INTEGER", "ID du groupe associé"),
-            ("date", "DATE", "Date de l'évènement"),
-            ("nom", "VARCHAR(200)", "Nom de l'évènement"),
-            ("description", "VARCHAR(1000)", "Description de l'évènement"),
-            ("capacite_max", "INTEGER", "Nombre d'inscrits max sur l'évènement"),
-            ("heure_debut", "DATE", "Heure de début de l'évènement"),
-            ("heure_fin", "DATE", "Heure de fin de l'évènement"),
+    "evenements":                  [("IDevenement", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID Ã©vÃ¨nement"),
+            ("IDactivite", "INTEGER", "ID de l'activitÃ© associÃ©e"),
+            ("IDunite", "INTEGER", "ID de l'unitÃ© de conso associÃ©e"),
+            ("IDgroupe", "INTEGER", "ID du groupe associÃ©"),
+            ("date", "DATE", "Date de l'Ã©vÃ¨nement"),
+            ("nom", "VARCHAR(200)", "Nom de l'Ã©vÃ¨nement"),
+            ("description", "VARCHAR(1000)", "Description de l'Ã©vÃ¨nement"),
+            ("capacite_max", "INTEGER", "Nombre d'inscrits max sur l'Ã©vÃ¨nement"),
+            ("heure_debut", "DATE", "Heure de dÃ©but de l'Ã©vÃ¨nement"),
+            ("heure_fin", "DATE", "Heure de fin de l'Ã©vÃ¨nement"),
             ("montant", "FLOAT", "Montant fixe de la prestation"),
-            ],  # Evènements
+            ],  # EvÃ¨nements
 
     "modeles_prestations":          [("IDmodele", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID prestation"),
-            ("categorie", "VARCHAR(50)", "Catégorie de la prestation"),
+            ("categorie", "VARCHAR(50)", "CatÃ©gorie de la prestation"),
             ("label", "VARCHAR(200)", "Label de la prestation"),
-            ("IDactivite", "INTEGER", "ID de l'activité"),
+            ("IDactivite", "INTEGER", "ID de l'activitÃ©"),
             ("IDtarif", "INTEGER", "ID du tarif"),
-            ("IDcategorie_tarif", "INTEGER", "ID de la catégorie de tarif"),
+            ("IDcategorie_tarif", "INTEGER", "ID de la catÃ©gorie de tarif"),
             ("tva", "FLOAT", "Taux TVA"),
             ("code_compta", "VARCHAR(200)", "Code comptable pour export vers logiciels de compta"),
             ("public", "VARCHAR(50)", "Type de public : famille ou individu"),
             ("IDtype_quotient", "INTEGER", "ID du type de quotient"),
-             ],  # Modèles de prestations
+             ],  # ModÃ¨les de prestations
 
 
-    "produits_categories":          [("IDcategorie", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID Catégorie de produits"),
-            ("nom", "VARCHAR(200)", "Nom de la catégorie"),
-            ("observations", "VARCHAR(1000)", "Observations sur la catégorie"),
-            ("image", "LONGBLOB", "Image de la catégorie en binaire"),
-            ],  # Catégories de produits
+    "produits_categories":          [("IDcategorie", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID CatÃ©gorie de produits"),
+            ("nom", "VARCHAR(200)", "Nom de la catÃ©gorie"),
+            ("observations", "VARCHAR(1000)", "Observations sur la catÃ©gorie"),
+            ("image", "LONGBLOB", "Image de la catÃ©gorie en binaire"),
+            ],  # CatÃ©gories de produits
 
     "produits":                     [("IDproduit", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID Produit"),
-            ("IDcategorie", "INTEGER", "ID de la catégorie associée"),
+            ("IDcategorie", "INTEGER", "ID de la catÃ©gorie associÃ©e"),
             ("nom", "VARCHAR(200)", "Nom du produit"),
             ("observations", "VARCHAR(1000)", "Observations sur le produit"),
             ("image", "LONGBLOB", "Image du produit en binaire"),
-            ("quantite", "INTEGER", "Quantité du produit"),
+            ("quantite", "INTEGER", "QuantitÃ© du produit"),
             ("montant", "FLOAT", "Montant fixe de la prestation"),
             ("activation_partage", "INTEGER", "Activer le partage de la ressource (0/1)"),
             ],  # Produits
@@ -1853,11 +1853,11 @@ DB_DATA = {
             ("IDproduit", "INTEGER", "ID du produit"),
             ("observations", "VARCHAR(1000)", "Observations sur la location"),
             ("date_saisie", "DATE", "Date de saisie de la location"),
-            ("date_debut", "DATETIME", "Date et heure de début de location"),
+            ("date_debut", "DATETIME", "Date et heure de dÃ©but de location"),
             ("date_fin", "DATETIME", "Date et heure de fin de location"),
-            ("quantite", "INTEGER", "Quantité du produit"),
+            ("quantite", "INTEGER", "QuantitÃ© du produit"),
             ("IDlocation_portail", "VARCHAR(100)", "IDlocation sur le portail"),
-            ("serie", "VARCHAR(100)", "uuid de la série"),
+            ("serie", "VARCHAR(100)", "uuid de la sÃ©rie"),
             ("partage", "INTEGER", "Autoriser le partage de la ressource (0/1)"),
             ("description", "VARCHAR(200)", "Description"),
             ],  # Locations
@@ -1867,16 +1867,16 @@ DB_DATA = {
             ("date", "DATETIME", "Date et heure de la demande"),
             ("IDfamille", "INTEGER", "ID de la famille"),
             ("observations", "VARCHAR(1000)", "Observations sur la location"),
-            ("categories", "VARCHAR(1000)", "liste ID categories souhaitées"),
-            ("produits", "VARCHAR(1000)", "liste ID produits souhaités"),
+            ("categories", "VARCHAR(1000)", "liste ID categories souhaitÃ©es"),
+            ("produits", "VARCHAR(1000)", "liste ID produits souhaitÃ©s"),
             ("statut", "VARCHAR(100)", "Statut de la demande"),
             ("motif_refus", "VARCHAR(1000)", "Motif du refus"),
-            ("IDlocation", "INTEGER", "ID de la location attribuée"),
+            ("IDlocation", "INTEGER", "ID de la location attribuÃ©e"),
             ],  # Demandes de locations
 
-    "periodes_gestion":             [("IDperiode", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID Période"),
-            ("date_debut", "DATE", "Date de début de la période"),
-            ("date_fin", "DATE", "Date de fin de la période"),
+    "periodes_gestion":             [("IDperiode", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID PÃ©riode"),
+            ("date_debut", "DATE", "Date de dÃ©but de la pÃ©riode"),
+            ("date_fin", "DATE", "Date de fin de la pÃ©riode"),
             ("observations", "VARCHAR(1000)", "Observations"),
             ("verrou_consommations", "INTEGER", "Verrouillage"),
             ("verrou_prestations", "INTEGER", "Verrouillage"),
@@ -1884,33 +1884,33 @@ DB_DATA = {
             ("verrou_reglements", "INTEGER", "Verrouillage"),
             ("verrou_depots", "INTEGER", "Verrouillage"),
             ("verrou_cotisations", "INTEGER", "Verrouillage"),
-            ],  # Périodes de gestion
+            ],  # PÃ©riodes de gestion
 
-    "categories_medicales":         [("IDcategorie", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID Catégorie"),
-            ("nom", "VARCHAR(300)", "Nom de la catégorie"),
-            ],  # Catégories médicales
+    "categories_medicales":         [("IDcategorie", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID CatÃ©gorie"),
+            ("nom", "VARCHAR(300)", "Nom de la catÃ©gorie"),
+            ],  # CatÃ©gories mÃ©dicales
 
-    "modeles_commandes":            [("IDmodele", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID modèle"),
-            ("nom", "VARCHAR(300)", "Nom du modèle"),
+    "modeles_commandes":            [("IDmodele", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID modÃ¨le"),
+            ("nom", "VARCHAR(300)", "Nom du modÃ¨le"),
             ("IDrestaurateur", "INTEGER", "ID du restaurateur"),
             ("parametres", "VARCHAR(8000)", "Parametres"),
-            ("defaut", "INTEGER", "(0/1) Modèle par défaut"),
-            ],  # Modèles de commandes de repas
+            ("defaut", "INTEGER", "(0/1) ModÃ¨le par dÃ©faut"),
+            ],  # ModÃ¨les de commandes de repas
 
     "modeles_commandes_colonnes":   [("IDcolonne", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID colonne"),
-            ("IDmodele", "INTEGER", "ID du modèle de commande"),
+            ("IDmodele", "INTEGER", "ID du modÃ¨le de commande"),
             ("ordre", "INTEGER", "Ordre de la colonne"),
             ("nom", "VARCHAR(300)", "Nom de la colonne"),
             ("largeur", "INTEGER", "Largeur de la colonne en pixels"),
-            ("categorie", "VARCHAR(100)", "Catégorie de la colonne"),
+            ("categorie", "VARCHAR(100)", "CatÃ©gorie de la colonne"),
             ("parametres", "VARCHAR(8000)", "Parametres"),
-            ],  # Colonnes des modèles de commandes de repas
+            ],  # Colonnes des modÃ¨les de commandes de repas
 
     "commandes":                    [("IDcommande", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID commande"),
-            ("IDmodele", "INTEGER", "ID du modèle de commande"),
+            ("IDmodele", "INTEGER", "ID du modÃ¨le de commande"),
             ("nom", "VARCHAR(300)", "Nom de la commande"),
-            ("date_debut", "DATE", "Date de début de la période"),
-            ("date_fin", "DATE", "Date de fin de la période"),
+            ("date_debut", "DATE", "Date de dÃ©but de la pÃ©riode"),
+            ("date_fin", "DATE", "Date de fin de la pÃ©riode"),
             ("observations", "VARCHAR(1000)", "Observations"),
             ],  # Commandes de repas
 
@@ -1925,70 +1925,70 @@ DB_DATA = {
            ("titre", "VARCHAR(300)", "Titre de la page"),
            ("couleur", "VARCHAR(100)", "Couleur"),
            ("ordre", "INTEGER", "Ordre de la page"),
-           ],  # Pages personnalisées pour le portail
+           ],  # Pages personnalisÃ©es pour le portail
 
     "portail_blocs":                [("IDbloc", "INTEGER PRIMARY KEY AUTOINCREMENT", "IDbloc"),
             ("IDpage", "INTEGER", "ID de la page parente"),
             ("titre", "VARCHAR(300)", "Titre de la page"),
             ("couleur", "VARCHAR(100)", "Couleur"),
-            ("categorie", "VARCHAR(200)", "Type de contrôle"),
+            ("categorie", "VARCHAR(200)", "Type de contrÃ´le"),
             ("ordre", "INTEGER", "Ordre de la page"),
-            ("parametres", "VARCHAR(5000)", "Paramètres divers"),
-            ],  # Blocs pour les pages personnalisées du portail
+            ("parametres", "VARCHAR(5000)", "ParamÃ¨tres divers"),
+            ],  # Blocs pour les pages personnalisÃ©es du portail
 
     "portail_elements":             [("IDelement", "INTEGER PRIMARY KEY AUTOINCREMENT", "IDelement"),
             ("IDbloc", "INTEGER", "ID du bloc parent"),
-            ("ordre", "INTEGER", "Ordre de l'élément"),
-            ("titre", "VARCHAR(300)", "Titre de l'élément"),
-            ("categorie", "VARCHAR(200)", "Catégorie de l'élément"),
-            ("date_debut", "DATETIME", "Date et heure de début"),
+            ("ordre", "INTEGER", "Ordre de l'Ã©lÃ©ment"),
+            ("titre", "VARCHAR(300)", "Titre de l'Ã©lÃ©ment"),
+            ("categorie", "VARCHAR(200)", "CatÃ©gorie de l'Ã©lÃ©ment"),
+            ("date_debut", "DATETIME", "Date et heure de dÃ©but"),
             ("date_fin", "DATETIME", "Date et heure de fin"),
-            ("parametres", "VARCHAR(5000)", "Paramètres divers"),
+            ("parametres", "VARCHAR(5000)", "ParamÃ¨tres divers"),
             ("texte_xml", "VARCHAR(5000)", "Contenu du texte version XML"),
             ("texte_html", "VARCHAR(5000)", "Contenu du texte version HTML"),
             ],  # Elements pour les pages du portail
 
     "menus":                        [("IDmenu", "INTEGER PRIMARY KEY AUTOINCREMENT", "IDmenu"),
             ("IDrestaurateur", "INTEGER", "ID du restaurateur"),
-            ("IDcategorie", "INTEGER", "ID de la catégorie"),
+            ("IDcategorie", "INTEGER", "ID de la catÃ©gorie"),
             ("date", "DATE", "Date"),
             ("texte", "VARCHAR(1000)", "Texte du menu"),
             ],  # Menus
 
     "menus_categories":             [("IDcategorie", "INTEGER PRIMARY KEY AUTOINCREMENT", "IDcategorie"),
-            ("nom", "VARCHAR(300)", "Nom de la catégorie"),
+            ("nom", "VARCHAR(300)", "Nom de la catÃ©gorie"),
             ("ordre", "INTEGER", "Ordre"),
-            ],  # Catégories des menus
+            ],  # CatÃ©gories des menus
 
     "menus_legendes":               [("IDlegende", "INTEGER PRIMARY KEY AUTOINCREMENT", "IDlegende"),
-             ("nom", "VARCHAR(300)", "Nom de la légende"),
+             ("nom", "VARCHAR(300)", "Nom de la lÃ©gende"),
              ("couleur", "VARCHAR(100)", "Couleur"),
-             ],  # Légendes des menus
+             ],  # LÃ©gendes des menus
 
     "perceptions":                  [("IDperception", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID de la perception"),
             ("nom", "VARCHAR(200)", "Nom de la perception"),
             ("rue_resid", "VARCHAR(255)", "Adresse de la perception"),
             ("cp_resid", "VARCHAR(10)", "Code postal de la perception"),
             ("ville_resid", "VARCHAR(100)", "Ville de la perception"),
-             ], # Les perceptions pour le prélèvement automatique
+             ], # Les perceptions pour le prÃ©lÃ¨vement automatique
 
     "devis":                        [("IDdevis", "INTEGER PRIMARY KEY AUTOINCREMENT", "IDdevis"),
-             ("numero", "INTEGER", "Numéro de devis"),
+             ("numero", "INTEGER", "NumÃ©ro de devis"),
              ("IDfamille", "INTEGER", "ID du devis"),
-             ("date_edition", "DATE", "Date d'édition du devis"),
-             ("activites", "VARCHAR(450)", "Liste des IDactivité séparées par ;"),
-             ("individus", "VARCHAR(450)", "Liste des IDindividus séparées par ;"),
-             ("IDutilisateur", "INTEGER", "Utilisateur qui a créé l'attestation"),
-             ("date_debut", "DATE", "Date de début de période"),
-             ("date_fin", "DATE", "Date de fin de période"),
-             ("total", "FLOAT", "Montant total de la période"),
-             ("regle", "FLOAT", "Montant réglé pour la période"),
-             ("solde", "FLOAT", "Solde à régler pour la période"),
+             ("date_edition", "DATE", "Date d'Ã©dition du devis"),
+             ("activites", "VARCHAR(450)", "Liste des IDactivitÃ© sÃ©parÃ©es par ;"),
+             ("individus", "VARCHAR(450)", "Liste des IDindividus sÃ©parÃ©es par ;"),
+             ("IDutilisateur", "INTEGER", "Utilisateur qui a crÃ©Ã© l'attestation"),
+             ("date_debut", "DATE", "Date de dÃ©but de pÃ©riode"),
+             ("date_fin", "DATE", "Date de fin de pÃ©riode"),
+             ("total", "FLOAT", "Montant total de la pÃ©riode"),
+             ("regle", "FLOAT", "Montant rÃ©glÃ© pour la pÃ©riode"),
+             ("solde", "FLOAT", "Solde Ã  rÃ©gler pour la pÃ©riode"),
              ], # Devis
 
     "contacts": [("IDcontact", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID du contact"),
              ("nom", "VARCHAR(100)", "Nom du contact"),
-             ("prenom", "VARCHAR(100)", "Prénom du contact"),
+             ("prenom", "VARCHAR(100)", "PrÃ©nom du contact"),
              ("rue_resid", "VARCHAR(255)", "Adresse du contact"),
              ("cp_resid", "VARCHAR(10)", "Code postal du contact"),
              ("ville_resid", "VARCHAR(100)", "Ville du contact"),
@@ -1996,7 +1996,7 @@ DB_DATA = {
              ("tel_mobile", "VARCHAR(50)", "Tel du mobile du contact"),
              ("mail", "VARCHAR(200)", "Email perso du contact"),
              ("site", "VARCHAR(100)", "Adresse site internet"),
-             ("memo", "VARCHAR(2000)", "Mémo concernant le contact"),
+             ("memo", "VARCHAR(2000)", "MÃ©mo concernant le contact"),
              ], # Les contacts du carnet d'adresses
 
     }
@@ -2011,19 +2011,19 @@ DB_PHOTOS = {
 
 DB_DOCUMENTS = {
     "documents":[            ("IDdocument", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID du document"),
-            ("IDpiece", "INTEGER", "ID de la pièce"),
-            ("IDreponse", "INTEGER", "ID de la réponse du Questionnaire"),
-            ("IDtype_piece", "INTEGER", "ID du type de pièce"),
+            ("IDpiece", "INTEGER", "ID de la piÃ¨ce"),
+            ("IDreponse", "INTEGER", "ID de la rÃ©ponse du Questionnaire"),
+            ("IDtype_piece", "INTEGER", "ID du type de piÃ¨ce"),
             ("document", "LONGBLOB", "Document converti en binaire"),
             ("type", "VARCHAR(50)", "Type de document : jpeg, pdf..."),
             ("label", "VARCHAR(400)", "Label du document"),
-            ("last_update", "VARCHAR(50)", "Horodatage de la dernière modification du document"),
+            ("last_update", "VARCHAR(50)", "Horodatage de la derniÃ¨re modification du document"),
             ], # BLOB documents
     "releases": [
         ("IDrelease", "INTEGER PRIMARY KEY AUTOINCREMENT", "ID de la release"),
-        ("categorie", "VARCHAR(16)", "Préfixe de la série"),
+        ("categorie", "VARCHAR(16)", "PrÃ©fixe de la sÃ©rie"),
         ("niveau", "INTEGER", "Niveau du groupe de release"),
-        ("echelon", "INTEGER", "échelon dans le niveau"),
+        ("echelon", "INTEGER", "Ã©chelon dans le niveau"),
         ("description", "BLOB", "Description de la release"),
         ("fichier", "LONGBLOB", "Fichier zip de la release"),
         ("dateImport", "VARCHAR(32)","date de l'importation"),
@@ -2178,7 +2178,7 @@ def GetComplementInscription(db,where,mess=None):
                 for IDinscription,IDactivite in tplInscriptions:
                     if IDinscription > maxID:
                         maxID = IDinscription
-                    # présumé tous partis sauf le plus récent
+                    # prÃ©sumÃ© tous partis sauf le plus rÃ©cent
                     dicRetour[IDinscription]['parti'] = 1
                 dicRetour[maxID]['parti'] = 0
             else: return {}
@@ -2208,7 +2208,7 @@ def GetDictRecord(db,nomTable,ID,mess=None):
     return dicRetour
 
 def GetDdRecords(db,nomTable,where,lstChamps=None,mess=None):
-    # retourne les dictionnaires des records d'une table filtrée par where
+    # retourne les dictionnaires des records d'une table filtrÃ©e par where
     if lstChamps and not isinstance(lstChamps,list):
         raise Exception("lstChamp type not list! : %s"%str(lstChamps))
     if not lstChamps:
@@ -2236,12 +2236,12 @@ def GetDdRecords(db,nomTable,where,lstChamps=None,mess=None):
     return ddRetour
 
 def GetLstTablesOptions(lstOptions=[]):
-    # fonctionne soit en choix de sélection ou en exclusion selon arg
+    # fonctionne soit en choix de sÃ©lection ou en exclusion selon arg
     lstTables = []
     if len(lstOptions) == 0:
         lstlstTablesOptionnelles = TABLES_IMPORTATION_OPTIONNELLES
     else:
-        # des choix de catégories ont été faits
+        # des choix de catÃ©gories ont Ã©tÃ© faits
         lstlstTablesOptionnelles = lstOptions
 
     # Importation des tables optionnelles

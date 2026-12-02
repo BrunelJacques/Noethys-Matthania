@@ -1,7 +1,7 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
-# Application :    Noethys, gestion multi-activités
+# Application :    Noethys, gestion multi-activitÃ©s
 # Site internet :  www.noethys.com
 # Auteur:           Ivan LUCAS
 # Copyright:       (c) 2010-12 Ivan LUCAS
@@ -33,20 +33,20 @@ class Dialog(wx.Dialog):
         self.IDmodele = IDmodele     
         self.defaut = 0   
         
-        # Généralités
-        self.stbGeneral = wx.StaticBox(self, -1, _("Généralités"))
+        # GÃ©nÃ©ralitÃ©s
+        self.stbGeneral = wx.StaticBox(self, -1, _("GÃ©nÃ©ralitÃ©s"))
         self.label_nom = wx.StaticText(self.stbGeneral, -1, _("Nom :"))
         self.ctrl_nom = wx.TextCtrl(self.stbGeneral, -1, "")
         self.label_description = wx.StaticText(self.stbGeneral, -1, _("Description :"))
         self.ctrl_description = wx.TextCtrl(self.stbGeneral, -1, "", style=wx.TE_MULTILINE)
         
-        # Mots-clés
+        # Mots-clÃ©s
         self.listeMotsCles = []
         listeMotscles = CTRL_Editeur_email.GetMotscles(self.categorie)
         for motCle, code in listeMotscles :
             self.listeMotsCles.append(motCle)
 
-        self.stbMots = wx.StaticBox(self, -1, _("Mots-clés disponibles"))
+        self.stbMots = wx.StaticBox(self, -1, _("Mots-clÃ©s disponibles"))
         self.ctrl_motscles = wx.ListBox(self.stbMots, -1, choices=self.listeMotsCles, style=wx.SIMPLE_BORDER)
         self.ctrl_motscles.SetBackgroundColour("#F0FBED")
 
@@ -54,8 +54,8 @@ class Dialog(wx.Dialog):
         self.stbText = wx.StaticBox(self, -1, _("Message"))
         self.ctrl_editeur = CTRL_Editeur_email.CTRL(self.stbText)
 
-        # Expéditeur
-        self.label_exp = wx.StaticText(self.stbText, -1, _("Expéditeur :"))
+        # ExpÃ©diteur
+        self.label_exp = wx.StaticText(self.stbText, -1, _("ExpÃ©diteur :"))
         self.ctrl_exp = CTRL_Editeur_email.Panel_Expediteur(self.stbText)
         
         # Objet
@@ -77,17 +77,17 @@ class Dialog(wx.Dialog):
         self.Bind(wx.EVT_BUTTON, self.OnBoutonOk, self.bouton_ok)
         
         if self.IDmodele != None :
-            self.SetTitle("Modification d'un modèle d'Email")
+            self.SetTitle("Modification d'un modÃ¨le d'Email")
             self.Importation()
         else:
-            self.SetTitle("Saisie d'un modèle d'Email")
+            self.SetTitle("Saisie d'un modÃ¨le d'Email")
         
 
     def __set_properties(self):
-        self.ctrl_nom.SetToolTip(wx.ToolTip(_("Saisissez un nom pour ce modèle")))
-        self.ctrl_description.SetToolTip(wx.ToolTip(_("Saisissez une description pour ce modèle [Optionnel]")))
+        self.ctrl_nom.SetToolTip(wx.ToolTip(_("Saisissez un nom pour ce modÃ¨le")))
+        self.ctrl_description.SetToolTip(wx.ToolTip(_("Saisissez une description pour ce modÃ¨le [Optionnel]")))
         self.ctrl_objet.SetToolTip(wx.ToolTip(_("Saisissez l'objet du message")))
-        self.ctrl_motscles.SetToolTip(wx.ToolTip(_("Double-cliquez sur un mot-clé pour l'insérer dans le texte\nou recopiez-le directement (avec ses accolades).")))
+        self.ctrl_motscles.SetToolTip(wx.ToolTip(_("Double-cliquez sur un mot-clÃ© pour l'insÃ©rer dans le texte\nou recopiez-le directement (avec ses accolades).")))
         self.bouton_aide.SetToolTip(wx.ToolTip(_("Cliquez ici pour obtenir de l'aide")))
         self.bouton_ok.SetToolTip(wx.ToolTip(_("Cliquez ici pour valider")))
         self.bouton_annuler.SetToolTip(wx.ToolTip(_("Cliquez ici pour annuler")))
@@ -97,7 +97,7 @@ class Dialog(wx.Dialog):
         grid_sizer_base = wx.FlexGridSizer(rows=3, cols=1, vgap=10, hgap=10)
         grid_sizer_contenu = wx.FlexGridSizer(rows=1, cols=2, vgap=10, hgap=10)
         
-        # Généralités
+        # GÃ©nÃ©ralitÃ©s
         staticbox_generalites = wx.StaticBoxSizer(self.stbGeneral, wx.VERTICAL)
         grid_sizer_generalites = wx.FlexGridSizer(rows=2, cols=2, vgap=5, hgap=5)
         
@@ -110,7 +110,7 @@ class Dialog(wx.Dialog):
         staticbox_generalites.Add(grid_sizer_generalites, 1, wx.ALL|wx.EXPAND, 10)
         grid_sizer_base.Add(staticbox_generalites, 1, wx.LEFT|wx.RIGHT|wx.TOP|wx.EXPAND, 10)
 
-        # Mots-clés
+        # Mots-clÃ©s
         staticbox_motscles = wx.StaticBoxSizer(self.stbMots, wx.VERTICAL)
         staticbox_motscles.Add(self.ctrl_motscles, 1, wx.ALL|wx.EXPAND, 10)
         grid_sizer_contenu.Add(staticbox_motscles, 1, wx.EXPAND, 0)
@@ -162,10 +162,10 @@ class Dialog(wx.Dialog):
         UTILS_Aide.Aide("ModlesdEmails")
 
     def OnBoutonOk(self, event):     
-        # Vérification des données
+        # VÃ©rification des donnÃ©es
         nom = self.ctrl_nom.GetValue()
         if nom == "" :
-            dlg = wx.MessageDialog(self, _("Vous devez obligatoirement saisir un nom pour ce modèle !"), "Erreur de saisie", wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Vous devez obligatoirement saisir un nom pour ce modÃ¨le !"), "Erreur de saisie", wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             self.ctrl_nom.SetFocus()
@@ -177,7 +177,7 @@ class Dialog(wx.Dialog):
         # Adresse Exp
         IDadresse = self.ctrl_exp.GetID()
         if IDadresse == None :
-            dlg = wx.MessageDialog(self, _("Etes-vous sûr de ne pas vouloir sélectionner d'adresse d'expéditeur pour ce modèle ?"), _("Confirmation"), wx.YES_NO|wx.NO_DEFAULT|wx.CANCEL|wx.ICON_QUESTION)
+            dlg = wx.MessageDialog(self, _("Etes-vous sÃ»r de ne pas vouloir sÃ©lectionner d'adresse d'expÃ©diteur pour ce modÃ¨le ?"), _("Confirmation"), wx.YES_NO|wx.NO_DEFAULT|wx.CANCEL|wx.ICON_QUESTION)
             if dlg.ShowModal() != wx.ID_YES :
                 dlg.Destroy()
                 return
@@ -186,13 +186,13 @@ class Dialog(wx.Dialog):
         # Objet
         objet = self.ctrl_objet.GetValue()
         if objet == "" :
-            dlg = wx.MessageDialog(self, _("Etes-vous sûr de ne pas vouloir saisir d'objet de message pour ce modèle ?"), _("Confirmation"), wx.YES_NO|wx.NO_DEFAULT|wx.CANCEL|wx.ICON_QUESTION)
+            dlg = wx.MessageDialog(self, _("Etes-vous sÃ»r de ne pas vouloir saisir d'objet de message pour ce modÃ¨le ?"), _("Confirmation"), wx.YES_NO|wx.NO_DEFAULT|wx.CANCEL|wx.ICON_QUESTION)
             if dlg.ShowModal() != wx.ID_YES :
                 dlg.Destroy()
                 return
             dlg.Destroy()
         
-        # Récupération du texte
+        # RÃ©cupÃ©ration du texte
         texteStr = self.ctrl_editeur.GetValue() 
         texteXML = self.ctrl_editeur.GetXML()
         if len(texteStr) == 0 :
@@ -219,7 +219,7 @@ class Dialog(wx.Dialog):
             DB.ReqMAJ("modeles_emails", listeDonnees, "IDmodele", self.IDmodele)
         DB.Close()
 
-        # Fermeture fenêtre
+        # Fermeture fenÃªtre
         self.EndModal(wx.ID_OK)
     
     def GetIDmodele(self):

@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
 # Application :    Noethys branche Matthania
 # Site internet :  www.noethys.com
@@ -23,7 +23,7 @@ class Dialog(wx.Dialog):
         self.IDcategorie_tarif = IDcategorie_tarif
         
         # Nom
-        self.stbNom = wx.StaticBox(self, -1, _("Catégorie de tarif"))
+        self.stbNom = wx.StaticBox(self, -1, _("CatÃ©gorie de tarif"))
         self.label_nom = wx.StaticText(self.stbNom, -1, _("Nom :"))
         self.ctrl_nom = wx.TextCtrl(self.stbNom, -1, "")
         self.label_campeur = wx.StaticText(self.stbNom, -1, _("Suivi remplissage :"))
@@ -44,15 +44,15 @@ class Dialog(wx.Dialog):
             self.Importation()
 
     def __set_properties(self):
-        self.SetTitle(_("Saisie d'une catégorie de tarif"))
-        self.ctrl_nom.SetToolTip(_("Saisissez un nom pour cette catégorie"))
+        self.SetTitle(_("Saisie d'une catÃ©gorie de tarif"))
+        self.ctrl_nom.SetToolTip(_("Saisissez un nom pour cette catÃ©gorie"))
         mess = "Seuls les campeurs sont dans le tableau d'accueil des effectifs,"
-        mess += "ce type d'effectif sera utilisé dans les tableaux de suivi du remplissage par groupe"
+        mess += "ce type d'effectif sera utilisÃ© dans les tableaux de suivi du remplissage par groupe"
         self.ctrl_campeur.SetToolTip(mess)
         self.label_campeur.SetToolTip(mess)
         """
         self.bouton_villes_ajouter.SetToolTip(_(u"Cliquez ici pour ajouter une ville dans la liste"))
-        self.bouton_villes_supprimer.SetToolTip(_(u"Cliquez ici pour enlever la ville sélectionnée de la liste"))
+        self.bouton_villes_supprimer.SetToolTip(_(u"Cliquez ici pour enlever la ville sÃ©lectionnÃ©e de la liste"))
         """
         self.bouton_aide.SetToolTip(_("Cliquez ici pour obtenir de l'aide"))
         self.bouton_ok.SetToolTip(_("Cliquez ici pour valider"))
@@ -97,24 +97,24 @@ class Dialog(wx.Dialog):
         return self.IDcategorie_tarif
 
     def OnBoutonOk(self, event):
-        # Vérification des données
+        # VÃ©rification des donnÃ©es
         if self.ctrl_nom.GetValue() == "" :
-            dlg = wx.MessageDialog(self, _("Vous devez obligatoirement saisir un nom pour cette catégorie !"), "Erreur de saisie", wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Vous devez obligatoirement saisir un nom pour cette catÃ©gorie !"), "Erreur de saisie", wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             self.ctrl_nom.SetFocus()
             return
         estAnim = False
-        for radical in (u"anim",u"equip",u"perso", u"bénévol",u"cadre"):
+        for radical in (u"anim",u"equip",u"perso", u"bÃ©nÃ©vol",u"cadre"):
             if radical in self.ctrl_nom.GetValue().lower():
                 estAnim = True
 
         if self.ctrl_campeur.GetSelection() != 1 and not estAnim:
             mess = u"Tarif pour non campeur\n\n"
             mess += u"Il n'entrera pas dans l'effectifs campeur du suivi du nombre d'inscrits\n"
-            mess += u"Il ne contient pas un radical 'anim', 'perso', 'bénévol', 'cadre' ou 'equip'"
-            mess += u"\nSeul le personnel accompagnant n'est pas 'campeur', quelle que soit l'activité."
-            mess += u"\nConfirmez-vous votre choix d'assimiler ce tarif à celui du personnel ?"
+            mess += u"Il ne contient pas un radical 'anim', 'perso', 'bÃ©nÃ©vol', 'cadre' ou 'equip'"
+            mess += u"\nSeul le personnel accompagnant n'est pas 'campeur', quelle que soit l'activitÃ©."
+            mess += u"\nConfirmez-vous votre choix d'assimiler ce tarif Ã  celui du personnel ?"
             dlg = wx.MessageDialog(self, mess, "A confirmer", wx.YES_NO | wx.ICON_EXCLAMATION)
             ret = dlg.ShowModal()
             dlg.Destroy()
@@ -123,9 +123,9 @@ class Dialog(wx.Dialog):
                 return
         if self.ctrl_campeur.GetSelection() == wx.CHK_CHECKED and estAnim:
             mess = u"Tarif pour le personnel dans les campeurs\n\n"
-            mess += u"Contient un radical 'anim', 'perso', 'bénévol', 'cadre' ou 'equip'"
-            mess += u"\nle personnel n'est pas censé entrer dans le suivi des effectifs des campeurs."
-            mess += u"\nConfirmez-vous votre choix d'assimiler ce tarif à celui des campeurs ?"
+            mess += u"Contient un radical 'anim', 'perso', 'bÃ©nÃ©vol', 'cadre' ou 'equip'"
+            mess += u"\nle personnel n'est pas censÃ© entrer dans le suivi des effectifs des campeurs."
+            mess += u"\nConfirmez-vous votre choix d'assimiler ce tarif Ã  celui des campeurs ?"
             dlg = wx.MessageDialog(self, mess, "A confirmer", wx.YES_NO | wx.ICON_EXCLAMATION)
             ret = dlg.ShowModal()
             dlg.Destroy()
@@ -144,7 +144,7 @@ class Dialog(wx.Dialog):
         else:
             DB.ReqMAJ("categories_tarifs", listeDonnees, "IDcategorie_tarif", self.IDcategorie_tarif)
         DB.Close()
-        # Fermeture de la fenêtre
+        # Fermeture de la fenÃªtre
         self.EndModal(wx.ID_OK)
     
     def Importation(self):

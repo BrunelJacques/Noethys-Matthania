@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
 # Application :    Noethys branche Matthania
 # Site internet :  www.noethys.com
@@ -24,12 +24,12 @@ from Utils import UTILS_Dates as ut
 # ---------------------------------------------------------------------------------------------------------------------------
 
 class Informations():
-    """ Récupère les informations sur le fichier """
+    """ RÃ©cupÃ¨re les informations sur le fichier """
     def __init__(self):
         self.listeDonnees = []
         self.DB = GestionDB.DB()
         
-        # Ajout des items par catégorie
+        # Ajout des items par catÃ©gorie
         self.listeDonnees.append(self.Categorie_general())
         self.listeDonnees.append(self.Categorie_historique())
         self.listeDonnees.append(self.Categorie_occupation())
@@ -41,16 +41,16 @@ class Informations():
         return self.listeDonnees
     
     def Categorie_general(self):
-        nomCategorie = _("Général")
+        nomCategorie = _("GÃ©nÃ©ral")
         listeItems = []
     
-        # Récupération du nom du fichier
+        # RÃ©cupÃ©ration du nom du fichier
         nomFichier = self.DB.GetNomFichierDefaut() 
         if "[RESEAU]" in nomFichier :
             nomFichier = nomFichier[nomFichier.index("[RESEAU]"):]
         listeItems.append((_("Nom du fichier"), nomFichier))
         
-        # Récupération des paramètres du fichier
+        # RÃ©cupÃ©ration des paramÃ¨tres du fichier
         req = """SELECT IDparametre, nom, parametre 
         FROM parametres WHERE categorie='fichier'
         ;"""
@@ -60,15 +60,15 @@ class Informations():
         for IDparametre, nom, parametre  in listeTemp :
             dictInfos[nom] = parametre
         
-        listeItems.append((_("Date de création"), ut.DateEngFr(dictInfos["date_creation"])))
+        listeItems.append((_("Date de crÃ©ation"), ut.DateEngFr(dictInfos["date_creation"])))
         listeItems.append((_("Version de fichier"), dictInfos["version"]))
         listeItems.append((_("IDfichier"), dictInfos["IDfichier"]))
         
-        # Nbre de tables de données
+        # Nbre de tables de donnÃ©es
         listeTables = self.DB.GetListeTables()
-        listeItems.append((_("Nombre de tables de données"), str(len(listeTables)+2)))
+        listeItems.append((_("Nombre de tables de donnÃ©es"), str(len(listeTables)+2)))
 
-        # Récupération des variables MySQL
+        # RÃ©cupÃ©ration des variables MySQL
         if "[RESEAU]" in nomFichier:
             req = """SHOW VARIABLES LIKE "version";"""
             self.DB.ExecuterReq(req,MsgBox="DLG_Infos_fichier")
@@ -136,19 +136,19 @@ class Informations():
         # Nbre de prestations
         GetQuantite(_("Nombre de prestations"), "IDprestation", "prestations")
 
-        # Nbre de dépôts
-        GetQuantite(_("Nombre de dépôts bancaires"), "IDdepot", "depots")
+        # Nbre de dÃ©pÃ´ts
+        GetQuantite(_("Nombre de dÃ©pÃ´ts bancaires"), "IDdepot", "depots")
 
         # Nbre de factures
         GetQuantite(_("Nombre de factures"), "IDfacture", "factures")
 
-        # Nbre de règlements
-        GetQuantite(_("Nombre de règlements"), "IDreglement", "reglements")
+        # Nbre de rÃ¨glements
+        GetQuantite(_("Nombre de rÃ¨glements"), "IDreglement", "reglements")
 
-        # Nbre de pièces
-        GetQuantite(_("Nombre de pièces"), "pieIDnumPiece", "matPieces")
+        # Nbre de piÃ¨ces
+        GetQuantite(_("Nombre de piÃ¨ces"), "pieIDnumPiece", "matPieces")
 
-        # Nbre de lignes de pièces
+        # Nbre de lignes de piÃ¨ces
         GetQuantite(_("Nombre de lignes"), "ligIDnumLigne", "matPiecesLignes")
 
         # Nbre de traces historique
@@ -163,10 +163,10 @@ class Informations():
         if len(donnees) > 0 :
             nbre = donnees[0][0]
         else :
-            nbre = "Base non installée"
+            nbre = "Base non installÃ©e"
         listeItems.append((_("Nombre de photos"), str(nbre)))
 
-        # Nbre de documents scannés
+        # Nbre de documents scannÃ©s
         DBTemp = GestionDB.DB(suffixe="DOCUMENTS")
         req = """SELECT COUNT(IDdocument) FROM documents;"""
         DBTemp.ExecuterReq(req,MsgBox="DLG_Infos_fichier")
@@ -175,8 +175,8 @@ class Informations():
         if len(donnees) > 0 :
             nbre = donnees[0][0]
         else :
-            nbre = "Base non installée"
-        listeItems.append((_("Nombre de documents scannés"), str(nbre)))
+            nbre = "Base non installÃ©e"
+        listeItems.append((_("Nombre de documents scannÃ©s"), str(nbre)))
 
         return nomCategorie, listeItems
 
@@ -198,8 +198,8 @@ class CTRL_Infos(HTL.HyperTreeList):
     def MAJ(self, listeDonnees=[]): 
         self.listeDonnees = listeDonnees
                       
-        # Création des colonnes
-        self.AddColumn(_("Catégorie"))
+        # CrÃ©ation des colonnes
+        self.AddColumn(_("CatÃ©gorie"))
         self.SetMainColumn(0)
         self.SetColumnWidth(0, 300)
         self.AddColumn(_("Valeur"))
@@ -218,14 +218,14 @@ class CTRL_Infos(HTL.HyperTreeList):
             ]
         self.AssignImageList(il)
 
-        # Création de la racine
+        # CrÃ©ation de la racine
         self.root = self.AddRoot(_("Racine"))
         
-        # Création des branches
+        # CrÃ©ation des branches
         numCategorie = 0
         for categorie, listeItems in self.listeDonnees :
             
-            # Création de la catégorie
+            # CrÃ©ation de la catÃ©gorie
             brancheCategorie = self.AppendItem(self.root, categorie)
             if numCategorie == 0:
                 generalite = brancheCategorie
@@ -236,7 +236,7 @@ class CTRL_Infos(HTL.HyperTreeList):
             
             for label, valeur in listeItems :
 
-                # Création du label + valeur
+                # CrÃ©ation du label + valeur
                 brancheItem = self.AppendItem(brancheCategorie, label)
                 self.SetItemText(brancheItem, valeur, 1)
             
@@ -251,8 +251,8 @@ class Dialog(wx.Dialog):
         wx.Dialog.__init__(self, parent, -1, style=wx.DEFAULT_DIALOG_STYLE|wx.RESIZE_BORDER|wx.MAXIMIZE_BOX|wx.MINIMIZE_BOX)
         self.parent = parent
         
-        intro = _("Double clic sur le chapitre à consulter ou à réduire")
-        titre = _("Informations sur la base de données")
+        intro = _("Double clic sur le chapitre Ã  consulter ou Ã  rÃ©duire")
+        titre = _("Informations sur la base de donnÃ©es")
         self.SetTitle("DLG_Infos-fichier")
         self.ctrl_bandeau = CTRL_Bandeau.Bandeau(self, titre=titre, texte=intro, hauteurHtml=30, nomImage="Images/32x32/Information.png")
         

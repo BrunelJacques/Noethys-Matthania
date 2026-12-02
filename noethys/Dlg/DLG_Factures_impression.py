@@ -1,7 +1,7 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
-# Application :    Noethys, gestion multi-activités
+# Application :    Noethys, gestion multi-activitÃ©s
 # Site internet :  www.noethys.com
 # Auteur:           Ivan LUCAS
 # Copyright:       (c) 2010-13 Ivan LUCAS
@@ -24,7 +24,7 @@ class Dialog(wx.Dialog):
         self.parent = parent
 
         # Bandeau
-        intro = _("Cochez les factures à imprimer puis cliquez sur le bouton 'Aperçu' pour visualiser le ou les documents dans votre lecteur PDF.")
+        intro = _("Cochez les factures Ã  imprimer puis cliquez sur le bouton 'AperÃ§u' pour visualiser le ou les documents dans votre lecteur PDF.")
         titre = "Impression de factures"
 
         self.SetTitle("DLG_Factures_impression")
@@ -39,8 +39,8 @@ class Dialog(wx.Dialog):
         
         # Boutons
         self.bouton_aide = CTRL_Bouton_image.CTRL(self, texte=_("Aide"), cheminImage="Images/32x32/Aide.png")
-        self.bouton_imprime = CTRL_Bouton_image.CTRL(self, texte=_("Génération PDF"), cheminImage="Images/32x32/Imprimante.png")
-        self.bouton_visu = CTRL_Bouton_image.CTRL(self, texte=_("Aperçu-Impression"), cheminImage="Images/32x32/Apercu.png")
+        self.bouton_imprime = CTRL_Bouton_image.CTRL(self, texte=_("GÃ©nÃ©ration PDF"), cheminImage="Images/32x32/Imprimante.png")
+        self.bouton_visu = CTRL_Bouton_image.CTRL(self, texte=_("AperÃ§u-Impression"), cheminImage="Images/32x32/Apercu.png")
         self.bouton_annuler = CTRL_Bouton_image.CTRL(self, texte=_("Fermer"), cheminImage="Images/32x32/Fermer.png")
 
         self.__set_properties()
@@ -56,7 +56,7 @@ class Dialog(wx.Dialog):
     def __set_properties(self):
         self.bouton_aide.SetToolTip(wx.ToolTip(_("Cliquez ici pour obtenir de l'aide")))
         self.bouton_imprime.SetToolTip(wx.ToolTip(
-            "Cliquez ici pour imprimer les factures cochées dans la liste"))
+            "Cliquez ici pour imprimer les factures cochÃ©es dans la liste"))
         self.bouton_visu.SetToolTip(wx.ToolTip(_("Cliquez ici pour afficher le PDF")))
         self.bouton_annuler.SetToolTip(wx.ToolTip(_("Cliquez ici pour annuler")))
         self.SetMinSize((900, 850))

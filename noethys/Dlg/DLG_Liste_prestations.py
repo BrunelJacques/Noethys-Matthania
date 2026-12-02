@@ -1,7 +1,7 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
-# Application :    Noethys, redirige OL_Prestations vers OL_Liste_prestations pour détailler les lignes de facturation
+# Application :    Noethys, redirige OL_Prestations vers OL_Liste_prestations pour dÃ©tailler les lignes de facturation
 # Site internet :  www.noethys.com
 # Auteur:           Ivan LUCAS, JB
 # Copyright:       (c) 2010-11 Ivan LUCAS, JB
@@ -44,22 +44,22 @@ class Dialog(wx.Dialog):
         wx.Dialog.__init__(self, parent, -1, style=wx.DEFAULT_DIALOG_STYLE|wx.RESIZE_BORDER|wx.MAXIMIZE_BOX|wx.MINIMIZE_BOX)
         self.parent = parent
         self.periode = CTRL_Saisie_date.PeriodeMois()
-        intro = _("Vous trouvez ici la liste des prestations avec leur total et leur détail dans deux colonnes différentes. <br />Une ligne pour le total de la prestation est précédée du détail trouvé dans les lignes de la pièce correspondante")
-        titre = _("Liste des prestations - Lignes de Pièces")
+        intro = _("Vous trouvez ici la liste des prestations avec leur total et leur dÃ©tail dans deux colonnes diffÃ©rentes. <br />Une ligne pour le total de la prestation est prÃ©cÃ©dÃ©e du dÃ©tail trouvÃ© dans les lignes de la piÃ¨ce correspondante")
+        titre = _("Liste des prestations - Lignes de PiÃ¨ces")
         self.ctrl_bandeau = CTRL_Bandeau.Bandeau(self, titre=titre, texte=intro, hauteurHtml=30, nomImage="Images/22x22/Smiley_nul.png")
 
-        # Paramètres
+        # ParamÃ¨tres
         self.stbOptions = wx.StaticBox(self, -1, _("Filtres"))
 
-        self.label_periode = wx.StaticText(self.stbOptions, -1, _("Période"))
+        self.label_periode = wx.StaticText(self.stbOptions, -1, _("PÃ©riode"))
         self.ctrl_periode = CTRL_Saisie_date.Periode(self.stbOptions,flexGridParams=(1,5,0,4))
         self.ctrl_periode.SetMinSize((330, -1))
 
-        self.label_activite = wx.StaticText(self.stbOptions, -1, _("Activité :"))
+        self.label_activite = wx.StaticText(self.stbOptions, -1, _("ActivitÃ© :"))
         self.ctrl_activite = CTRL_Activite(self.stbOptions)
         self.ctrl_activite.SetMinSize((200, -1))
 
-        self.ctrl_avecDetail = wx.CheckBox(self.stbOptions, -1, "AvecDétail")
+        self.ctrl_avecDetail = wx.CheckBox(self.stbOptions, -1, "AvecDÃ©tail")
         self.ctrl_niveauFamille = wx.CheckBox(self.stbOptions, -1, "NiveauFamille")
         self.ctrl_horsConsos = wx.CheckBox(self.stbOptions, -1, "HorsConsos")
         self.ctrl_avecDetail.SetValue(False)
@@ -97,13 +97,13 @@ class Dialog(wx.Dialog):
         self.Bind(wx.EVT_BUTTON, self.OnBoutonListeExportTexte, self.bouton_liste_export_texte)
         self.Bind(wx.EVT_BUTTON, self.OnBoutonListeExportExcel, self.bouton_liste_export_excel)
 
-        # Init contrôles
+        # Init contrÃ´les
         wx.CallAfter(self.MAJinit)
 
     def __set_properties(self):
         self.SetTitle(_("Liste des prestations"))
-        self.bouton_ouvrir_fiche.SetToolTip(_("Cliquez ici pour ouvrir la fiche famille de la prestation sélectionnée dans la liste"))
-        self.bouton_apercu.SetToolTip(_("Cliquez ici pour créer un aperçu avant impression de la liste"))
+        self.bouton_ouvrir_fiche.SetToolTip(_("Cliquez ici pour ouvrir la fiche famille de la prestation sÃ©lectionnÃ©e dans la liste"))
+        self.bouton_apercu.SetToolTip(_("Cliquez ici pour crÃ©er un aperÃ§u avant impression de la liste"))
         self.bouton_imprimer.SetToolTip(_("Cliquez ici pour imprimer directement la liste"))
         self.bouton_liste_export_texte.SetToolTip(_("Cliquez ici pour exporter cette liste au format Texte"))
         self.bouton_liste_export_excel.SetToolTip(_("Cliquez ici pour exporter cette liste au format Excel"))
@@ -115,7 +115,7 @@ class Dialog(wx.Dialog):
         grid_sizer_base = wx.FlexGridSizer(rows=4, cols=1, vgap=5, hgap=10)
         grid_sizer_base.Add(self.ctrl_bandeau, 0, wx.EXPAND, 0)
 
-        # Paramètres
+        # ParamÃ¨tres
         staticbox_options = wx.StaticBoxSizer(self.stbOptions, wx.VERTICAL)
         
         grid_sizer_options = wx.FlexGridSizer(rows=1, cols=16, vgap=0, hgap=5)
@@ -177,7 +177,7 @@ class Dialog(wx.Dialog):
         self.MAJ()
 
     def OnChoixDate(self, event=None):
-        # Filtre Période
+        # Filtre PÃ©riode
         periode = self.ctrl_periode.GetPeriode()
         self.ctrl_listview.dictFiltres['periode'] = periode
         self.ctrl_activite.SetPeriode(periode)
@@ -185,7 +185,7 @@ class Dialog(wx.Dialog):
             self.MAJ()
  
     def OnActivites(self, retour=None,periode=None):
-        # Filtre Activité
+        # Filtre ActivitÃ©
         if retour == wx.ID_OK:
             oldPeriode = self.ctrl_periode.GetPeriode()
             if periode and oldPeriode != periode:
@@ -201,13 +201,13 @@ class Dialog(wx.Dialog):
                     'horsConsos': self.ctrl_horsConsos.GetValue()}
         self.ctrl_listview.dictFiltres["options"] = options
         if self.ctrl_avecDetail.GetValue() and self.ctrl_activite.nbActivites == 0:
-            mess = "Choississez des activités\n\nLe détail ne s'applique qu'aux lignes d'activité"
+            mess = "Choississez des activitÃ©s\n\nLe dÃ©tail ne s'applique qu'aux lignes d'activitÃ©"
             wx.MessageBox(mess,"Remarque",wx.ICON_INFORMATION)
         self.MAJ()
 
     def MAJ(self, event=None):
         # MAJ de la liste
-        attente = wx.BusyInfo(_("Recherche des données..."), self)
+        attente = wx.BusyInfo(_("Recherche des donnÃ©es..."), self)
         self.ctrl_listview.MAJ() 
         del attente
         

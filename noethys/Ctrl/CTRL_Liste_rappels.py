@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
 # Application :    Noethys branche Matthania
 # Site internet :  www.noethys.com
@@ -70,7 +70,7 @@ class CTRL(wx.Panel):
         #self.ctrl_recherche = OL_Rappels.BarreRecherche(self, listview=self.ctrl_rappels)
         self.hyper_tout = Hyperlien(self, label=_("Tout cocher"), infobulle=_("Cliquez ici pour tout cocher"), URL="tout")
         self.label_separation = wx.StaticText(self, -1, "|")
-        self.hyper_rien = Hyperlien(self, label=_("Tout décocher"), infobulle=_("Cliquez ici pour tout décocher"), URL="rien")
+        self.hyper_rien = Hyperlien(self, label=_("Tout dÃ©cocher"), infobulle=_("Cliquez ici pour tout dÃ©cocher"), URL="rien")
 
         self.__set_properties()
         self.__do_layout()
@@ -86,11 +86,11 @@ class CTRL(wx.Panel):
         #self.MAJ()
 
     def __set_properties(self):
-        self.bouton_apercu.SetToolTip(_("Cliquez ici pour afficher un aperçu de la lettre de rappel sélectionnée"))
-        self.bouton_email.SetToolTip(_("Cliquez ici envoyer la lettre de rappel sélectionnée par Email"))
-        self.bouton_ouvrir_fiche.SetToolTip(_("Cliquez ici pour ouvrir la fiche famille de la prestation sélectionnée dans la liste"))
-        self.bouton_supprimer.SetToolTip(_("Cliquez ici pour supprimer la lettre de rappel sélectionnée ou les lettres de rappel cochées"))
-        self.bouton_liste_apercu.SetToolTip(_("Cliquez ici pour afficher un aperçu avant impression de cette liste"))
+        self.bouton_apercu.SetToolTip(_("Cliquez ici pour afficher un aperÃ§u de la lettre de rappel sÃ©lectionnÃ©e"))
+        self.bouton_email.SetToolTip(_("Cliquez ici envoyer la lettre de rappel sÃ©lectionnÃ©e par Email"))
+        self.bouton_ouvrir_fiche.SetToolTip(_("Cliquez ici pour ouvrir la fiche famille de la prestation sÃ©lectionnÃ©e dans la liste"))
+        self.bouton_supprimer.SetToolTip(_("Cliquez ici pour supprimer la lettre de rappel sÃ©lectionnÃ©e ou les lettres de rappel cochÃ©es"))
+        self.bouton_liste_apercu.SetToolTip(_("Cliquez ici pour afficher un aperÃ§u avant impression de cette liste"))
         self.bouton_liste_imprimer.SetToolTip(_("Cliquez ici pour imprimer cette liste"))
         self.bouton_liste_export_texte.SetToolTip(_("Cliquez ici pour exporter cette liste au format Texte"))
         self.bouton_liste_export_excel.SetToolTip(_("Cliquez ici pour exporter cette liste au format Excel"))

@@ -1,7 +1,7 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
-# Application :    Noethys, gestion multi-activités
+# Application :    Noethys, gestion multi-activitÃ©s
 # Site internet :  www.noethys.com
 # Auteur:          Ivan LUCAS
 # Copyright:       (c) 2010-21 Ivan LUCAS
@@ -27,7 +27,7 @@ class Calendrier():
             self.data = {}
 
     def GetVacances(self):
-        """ Récupère les périodes de vacances """
+        """ RÃ©cupÃ¨re les pÃ©riodes de vacances """
         liste_items = []
         for item in self.data:
             if item["fields"]["zones"] == "Zone %s" % self.zone.upper() and "end_date" in item["fields"] and "Enseignants" not in item["fields"].get("population", ""):
@@ -38,18 +38,18 @@ class Calendrier():
                 date_fin = UTILS_Dates.DateEngEnDateDD(item["fields"]["end_date"]) - datetime.timedelta(days=1)
                 annee = date_debut.year
 
-                if "Hiver" in description: nom = "Février"
-                elif "Printemps" in description: nom = "Pâques"
-                elif "Été" in description: nom = "Eté"
+                if "Hiver" in description: nom = "FÃ©vrier"
+                elif "Printemps" in description: nom = "PÃ¢ques"
+                elif "Ã‰tÃ©" in description: nom = "EtÃ©"
                 elif "Toussaint" in description: nom = "Toussaint"
-                elif "Noël" in description: nom = "Noël"
+                elif "NoÃ«l" in description: nom = "NoÃ«l"
                 else: nom = None
 
                 periode = {"annee": annee, "nom": nom, "date_debut": date_debut, "date_fin": date_fin}
                 if nom and periode not in liste_items:
                     liste_items.append(periode)
 
-        # Tri par date de début
+        # Tri par date de dÃ©but
         liste_items.sort(key=lambda x: x["date_debut"])
 
         return liste_items

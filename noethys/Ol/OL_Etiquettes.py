@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
 # Application :    Noethys, Matthania
 # Site internet :  www.noethys.com
@@ -38,7 +38,7 @@ def FormateDate(dateStr):
     return text
 
 def GetInfosOrganisme():
-    # Récupération des infos sur l'organisme
+    # RÃ©cupÃ©ration des infos sur l'organisme
     DB = GestionDB.DB()
     req = """SELECT nom, rue, cp, ville, tel, fax, mail, site, num_agrement, num_siret, code_ape
     FROM organisateur
@@ -65,7 +65,7 @@ def GetInfosOrganisme():
 class DictDiffusion(object):
     def __init__(self):
         DB = GestionDB.DB()
-        # récupération des nom de listes
+        # rÃ©cupÃ©ration des nom de listes
         req = """
             SELECT listes_diffusion.IDliste,listes_diffusion.nom
             FROM ((individus INNER JOIN abonnements ON individus.IDindividu = abonnements.IDindividu)
@@ -78,7 +78,7 @@ class DictDiffusion(object):
         self.lstIDdiffusions = []
         self.lstNomsDiffusions = []
         self.dictDiffusions = {}
-        # récupération des abonnés à chacune des listes
+        # rÃ©cupÃ©ration des abonnÃ©s Ã  chacune des listes
         for IDdiffusion, nomDiffusion in recordset:
             self.lstIDdiffusions.append(IDdiffusion)
             self.lstNomsDiffusions.append(nomDiffusion)
@@ -159,10 +159,10 @@ class TrackIndividu(object):
         if not self.rue_resid : self.rue_resid = ""
         lstRue = self.rue_resid.split("\n")
         lenRue = len(lstRue)
-        # compléter la liste à 4lignes mais les vides seront ignorées à l'édition
+        # complÃ©ter la liste Ã  4lignes mais les vides seront ignorÃ©es Ã  l'Ã©dition
         if len(self.designation) >=39 and lenRue < 4:
             if len(self.civiliteAbrege + self.nom) >= 39:
-                # une partie du nom va glisser au début du prénom
+                # une partie du nom va glisser au dÃ©but du prÃ©nom
                 lnom = self.nom.split(" ")
                 while len(self.civiliteAbrege + self.nom) >= 39 and len(lnom) > 1:
                     self.prenom = lnom[-1] + " " +self.prenom
@@ -172,7 +172,7 @@ class TrackIndividu(object):
                         self.nom += mot + " "
                     self.nom = self.nom.strip()
                     self.prenom = self.prenom.strip()
-            # le prénom prend une deuxième ligne dans le nom pour forcer le saut de ligne
+            # le prÃ©nom prend une deuxiÃ¨me ligne dans le nom pour forcer le saut de ligne
             if len(self.prenom) > 0:
                 self.nom = self.nom + "\n" + self.prenom
                 self.prenom = ""
@@ -209,7 +209,7 @@ class TrackIndividu(object):
             if self.mail == "":
                 self.mail = donnees["individus_1.mail"]
 
-        # Ajout des téléphones des titulaires
+        # Ajout des tÃ©lÃ©phones des titulaires
         self.telephones = ""
         liste = ["individus.tel_domicile","individus.tel_mobile","individus.travail_tel","individus.tel_fax","individus.travail_fax"]
         for nomTel in liste:
@@ -224,11 +224,11 @@ class TrackIndividu(object):
         self.civiliteLong = donnees["civiliteLong"]
         self.nomImage = donnees["nomImage"]
 
-        # Récupération des réponses des questionnaires
+        # RÃ©cupÃ©ration des rÃ©ponses des questionnaires
         for dictQuestion in self.listview.LISTE_QUESTIONS :
             exec("self.question_%d = self.listview.GetReponse(%d, %s)" % (dictQuestion["IDquestion"], dictQuestion["IDquestion"], self.IDindividu))
 
-        # Récupération des appartenances aux listes de diffusion
+        # RÃ©cupÃ©ration des appartenances aux listes de diffusion
 
         for IDdiffusion in list(self.listview.dictDiffusions.keys()) :
             nom = self.listview.dictDiffusions[IDdiffusion]["nom"]
@@ -285,14 +285,14 @@ def GetListeIndividus(listview, IDindividu=None, isoles = None, refusPub=False,
         pur = True
     joinActifs = ""
     parentheses = ""
-    # Condition Individu donné
+    # Condition Individu donnÃ©
     if IDindividu != None :
         conditionIndividus = "WHERE individus.IDindividu=%d" % IDindividu
     elif actif:
         conditionIndividus = "WHERE Left(activites.date_fin,4) >= '%s'" % actif
         if "benevole" in categorie:
-            # benevoles actifs caractérisés par le tarif contenant le radical de Bénévolat et la participation à une activité
-            conditionIndividus = "WHERE Left(activites.date_fin,4) >= '%s' AND  (categories_tarifs.nom Like '%%énévol%%')" % actif
+            # benevoles actifs caractÃ©risÃ©s par le tarif contenant le radical de BÃ©nÃ©volat et la participation Ã  une activitÃ©
+            conditionIndividus = "WHERE Left(activites.date_fin,4) >= '%s' AND  (categories_tarifs.nom Like '%%Ã©nÃ©vol%%')" % actif
         parentheses = "((("
         joinActifs = """)
             LEFT JOIN inscriptions ON individus.IDindividu = inscriptions.IDindividu) 
@@ -307,7 +307,7 @@ def GetListeIndividus(listview, IDindividu=None, isoles = None, refusPub=False,
         conditionIndividus = ""
 
 
-    # Récupération des individus
+    # RÃ©cupÃ©ration des individus
     listeChamps = (
         "individus.IDindividu", "MIN(rattachements.IDfamille)", "COUNT(rattachements.IDfamille)",
         "MIN(rattachements.IDcategorie)","MAX(rattachements.IDcategorie)",
@@ -344,7 +344,7 @@ def GetListeIndividus(listview, IDindividu=None, isoles = None, refusPub=False,
     listeDonnees = DB.ResultatReq()
     DB.Close()
 
-    # Récupération des civilités
+    # RÃ©cupÃ©ration des civilitÃ©s
     dictCivilites = Civilites.GetDictCivilites()
 
     def compacte(adresse):
@@ -357,7 +357,7 @@ def GetListeIndividus(listview, IDindividu=None, isoles = None, refusPub=False,
             if len(compactee)>0:
                 compactee = compactee[:-1]
         return compactee
-    # Depackage les données
+    # Depackage les donnÃ©es
     listeListeView = []
     for valeurs in listeDonnees :
         dictTemp = {}
@@ -378,7 +378,7 @@ def GetListeIndividus(listview, IDindividu=None, isoles = None, refusPub=False,
                 if dictTemp["MIN(rattachements.IDcategorie)"] != 3:
                     continue
 
-        # Infos sur la civilité
+        # Infos sur la civilitÃ©
         if dictTemp["individus.IDcivilite"] == None or dictTemp["individus.IDcivilite"] == "" :
             IDcivilite = 1
         else :
@@ -464,15 +464,15 @@ class TrackFamille(object):
         # Ajout des adresses Emails des titulaires
         self.mail = donnees["mail_famille"]
         self.mails = donnees["mails"]
-        # Ajout des téléphones des titulaires
+        # Ajout des tÃ©lÃ©phones des titulaires
         self.telephones = donnees["telephones"]
         self.telephone = donnees["telephone_famille"]
 
-        # Récupération des réponses des questionnaires
+        # RÃ©cupÃ©ration des rÃ©ponses des questionnaires
         for dictQuestion in self.listview.LISTE_QUESTIONS :
             exec("self.question_%d = self.listview.GetReponse(%d, %s)" % (dictQuestion["IDquestion"], dictQuestion["IDquestion"], self.IDfamille))
 
-        # Récupération des appartenances aux listes de diffusion
+        # RÃ©cupÃ©ration des appartenances aux listes de diffusion
         # un individu titulaire emporte la famille
         for IDdiffusion in list(self.listview.dictDiffusions.keys()):
             nom = self.listview.dictDiffusions[IDdiffusion]["nom"]
@@ -508,7 +508,7 @@ class TrackFamille(object):
         return dictTemp
 
 def GetListeFamilles(listview=None, IDfamille=None, refusPub=False, actif=None):
-    # Condition Famille donnée
+    # Condition Famille donnÃ©e
     if IDfamille != None :
         conditionFamilles = "WHERE rattachements.IDfamille=%d" % IDfamille
     elif actif:
@@ -516,7 +516,7 @@ def GetListeFamilles(listview=None, IDfamille=None, refusPub=False, actif=None):
     else:
         conditionFamilles = ""
 
-    # Récup de la liste de toutes les familles possibles
+    # RÃ©cup de la liste de toutes les familles possibles
     DB = GestionDB.DB()
     req = """
             SELECT rattachements.IDfamille
@@ -538,7 +538,7 @@ def GetListeFamilles(listview=None, IDfamille=None, refusPub=False, actif=None):
         if record[0] not in listeFamilles:
             listeFamilles.append(record[0])
 
-    # Formatage des données
+    # Formatage des donnÃ©es
     listeListeView = []
     titulaires = UTILS_Titulaires.GetFamillesEtiq(listeFamilles)
 
@@ -553,7 +553,7 @@ def GetListeFamilles(listview=None, IDfamille=None, refusPub=False, actif=None):
 
 class ListView(ObjectListView):
     def __init__(self, *args, **kwds):
-        # Récupération des paramètres perso
+        # RÃ©cupÃ©ration des paramÃ¨tres perso
         self.categorie = kwds.pop("categorie", "individus")
         self.IDindividu = kwds.pop("IDindividu", None)
         self.IDfamille = kwds.pop("IDfamille", None)
@@ -577,21 +577,21 @@ class ListView(ObjectListView):
         self.dictDiffusions = {}
         if self.categorie != None :
             if self.questions:
-                # Récupération des questions
+                # RÃ©cupÃ©ration des questions
                 self.LISTE_QUESTIONS = self.UtilsQuestionnaires.GetQuestions(type=self.categorie)
-                # Récupération des questionnaires
+                # RÃ©cupÃ©ration des questionnaires
                 self.DICT_QUESTIONNAIRES = self.UtilsQuestionnaires.GetReponses(type=self.categorie)
             if self.diffusions:
-                # Récupération des listes de diffusion
+                # RÃ©cupÃ©ration des listes de diffusion
                 ddf = DictDiffusion()
                 self.dictDiffusions = ddf.dictDiffusions
 
-        # Récupération des tracks
+        # RÃ©cupÃ©ration des tracks
         if self.categorie in ("individu","individu_actif","benevole_actif" ):
             self.donnees = GetListeIndividus(self, self.IDindividu, refusPub=self.refusPub,
                                              actif=self.actif,categorie=self.categorie)
         elif "pur" in self.categorie:
-            # pur doit contenir "enfants" ou "prospects" pour individus non rattachés en représentant sur autre famille
+            # pur doit contenir "enfants" ou "prospects" pour individus non rattachÃ©s en reprÃ©sentant sur autre famille
             pur= self.categorie.split("_")[1]
             self.donnees = GetListeIndividus(self, self.IDindividu, refusPub=self.refusPub,
                                              actif=self.actif,categorie=self.categorie)
@@ -602,15 +602,15 @@ class ListView(ObjectListView):
             if (not hasattr(self,"donnees")):
                 self.donnees = []
             if len(self.donnees) == 0:
-                wx.MessageBox("Vous avez choisi d'ajouter les 'individus sans famille' à une liste vide\n" +
-                              "Si vous lancez une autre liste, elle ne s'ajoutera pas à celle-ci!\n"+
+                wx.MessageBox("Vous avez choisi d'ajouter les 'individus sans famille' Ã  une liste vide\n" +
+                              "Si vous lancez une autre liste, elle ne s'ajoutera pas Ã  celle-ci!\n"+
                               "Vous pouviez lancer 'Familles' avant, pour y ajouter ensuite les 'sans famille'")
             self.donnees += GetListeIndividus(self, refusPub=self.refusPub, isoles = True,
                                               categorie=self.categorie)
         else: self.donnees = []
 
     def InitObjectListView(self):
-        # Création du imageList
+        # CrÃ©ation du imageList
         for categorie, civilites in Civilites.LISTE_CIVILITES :
             for IDcivilite, CiviliteLong, CiviliteAbrege, nomImage, genre in civilites :
                 indexImg = self.AddNamedImages(nomImage, wx.Bitmap(Chemins.GetStaticPath("Images/16x16/%s") % nomImage, wx.BITMAP_TYPE_PNG))
@@ -633,15 +633,15 @@ class ListView(ObjectListView):
         self.evenRowsBackColor = wx.Colour(255, 255, 255)
         self.useExpansionColumn = True
 
-        # Définition des colonnes
+        # DÃ©finition des colonnes
         if self.categorie =="benevole_actif"\
                 or "individu" in self.categorie\
                 or "pur" in self.categorie:
             # INDIVIDUS
             liste_Colonnes = [
                 ColumnDefn("IDind", "left", 45, "IDindividu", typeDonnee="entier"),
-                ColumnDefn(_("Civilité"), "left", 40, "IDcivilite", typeDonnee="texte", imageGetter=GetImageCivilite),
-                ColumnDefn(_("Désignation"), 'left', 100, "designation", typeDonnee="texte"),
+                ColumnDefn(_("CivilitÃ©"), "left", 40, "IDcivilite", typeDonnee="texte", imageGetter=GetImageCivilite),
+                ColumnDefn(_("DÃ©signation"), 'left', 100, "designation", typeDonnee="texte"),
                 ColumnDefn(_("Rue1"), "left", 120, "rue1", typeDonnee="texte"),
                 ColumnDefn(_("Rue2"), "left", 120, "rue2", typeDonnee="texte"),
                 ColumnDefn(_("Rue3"), "left", 80, "rue3", typeDonnee="texte"),
@@ -652,12 +652,12 @@ class ListView(ObjectListView):
                 ColumnDefn(_("C.P."), "left", 50, "cp", typeDonnee="texte"),
                 ColumnDefn(_("dpt"), "left", 30, "dpt", typeDonnee="texte"),
                 ColumnDefn(_("Emails"), "left", 100, "mails", typeDonnee="texte"),
-                ColumnDefn(_("Teléphones"), "left", 100, "telephones", typeDonnee="texte"),
+                ColumnDefn(_("TelÃ©phones"), "left", 100, "telephones", typeDonnee="texte"),
                 ColumnDefn(_("koPub"), "left", 50, "refus_pub", typeDonnee="entier"),
                 ColumnDefn(_("koMel"), "left", 50, "refus_mel", typeDonnee="entier"),
-                ColumnDefn(_("Civilité"), 'left', 50, "civiliteAbrege", typeDonnee="texte"),
+                ColumnDefn(_("CivilitÃ©"), 'left', 50, "civiliteAbrege", typeDonnee="texte"),
                 ColumnDefn(_("Nom"), 'left', 100, "nom", typeDonnee="texte"),
-                ColumnDefn(_("Prénom"), "left", 80, "prenom", typeDonnee="texte"),
+                ColumnDefn(_("PrÃ©nom"), "left", 80, "prenom", typeDonnee="texte"),
                 ColumnDefn(_("Date naiss."), "left", 72, "date_naiss", typeDonnee="date", stringConverter=FormateDate),
                 ColumnDefn(_("Age"), "left", 50, "age", typeDonnee="entier", stringConverter=FormateAge),
                 ]
@@ -665,8 +665,8 @@ class ListView(ObjectListView):
             # FAMILLES ou isole
             liste_Colonnes = [
                 ColumnDefn(_("Famille"), "left", 40, "IDfamille", typeDonnee="entier"),
-                ColumnDefn(_("Civilités"), "left", 40, "IDcivilite", typeDonnee="texte"),
-                ColumnDefn(_("Désignation"), "left", 200, "designation", typeDonnee="texte"),
+                ColumnDefn(_("CivilitÃ©s"), "left", 40, "IDcivilite", typeDonnee="texte"),
+                ColumnDefn(_("DÃ©signation"), "left", 200, "designation", typeDonnee="texte"),
                 ColumnDefn(_("Rue1"), "left", 120, "rue1", typeDonnee="texte"),
                 ColumnDefn(_("Rue2"), "left", 120, "rue2", typeDonnee="texte"),
                 ColumnDefn(_("Rue3"), "left", 80, "rue3", typeDonnee="texte"),
@@ -677,7 +677,7 @@ class ListView(ObjectListView):
                 ColumnDefn(_("C.P."), "left", 50, "cp", typeDonnee="texte"),
                 ColumnDefn(_("dpt"), "left", 30, "dpt", typeDonnee="texte"),
                 ColumnDefn(_("Email"), "left", 100, "mail", typeDonnee="texte"),
-                ColumnDefn(_("Teléphones"), "left", 100, "telephones", typeDonnee="texte"),
+                ColumnDefn(_("TelÃ©phones"), "left", 100, "telephones", typeDonnee="texte"),
                 ColumnDefn(_("koPub"), "left", 50, "refus_pub", typeDonnee="entier"),
                 ColumnDefn(_("koMel"), "left", 50, "refus_mel", typeDonnee="entier"),
             ]
@@ -738,7 +738,7 @@ class ListView(ObjectListView):
         nblignes = len(self.innerList)
         dlg = self.GrandParent.parent
         if hasattr(dlg,"box_donnees_staticbox"):
-            dlg.box_donnees_staticbox.SetLabel("Lignes %ss : (%d), cochées %d" % (self.categorie,nblignes,nbcoches))
+            dlg.box_donnees_staticbox.SetLabel("Lignes %ss : (%d), cochÃ©es %d" % (self.categorie,nblignes,nbcoches))
 
     def GetReponse(self, IDquestion=None, ID=None):
         if IDquestion in self.DICT_QUESTIONNAIRES :
@@ -776,7 +776,7 @@ class ListView(ObjectListView):
 
     def OnContextMenu(self, event):
         """Ouverture du menu contextuel """            
-        # Création du menu contextuel
+        # CrÃ©ation du menu contextuel
         menuPop = wx.Menu()
 
         # Item Ouverture fiche famille
@@ -786,25 +786,25 @@ class ListView(ObjectListView):
         menuPop.Append(item)
         self.Bind(wx.EVT_MENU, self.OuvrirFicheFamille, id=10)
 
-        # Tout sélectionner
+        # Tout sÃ©lectionner
         item = wx.MenuItem(menuPop, 20, _("Tout cocher"))
         menuPop.Append(item)
         self.Bind(wx.EVT_MENU, self.CocheListeTout, id=20)
 
-        # Tout dé-sélectionner
-        item = wx.MenuItem(menuPop, 21, _("Tout décocher"))
+        # Tout dÃ©-sÃ©lectionner
+        item = wx.MenuItem(menuPop, 21, _("Tout dÃ©cocher"))
         menuPop.Append(item)
         self.Bind(wx.EVT_MENU, self.CocheListeRien, id=21)
 
         # Inverser coches jusqua
-        item = wx.MenuItem(menuPop, 22, _("Inverser jusqu'à Selection"))
+        item = wx.MenuItem(menuPop, 22, _("Inverser jusqu'Ã  Selection"))
         menuPop.Append(item)
         self.Bind(wx.EVT_MENU, self.CocheJusqua, id=22)
 
         menuPop.AppendSeparator()
         
         # Apercu avant impression
-        item = wx.MenuItem(menuPop, 40, _("Aperçu étiquettes"))
+        item = wx.MenuItem(menuPop, 40, _("AperÃ§u Ã©tiquettes"))
         bmp = wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Apercu.png"), wx.BITMAP_TYPE_PNG)
         item.SetBitmap(bmp)
         menuPop.Append(item)
@@ -840,7 +840,7 @@ class ListView(ObjectListView):
     def OuvrirFicheFamille(self, event):
         if UTILS_Utilisateurs.VerificationDroitsUtilisateurActuel("familles_fiche", "consulter") == False: return
         if len(self.Selection()) == 0:
-            dlg = wx.MessageDialog(self, _("Vous n'avez sélectionné aucune fiche famille à ouvrir !"),
+            dlg = wx.MessageDialog(self, _("Vous n'avez sÃ©lectionnÃ© aucune fiche famille Ã  ouvrir !"),
                                    _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
@@ -852,7 +852,7 @@ class ListView(ObjectListView):
                 from Dlg import DLG_Individu
                 dlg = DLG_Individu.Dialog(self, track.IDindividu)
             else:
-                dlg = wx.MessageDialog(self, _("Il n'y a pas de famille associée !"),
+                dlg = wx.MessageDialog(self, _("Il n'y a pas de famille associÃ©e !"),
                                    _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
         else:
             from Dlg import DLG_Famille
@@ -862,7 +862,7 @@ class ListView(ObjectListView):
 
     def Impression(self, mode="preview"):
         if self.donnees == None or len(self.donnees) == 0 :
-            dlg = wx.MessageDialog(self, _("Il n'y a aucune donnée à imprimer !"), _("Erreur"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Il n'y a aucune donnÃ©e Ã  imprimer !"), _("Erreur"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return

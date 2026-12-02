@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
 # Application :    Noethys, Matthania
 # Auteur:          Ivan LUCAS, JB, Jacques Brunel
@@ -33,7 +33,7 @@ class Dialog(wx.Dialog):
         self.mode = mode
         self.parent = parent
         self.titre = ("Gestion d'un Article")
-        intro = ("Définit une ligne de  tarification appelée Article")
+        intro = ("DÃ©finit une ligne de  tarification appelÃ©e Article")
         self.SetTitle("DLG_SaisieArticles")
         self.ctrl_bandeau = CTRL_Bandeau.Bandeau(self, titre=self.titre, texte=intro,  hauteurHtml=15, nomImage="Images/22x22/Smiley_nul.png")
         self.liste_conditions = GestionArticle.LISTEconditions
@@ -42,10 +42,10 @@ class Dialog(wx.Dialog):
         self.liste_comptable =   self.InitComptable()
         self.liste_codesComptable = [str((a)) for a,b in self.liste_comptable]
         self.staticbox_NOM = wx.StaticBox(self, -1, _("Nom de l'article"))
-        self.staticbox_CARACTER = wx.StaticBox(self, -1, _("Caractéristiques de l'article"))
+        self.staticbox_CARACTER = wx.StaticBox(self, -1, _("CaractÃ©ristiques de l'article"))
         self.staticbox_BOUTONS= wx.StaticBox(self, -1, )
 
-        #Elements gérés
+        #Elements gÃ©rÃ©s
         self.label_code = wx.StaticText(self, -1, "Code : ")
         self.ctrl_code = wx.TextCtrl(self, -1, "",size=(100, 20))
         self.label_libelle = wx.StaticText(self, -1, "Libelle : ")
@@ -74,13 +74,13 @@ class Dialog(wx.Dialog):
         self.bouton_typeLigne = wx.Button(self, -1, "...", size=(20, 20))
         self.txt_typeLigne = wx.TextCtrl(self, -1, "", style=wx.TE_MULTILINE)
 
-        self.label_comptable = wx.StaticText(self, -1, _("Compte comptablité :"))
+        self.label_comptable = wx.StaticText(self, -1, _("Compte comptablitÃ© :"))
         self.choice_comptable = wx.Choice(self, -1, choices=self.liste_codesComptable, )
         self.bouton_comptable = wx.Button(self, -1, "...", size=(20, 20))
         self.txt_comptable = wx.TextCtrl(self, -1, "", style=wx.TE_MULTILINE)
 
-        self.check_NiveauActivite = wx.CheckBox(self, 0, _("Proposé au niveau de l'activité"))
-        self.check_NiveauFamille = wx.CheckBox(self, -1, _("Proposé au niveau de la famille"))
+        self.check_NiveauActivite = wx.CheckBox(self, 0, _("ProposÃ© au niveau de l'activitÃ©"))
+        self.check_NiveauFamille = wx.CheckBox(self, -1, _("ProposÃ© au niveau de la famille"))
 
         self.bouton_aide = CTRL_Bouton_image.CTRL(self, texte=_("Aide"), cheminImage="Images/32x32/Aide.png")
         self.bouton_ok = CTRL_Bouton_image.CTRL(self, texte=_("Ok"), cheminImage="Images/32x32/Valider.png")
@@ -105,16 +105,16 @@ class Dialog(wx.Dialog):
         if self.mode =="modif" :
             self.label_code.Enable(False)
             self.ctrl_code.Enable(False)
-        self.ctrl_code.SetToolTip(_("16carMaxi - Un code article commençant par '$' est proposé et précoché systématiquement, par 'x' poposé mais non précoché. "))
-        self.ctrl_libelle.SetToolTip(_("128carMax - Saisissez ici une déscription de l'article évoquant ses options"))
-        self.choice_conditions.SetToolTip(_("Sélectionnez les conditions  parmi la liste"))
-        self.choice_modeCalcul.SetToolTip(_("Sélectionnez le format de Ligne  parmi la liste"))
+        self.ctrl_code.SetToolTip(_("16carMaxi - Un code article commenÃ§ant par '$' est proposÃ© et prÃ©cochÃ© systÃ©matiquement, par 'x' poposÃ© mais non prÃ©cochÃ©. "))
+        self.ctrl_libelle.SetToolTip(_("128carMax - Saisissez ici une dÃ©scription de l'article Ã©voquant ses options"))
+        self.choice_conditions.SetToolTip(_("SÃ©lectionnez les conditions  parmi la liste"))
+        self.choice_modeCalcul.SetToolTip(_("SÃ©lectionnez le format de Ligne  parmi la liste"))
         self.choice_typeLigne.Select(0)
         self.txt_typeLigne.SetValue(self.liste_typeLigne[0][1])
-        self.choice_typeLigne.SetToolTip(_("Sélectionnez le type de Ligne  parmi la liste"))
-        self.choice_comptable.SetToolTip(_("Sélectionnez le regroupement comptable parmi la liste"))
-        self.check_NiveauActivite.SetToolTip(_("L'article est proposé au Niveau Activité"))
-        self.check_NiveauFamille.SetToolTip(_("L'article est proposé au Niveau Famille"))
+        self.choice_typeLigne.SetToolTip(_("SÃ©lectionnez le type de Ligne  parmi la liste"))
+        self.choice_comptable.SetToolTip(_("SÃ©lectionnez le regroupement comptable parmi la liste"))
+        self.check_NiveauActivite.SetToolTip(_("L'article est proposÃ© au Niveau ActivitÃ©"))
+        self.check_NiveauFamille.SetToolTip(_("L'article est proposÃ© au Niveau Famille"))
         self.bouton_aide.SetToolTip(_("Cliquez ici pour obtenir de l'aide"))
         self.bouton_ok.SetToolTip(_("Cliquez ici pour valider et fermer"))
         self.bouton_annuler.SetToolTip(_("Cliquez ici pour annuler et fermer"))
@@ -226,17 +226,17 @@ class Dialog(wx.Dialog):
         UTILS_Aide.Aide("Articles")
 
     def OnBoutonOk(self, event):
-        # Vérification des données saisies
+        # VÃ©rification des donnÃ©es saisies
         textCode = self.ctrl_code.GetValue()
         try:
             textCode = str(textCode)
             if textCode == "":
-                message = "Vous devez obligatoirement donner un code à cet article_ !"
+                message = "Vous devez obligatoirement donner un code Ã  cet article_ !"
             if len(textCode) > 16:
-                message = "La longueur d'un code article est limitée à 16 caractères_ !"
+                message = "La longueur d'un code article est limitÃ©e Ã  16 caractÃ¨res_ !"
                 textCode = ""
         except:
-            message = "Un code article ne doit pas avoir de caractère spécial ou un accent_ !"
+            message = "Un code article ne doit pas avoir de caractÃ¨re spÃ©cial ou un accent_ !"
             textCode = ""
         if textCode == "" :
             dlg = wx.MessageDialog(self, _(message), _("Erreur"), wx.OK | wx.ICON_EXCLAMATION)
@@ -244,11 +244,11 @@ class Dialog(wx.Dialog):
             dlg.Destroy()
             self.ctrl_code.SetFocus()
             return
-        # Fermeture de la fenêtre
+        # Fermeture de la fenÃªtre
         self.EndModal(wx.ID_OK)
 
     def OnBoutonConditions(self, event):
-        intro = "Les conditions sont évaluées pour l'apparition de l'article au moment de la tarification"
+        intro = "Les conditions sont Ã©valuÃ©es pour l'apparition de l'article au moment de la tarification"
         dlg = CTRL_ChoixListe.Dialog(self,LargeurCode= 120,LargeurLib= 300,minSize = (500,300), listeOriginale=self.liste_conditions, titre = "Choix des conditions tarifaires", intro = intro)
         interroChoix = dlg.ShowModal()
         dlg.Destroy()
@@ -264,7 +264,7 @@ class Dialog(wx.Dialog):
         self.Show()
 
     def OnBoutonModeCalcul(self, event):
-        dlg2 = CTRL_ChoixListe.Dialog(self,LargeurCode= 100,LargeurLib= 200,minSize = (500,300), listeOriginale=self.liste_modeCalcul, titre = "Choisissez un mode de calcul", intro = "Ce calcul détermira le prix en fonction des circonstances  ")
+        dlg2 = CTRL_ChoixListe.Dialog(self,LargeurCode= 100,LargeurLib= 200,minSize = (500,300), listeOriginale=self.liste_modeCalcul, titre = "Choisissez un mode de calcul", intro = "Ce calcul dÃ©termira le prix en fonction des circonstances  ")
         interroChoix = dlg2.ShowModal()
         dlg2.Destroy()
         if interroChoix == wx.ID_OK :
@@ -279,8 +279,8 @@ class Dialog(wx.Dialog):
         self.Show()
 
     def OnBoutonTypeLigne(self, event):
-        intro = "Le type de ligne détermine le comportement du regroupement des articles de la tarification"
-        dlg = CTRL_ChoixListe.Dialog(self,LargeurCode= 120,LargeurLib= 300,minSize = (500,300), listeOriginale=self.liste_typeLigne, titre = "Choisissez un type de ligne", intro = "Ce type détermira le comportement de certains calculs")
+        intro = "Le type de ligne dÃ©termine le comportement du regroupement des articles de la tarification"
+        dlg = CTRL_ChoixListe.Dialog(self,LargeurCode= 120,LargeurLib= 300,minSize = (500,300), listeOriginale=self.liste_typeLigne, titre = "Choisissez un type de ligne", intro = "Ce type dÃ©termira le comportement de certains calculs")
         interroChoix = dlg.ShowModal()
         dlg.Destroy()
         if interroChoix == wx.ID_OK :

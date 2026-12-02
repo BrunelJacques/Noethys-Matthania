@@ -1,9 +1,9 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
 # Application :    Noethys branche Matthania
 # Site internet :  www.noethys.com
-# Auteur:           Ivan LUCAS, JB, modifié JB filtre compta
+# Auteur:           Ivan LUCAS, JB, modifiÃ© JB filtre compta
 # Copyright:       (c) 2010-11 Ivan LUCAS, JB
 # Licence:         Licence GNU GPL
 #------------------------------------------------------------------------
@@ -25,17 +25,17 @@ class Dialog(wx.Dialog):
         wx.Dialog.__init__(self, parent, -1, style=wx.DEFAULT_DIALOG_STYLE|wx.RESIZE_BORDER|wx.MAXIMIZE_BOX|wx.MINIMIZE_BOX)
         self.parent = parent
         
-        intro = _("Lliste des comptes des familles avec antériorité de la dette. Double-cliquez sur une ligne pour ouvrir la fiche famille correspondante. Utilisez le champ Date pour connaître la situation des comptes à une date précise.")
-        titre = _("DLG_Soldes: Balance âgée")
+        intro = _("Lliste des comptes des familles avec antÃ©rioritÃ© de la dette. Double-cliquez sur une ligne pour ouvrir la fiche famille correspondante. Utilisez le champ Date pour connaÃ®tre la situation des comptes Ã  une date prÃ©cise.")
+        titre = _("DLG_Soldes: Balance Ã¢gÃ©e")
         self.ctrl_bandeau = CTRL_Bandeau.Bandeau(self, titre=titre, texte=intro, hauteurHtml=30, nomImage="Images/22x22/Smiley_nul.png")
         
-        # Paramètres
-        self.box_parametres_staticbox = wx.StaticBox(self, -1, _("Paramètres"))
+        # ParamÃ¨tres
+        self.box_parametres_staticbox = wx.StaticBox(self, -1, _("ParamÃ¨tres"))
         self.label_date = wx.StaticText(self, -1, _("Date de la situation :"))
         self.ctrl_date = CTRL_Saisie_date.Date2(self)
         self.label_filtres = wx.StaticText(self, -1, _("Filtres :"))
-        self.check_debit = wx.CheckBox(self, -1, _("Débiteurs"))
-        self.check_credit = wx.CheckBox(self, -1, _("Créditeurs"))
+        self.check_debit = wx.CheckBox(self, -1, _("DÃ©biteurs"))
+        self.check_credit = wx.CheckBox(self, -1, _("CrÃ©diteurs"))
         self.check_nul = wx.CheckBox(self, -1, _("Nuls"))
         self.check_compta = wx.CheckBox(self, -1, _("Seulement en compta"))
         self.bouton_actualiser = wx.Button(self, -1, _("Actualiser"))
@@ -70,7 +70,7 @@ class Dialog(wx.Dialog):
         self.Bind(wx.EVT_CHECKBOX, self.OnFiltres, self.check_compta)
         self.Bind(wx.EVT_BUTTON, self.OnBoutonActualiser, self.bouton_actualiser)
         
-        # Init contrôles
+        # Init contrÃ´les
         self.ctrl_date.SetDate(datetime.date.today()) 
         self.check_debit.SetValue(True)
         self.check_credit.SetValue(False)
@@ -80,18 +80,18 @@ class Dialog(wx.Dialog):
 
     def __set_properties(self):
         self.SetTitle(_("Soldes des comptes"))
-        self.bouton_ouvrir_fiche.SetToolTip(_("Cliquez ici pour ouvrir la fiche de la famille sélectionnée dans la liste"))
-        self.bouton_apercu.SetToolTip(_("Cliquez ici pour créer un aperçu de la liste"))
+        self.bouton_ouvrir_fiche.SetToolTip(_("Cliquez ici pour ouvrir la fiche de la famille sÃ©lectionnÃ©e dans la liste"))
+        self.bouton_apercu.SetToolTip(_("Cliquez ici pour crÃ©er un aperÃ§u de la liste"))
         self.bouton_imprimer.SetToolTip(_("Cliquez ici pour imprimer la liste"))
         self.bouton_texte.SetToolTip(_("Cliquez ici pour exporter la liste au format Texte"))
         self.bouton_excel.SetToolTip(_("Cliquez ici pour exporter la liste au format Excel"))
         self.bouton_aide.SetToolTip(_("Cliquez ici pour obtenir de l'aide"))
         self.bouton_fermer.SetToolTip(_("Cliquez ici pour fermer"))
         self.ctrl_date.SetToolTip(_("Veuillez saisir une date de situation"))
-        self.check_debit.SetToolTip(_("Afficher les soldes débiteurs"))
-        self.check_credit.SetToolTip(_("Afficher les soldes créditeurs"))
+        self.check_debit.SetToolTip(_("Afficher les soldes dÃ©biteurs"))
+        self.check_credit.SetToolTip(_("Afficher les soldes crÃ©diteurs"))
         self.check_nul.SetToolTip(_("Afficher les soldes nuls"))
-        self.check_compta.SetToolTip(_("Ignorer ce qui n'est pas transféré en compta"))
+        self.check_compta.SetToolTip(_("Ignorer ce qui n'est pas transfÃ©rÃ© en compta"))
         self.SetMinSize((780, 700))
 
     def __do_layout(self):

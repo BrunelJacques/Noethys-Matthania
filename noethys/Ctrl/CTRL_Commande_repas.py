@@ -1,7 +1,7 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #-----------------------------------------------------------
-# Application :    Noethys, gestion multi-activités
+# Application :    Noethys, gestion multi-activitÃ©s
 # Site internet :  www.noethys.com
 # Auteur:          Ivan LUCAS
 # Copyright:       (c) 2010-18 Ivan LUCAS
@@ -159,7 +159,7 @@ class Case():
         texte = texte.replace("</b>", "")
         # Ajoute la suggestion au texte
         if self.suggestion != None :
-            texte += "\n\nValeur suggérée : %s" % self.suggestion
+            texte += "\n\nValeur suggÃ©rÃ©e : %s" % self.suggestion
         if self.ouvert == True :
             texte += "\n\n------- COMMANDES -------"
             texte += "\n- Double-cliquez pour modifier une case"
@@ -393,7 +393,7 @@ class CTRL(gridlib.Grid, glr.GridWithLabelRenderersMixin):
 
             # RAZ
             id = wx.Window.NewControlId()
-            item = wx.MenuItem(menuPop, id, _("Vider la donnée"))
+            item = wx.MenuItem(menuPop, id, _("Vider la donnÃ©e"))
             item.SetBitmap(wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Gomme.png"), wx.BITMAP_TYPE_PNG))
             menuPop.AppendItem(item)
             self.Bind(wx.EVT_MENU, case.RAZ, id=id)
@@ -408,14 +408,14 @@ class CTRL(gridlib.Grid, glr.GridWithLabelRenderersMixin):
 
 
     def Importation(self):
-        """ Importation des données """
+        """ Importation des donnÃ©es """
         dictDonnees = {}
         if self.IDmodele == None or self.date_debut == None or self.date_fin == None :
             return dictDonnees
 
         DB = GestionDB.DB()
 
-        # Modèle
+        # ModÃ¨le
         req = """SELECT modeles_commandes.nom, modeles_commandes.IDrestaurateur, parametres,
         restaurateurs.nom, restaurateurs.tel, restaurateurs.mail
         FROM modeles_commandes 
@@ -455,7 +455,7 @@ class CTRL(gridlib.Grid, glr.GridWithLabelRenderersMixin):
                 dictDonnees["dict_colonnes"][index] = dictColonne
                 index += 1
 
-        # Recherche les activités concernées
+        # Recherche les activitÃ©s concernÃ©es
         listeUnites = []
         for dictColonne in dictDonnees["liste_colonnes"] :
             if "unites" in dictColonne["parametres"]:
@@ -481,10 +481,10 @@ class CTRL(gridlib.Grid, glr.GridWithLabelRenderersMixin):
             dictOuverture = {"IDouverture" : IDouverture, "IDactivite" : IDactivite, "IDunite" : IDunite, "IDgroupe" : IDgroupe, "date" : date}
             dictDonnees["liste_ouvertures"].append(dictOuverture)
 
-            # Mémorisation dans un dict
+            # MÃ©morisation dans un dict
             dictDonnees["dict_ouvertures"] = UTILS_Divers.DictionnaireImbrique(dictionnaire=dictDonnees["dict_ouvertures"], cles=[date, IDgroupe, IDunite], valeur=True)
 
-            # Mémorisation des dates
+            # MÃ©morisation des dates
             if date not in dictDonnees["liste_dates"] :
                 dictDonnees["liste_dates"].append(date)
         dictDonnees["liste_dates"].sort()
@@ -528,7 +528,7 @@ class CTRL(gridlib.Grid, glr.GridWithLabelRenderersMixin):
         else : conditionIndividus = str(tuple(dictDonnees["liste_individus"]))
 
 
-        # Informations médicales
+        # Informations mÃ©dicales
         req = """SELECT IDprobleme, problemes_sante.IDindividu, IDtype, intitule, date_debut, date_fin, description, traitement_medical,
         description_traitement, date_debut_traitement, date_fin_traitement,
         individus.nom, individus.prenom
@@ -618,7 +618,7 @@ class CTRL(gridlib.Grid, glr.GridWithLabelRenderersMixin):
         self.date_debut = date_debut
         self.date_fin = date_fin
 
-        # Mémorisation des données existantes
+        # MÃ©morisation des donnÃ©es existantes
         try :
             for case in list(self.dictCases.values()):
                 if case.ouvert == True :
@@ -639,7 +639,7 @@ class CTRL(gridlib.Grid, glr.GridWithLabelRenderersMixin):
         if len(self.dictDonnees) == 0 :
             return
 
-        # Création des colonnes
+        # CrÃ©ation des colonnes
         nbreColonnes = len(self.dictDonnees["liste_colonnes"])
         self.AppendCols(nbreColonnes)
 
@@ -652,7 +652,7 @@ class CTRL(gridlib.Grid, glr.GridWithLabelRenderersMixin):
             self.SetColSize(numColonne, dictColonne["largeur"])
             numColonne += 1
 
-        # Création des lignes
+        # CrÃ©ation des lignes
         nbreLignes = len(self.dictDonnees["liste_dates"])
         self.AppendRows(nbreLignes)
 
@@ -666,7 +666,7 @@ class CTRL(gridlib.Grid, glr.GridWithLabelRenderersMixin):
             self.SetRowSize(numLigne, 40)
             numLigne += 1
 
-        # Création des cases
+        # CrÃ©ation des cases
         self.dictCases = {}
 
         numLigne = 0
@@ -689,7 +689,7 @@ class CTRL(gridlib.Grid, glr.GridWithLabelRenderersMixin):
                     except :
                         pass
 
-                    # Récupération de la valeur avant MAJ
+                    # RÃ©cupÃ©ration de la valeur avant MAJ
                     if (date, dictColonne["IDcolonne"]) in self.dictValeursAnterieures:
                         valeur = self.dictValeursAnterieures[(date, dictColonne["IDcolonne"])]
 
@@ -697,7 +697,7 @@ class CTRL(gridlib.Grid, glr.GridWithLabelRenderersMixin):
                     if dictColonne["categorie"] ==  "numerique_avec_suggestion" :
                         suggestion = 0
                         for (IDgroupe, IDunite) in dictColonne["parametres"]["unites"]:
-                            # Recherche si unités ouvertes
+                            # Recherche si unitÃ©s ouvertes
                             if self.RechercheOuverture(date, IDgroupe, IDunite) == False :
                                 ouvert = False
                             # Recherche le nombre de conso
@@ -723,7 +723,7 @@ class CTRL(gridlib.Grid, glr.GridWithLabelRenderersMixin):
 
                                 if valide == True :
 
-                                    # Recherche infos médicales
+                                    # Recherche infos mÃ©dicales
                                     if "infos_medicales" in dictColonne["parametres"]:
                                         if IDindividu in self.dictDonnees["infos_medicales"] :
                                             for dictInfos in self.dictDonnees["infos_medicales"][IDindividu]:
@@ -744,14 +744,14 @@ class CTRL(gridlib.Grid, glr.GridWithLabelRenderersMixin):
                     if dictColonne["categorie"] == "numerique_total":
                         ouvert = False
 
-                    # Création de la case
+                    # CrÃ©ation de la case
                     case = Case(self, numLigne=numLigne, numColonne=numColonne, IDcolonne=dictColonne["IDcolonne"], date=date, categorieColonne=dictColonne["categorie"], ouvert=ouvert, suggestion=suggestion, valeur=valeur, IDvaleur=IDvaleur)
                     self.dictCases[(numLigne, numColonne)] = case
 
                 # Ligne de total
                 if type(date) in (str, ):
 
-                    # Création de la case
+                    # CrÃ©ation de la case
                     case = Case(self, numLigne=numLigne, numColonne=numColonne, IDcolonne=dictColonne["IDcolonne"], date=date, categorieColonne=dictColonne["categorie"], ouvert=False, valeur=None)
                     self.dictCases[(numLigne, numColonne)] = case
 
@@ -782,7 +782,7 @@ class CTRL(gridlib.Grid, glr.GridWithLabelRenderersMixin):
         listeAjouts = []
         listeSuppressions = []
 
-        # Récupération des valeurs
+        # RÃ©cupÃ©ration des valeurs
         if "liste_dates" in self.dictDonnees:
             for numLigne in range(0, len(self.dictDonnees["liste_dates"]) - 1):
                 for numColonne in range(0, len(self.dictDonnees["liste_colonnes"])):
@@ -821,7 +821,7 @@ class CTRL(gridlib.Grid, glr.GridWithLabelRenderersMixin):
         if len(listeModifications) > 0 or len(listeAjouts) > 0 or len(listeSuppressions) > 0 :
             DB.Commit()
 
-        # Clôture de la base
+        # ClÃ´ture de la base
         DB.Close()
 
     def OnChangeColSize(self, event):
@@ -876,7 +876,7 @@ class CTRL(gridlib.Grid, glr.GridWithLabelRenderersMixin):
                             if (listeIDcolonne == None or case.IDcolonne in listeIDcolonne) and "numerique" in case.categorieColonne and "total" not in case.categorieColonne:
                                 valeur += case.GetValeur()
 
-                    # On envoie le total à la case de la colonne TOTAL
+                    # On envoie le total Ã  la case de la colonne TOTAL
                     self.dictCases[(numLigne, numColonneTotal)].SetValeur(valeur)
 
                 numColonneTotal += 1
@@ -946,7 +946,7 @@ class DLG_Saisie_valeur(wx.Dialog):
             self.ctrl_valeur.SetMinSize((320, 90))
 
         if self.suggestion != None :
-            self.label_suggestion = wx.StaticText(self, -1, _("Valeur suggérée : %s") % suggestion)
+            self.label_suggestion = wx.StaticText(self, -1, _("Valeur suggÃ©rÃ©e : %s") % suggestion)
             self.label_suggestion.SetFont(wx.Font(8, wx.FONTFAMILY_DEFAULT, wx.FONTSTYLE_NORMAL, wx.FONTWEIGHT_NORMAL, False, 'Arial'))
             self.label_suggestion.SetForegroundColour(wx.Colour(120, 120, 120))
 
@@ -967,7 +967,7 @@ class DLG_Saisie_valeur(wx.Dialog):
 
     def __set_properties(self):
         self.SetTitle(_("Modification d'une valeur"))
-        self.bouton_ok.SetToolTip(wx.ToolTip(_("Cliquez ici pour valider ou tapez sur la touche Entrée du clavier")))
+        self.bouton_ok.SetToolTip(wx.ToolTip(_("Cliquez ici pour valider ou tapez sur la touche EntrÃ©e du clavier")))
         self.bouton_annuler.SetToolTip(wx.ToolTip(_("Cliquez ici pour annuler")))
 
     def __do_layout(self):
@@ -1001,7 +1001,7 @@ class DLG_Saisie_valeur(wx.Dialog):
         self.EndModal(wx.ID_OK)
 
     def OnBoutonOk(self, event=None):
-        # Fermeture de la fenêtre
+        # Fermeture de la fenÃªtre
         self.EndModal(wx.ID_OK)
 
     def GetValeur(self):
@@ -1024,7 +1024,7 @@ class MyFrame(wx.Frame):
         sizer_1.Add(panel, 1, wx.ALL|wx.EXPAND)
         self.SetSizer(sizer_1)
 
-        # Contrôles
+        # ContrÃ´les
         self.ctrl = CTRL(panel, IDmodele=5)
         self.ctrl.MAJ(date_debut = datetime.date(2016, 1, 1), date_fin=datetime.date(2017, 1, 31))
 

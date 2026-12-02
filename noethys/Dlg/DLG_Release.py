@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #-----------------------------------------------------------------------------------------
 # Application :    Noethys, Branche Matthania
 # Module :         Mise en place d'un fichier release contenant les patchs
@@ -42,14 +42,14 @@ def GetVersionsFromZipFile(releaseZip=None, nomFichier="???"):
         versions = UpgradeDB.Decod(versions)
     except Exception as err:
         if isinstance(err, UnicodeDecodeError):
-            mess = "Le fichier version importé n'est pas codé en UTF-8\n%s" % err
+            mess = "Le fichier version importÃ© n'est pas codÃ© en UTF-8\n%s" % err
             wx.MessageBox(mess, "Abandon")
             return
     return pathNameVersions, versions
 
 class CTRL_AfficheVersion(wx.TextCtrl):
     def __init__(self, parent):
-        label = "Info dernières versions"
+        label = "Info derniÃ¨res versions"
         pos = wx.DefaultPosition
         size = wx.DefaultSize
         style = wx.TE_MULTILINE | wx.TE_READONLY | wx.TE_RICH | wx.TE_DONTWRAP
@@ -58,13 +58,13 @@ class CTRL_AfficheVersion(wx.TextCtrl):
         self.version_logiciel = self.parent.version_logiciel
         self.version_data = self.parent.version_data
         self.version_choix = None
-        # les deux premiers items affichés sont exprimés en texte comme préfixe
+        # les deux premiers items affichÃ©s sont exprimÃ©s en texte comme prÃ©fixe
         self.invite = "\nActuellement: Version % s\n" % self.parent.version_logiciel_date
         self.dbDoc, self.dbData = self.SetParamConnexion("")
 
         self.tplVersionLogiciel = FonctionsPerso.ConvertVersionTuple(self.version_logiciel)
         self.zipFile = None # vient d'un fichier ou de la base (alors non re-stockable)
-        self.nomFichier = None # signale un fichier valide - chargé - stockable
+        self.nomFichier = None # signale un fichier valide - chargÃ© - stockable
         self.tplVersionData = None
         self.MAJ(self.version_data)
 
@@ -72,10 +72,10 @@ class CTRL_AfficheVersion(wx.TextCtrl):
         self.tplVersionData = FonctionsPerso.ConvertVersionTuple(version_choix)
         invite = self.invite
         if not self.zipFile:
-            # recherche un zipFile dans documents de la base pointée
+            # recherche un zipFile dans documents de la base pointÃ©e
             ret = self.GetFileInDocuments(self.tplVersionData)
             if ret != wx.ID_OK:
-                invite += "\nPas de mise à jour trouvée"
+                invite += "\nPas de mise Ã  jour trouvÃ©e"
                 invite += "\n\n%s" % ret
                 invite += "\nChoisissez un fichier"
                 if "disponible" in invite:
@@ -84,7 +84,7 @@ class CTRL_AfficheVersion(wx.TextCtrl):
                 version_choix = None
         else:
             nouveautes = self.GetNouveautes(self.zipFile)
-            self.SetValue("%sVersions à installer :\n\n%s" % (self.invite, nouveautes))
+            self.SetValue("%sVersions Ã  installer :\n\n%s" % (self.invite, nouveautes))
         self.version_choix = version_choix
 
     def SetParamConnexion(self,paramConnexion):
@@ -93,7 +93,7 @@ class CTRL_AfficheVersion(wx.TextCtrl):
         return dbDoc, dbData
 
     def UpdateBlobInDocuments(self,ID):
-        # Copie le fichier zip-release dans la base de donnée
+        # Copie le fichier zip-release dans la base de donnÃ©e
         try:
             bytesBuffer = UTILS_Fichiers.GetBytesFromFile(self.nomFichier)
             self.dbDoc.MAJimage("releases","IDrelease", ID, bytesBuffer,"fichier")
@@ -102,7 +102,7 @@ class CTRL_AfficheVersion(wx.TextCtrl):
         return 'ok'
 
     def StockerInDocuments(self,tplVersion):
-        # Crée ou met à jour un record dans documents.releases
+        # CrÃ©e ou met Ã  jour un record dans documents.releases
         dbDoc = self.dbDoc
         categorie = "%d.%d"%(tplVersion[0],tplVersion[1])
         dte = UTILS_Dates.DateDDEnDateEng(datetime.date.today())
@@ -112,11 +112,11 @@ class CTRL_AfficheVersion(wx.TextCtrl):
             ("niveau",tplVersion[2]),
             ("echelon", tplVersion[3]),
             ("dateImport", dte),
-            ("description","'partagé par':'%s'" % dbDoc.UtilisateurActuel())
+            ("description","'partagÃ© par':'%s'" % dbDoc.UtilisateurActuel())
             ]
         mess = "DLG_Release.StockerInDocuments"
 
-        # Teste l'existence préalable
+        # Teste l'existence prÃ©alable
         ID = self.GetIdRelease(tplVersion)
         ret = 'ok'
         if not ID:
@@ -148,7 +148,7 @@ class CTRL_AfficheVersion(wx.TextCtrl):
         return ID
 
     def GetNouveautes(self,zipFile):
-        # dans le fichier version, isole les nouveautés à afficher
+        # dans le fichier version, isole les nouveautÃ©s Ã  afficher
         tplVersions = GetVersionsFromZipFile(zipFile)
         if not tplVersions:
             self.version_choix = None
@@ -158,14 +158,14 @@ class CTRL_AfficheVersion(wx.TextCtrl):
         posFin = versions.find("(",0,50)
         choixVersion = versions[posDebut + 1:posFin].strip()
         posActu = versions.find(self.version_logiciel) # position de l'actuelle dans l'histo
-        # recaler la position de l'ancienne version trouvée dans l'historique
+        # recaler la position de l'ancienne version trouvÃ©e dans l'historique
         posActu = versions.find("version",max(0,posActu - 12))
         if posActu < 0 or (choixVersion != self.version_logiciel and posActu < 5):
             posActu = min(2000, len(versions))
-            nouveautes = "Version en cours NON TROUVEE\n\nDernières qui seront remontées:\n"
+            nouveautes = "Version en cours NON TROUVEE\n\nDerniÃ¨res qui seront remontÃ©es:\n"
             nouveautes += versions[:posActu].strip()
         elif self.version_logiciel == choixVersion:
-            nouveautes = "%s\n Même version !"%choixVersion
+            nouveautes = "%s\n MÃªme version !"%choixVersion
         else:
             nouveautes = versions[:posActu].strip()
         return nouveautes
@@ -174,8 +174,8 @@ class CTRL_AfficheVersion(wx.TextCtrl):
         # Affiche la liste des releases pour un choix
         lstChoix = self.GetLabelsReleases()
         if len(lstChoix) == 0:
-            mess = "Aucune release\n\nDésolé aucune release partagée dans cette base de données!"
-            wx.MessageBox(mess,"résultat")
+            mess = "Aucune release\n\nDÃ©solÃ© aucune release partagÃ©e dans cette base de donnÃ©es!"
+            wx.MessageBox(mess,"rÃ©sultat")
             return
         titre = "Choisissez une version d'application"
         intro = "Double-clic vous permet de choisir une ligne, <B>'SUPPR' pour retirer la version de la base</B>"
@@ -194,7 +194,7 @@ class CTRL_AfficheVersion(wx.TextCtrl):
 
     @staticmethod
     def GetVersionInTexte(versions):
-        # affiche les nouveautés et retourne le no version
+        # affiche les nouveautÃ©s et retourne le no version
         posDebut = versions.find("n")
         posFin = versions.find("(", 0, 50)
         version = versions[posDebut + 1:posFin].strip()
@@ -209,10 +209,10 @@ class CTRL_AfficheVersion(wx.TextCtrl):
         if not tplVersions:
             return
 
-        # la release doit contenir l'arborescence à partir de noethys inclus
+        # la release doit contenir l'arborescence Ã  partir de noethys inclus
         pathNameVersions, versions = tplVersions
         if pathNameVersions.split('/')[0] != "noethys":
-            mess = "Le fichier zip ne contient pas le répertoire 'noethys' en racine\n\n"
+            mess = "Le fichier zip ne contient pas le rÃ©pertoire 'noethys' en racine\n\n"
             mess += "Installez manuellement en respectant l'arborescence initiale"
             wx.MessageBox(mess, "Impossible", style=wx.ICON_ERROR)
             return
@@ -221,8 +221,8 @@ class CTRL_AfficheVersion(wx.TextCtrl):
         version_choix = self.GetVersionInTexte(versions)
         version_logiciel = self.version_logiciel
         if len(version_choix.split('.')) != 4:
-            mess = "Le fichier version ne commence pas par un numéro de version valide\n\n"
-            mess += "Vérifiez le contenu et rectifiez-le éventuellement"
+            mess = "Le fichier version ne commence pas par un numÃ©ro de version valide\n\n"
+            mess += "VÃ©rifiez le contenu et rectifiez-le Ã©ventuellement"
             wx.MessageBox(mess, "Impossible", style=wx.ICON_ERROR)
             return
 
@@ -230,7 +230,7 @@ class CTRL_AfficheVersion(wx.TextCtrl):
         tplVersionLogiciel = FonctionsPerso.ConvertVersionTuple(version_logiciel)
 
         def cutFinVer(versionStr):
-            # coupe le dernier indice du numéro de version (échelon de la version)
+            # coupe le dernier indice du numÃ©ro de version (Ã©chelon de la version)
             ret = ""
             for x in versionStr.split('.')[:-1]:
                 ret += str(x) + "."
@@ -239,24 +239,24 @@ class CTRL_AfficheVersion(wx.TextCtrl):
         niveauLogiciel = cutFinVer(version_logiciel)
         niveauChoix = cutFinVer(version_choix)
 
-        # test si on a changé de niveau
+        # test si on a changÃ© de niveau
         if (FonctionsPerso.NeedMaj(niveauLogiciel, niveauChoix)
                 and (tplVersionLogiciel[-1] not in (99,999)
                     or tplVersionLogiciel[-2] != tplVersionChoix[-2]-1)):
-            mess = "Trop de différence entre les versions\n\n"
-            mess += ("La version à installer est de niveau %s"
+            mess = "Trop de diffÃ©rence entre les versions\n\n"
+            mess += ("La version Ã  installer est de niveau %s"
                      "\nla votre %s est trop ancienne\n")%(niveauChoix, niveauLogiciel)
             mess += "\nVous pouvez installer d'abord un fichier %s.99 | 999!"%niveauLogiciel
             mess += "\nou refaites l'installation depuis Github NoethysMatthania"
             wx.MessageBox(mess, "Impossible", style=wx.ICON_ERROR)
             return
 
-        # test de version présente plus avancée que les stockées
+        # test de version prÃ©sente plus avancÃ©e que les stockÃ©es
         if ((not FonctionsPerso.NeedMaj(version_logiciel,version_choix))
                 and version_logiciel != version_choix):
-            mess = "La version proposée n'est pas postérieure à l'actuelle \n\n"
-            mess += "La version à installer est %s \nla votre %s semble plus récente\n\n"%(version_choix, version_logiciel)
-            mess += "Vous pouvez installer votre version sur la base de données, via un file.zip!"
+            mess = "La version proposÃ©e n'est pas postÃ©rieure Ã  l'actuelle \n\n"
+            mess += "La version Ã  installer est %s \nla votre %s semble plus rÃ©cente\n\n"%(version_choix, version_logiciel)
+            mess += "Vous pouvez installer votre version sur la base de donnÃ©es, via un file.zip!"
             wx.MessageBox(mess, style=wx.OK | wx.ICON_INFORMATION)
 
         # Ouverture de l'envoi possible
@@ -274,11 +274,11 @@ class CTRL_AfficheVersion(wx.TextCtrl):
         return wx.ID_OK
 
     def GetFileByChoisir(self):
-        # choix d'un fichier et intégration par validation
+        # choix d'un fichier et intÃ©gration par validation
         def GetNameZipFile():
-            # Recherche et sélectionne un fichier release.zip
+            # Recherche et sÃ©lectionne un fichier release.zip
             wildcard = "Release Noethys (*.zip; *.7z)|*.*"
-            intro = "Veuillez sélectionner le fichier contenant la MISE A JOUR DE NOETHYS"
+            intro = "Veuillez sÃ©lectionner le fichier contenant la MISE A JOUR DE NOETHYS"
             return UTILS_Fichiers.SelectionFichier(intro, wildcard, verifZip=True)
 
         nomFichier = GetNameZipFile()
@@ -292,7 +292,7 @@ class CTRL_AfficheVersion(wx.TextCtrl):
         return self.ValidationFile(zipFile,nomFichier)
 
     def GetFileInDocuments(self, tplVersion):
-        # Ouvre le fichier zip-release de la base de donnée et affiche son contenu
+        # Ouvre le fichier zip-release de la base de donnÃ©e et affiche son contenu
         dbDoc = self.dbDoc
         categorie = "%d.%d"%(tplVersion[0],tplVersion[1])
 
@@ -306,13 +306,13 @@ class CTRL_AfficheVersion(wx.TextCtrl):
                 lastVersion = no
         mess = None
         if len(lstNumReleases) == 0:
-            mess = "Pas de releases stockées dans cette base pour Noethys '(%s)'"%categorie
+            mess = "Pas de releases stockÃ©es dans cette base pour Noethys '(%s)'"%categorie
         elif not trouvee:
-            mess = "La version '%s' n'est pas stockée dans cette base, " % str(tplVersion)
+            mess = "La version '%s' n'est pas stockÃ©e dans cette base, " % str(tplVersion)
             mess += "d'autres versions sont disponibles"
         if mess:
             return mess
-        # La release de la version attendue est présente
+        # La release de la version attendue est prÃ©sente
         req = """
         SELECT fichier
         FROM releases
@@ -326,7 +326,7 @@ class CTRL_AfficheVersion(wx.TextCtrl):
         self.zipFile = None
         self.nomFichier = None
         if len(recordset) == 0:
-            return "Fichier de mise à jour n'est pas présent dans la base"
+            return "Fichier de mise Ã  jour n'est pas prÃ©sent dans la base"
         dataBytes = recordset[0][0]
         fileName = UTILS_Fichiers.GetRepTemp(fichier="release.zip")
         ret = UTILS_Fichiers.SetFileFromBytes(fileName,dataBytes)
@@ -336,7 +336,7 @@ class CTRL_AfficheVersion(wx.TextCtrl):
             return mess
         zipFile = UTILS_Fichiers.GetZipFile(fileName)
         if isinstance(zipFile,str):
-            # un message d'erreur a été retourné
+            # un message d'erreur a Ã©tÃ© retournÃ©
             return zipFile
         return self.ValidationFile(zipFile,None)
 
@@ -378,7 +378,7 @@ class CTRL_AfficheVersion(wx.TextCtrl):
         return lstNumReleases
 
     def OnDeleteChoixListe(self,item):
-        # touche delete activée sur un item de choixListe
+        # touche delete activÃ©e sur un item de choixListe
         version_choix, label = item
         tplVersion = FonctionsPerso.ConvertVersionTuple(version_choix)
         ID = self.GetIdRelease(tplVersion)
@@ -390,11 +390,11 @@ class CTRL_AfficheVersion(wx.TextCtrl):
         else: return False
 
     def UpgradeDB(self):
-        # mise à jour de la base de donnée
+        # mise Ã  jour de la base de donnÃ©e
         resultat = self.dbData.UpdateDB(self, self.parent.tplVersionChoix)
         nomFichier = self.dbData.nomFichier
         if resultat == True:
-            # Mémorisation de la nouvelle version du fichier
+            # MÃ©morisation de la nouvelle version du fichier
             UTILS_Parametres.Parametres(
                 mode="set",
                 categorie="fichier",
@@ -423,18 +423,18 @@ class Dialog(wx.Dialog):
         self.tplVersionData = FonctionsPerso.ConvertVersionTuple(version_data)
         self.tplVersionChoix = None
         if self.tplVersionData == self.tplVersionLogiciel:
-            intro = "Vous pouvez ici mettre à jour votre version Noethys, à partir d'un fichier ZIP contenant la release"
+            intro = "Vous pouvez ici mettre Ã  jour votre version Noethys, Ã  partir d'un fichier ZIP contenant la release"
         else:
-            intro = "Vous pouvez ici mettre à jour votre version Noethys automatiquement"
-        titre ="Mise à jour"
+            intro = "Vous pouvez ici mettre Ã  jour votre version Noethys automatiquement"
+        titre ="Mise Ã  jour"
         self.SetTitle(titre)
         self.ctrl_bandeau = CTRL_Bandeau.Bandeau(self, titre=titre, texte=intro, hauteurHtml=30, nomImage="Images/32x32/Restaurer.png")
 
-        # Connexion à la base de donnée
+        # Connexion Ã  la base de donnÃ©e
         self.stbStock = wx.StaticBox(self,-1,"Stockage des versions : ")
         lstNomsFichiersDB, self.lstDicParamsDB = self.__getDerniersFichiers()
         self.choice_baseDonnees = wx.Choice(self, -1, choices=lstNomsFichiersDB)
-        self.check_maj =     wx.CheckBox(self, -1, "Mettre à jour ma station")
+        self.check_maj =     wx.CheckBox(self, -1, "Mettre Ã  jour ma station")
         self.check_stocke =  wx.CheckBox(self, -1, "Stocker pour partager")
         # Boutons
         self.bouton_versions = CTRL_Bouton_image.CTRL(self, texte="Autres Versions", cheminImage="Images/32x32/Droits.png")
@@ -442,7 +442,7 @@ class Dialog(wx.Dialog):
         self.bouton_ok = CTRL_Bouton_image.CTRL(self, texte="Ok pour release", cheminImage="Images/32x32/Valider.png")
         self.bouton_annuler = CTRL_Bouton_image.CTRL(self, texte="Annuler", cheminImage="Images/32x32/Annuler.png")
 
-        # Affichage de la version proposée
+        # Affichage de la version proposÃ©e
         self.stbAffiche = wx.StaticBox(self, -1,"Description des versions :")
         self.ctrl_affiche = CTRL_AfficheVersion(self.stbAffiche)
         self.ctrl_affiche.SetMinSize((250, -1))
@@ -467,11 +467,11 @@ class Dialog(wx.Dialog):
             self.check_maj.SetValue(True)
         self.check_stocke.SetValue(False)
         self.check_stocke.Enable(False)
-        self.stbStock.SetToolTip(wx.ToolTip("Choix de la base de donnée qui conserve les versions"))
-        self.choice_baseDonnees.SetToolTip(wx.ToolTip("Base de donnée qui conserve les différentes versions"))
-        self.check_maj.SetToolTip(wx.ToolTip("Pour mettre à jour l'application sur votre station de travail"))
-        self.check_stocke.SetToolTip(wx.ToolTip("Pour enregistrer la mise à jour dans la base et qu'elle devienne accessible aux autres stations"))
-        self.bouton_versions.SetToolTip(wx.ToolTip("Cliquez ici pour accéder aux versions partagées dans la base de données"))
+        self.stbStock.SetToolTip(wx.ToolTip("Choix de la base de donnÃ©e qui conserve les versions"))
+        self.choice_baseDonnees.SetToolTip(wx.ToolTip("Base de donnÃ©e qui conserve les diffÃ©rentes versions"))
+        self.check_maj.SetToolTip(wx.ToolTip("Pour mettre Ã  jour l'application sur votre station de travail"))
+        self.check_stocke.SetToolTip(wx.ToolTip("Pour enregistrer la mise Ã  jour dans la base et qu'elle devienne accessible aux autres stations"))
+        self.bouton_versions.SetToolTip(wx.ToolTip("Cliquez ici pour accÃ©der aux versions partagÃ©es dans la base de donnÃ©es"))
         self.bouton_fichier.SetToolTip(wx.ToolTip("Cliquez ici pour choisir le fichier release.zip"))
         self.bouton_ok.SetToolTip(wx.ToolTip("Cliquez ici pour lancer la restauration"))
         self.bouton_annuler.SetToolTip(wx.ToolTip("Cliquez ici pour annuler"))
@@ -480,7 +480,7 @@ class Dialog(wx.Dialog):
 
     @staticmethod
     def __getDerniersFichiers():
-        # liste les accès aux bases réseau, génère un dictionnaire de params
+        # liste les accÃ¨s aux bases rÃ©seau, gÃ©nÃ¨re un dictionnaire de params
         cfg = UTILS_Config.FichierConfig()
         userConfig = cfg.GetDictConfig()
         lstFichiers = userConfig["derniersFichiers"]
@@ -498,7 +498,7 @@ class Dialog(wx.Dialog):
 
     @staticmethod
     def GetVersions():
-        # retourne les deux versions de l'application et de la base de données
+        # retourne les deux versions de l'application et de la base de donnÃ©es
         version_logiciel = FonctionsPerso.GetVersionLogiciel(datee=True)
         version_data =  UTILS_Parametres.Parametres(mode="get",
                                 categorie="fichier", nom="version", 
@@ -561,12 +561,12 @@ class Dialog(wx.Dialog):
         return
 
     def OnChoiceBaseDonnees(self, event):
-        # MAJ de l'affichage de la recherche par défaut
+        # MAJ de l'affichage de la recherche par dÃ©faut
         ix = self.choice_baseDonnees.GetSelection()
         nomFichierDB = self.choice_baseDonnees.GetString(ix)
         ctrl = self.ctrl_affiche
         ctrl.dbDoc, ctrl.dbData = ctrl.SetParamConnexion(self.lstDicParamsDB[nomFichierDB])
-        # réinitialise la recherche de release
+        # rÃ©initialise la recherche de release
         ctrl.zipFile = None
         ctrl.MAJ(self.version_data)
         if self.choice_baseDonnees.GetSelection() == 0:
@@ -602,14 +602,14 @@ class Dialog(wx.Dialog):
         self.Quitter(wx.ID_CANCEL)
 
     def OnBoutonOk(self, event):
-        # stockage de la release dans la base pointée
+        # stockage de la release dans la base pointÃ©e
         messStockage = "Pas de stockage"
         if self.check_stocke.GetValue() and self.ctrl_affiche.nomFichier:
             ret = self.ctrl_affiche.StockerInDocuments(self.tplVersionChoix)
             if ret == 'ok':
-                messStockage = "Version stockée pour être partagée aux stations"
-                # Mise à jour base de donnée
-                mess =  "Faut-il mettre à jour les données"
+                messStockage = "Version stockÃ©e pour Ãªtre partagÃ©e aux stations"
+                # Mise Ã  jour base de donnÃ©e
+                mess =  "Faut-il mettre Ã  jour les donnÃ©es"
                 dlg = wx.MessageDialog(self, mess, "Confirmation",
                                        wx.YES_NO | wx.YES_DEFAULT | wx.ICON_WARNING)
                 reponse = dlg.ShowModal()
@@ -623,39 +623,39 @@ class Dialog(wx.Dialog):
                     ret = self.ctrl_affiche.UpgradeDB()
                     if ret:
 
-                        messStockage += "\n\nBase à jour: %s" % self.ctrl_affiche.version_choix
+                        messStockage += "\n\nBase Ã  jour: %s" % self.ctrl_affiche.version_choix
             else:
                 messStockage = "Echec Stockage: \n%s"%ret
                 
-        # Mise à jour de la station
+        # Mise Ã  jour de la station
         pathRoot = "%s"%FonctionsPerso.GetPathRoot()
 
-        # test si on est bien à l'emplacement
+        # test si on est bien Ã  l'emplacement
         try:
             fichierVersion = open("%s/noethys/Versions.txt"%pathRoot)
             fichierVersion.close()
         except Exception as err:
             print(err)
-            mess = "Vérification du positionnement\n\n%s"%err
+            mess = "VÃ©rification du positionnement\n\n%s"%err
             wx.MessageBox(mess, "Erreur inattendue", style=wx.ICON_ERROR)
             return
 
-        # action de dézippage
-        mess = "Mise à jour station NON FAITE !!"
+        # action de dÃ©zippage
+        mess = "Mise Ã  jour station NON FAITE !!"
         if self.check_maj.GetValue():
             mess = "MAJ Process interrompu !!"
             if self.ctrl_affiche.zipFile:
                 UTILS_Fichiers.ExtractAll(self.ctrl_affiche.zipFile,pathRoot)
-                mess = "Le processus de mise à jour est terminé."
+                mess = "Le processus de mise Ã  jour est terminÃ©."
                 self.majFaite = True
         if self.version_logiciel == self.version_data:
             self.majFaite = True
 
-        mess = "Fin d'opération\n\n-\t%s\n-\t%s" % (messStockage, mess)
+        mess = "Fin d'opÃ©ration\n\n-\t%s\n-\t%s" % (messStockage, mess)
         style = wx.OK
         if self.majFaite and self.version_logiciel != self.version_data:
-            mess += "\n\nRedémarrage de Noethys pour prendre en compte la version à jour?"
-            mess += "\nSans redémarrage les anciens programmes restent chargés."
+            mess += "\n\nRedÃ©marrage de Noethys pour prendre en compte la version Ã  jour?"
+            mess += "\nSans redÃ©marrage les anciens programmes restent chargÃ©s."
             style = wx.YES_NO
         # Fin du processus
         dlg = wx.MessageDialog(self,mess, "Release", style | wx.ICON_INFORMATION)

@@ -1,7 +1,7 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
-# Application :    Noethys, gestion multi-activités
+# Application :    Noethys, gestion multi-activitÃ©s
 # Site internet :  www.noethys.com
 # Auteur:           Ivan LUCAS
 # Copyright:       (c) 2010-14 Ivan LUCAS
@@ -76,17 +76,17 @@ class Dialog(wx.Dialog):
         self.IDoperation_debit = None
         self.IDoperation_credit = None
         
-        # Généralités
-        self.stbGeneral = wx.StaticBox(self, wx.ID_ANY, _("Généralités"))
+        # GÃ©nÃ©ralitÃ©s
+        self.stbGeneral = wx.StaticBox(self, wx.ID_ANY, _("GÃ©nÃ©ralitÃ©s"))
         
         self.label_date = wx.StaticText(self.stbGeneral, wx.ID_ANY, _("Date :"))
         self.ctrl_date = CTRL_Saisie_date.Date2(self.stbGeneral)
         self.ctrl_date.SetDate(datetime.date.today())
 
-        self.label_compte_debit = wx.StaticText(self.stbGeneral, wx.ID_ANY, _("Compte débiteur :"))
+        self.label_compte_debit = wx.StaticText(self.stbGeneral, wx.ID_ANY, _("Compte dÃ©biteur :"))
         self.ctrl_compte_debit = CTRL_Compte(self.stbGeneral)
         
-        self.label_compte_credit = wx.StaticText(self.stbGeneral, wx.ID_ANY, _("Compte créditeur :"))
+        self.label_compte_credit = wx.StaticText(self.stbGeneral, wx.ID_ANY, _("Compte crÃ©diteur :"))
         self.ctrl_compte_credit = CTRL_Compte(self.stbGeneral)
         
         self.label_montant = wx.StaticText(self.stbGeneral, wx.ID_ANY, _("Montant :"))
@@ -95,10 +95,10 @@ class Dialog(wx.Dialog):
         # Options
         self.stbOption = wx.StaticBox(self, wx.ID_ANY, _("Options"))
 
-        self.label_releve_debit = wx.StaticText(self.stbOption, wx.ID_ANY, _("Relevé débiteur :"))
+        self.label_releve_debit = wx.StaticText(self.stbOption, wx.ID_ANY, _("RelevÃ© dÃ©biteur :"))
         self.ctrl_releve_debit = CTRL_Saisie_releve_bancaire.CTRL(self.stbOption)
         
-        self.label_releve_credit = wx.StaticText(self.stbOption, wx.ID_ANY, _("Relevé créditeur :"))
+        self.label_releve_credit = wx.StaticText(self.stbOption, wx.ID_ANY, _("RelevÃ© crÃ©diteur :"))
         self.ctrl_releve_credit = CTRL_Saisie_releve_bancaire.CTRL(self.stbOption)
         
         self.label_observations = wx.StaticText(self.stbOption, wx.ID_ANY, _("Notes :"))
@@ -120,7 +120,7 @@ class Dialog(wx.Dialog):
         self.Bind(wx.EVT_BUTTON, self.OnBoutonOk, self.bouton_ok)
         self.Bind(wx.EVT_BUTTON, self.OnBoutonAnnuler, self.bouton_annuler)
         
-        # Importation de l'opération
+        # Importation de l'opÃ©ration
         if self.IDvirement != None :
             self.Importation()
             titre = _("Modification d'un virement")
@@ -134,9 +134,9 @@ class Dialog(wx.Dialog):
                 
 
     def __set_properties(self):
-        self.ctrl_date.SetToolTip(wx.ToolTip(_("Saisissez la date de l'opération")))
-        self.ctrl_compte_debit.SetToolTip(wx.ToolTip(_("Sélectionnez le compte à débiter")))
-        self.ctrl_compte_credit.SetToolTip(wx.ToolTip(_("Sélectionnez le compte à créditer")))
+        self.ctrl_date.SetToolTip(wx.ToolTip(_("Saisissez la date de l'opÃ©ration")))
+        self.ctrl_compte_debit.SetToolTip(wx.ToolTip(_("SÃ©lectionnez le compte Ã  dÃ©biter")))
+        self.ctrl_compte_credit.SetToolTip(wx.ToolTip(_("SÃ©lectionnez le compte Ã  crÃ©diter")))
         self.ctrl_montant.SetToolTip(wx.ToolTip(_("Saisissez le montant du virement")))
         self.ctrl_observations.SetToolTip(wx.ToolTip(_("Saisissez des observations")))
         self.bouton_aide.SetToolTip(wx.ToolTip(_("Cliquez ici pour obtenir de l'aide")))
@@ -147,7 +147,7 @@ class Dialog(wx.Dialog):
     def __do_layout(self):
         grid_sizer_base = wx.FlexGridSizer(3, 1, 10, 10)
 
-        # Généralités
+        # GÃ©nÃ©ralitÃ©s
         box_generalites = wx.StaticBoxSizer(self.stbGeneral, wx.VERTICAL)
         grid_sizer_generalites = wx.FlexGridSizer(7, 2, 10, 10)
         
@@ -259,7 +259,7 @@ class Dialog(wx.Dialog):
         IDreleve_credit = self.ctrl_releve_credit.GetID() 
         montant = self.ctrl_montant.GetMontant()
         
-        # Validation des données saisies
+        # Validation des donnÃ©es saisies
         if date == None :
             dlg = wx.MessageDialog(self, _("Vous devez obligatoirement saisir une date valide !"), _("Erreur"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
@@ -268,14 +268,14 @@ class Dialog(wx.Dialog):
             return False
 
         if IDcompte_debit == None :
-            dlg = wx.MessageDialog(self, _("Vous devez obligatoirement sélectionner un compte débiteur !"), _("Erreur"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Vous devez obligatoirement sÃ©lectionner un compte dÃ©biteur !"), _("Erreur"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             self.ctrl_compte_debit.SetFocus()
             return False
 
         if IDcompte_credit == None :
-            dlg = wx.MessageDialog(self, _("Vous devez obligatoirement sélectionner un compte créditeur !"), _("Erreur"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Vous devez obligatoirement sÃ©lectionner un compte crÃ©diteur !"), _("Erreur"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             self.ctrl_compte_credit.SetFocus()
@@ -292,7 +292,7 @@ class Dialog(wx.Dialog):
         nomCompteCredit = self.ctrl_compte_credit.GetStringSelection()
         libelle = _("Virement %s -> %s") % (nomCompteDebit, nomCompteCredit)
 
-        # Sauvegarde de l'opération
+        # Sauvegarde de l'opÃ©ration
         DB = GestionDB.DB()
         
         # DEBIT

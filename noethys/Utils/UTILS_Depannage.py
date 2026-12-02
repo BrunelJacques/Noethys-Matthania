@@ -1,8 +1,8 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
 # Application :  Noethys, branche Matthania
-# Module: Vérification d'anomalies, JB avec reglements négatifs ventiles possibles
+# Module: VÃ©rification d'anomalies, JB avec reglements nÃ©gatifs ventiles possibles
 # Auteur:           Ivan LUCAS
 # Copyright:       (c) 2010-13 Ivan LUCAS
 # Licence:         Licence GNU GPL
@@ -159,7 +159,7 @@ class CorrigerHeuresConso(Anomalie):
         individu = self.kwds["individu"]
         
         if heure_debut != None : 
-            dlg = wx.TextEntryDialog(None, _("Corrigez l'heure de début de la consommation du %s de %s :\n\n(Obligatoirement au format HH:MM)") % (date.strftime("%d/%m/%Y"), individu), _("Correction d'une heure"), heure_debut)
+            dlg = wx.TextEntryDialog(None, _("Corrigez l'heure de dÃ©but de la consommation du %s de %s :\n\n(Obligatoirement au format HH:MM)") % (date.strftime("%d/%m/%Y"), individu), _("Correction d'une heure"), heure_debut)
             if dlg.ShowModal() == wx.ID_OK:
                 DB.ReqMAJ("consommations", [("heure_debut", dlg.GetValue()),], "IDconso", IDconso)
                 self.corrige = True
@@ -235,10 +235,10 @@ class Depannage():
             
             if len(listeDonnees) > 0 :
                 for anomalie in listeDonnees :
-                    texteCorrection = _("<A HREF='http://www.noethys.com'>Correction proposée : %s</A>") % labelCorrection
+                    texteCorrection = _("<A HREF='http://www.noethys.com'>Correction proposÃ©e : %s</A>") % labelCorrection
                     texte += "&nbsp;&nbsp;&nbsp;<IMG SRC='Static/Images/16x16/Interdit2.png'>&nbsp;%s. %s<BR>" % (anomalie.label, texteCorrection)
             else :
-                    texte += "&nbsp;&nbsp;&nbsp;<IMG SRC='Static/Images/16x16/Ok4.png'>&nbsp;Aucune anomalie détectée...<BR>"
+                    texte += "&nbsp;&nbsp;&nbsp;<IMG SRC='Static/Images/16x16/Ok4.png'>&nbsp;Aucune anomalie dÃ©tectÃ©e...<BR>"
             texte += "</FONT></P>"
         return texte
     
@@ -272,7 +272,7 @@ class Depannage():
         self.CotisationsSansIndividus()
         self.CotisationsSansFamilles() 
         self.PrestationsSansFamilles() 
-        self.VentilationsSansPrestations() # IDprestation = 0 possible si lettrage entre règlements positifs et négatifs
+        self.VentilationsSansPrestations() # IDprestation = 0 possible si lettrage entre rÃ¨glements positifs et nÃ©gatifs
         self.VentilationsSansReglements() 
         self.IndividusIncomplets()
         self.FamillesIncompletes()
@@ -294,7 +294,7 @@ class Depannage():
         EcritStatusbar("")
         
     def InscriptionsSansIndividus(self):
-        labelProbleme = _("Inscriptions sans individus associés")
+        labelProbleme = _("Inscriptions sans individus associÃ©s")
         labelCorrection = _("Supprimer l'inscription")
         req = """SELECT IDinscription, inscriptions.IDactivite, activites.nom, inscriptions.date_inscription, inscriptions.IDindividu 
         FROM inscriptions 
@@ -305,12 +305,12 @@ class Depannage():
         listePrestations = self.DB.ResultatReq()
         listeTemp = []
         for IDinscription, IDactivite, nomActivite, dateInscription, IDindividu in listePrestations :
-            label = _("Individu ID%d inscrit le %s à l'activité %s") % (IDindividu, UTILS_Dates.DateEngFr(dateInscription), nomActivite)
+            label = _("Individu ID%d inscrit le %s Ã  l'activitÃ© %s") % (IDindividu, UTILS_Dates.DateEngFr(dateInscription), nomActivite)
             listeTemp.append(InscriptionsSansIndividus(label=label, IDinscription=IDinscription, IDindividu=IDindividu))
         self.listeResultats.append((labelProbleme, labelCorrection, listeTemp))
 
     def CotisationsSansIndividus(self):
-        labelProbleme = _("Cotisations sans individus associés")
+        labelProbleme = _("Cotisations sans individus associÃ©s")
         labelCorrection = _("Supprimer la cotisation")
         req = """SELECT IDcotisation, types_cotisations.nom, unites_cotisations.nom, cotisations.date_saisie, cotisations.IDindividu, cotisations.IDprestation
         FROM cotisations 
@@ -327,7 +327,7 @@ class Depannage():
         self.listeResultats.append((labelProbleme, labelCorrection, listeTemp))
 
     def CotisationsSansFamilles(self):
-        labelProbleme = _("Cotisations sans familles associées")
+        labelProbleme = _("Cotisations sans familles associÃ©es")
         labelCorrection = _("Supprimer la cotisation")
         req = """SELECT IDcotisation, types_cotisations.nom, unites_cotisations.nom, cotisations.date_saisie, cotisations.IDfamille, cotisations.IDprestation
         FROM cotisations 
@@ -344,7 +344,7 @@ class Depannage():
         self.listeResultats.append((labelProbleme, labelCorrection, listeTemp))
 
     def PrestationsSansFamilles(self):
-        labelProbleme = _("Prestations sans familles associées")
+        labelProbleme = _("Prestations sans familles associÃ©es")
         labelCorrection = _("Supprimer la prestation")
         req = """SELECT IDprestation, date, label, prestations.IDfamille
         FROM prestations 
@@ -359,7 +359,7 @@ class Depannage():
         self.listeResultats.append((labelProbleme, labelCorrection, listeTemp))
 
     def VentilationsSansPrestations(self):
-        labelProbleme = _("Ventilations sans prestations associées")
+        labelProbleme = _("Ventilations sans prestations associÃ©es")
         labelCorrection = _("Supprimer la ventilation")
         req = """SELECT IDventilation, ventilation.IDprestation, IDreglement, comptes_payeurs.IDfamille
         FROM ventilation
@@ -373,12 +373,12 @@ class Depannage():
         listeTemp = []
         for IDventilation, IDprestation, IDreglement, IDfamille in listeDonnees :
             if IDventilation and IDprestation and IDreglement and IDfamille:
-                label = _("Ventilation ID%d pour la prestation ID%d et le règlement ID%d pour la famille ID%d") % (IDventilation, IDprestation, IDreglement, IDfamille)
+                label = _("Ventilation ID%d pour la prestation ID%d et le rÃ¨glement ID%d pour la famille ID%d") % (IDventilation, IDprestation, IDreglement, IDfamille)
                 listeTemp.append(VentilationsSansPrestations(label=label, IDventilation=IDventilation, IDprestation=IDprestation, IDreglement=IDreglement, IDfamille=IDfamille))
         self.listeResultats.append((labelProbleme, labelCorrection, listeTemp))
 
     def VentilationsSansReglements(self):
-        labelProbleme = _("Ventilations sans règlements associés")
+        labelProbleme = _("Ventilations sans rÃ¨glements associÃ©s")
         labelCorrection = _("Supprimer la ventilation")
         req = """SELECT IDventilation, IDprestation, ventilation.IDreglement, comptes_payeurs.IDfamille
         FROM ventilation
@@ -389,13 +389,13 @@ class Depannage():
         listeDonnees = self.DB.ResultatReq()
         listeTemp = []
         for IDventilation, IDprestation, IDreglement, IDfamille in listeDonnees :
-            label = _("Ventilation ID%d pour la prestation ID%d et le règlement ID%d pour la famille ID%d") % (IDventilation, IDprestation, IDreglement, IDfamille)
+            label = _("Ventilation ID%d pour la prestation ID%d et le rÃ¨glement ID%d pour la famille ID%d") % (IDventilation, IDprestation, IDreglement, IDfamille)
             listeTemp.append(VentilationsSansReglements(label=label, IDventilation=IDventilation, IDprestation=IDprestation, IDreglement=IDreglement, IDfamille=IDfamille))
         self.listeResultats.append((labelProbleme, labelCorrection, listeTemp))
 
     def IndividusIncomplets(self):
-        labelProbleme = _("Fiches individuelles tronquées")
-        labelCorrection = _("Modifier la civilité et/ou le nom de famille")
+        labelProbleme = _("Fiches individuelles tronquÃ©es")
+        labelCorrection = _("Modifier la civilitÃ© et/ou le nom de famille")
         req = """SELECT IDindividu, IDcivilite, nom, prenom
         FROM individus 
         WHERE IDcivilite IS NULL OR nom IS NULL;"""
@@ -408,8 +408,8 @@ class Depannage():
         self.listeResultats.append((labelProbleme, labelCorrection, listeTemp))
 
     def FamillesIncompletes(self):
-        labelProbleme = _("Fiches familles tronquées")
-        labelCorrection = _("Réparer la fiche famille")
+        labelProbleme = _("Fiches familles tronquÃ©es")
+        labelCorrection = _("RÃ©parer la fiche famille")
         req = """SELECT IDfamille, IDcompte_payeur
         FROM familles 
         WHERE IDcompte_payeur IS NULL;"""
@@ -422,8 +422,8 @@ class Depannage():
         self.listeResultats.append((labelProbleme, labelCorrection, listeTemp))
 
     def InscriptionsIncompletes(self):
-        labelProbleme = _("Inscriptions tronquées")
-        labelCorrection = _("Réparer la table des inscriptions")
+        labelProbleme = _("Inscriptions tronquÃ©es")
+        labelCorrection = _("RÃ©parer la table des inscriptions")
         req = """SELECT IDinscription, IDfamille, IDindividu, IDcompte_payeur
         FROM inscriptions 
         WHERE IDcompte_payeur IS NULL;"""
@@ -436,8 +436,8 @@ class Depannage():
         self.listeResultats.append((labelProbleme, labelCorrection, listeTemp))
 
     def ConsommationsIncompletes(self):
-        labelProbleme = _("Consommations tronquées")
-        labelCorrection = _("Réparer la table des consommations")
+        labelProbleme = _("Consommations tronquÃ©es")
+        labelCorrection = _("RÃ©parer la table des consommations")
         req = """SELECT IDconso, consommations.IDindividu, consommations.IDinscription, inscriptions.IDcompte_payeur
         FROM consommations 
         LEFT JOIN inscriptions ON inscriptions.IDinscription = consommations.IDinscription
@@ -451,7 +451,7 @@ class Depannage():
         self.listeResultats.append((labelProbleme, labelCorrection, listeTemp))
 
     def FacturesErronees(self):
-        labelProbleme = _("Factures erronées")
+        labelProbleme = _("Factures erronÃ©es")
         labelCorrection = _("Recalculer le montant des factures")
         # Recherche des factures
         req = """SELECT factures.IDfacture, factures.numero, factures.IDcompte_payeur, comptes_payeurs.IDfamille,
@@ -487,7 +487,7 @@ class Depannage():
             for dictTemp in listePrestationsFacture :
                 montantTotalPrestations += dictTemp["montant"]
             if montantTotalPrestations != FloatToDecimal(totalFacture) :
-                # Si la facture n'a pas de famille rattachée
+                # Si la facture n'a pas de famille rattachÃ©e
                 if IDfamille == None : 
                     label = _("Facture ID%d : Famille inconnue") % IDfacture
                     listeTemp.append(FacturesAsupprimer(label=label, IDfacture=IDfacture))
@@ -495,16 +495,16 @@ class Depannage():
                     label = _("Facture ID%d : Aucune prestation correspondante") % IDfacture
                     listeTemp.append(FacturesAsupprimer(label=label, IDfacture=IDfacture))
                 elif montantTotalPrestations == FloatToDecimal(0.0) :
-                    label = _("Facture ID%d : Montant de la facture égal à 0") % IDfacture
+                    label = _("Facture ID%d : Montant de la facture Ã©gal Ã  0") % IDfacture
                     listeTemp.append(FacturesAsupprimer(label=label, IDfacture=IDfacture))
                 else :
-                    label = _("Facture ID%d : Total à recalculer") % IDfacture
+                    label = _("Facture ID%d : Total Ã  recalculer") % IDfacture
                     listeTemp.append(FacturesRecalcul(label=label, IDfacture=IDfacture, totalFacture=totalFacture, regleFacture=regleFacture, soldeFacture=soldeFacture, montantTotalPrestations=montantTotalPrestations))
         self.listeResultats.append((labelProbleme, labelCorrection, listeTemp))
 
     def ConsommationsErronees(self):
-        labelProbleme = _("Consommations erronées")
-        labelCorrection = _("Réparer la table des consommations")
+        labelProbleme = _("Consommations erronÃ©es")
+        labelCorrection = _("RÃ©parer la table des consommations")
         req = """SELECT IDconso, date, heure_debut, heure_fin, individus.nom, individus.prenom
         FROM consommations
         LEFT JOIN individus ON individus.IDindividu = consommations.IDindividu
@@ -529,16 +529,16 @@ class Depannage():
             if prenomIndividu != None : individu += " " + prenomIndividu
             if heure_debut != None :
                 if ValidationHeure(heure_debut) == False :
-                    label = _("Conso ID%d de %s : Heure de début de consommation erronée ('%s')") % (IDconso, individu, heure_debut)
+                    label = _("Conso ID%d de %s : Heure de dÃ©but de consommation erronÃ©e ('%s')") % (IDconso, individu, heure_debut)
                     listeTemp.append(CorrigerHeuresConso(label=label, IDconso=IDconso, date=date, individu=individu, heure_debut=heure_debut, heure_fin=None))
             if heure_fin != None :
                 if ValidationHeure(heure_fin) == False :
-                    label = _("Conso ID%d de %s : Heure de fin de consommation erronée ('%s')") % (IDconso, individu, heure_fin)
+                    label = _("Conso ID%d de %s : Heure de fin de consommation erronÃ©e ('%s')") % (IDconso, individu, heure_fin)
                     listeTemp.append(CorrigerHeuresConso(label=label, IDconso=IDconso, date=date, individu=individu, heure_debut=None, heure_fin=heure_fin))
         self.listeResultats.append((labelProbleme, labelCorrection, listeTemp))
 
     def LiensTronques(self):
-        labelProbleme = _("Liens sans individus associés")
+        labelProbleme = _("Liens sans individus associÃ©s")
         labelCorrection = _("Supprimer le lien dans la base")
 
         req = """SELECT IDlien, IDindividu_sujet
@@ -563,7 +563,7 @@ class Depannage():
         self.listeResultats.append((labelProbleme, labelCorrection, listeTemp))
 
     def RattachementsTronques(self):
-        labelProbleme = _("Rattachements sans individus associés")
+        labelProbleme = _("Rattachements sans individus associÃ©s")
         labelCorrection = _("Supprimer le rattachement dans la base")
         req = """SELECT IDrattachement, rattachements.IDindividu, IDfamille
         FROM rattachements 
@@ -578,8 +578,8 @@ class Depannage():
         self.listeResultats.append((labelProbleme, labelCorrection, listeTemp))
     
     def LiensErrones(self):
-        labelProbleme = _("Liens de parenté erronés")
-        labelCorrection = _("Supprimer les liens erronés")
+        labelProbleme = _("Liens de parentÃ© erronÃ©s")
+        labelCorrection = _("Supprimer les liens erronÃ©s")
         req = """SELECT IDlien, IDfamille, IDindividu_sujet, IDtype_lien, IDindividu_objet, responsable, IDautorisation
         FROM liens
         ORDER BY IDlien;"""
@@ -602,16 +602,16 @@ class Depannage():
                 if len(listeIDlien) > 1 :
                     if (IDfamille in dictLiensASupprimer) == False :
                         dictLiensASupprimer[IDfamille] = []
-                    # Suppression des liens obsolètes
+                    # Suppression des liens obsolÃ¨tes
                     for IDlien in listeIDlien[1:] :
                         dictLiensASupprimer[IDfamille].append(IDlien)
-        # Mémorisation
+        # MÃ©morisation
         listeIDfamille = list(dictLiensASupprimer.keys()) 
         listeIDfamille.sort() 
         listeTemp = []
         for IDfamille in listeIDfamille :
             listeIDlien = dictLiensASupprimer[IDfamille]
-            label = _("Famille ID%d : %d liens erronés") % (IDfamille, len(listeIDlien))
+            label = _("Famille ID%d : %d liens erronÃ©s") % (IDfamille, len(listeIDlien))
             listeTemp.append(LiensErrones(label=label, IDfamille=IDfamille, listeIDlien=listeIDlien))
         self.listeResultats.append((labelProbleme, labelCorrection, listeTemp))
         
@@ -628,17 +628,17 @@ class Depannage():
         for IDventilation, IDcompte_payeur, IDreglement, IDprestation, IDfamille in listeDonnees :
             key = (IDcompte_payeur, IDreglement, IDprestation)
             if key in dictTemp :
-                label = _("Ventilation ID%d pour la prestation ID%d et le règlement ID%d pour la famille ID%d") % (IDventilation, IDprestation, IDreglement, IDfamille)
+                label = _("Ventilation ID%d pour la prestation ID%d et le rÃ¨glement ID%d pour la famille ID%d") % (IDventilation, IDprestation, IDreglement, IDfamille)
                 listeTemp.append(VentilationsExcessives(label=label, IDventilation=IDventilation, IDprestation=IDprestation, IDreglement=IDreglement, IDfamille=IDfamille))
             else :
                 dictTemp[key] = IDventilation
         self.listeResultats.append((labelProbleme, labelCorrection, listeTemp))
 
     def PrestationsFantomes(self):
-        labelProbleme = _("Prestations fantômes")
-        labelCorrection = _("Supprimer la prestation fantôme")
+        labelProbleme = _("Prestations fantÃ´mes")
+        labelCorrection = _("Supprimer la prestation fantÃ´me")
 
-        # Récupération des prestations
+        # RÃ©cupÃ©ration des prestations
         from dateutil import relativedelta
         date_limite = datetime.date.today() + relativedelta.relativedelta(months=-2)
         req = """SELECT IDprestation, label, date, IDfamille, prestations.IDindividu,
@@ -651,7 +651,7 @@ class Depannage():
         self.DB.ExecuterReq(req,MsgBox="ExecuterReq")
         listePrestations = self.DB.ResultatReq()
 
-        # Récupération des consommations
+        # RÃ©cupÃ©ration des consommations
         req = """SELECT IDconso, IDprestation FROM consommations;"""
         self.DB.ExecuterReq(req,MsgBox="ExecuterReq")
         listeConsommations = self.DB.ResultatReq()
@@ -677,8 +677,8 @@ class Depannage():
         self.listeResultats.append((labelProbleme, labelCorrection, listeTemp))
 
     def MySQL8(self):
-        labelProbleme = _("MySQL 8 Server détecté")
-        labelCorrection = _("Correction manuelle requise : L'utilisation de la version 8 de MySQL est déconseillée. Faites une sauvegarde, désinstallez MySQL 8, installez MySQL 5.7 et restaurez la sauvegarde.")
+        labelProbleme = _("MySQL 8 Server dÃ©tectÃ©")
+        labelCorrection = _("Correction manuelle requise : L'utilisation de la version 8 de MySQL est dÃ©conseillÃ©e. Faites une sauvegarde, dÃ©sinstallez MySQL 8, installez MySQL 5.7 et restaurez la sauvegarde.")
 
         # Recherche si le serveur MySQL est une version 8
         nomFichier = self.DB.GetNomFichierDefaut()

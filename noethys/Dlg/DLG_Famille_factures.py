@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
 # Application :    Noethys branche Matthania
 # Site internet :  www.noethys.com
@@ -65,7 +65,7 @@ class CTRL_Email(wx.Panel):
                 
     def OnClic(self):
         from Dlg import DLG_Selection_email
-        intro = "Sélectionnez ici l'adresse Email à laquelle envoyer les factures."
+        intro = "SÃ©lectionnez ici l'adresse Email Ã  laquelle envoyer les factures."
         titre = "Activation de l'envoi des factures par Email"
         dlg = DLG_Selection_email.Dialog(self, IDfamille=self.IDfamille, champ="email_factures", intro=intro, titre=titre)
         dlg.ShowModal() 
@@ -115,7 +115,7 @@ class Panel(wx.Panel):
         self.bouton_imprimer = wx.BitmapButton(self.stbFactures, -1, wx.Bitmap(Chemins.GetStaticPath(u"Images/16x16/Apercu.png"), wx.BITMAP_TYPE_ANY))
         self.bouton_email = wx.BitmapButton(self.stbFactures, -1, wx.Bitmap(Chemins.GetStaticPath(u"Images/16x16/Emails_exp.png"), wx.BITMAP_TYPE_ANY))
         
-        # Prélèvement
+        # PrÃ©lÃ¨vement
         self.ctrl_email = CTRL_Email(self.stbFactures, IDfamille)
 
         # Binds
@@ -124,11 +124,11 @@ class Panel(wx.Panel):
         self.Bind(wx.EVT_BUTTON, self.ImpressionFacture, self.bouton_imprimer)
         self.Bind(wx.EVT_BUTTON, self.OnBoutonEmail, self.bouton_email)
         
-        # Propriétés
-        self.bouton_ajouter.SetToolTip(wx.ToolTip("Cliquez ici pour créer une facture pour cette famille"))
-        self.bouton_supprimer.SetToolTip(wx.ToolTip("Cliquez ici pour supprimer la facture sélectionnée"))
-        self.bouton_imprimer.SetToolTip(wx.ToolTip("Cliquez ici pour rééditer la facture sélectionnée (PDF)"))
-        self.bouton_email.SetToolTip(wx.ToolTip("Cliquez ici pour envoyer la sélection par Email"))
+        # PropriÃ©tÃ©s
+        self.bouton_ajouter.SetToolTip(wx.ToolTip("Cliquez ici pour crÃ©er une facture pour cette famille"))
+        self.bouton_supprimer.SetToolTip(wx.ToolTip("Cliquez ici pour supprimer la facture sÃ©lectionnÃ©e"))
+        self.bouton_imprimer.SetToolTip(wx.ToolTip("Cliquez ici pour rÃ©Ã©diter la facture sÃ©lectionnÃ©e (PDF)"))
+        self.bouton_email.SetToolTip(wx.ToolTip("Cliquez ici pour envoyer la sÃ©lection par Email"))
 
         # Layout
         grid_sizer_base = wx.FlexGridSizer(rows=1, cols=2, vgap=5, hgap=5)
@@ -177,11 +177,11 @@ class Panel(wx.Panel):
             noSelection = False
             ID = self.ctrl_listview.Selection()[0].IDfacture
                 
-        # Création du menu contextuel
+        # CrÃ©ation du menu contextuel
         menuPop = wx.Menu()
     
-        # Item Rééditer facture
-        item = wx.MenuItem(menuPop, 10, "Aperçu PDF de la facture")
+        # Item RÃ©Ã©diter facture
+        item = wx.MenuItem(menuPop, 10, "AperÃ§u PDF de la facture")
         bmp = wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Apercu.png"), wx.BITMAP_TYPE_PNG)
         item.SetBitmap(bmp)
         menuPop.Append(item)
@@ -191,7 +191,7 @@ class Panel(wx.Panel):
         menuPop.AppendSeparator()
     
         # Item Apercu avant impression
-        item = wx.MenuItem(menuPop, 20, "Aperçu avant impression de la liste")
+        item = wx.MenuItem(menuPop, 20, "AperÃ§u avant impression de la liste")
         bmp = wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Apercu.png"), wx.BITMAP_TYPE_PNG)
         item.SetBitmap(bmp)
         menuPop.Append(item)
@@ -239,14 +239,14 @@ class Panel(wx.Panel):
             if len(listeDonnees)>0:
                 self.IDcompte_payeur = listeDonnees[0][0]
                 self.ctrl_listview.SetIDcompte_payeur(self.IDcompte_payeur)
-        # MAJ des contrôles
+        # MAJ des contrÃ´les
         self.ctrl_listview.MAJ() 
         self.ctrl_listview.DefileDernier() 
         self.ctrl_email.MAJ() 
         self.Refresh()
                 
     def ValidationData(self):
-        """ Return True si les données sont valides et pretes à être sauvegardées """
+        """ Return True si les donnÃ©es sont valides et pretes Ã  Ãªtre sauvegardÃ©es """
         return True
     
     def Sauvegarde(self):

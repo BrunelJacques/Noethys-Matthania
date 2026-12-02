@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
 # Application :    Noethys branche Matthania
 # Site internet :  www.noethys.com
@@ -32,7 +32,7 @@ class Exporter(UTILS_Export_tables.Exporter):
         self.nouveauNom = nouveauNom
         
     def Exporter(self, ID=None):
-        # GÈnÈralitÈs
+        # G√©n√©ralit√©s
         if self.nouveauNom != "" :
             remplacementNom = ("nom", self.nouveauNom)
         else :
@@ -42,19 +42,19 @@ class Exporter(UTILS_Export_tables.Exporter):
         self.ExporterTable("groupes_activites", "IDactivite=%d" % ID)
         # Groupes
         self.ExporterTable("groupes", "IDactivite=%d" % ID)
-        # AgrÈments
+        # Agr√©ments
         self.ExporterTable("agrements", "IDactivite=%d" % ID)
         # Renseignements
         self.ExporterTable("pieces_activites", "IDactivite=%d" % ID)
         self.ExporterTable("cotisations_activites", "IDactivite=%d" % ID)
         self.ExporterTable("renseignements_activites", "IDactivite=%d" % ID)
-        # UnitÈs
+        # Unit√©s
         self.ExporterTable("unites", "IDactivite=%d" % ID)
         self.ExporterTable("unites_groupes", self.FormateCondition("IDunite", self.dictID["unites"]))
         self.ExporterTable("unites_incompat", self.FormateCondition("IDunite", self.dictID["unites"]))
         # Etiquettes
         self.ExporterTable("etiquettes", "IDactivite=%d" % ID)
-        # UnitÈs de remplissage
+        # Unit√©s de remplissage
         self.ExporterTable("unites_remplissage", "IDactivite=%d" % ID)
         self.ExporterTable("unites_remplissage_unites", self.FormateCondition("IDunite_remplissage", self.dictID["unites_remplissage"]))
         # Calendrier
@@ -74,7 +74,7 @@ class Exporter(UTILS_Export_tables.Exporter):
         self.ExporterTable("questionnaire_filtres", self.FormateCondition("IDtarif", self.dictID["tarifs"]))
         self.ExporterTable("matTarifs", "trfIDactivite=%d" % ID)
 
-        # Correspondances spÈciales
+        # Correspondances sp√©ciales
         self.correspondances_speciales.append({"table" : "etiquettes", "champ" : "parent", "champ_reference" : "IDetiquette"})
         self.correspondances_speciales.append({"table" : "activites", "champ" : "psu_unite_prevision", "champ_reference" : "IDunite"})
         self.correspondances_speciales.append({"table" : "activites", "champ" : "psu_unite_presence", "champ_reference" : "IDunite"})
@@ -101,21 +101,21 @@ class Track(object):
         self.date_creation = donnees[15]
         self.vaccins_obligatoires = donnees[16]
         
-        # PÈriode
+        # P√©riode
         if self.date_debut == "1977-01-01" and self.date_fin == "2999-01-01" :
             self.periode = "illimitee"
-            self.labelPeriode = _("IllimitÈe")
+            self.labelPeriode = _("Illimit√©e")
         else:
             if self.date_debut != None and self.date_fin != None :
                 self.periode = "%s;%s" % (self.date_fin, self.date_debut)
                 self.labelPeriode = _("Du %s au %s") % (DateEngFr(self.date_debut), DateEngFr(self.date_fin))
             else:
                 self.periode = None
-                self.labelPeriode = _("Pas de pÈriode")
+                self.labelPeriode = _("Pas de p√©riode")
 
 class ListView(FastObjectListView):
     def __init__(self, *args, **kwds):
-        # RÈcupÈration des paramËtres perso
+        # R√©cup√©ration des param√®tres perso
         self.IDactivite = kwds.pop("IDactivite", None)
         self.modificationAutorisee = kwds.pop("modificationAutorisee", True)
         self.selectionID = None
@@ -139,7 +139,7 @@ class ListView(FastObjectListView):
         self.donnees = self.GetTracks()
 
     def GetTracks(self):
-        """ RÈcupÈration des donnÈes """
+        """ R√©cup√©ration des donn√©es """
         listeID = None
 
         if self.activites_ouvertes:
@@ -178,22 +178,22 @@ class ListView(FastObjectListView):
 
         def FormatePeriode(periode):
             if periode == None :
-                return _("Pas de pÈriode")
+                return _("Pas de p√©riode")
             if periode == "illimitee" :
-                return _("IllimitÈe")
+                return _("Illimit√©e")
             else:
                 date_fin, date_debut = periode.split(";")
             return _("Du %s au %s") % (DateEngFr(date_debut), DateEngFr(date_fin))
 
         liste_Colonnes = [
             ColumnDefn(_("ID"), "left", 0, "IDactivite", typeDonnee="entier"),
-            ColumnDefn(_("Nom de l'activitÈ"), 'left', 220, "nom", typeDonnee="texte", isSpaceFilling=True),
-            ColumnDefn(_("AbrÈgÈ"), 'left', 80, "abrege", typeDonnee="texte"),
-            ColumnDefn(_("PÈriode de validitÈ"), 'left', 200, "periode", typeDonnee="texte", stringConverter=FormatePeriode),
+            ColumnDefn(_("Nom de l'activit√©"), 'left', 220, "nom", typeDonnee="texte", isSpaceFilling=True),
+            ColumnDefn(_("Abr√©g√©"), 'left', 80, "abrege", typeDonnee="texte"),
+            ColumnDefn(_("P√©riode de validit√©"), 'left', 200, "periode", typeDonnee="texte", stringConverter=FormatePeriode),
             ]
         
         self.SetColumns(liste_Colonnes)
-        self.SetEmptyListMsg(_("Aucune activitÈ"))
+        self.SetEmptyListMsg(_("Aucune activit√©"))
         self.SetEmptyListMsgFont(wx.FFont(11, wx.DEFAULT, False, "Tekton"))
         self.SortBy(3, False)
         self.SetObjects(self.donnees)
@@ -207,7 +207,7 @@ class ListView(FastObjectListView):
             self.selectionTrack = None
         self.InitModel()
         self.InitObjectListView()
-        # SÈlection d'un item
+        # S√©lection d'un item
         if self.selectionTrack != None :
             self.SelectObject(self.selectionTrack, deselectOthers=True, ensureVisible=True)
         self.selectionID = None
@@ -225,7 +225,7 @@ class ListView(FastObjectListView):
             noSelection = False
             ID = self.Selection()[0].IDactivite
                 
-        # CrÈation du menu contextuel
+        # Cr√©ation du menu contextuel
         menuPop = wx.Menu()
         
         if self.modificationAutorisee :
@@ -282,7 +282,7 @@ class ListView(FastObjectListView):
             menuPop.AppendSeparator()
 
         # Item Apercu avant impression
-        item = wx.MenuItem(menuPop, 40, _("AperÁu avant impression"))
+        item = wx.MenuItem(menuPop, 40, _("Aper√ßu avant impression"))
         bmp = wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Apercu.png"), wx.BITMAP_TYPE_PNG)
         item.SetBitmap(bmp)
         menuPop.Append(item)
@@ -316,25 +316,25 @@ class ListView(FastObjectListView):
 
     def Apercu(self, event):
         from Utils import UTILS_Printer
-        prt = UTILS_Printer.ObjectListViewPrinter(self, titre=_("Liste des activitÈs"), format="A", orientation=wx.PORTRAIT)
+        prt = UTILS_Printer.ObjectListViewPrinter(self, titre=_("Liste des activit√©s"), format="A", orientation=wx.PORTRAIT)
         prt.Preview()
 
     def Imprimer(self, event):
         from Utils import UTILS_Printer
-        prt = UTILS_Printer.ObjectListViewPrinter(self, titre=_("Liste des activitÈs"), format="A", orientation=wx.PORTRAIT)
+        prt = UTILS_Printer.ObjectListViewPrinter(self, titre=_("Liste des activit√©s"), format="A", orientation=wx.PORTRAIT)
         prt.Print()
 
     def ExportTexte(self, event):
         from Utils import UTILS_Export
-        UTILS_Export.ExportTexte(self, titre=_("Liste des activitÈs"))
+        UTILS_Export.ExportTexte(self, titre=_("Liste des activit√©s"))
         
     def ExportExcel(self, event):
         from Utils import UTILS_Export
-        UTILS_Export.ExportExcel(self, titre=_("Liste des activitÈs"))
+        UTILS_Export.ExportExcel(self, titre=_("Liste des activit√©s"))
 
     def Ajouter(self, event):        
         if UTILS_Utilisateurs.VerificationDroitsUtilisateurActuel("parametrage_activites", "creer") == False : return
-        # CrÈation de l'activitÈ
+        # Cr√©ation de l'activit√©
         from Dlg import DLG_Activite
         dlg = DLG_Activite.Assistant(self, IDactivite=None)
         if dlg.ShowModal() == wx.ID_OK:
@@ -344,7 +344,7 @@ class ListView(FastObjectListView):
 
     def Modifier(self, event):
         if len(self.Selection()) == 0 :
-            dlg = wx.MessageDialog(self, _("Vous n'avez sÈlectionnÈ aucune activitÈ ‡ modifier dans la liste !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Vous n'avez s√©lectionn√© aucune activit√© √† modifier dans la liste !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return
@@ -359,7 +359,7 @@ class ListView(FastObjectListView):
 
     def Supprimer(self, event):
         if len(self.Selection()) == 0 :
-            dlg = wx.MessageDialog(self, _("Vous n'avez sÈlectionnÈ aucune activitÈ ‡ supprimer dans la liste !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Vous n'avez s√©lectionn√© aucune activit√© √† supprimer dans la liste !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return
@@ -380,17 +380,17 @@ class ListView(FastObjectListView):
         return
 
     def Dupliquer(self, event):
-        """ Dupliquer un modËle """
+        """ Dupliquer un mod√®le """
         if UTILS_Utilisateurs.VerificationDroitsUtilisateurActuel("parametrage_activites", "creer") == False : return
         if len(self.Selection()) == 0 :
-            dlg = wx.MessageDialog(self, _("Vous n'avez sÈlectionnÈ aucune activitÈ ‡ dupliquer dans la liste !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Vous n'avez s√©lectionn√© aucune activit√© √† dupliquer dans la liste !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return
         IDactivite = self.Selection()[0].IDactivite
         nom = self.Selection()[0].nom
 
-        dlg = wx.MessageDialog(None, _("Confirmez-vous la duplication de l'activitÈ '%s' ?") % nom, _("Duplication"), wx.YES_NO|wx.NO_DEFAULT|wx.CANCEL|wx.ICON_QUESTION)
+        dlg = wx.MessageDialog(None, _("Confirmez-vous la duplication de l'activit√© '%s' ?") % nom, _("Duplication"), wx.YES_NO|wx.NO_DEFAULT|wx.CANCEL|wx.ICON_QUESTION)
         reponse = dlg.ShowModal()
         dlg.Destroy()
         if reponse != wx.ID_YES :
@@ -411,11 +411,11 @@ class ListView(FastObjectListView):
     def Importer(self, event):
         """ Importer """
         if UTILS_Utilisateurs.VerificationDroitsUtilisateurActuel("parametrage_activites", "creer") == False : return
-        # Ouverture de la fenÍtre de dialogue
-        wildcard = _("ActivitÈ Noethys (*.nxa)|*.nxa|Tous les fichiers (*.*)|*.*")
+        # Ouverture de la fen√™tre de dialogue
+        wildcard = _("Activit√© Noethys (*.nxa)|*.nxa|Tous les fichiers (*.*)|*.*")
         sp = wx.StandardPaths.Get()
         dlg = wx.FileDialog(
-            self, message=_("Choisissez un fichier ‡ importer"),
+            self, message=_("Choisissez un fichier √† importer"),
             defaultDir=sp.GetDocumentsDir(), 
             defaultFile="",
             wildcard=wildcard,
@@ -435,7 +435,7 @@ class ListView(FastObjectListView):
         
         # Confirmation
         if nbreChoix > 0 :
-            dlg = wx.MessageDialog(self, _("%d activitÈ(s) ont ÈtÈ importÈes avec succËs.") % nbreChoix, _("Importation"), wx.OK | wx.ICON_INFORMATION)
+            dlg = wx.MessageDialog(self, _("%d activit√©(s) ont √©t√© import√©es avec succ√®s.") % nbreChoix, _("Importation"), wx.OK | wx.ICON_INFORMATION)
             dlg.ShowModal()
             dlg.Destroy()
         
@@ -445,7 +445,7 @@ class ListView(FastObjectListView):
     def Exporter(self, event):
         """ Exporter """
         if UTILS_Utilisateurs.VerificationDroitsUtilisateurActuel("parametrage_activites", "consulter") == False : return
-        # Demande les activitÈs ‡ exporter
+        # Demande les activit√©s √† exporter
         listeActivites = []
         listeLabels = []
         for track in self.GetObjects() :
@@ -453,7 +453,7 @@ class ListView(FastObjectListView):
             listeLabels.append(label)
             listeActivites.append((track.IDactivite, track.nom))
 
-        dlg = wx.MultiChoiceDialog(None, _("SÈlectionnez les activitÈs ‡ exporter :"), _("Exportation"), listeLabels)
+        dlg = wx.MultiChoiceDialog(None, _("S√©lectionnez les activit√©s √† exporter :"), _("Exportation"), listeLabels)
         dlg.SetSize((550, 500))
         if dlg.ShowModal() == wx.ID_OK :
             selections = dlg.GetSelections()
@@ -461,7 +461,7 @@ class ListView(FastObjectListView):
             selections = []
         dlg.Destroy()
         if len(selections) == 0 :
-            dlg = wx.MessageDialog(self, _("Vous n'avez sÈlectionnÈ aucune activitÈ ‡ exporter !\n\nExportation annulÈe."), _("Exportation"), wx.OK | wx.ICON_INFORMATION)
+            dlg = wx.MessageDialog(self, _("Vous n'avez s√©lectionn√© aucune activit√© √† exporter !\n\nExportation annul√©e."), _("Exportation"), wx.OK | wx.ICON_INFORMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return
@@ -474,7 +474,7 @@ class ListView(FastObjectListView):
         standardPath = wx.StandardPaths.Get()
         dlg = wx.FileDialog(self, message=_("Enregistrer le fichier sous..."),
                             defaultDir = standardPath.GetDocumentsDir(), defaultFile="activites.nxa",
-                            wildcard=_("ActivitÈ Noethys (*.nxa)|*.nxa"), style=wx.FD_SAVE)
+                            wildcard=_("Activit√© Noethys (*.nxa)|*.nxa"), style=wx.FD_SAVE)
 
         if dlg.ShowModal() == wx.ID_OK:
             path = dlg.GetPath()
@@ -484,9 +484,9 @@ class ListView(FastObjectListView):
         if path == None :
             return
 
-        # Le fichier de destination existe dÈj‡ :
+        # Le fichier de destination existe d√©j√† :
         if os.path.isfile(path) == True :
-            dlg = wx.MessageDialog(None, _("Un fichier portant ce nom existe dÈj‡. \n\nVoulez-vous le remplacer ?"), "Attention !", wx.YES_NO | wx.NO_DEFAULT | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(None, _("Un fichier portant ce nom existe d√©j√†. \n\nVoulez-vous le remplacer ?"), "Attention !", wx.YES_NO | wx.NO_DEFAULT | wx.ICON_EXCLAMATION)
             if dlg.ShowModal() == wx.ID_NO :
                 return False
                 dlg.Destroy()
@@ -500,7 +500,7 @@ class ListView(FastObjectListView):
         exportation.Enregistrer(fichier=path)
 
         # Confirmation
-        dlg = wx.MessageDialog(self, _("%d activitÈ(s) ont ÈtÈ exportÈes avec succËs.") % len(listeSelection), _("Exportation"), wx.OK | wx.ICON_INFORMATION)
+        dlg = wx.MessageDialog(self, _("%d activit√©(s) ont √©t√© export√©es avec succ√®s.") % len(listeSelection), _("Exportation"), wx.OK | wx.ICON_INFORMATION)
         dlg.ShowModal()
         dlg.Destroy()
 
@@ -512,7 +512,7 @@ class BarreRecherche(wx.SearchCtrl):
         self.parent = parent
         self.rechercheEnCours = False
         
-        self.SetDescriptiveText(_("Rechercher une activitÈ..."))
+        self.SetDescriptiveText(_("Rechercher une activit√©..."))
         self.ShowSearchButton(True)
         
         self.listView = self.parent.ctrl_listview

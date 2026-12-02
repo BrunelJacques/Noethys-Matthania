@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
 # Application :    Noethys, Matthania
 # Site internet :  www.noethys.com
@@ -23,16 +23,16 @@ class Dialog(wx.Dialog):
     def __init__(self, parent):
         wx.Dialog.__init__(self, parent, -1, name="DLG_Attestations_cerfa_generation", style=wx.DEFAULT_DIALOG_STYLE|wx.RESIZE_BORDER|wx.MAXIMIZE_BOX|wx.MINIMIZE_BOX)
         self.parent = parent
-        intro = _("Vous pouvez ici générer des attestations fiscales à imprimer ou envoyer par Email Page 1 : Sélectionnez des paramètres puis cliquez sur Rafraîchir pour afficher les prestations à inclure. Page 2 : Cochez les attestations à générer puis créez les Cerfas. Page3 : Consultez, Envoyez par Email ou Imprimez")
+        intro = _("Vous pouvez ici gÃ©nÃ©rer des attestations fiscales Ã  imprimer ou envoyer par Email Page 1 : SÃ©lectionnez des paramÃ¨tres puis cliquez sur RafraÃ®chir pour afficher les prestations Ã  inclure. Page 2 : Cochez les attestations Ã  gÃ©nÃ©rer puis crÃ©ez les Cerfas. Page3 : Consultez, Envoyez par Email ou Imprimez")
         titre = _("DLG_Attestations_cerfa")
-        titreB = _("Génération des attestations fiscales 'Dons aux oeuvres' CERFA")
+        titreB = _("GÃ©nÃ©ration des attestations fiscales 'Dons aux oeuvres' CERFA")
         self.SetTitle(titre)
         self.ctrl_bandeau = CTRL_Bandeau.Bandeau(self, titre=titreB, texte=intro, hauteurHtml=30, nomImage="Images/22x22/Smiley_nul.png")
         self.listePages = ("Page1", "Page2", "Page3")
         self.oldPage = None
         self.static_line = wx.StaticLine(self, -1)
         
-        self.bouton_emis = CTRL_Bouton_image.CTRL(self, texte=_("Afficher les Cerfas émis"), tailleImage=(16, 16), margesImage=(4, 4, 0, 0), margesTexte=(-5, 1), cheminImage=Chemins.GetStaticPath("Images/16x16/Etoile.png"))
+        self.bouton_emis = CTRL_Bouton_image.CTRL(self, texte=_("Afficher les Cerfas Ã©mis"), tailleImage=(16, 16), margesImage=(4, 4, 0, 0), margesTexte=(-5, 1), cheminImage=Chemins.GetStaticPath("Images/16x16/Etoile.png"))
         self.bouton_retour = CTRL_Bouton_image.CTRL(self, texte=_("Retour"), cheminImage=Chemins.GetStaticPath("Images/32x32/Fleche_gauche.png"))
         self.bouton_suite = CTRL_Bouton_image.CTRL(self, texte=_("Suite"), cheminImage=Chemins.GetStaticPath("Images/32x32/Fleche_droite.png"), margesImage=(0, 0, 4, 0), positionImage=wx.RIGHT)
         self.bouton_annuler = CTRL_Bouton_image.CTRL(self, id=wx.ID_CANCEL, texte=_("Annuler"), cheminImage=Chemins.GetStaticPath("Images/32x32/Annuler.png"))
@@ -48,7 +48,7 @@ class Dialog(wx.Dialog):
         self.nbrePages = len(self.listePages)    
         self.pageVisible = 1
                         
-        # Création des pages
+        # CrÃ©ation des pages
         self.Creation_Pages()        
 
     def Creation_Pages(self):
@@ -64,9 +64,9 @@ class Dialog(wx.Dialog):
         self.sizer_pages.Layout()
 
     def __set_properties(self):
-        self.bouton_emis.SetToolTip(_("Cliquez ici pour consulter les cerfas précédemment émis sur cette période"))
-        self.bouton_retour.SetToolTip(_("Cliquez ici pour revenir à la page précédente"))
-        self.bouton_suite.SetToolTip(_("Cliquez ici pour passer à l'étape suivante"))
+        self.bouton_emis.SetToolTip(_("Cliquez ici pour consulter les cerfas prÃ©cÃ©demment Ã©mis sur cette pÃ©riode"))
+        self.bouton_retour.SetToolTip(_("Cliquez ici pour revenir Ã  la page prÃ©cÃ©dente"))
+        self.bouton_suite.SetToolTip(_("Cliquez ici pour passer Ã  l'Ã©tape suivante"))
         self.bouton_annuler.SetToolTip(_("Cliquez pour fermer"))
         self.SetMinSize((1300, 760))
 
@@ -101,11 +101,11 @@ class Dialog(wx.Dialog):
         self.sizer_pages = sizer_pages
 
     def Onbouton_emis(self, event):
-        # Rend invisible la page affichée
+        # Rend invisible la page affichÃ©e
         self.oldPage = self.pageVisible
         page = eval("self.page"+str(self.pageVisible))
         page.Show(False)
-        # Fait apparaître la dernière page
+        # Fait apparaÃ®tre la derniÃ¨re page
         self.pageVisible = self.nbrePages
         pageCible = eval("self.page"+str(self.pageVisible))
         pageCible.MAJ()
@@ -117,10 +117,10 @@ class Dialog(wx.Dialog):
         pageCible.ctrl_attestations.OnCerfasEmis()
 
     def Onbouton_retour(self, event):
-        # rend invisible la page affichée
+        # rend invisible la page affichÃ©e
         pageCible = eval("self.page"+str(self.pageVisible))
         pageCible.Show(False)
-        # Fait apparaître la page précédente
+        # Fait apparaÃ®tre la page prÃ©cÃ©dente
         if self.oldPage:
             self.pageVisible = self.oldPage
             self.oldPage = None
@@ -135,52 +135,52 @@ class Dialog(wx.Dialog):
         self.bouton_annuler.Enable(True)
         self.bouton_suite.Enable(True)
 
-        # Si on quitte l'avant-dernière page, on active le bouton Suivant
+        # Si on quitte l'avant-derniÃ¨re page, on active le bouton Suivant
         if self.pageVisible == self.nbrePages :
             self.bouton_suite.SetImage(Chemins.GetStaticPath("Images/32x32/Fermer.png"))
         else:
             self.bouton_suite.SetImage(Chemins.GetStaticPath("Images/32x32/Fleche_droite.png"))
             self.bouton_suite.SetTexte(_("Suite"))
-        # Si on revient à la première page, on désactive le bouton Retour
+        # Si on revient Ã  la premiÃ¨re page, on dÃ©sactive le bouton Retour
         if self.pageVisible == 1 :
             self.bouton_retour.Enable(False)
         if self.pageVisible == 2 :
             self.bouton_suite.Enable(False)
-        # On réinitialise
+        # On rÃ©initialise
         ctrlOlv = self.page1.ctrl_listview
         ctrlOlv.MAJ()
 
     def Onbouton_suite(self, event):
-        # Vérifie que les données de la page en cours sont valides
+        # VÃ©rifie que les donnÃ©es de la page en cours sont valides
         validation = self.ValidationPages()
         if validation == False : return
-        # Si on est déjà sur la dernière page : on termine
+        # Si on est dÃ©jÃ  sur la derniÃ¨re page : on termine
         if self.pageVisible == self.nbrePages :
             self.Terminer()
             return
-        # Rend invisible la page affichée
+        # Rend invisible la page affichÃ©e
         pageCible = eval("self.page"+str(self.pageVisible))
         pageCible.Show(False)
-        # Fait apparaître nouvelle page
+        # Fait apparaÃ®tre nouvelle page
         self.pageVisible += 1
         pageCible = eval("self.page"+str(self.pageVisible))
         pageCible.MAJ() 
         pageCible.Show(True)
         self.sizer_pages.Layout()
-        # Si on arrive à la dernière page, on désactive le bouton Suivant
+        # Si on arrive Ã  la derniÃ¨re page, on dÃ©sactive le bouton Suivant
         if self.pageVisible == self.nbrePages :
             self.bouton_suite.SetImage(Chemins.GetStaticPath("Images/32x32/Fermer.png"))
             self.bouton_suite.SetTexte(_("Fermer"))
             self.bouton_suite.Enable(True)
             self.bouton_annuler.Enable(False)
-        # Si on quitte la première page, on active le bouton Retour
+        # Si on quitte la premiÃ¨re page, on active le bouton Retour
         if self.pageVisible > 1 :
             self.bouton_retour.Enable(True)
         if self.pageVisible == 2 :
             self.bouton_suite.Enable(False)
 
     def ValidationPages(self) :
-        """ Validation des données avant changement de pages """
+        """ Validation des donnÃ©es avant changement de pages """
         validation = getattr(self, "page%d" % self.pageVisible).Validation()
         return validation
 

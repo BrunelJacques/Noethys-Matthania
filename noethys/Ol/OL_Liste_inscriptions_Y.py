@@ -1,7 +1,7 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
-# Application :    Noethys, Matthania, modif des colonnes et de l'affichage des activités et gestion des catégories supprimées
+# Application :    Noethys, Matthania, modif des colonnes et de l'affichage des activitÃ©s et gestion des catÃ©gories supprimÃ©es
 # Site internet :  www.noethys.com
 # Auteur:           Ivan LUCAS, JB
 # Copyright:       (c) 2010-11 Ivan LUCAS, JB
@@ -24,7 +24,7 @@ from Utils.UTILS_Dates import DateEngFr
 DICT_CIVILITES = Civilites.GetDictCivilites()
 
 from Utils import UTILS_Config
-SYMBOLE = UTILS_Config.GetParametre("monnaie_symbole", "¤")
+SYMBOLE = UTILS_Config.GetParametre("monnaie_symbole", "â‚¬")
 
 DICT_INFOS_INDIVIDUS = {}
 
@@ -40,46 +40,46 @@ LISTE_CHAMPS1 = [
     {"label":_("Tarif"), "code":"nomCategorie", "champ":"categories_tarifs.nom", "typeDonnee":"texte", "align":"left", "largeur":75, "stringConverter":None, "actif":True, "afficher":True},
     {"label":_("Date inscrip."), "code":"dateInscription", "champ":"inscriptions.date_inscription", "typeDonnee":"date", "align":"left", "largeur":75, "stringConverter":"date", "actif":True, "afficher":False},
 
-    {"label":_("Arrivée"), "code":"dateArrivee", "champ":"MIN(consommations.date)", "typeDonnee":"date", "align":"left", "largeur":75, "stringConverter":"date", "actif":True, "afficher":True},
-    {"label":_("Départ"), "code":"dateDepart", "champ":"MAX(consommations.date)", "typeDonnee":"date", "align":"left", "largeur":75, "stringConverter":"date", "actif":True, "afficher":True},
+    {"label":_("ArrivÃ©e"), "code":"dateArrivee", "champ":"MIN(consommations.date)", "typeDonnee":"date", "align":"left", "largeur":75, "stringConverter":"date", "actif":True, "afficher":True},
+    {"label":_("DÃ©part"), "code":"dateDepart", "champ":"MAX(consommations.date)", "typeDonnee":"date", "align":"left", "largeur":75, "stringConverter":"date", "actif":True, "afficher":True},
 
     {"label":_("Piece"), "code":"nature", "champ":None, "typeDonnee":"texte", "align":"left", "largeur":40, "stringConverter":None, "actif":True, "afficher":True},
-    {"label":_("Facturé"), "code":"totalFacture", "champ":None, "typeDonnee":"montant", "align":"right", "largeur":65, "stringConverter":"montant", "actif":True, "afficher":False},
-    {"label":_("Réglé"), "code":"totalRegle", "champ":None, "typeDonnee":"montant", "align":"right", "largeur":65, "stringConverter":"montant", "actif":True, "afficher":True},
+    {"label":_("FacturÃ©"), "code":"totalFacture", "champ":None, "typeDonnee":"montant", "align":"right", "largeur":65, "stringConverter":"montant", "actif":True, "afficher":False},
+    {"label":_("RÃ©glÃ©"), "code":"totalRegle", "champ":None, "typeDonnee":"montant", "align":"right", "largeur":65, "stringConverter":"montant", "actif":True, "afficher":True},
     {"label":_("Solde"), "code":"totalSolde", "champ":None, "typeDonnee":"montant", "align":"right", "largeur":85, "stringConverter":"solde", "imageGetter":"ventilation", "actif":True, "afficher":True},
 
     {"label":_("IDcivilite"), "code":"IDcivilite", "champ":"individus.IDcivilite", "typeDonnee":"entier", "align":"left", "largeur":65, "stringConverter":None, "actif":False, "afficher":False},
     {"label":_("Nom"), "code":"nomIndividu", "champ":"individus.nom", "typeDonnee":"texte", "align":"left", "largeur":65, "stringConverter":None, "actif":True, "afficher":False},
-    {"label":_("Prénom"), "code":"prenomIndividu", "champ":"individus.prenom", "typeDonnee":"texte", "align":"left", "largeur":65, "stringConverter":None, "actif":True, "afficher":False},
+    {"label":_("PrÃ©nom"), "code":"prenomIndividu", "champ":"individus.prenom", "typeDonnee":"texte", "align":"left", "largeur":65, "stringConverter":None, "actif":True, "afficher":False},
 
     {"label":_("Rue de l'inscrit"), "code":"rue_resid", "champ":"individus.rue_resid", "typeDonnee":"texte", "align":"left", "largeur":95, "stringConverter":None, "actif":True, "afficher":False},
     {"label":_("CP de l'inscrit"), "code":"cp_resid", "champ":"individus.cp_resid", "typeDonnee":"texte", "align":"left", "largeur":45, "stringConverter":None, "actif":True, "afficher":False},
     {"label":_("Ville de l'inscrit"), "code":"ville_resid", "champ":"individus.ville_resid", "typeDonnee":"texte", "align":"left", "largeur":110, "stringConverter":None, "actif":True, "afficher":False},
 
-    {"label":_("Num. Sécu."), "code":"num_secu", "champ":"individus.num_secu", "typeDonnee":"texte", "align":"left", "largeur":90, "stringConverter":None, "actif":True, "afficher":False},
+    {"label":_("Num. SÃ©cu."), "code":"num_secu", "champ":"individus.num_secu", "typeDonnee":"texte", "align":"left", "largeur":90, "stringConverter":None, "actif":True, "afficher":False},
     {"label":_("Date naiss."), "code":"date_naiss", "champ":"individus.date_naiss", "typeDonnee":"date", "align":"left", "largeur":75, "stringConverter":"date", "actif":True, "afficher":True},
     {"label":_("CP naiss."), "code":"cp_naiss", "champ":"individus.cp_naiss", "typeDonnee":"texte", "align":"left", "largeur":45, "stringConverter":None, "actif":True, "afficher":False},
     {"label":_("Ville naiss."), "code":"ville_naiss", "champ":"individus.ville_naiss", "typeDonnee":"texte", "align":"left", "largeur":85, "stringConverter":None, "actif":False, "afficher":True},
     {"label":_("adresse_auto"), "code":"adresse_auto", "champ":"individus.adresse_auto", "typeDonnee":"texte", "align":"left", "largeur":75, "stringConverter":None, "actif":False, "afficher":False},
 
-    {"label":_("Tél dom."), "code":"tel_domicile", "champ":"individus.tel_domicile", "typeDonnee":"texte", "align":"left", "largeur":75, "stringConverter":None, "actif":True, "afficher":False},
-    {"label":_("Tél mobile"), "code":"tel_mobile", "champ":"individus.tel_mobile", "typeDonnee":"texte", "align":"left", "largeur":75, "stringConverter":None, "actif":True, "afficher":False},
+    {"label":_("TÃ©l dom."), "code":"tel_domicile", "champ":"individus.tel_domicile", "typeDonnee":"texte", "align":"left", "largeur":75, "stringConverter":None, "actif":True, "afficher":False},
+    {"label":_("TÃ©l mobile"), "code":"tel_mobile", "champ":"individus.tel_mobile", "typeDonnee":"texte", "align":"left", "largeur":75, "stringConverter":None, "actif":True, "afficher":False},
     {"label":_("Email"), "code":"mail", "champ":"individus.mail", "typeDonnee":"texte", "align":"left", "largeur":75, "stringConverter":None, "actif":True, "afficher":False},
 
     {"label":_("Genre"), "code":"genre", "champ":None, "typeDonnee":"texte", "align":"left", "largeur":45, "stringConverter":None, "actif":True, "afficher":False},
-    {"label":_("Civilité long"), "code":"civiliteAbrege", "champ":None, "typeDonnee":"texte", "align":"left", "largeur":75, "stringConverter":None, "actif":True, "afficher":False},
+    {"label":_("CivilitÃ© long"), "code":"civiliteAbrege", "champ":None, "typeDonnee":"texte", "align":"left", "largeur":75, "stringConverter":None, "actif":True, "afficher":False},
     {"label":_("nomImage"), "code":"nomImage", "champ":None, "typeDonnee":"texte", "align":"left", "largeur":45, "stringConverter":None, "actif":False, "afficher":False},
 
     {"label":_("IDfamille"), "code":"IDfamille", "champ":"inscriptions.IDfamille", "typeDonnee":"entier", "align":"left", "largeur":45, "stringConverter":None, "actif":False, "afficher":True},
     ]
 
 LISTE_CHAMPS_2 = [
-    {"label":_("Corresp_Désignation"), "code":"C_designation", "champ":None, "typeDonnee":"texte", "align":"left", "largeur":135, "stringConverter":None, "actif":True, "afficher":True},
+    {"label":_("Corresp_DÃ©signation"), "code":"C_designation", "champ":None, "typeDonnee":"texte", "align":"left", "largeur":135, "stringConverter":None, "actif":True, "afficher":True},
     {"label":_("Corresp_Rue"), "code":"C_rue_resid", "champ":None, "typeDonnee":"texte", "align":"left", "largeur":125, "stringConverter":None, "actif":True, "afficher":True},
     {"label":_("Corresp_CP"), "code":"C_cp_resid", "champ":None, "typeDonnee":"texte", "align":"left", "largeur":45, "stringConverter":None, "actif":True, "afficher":True},
     {"label":_("Corresp_Ville"), "code":"C_ville_resid", "champ":None, "typeDonnee":"texte", "align":"left", "largeur":110, "stringConverter":None, "actif":True, "afficher":True},
     {"label":_("Repres_Professions"), "code":"R_professions", "champ":None, "typeDonnee":"texte", "align":"left", "largeur":75, "stringConverter":None, "actif":True, "afficher":False},
-    {"label":_("Repres_Téléphones"), "code":"R_telephones", "champ":None, "typeDonnee":"texte", "align":"left", "largeur":200, "stringConverter":None, "actif":True, "afficher":True},
+    {"label":_("Repres_TÃ©lÃ©phones"), "code":"R_telephones", "champ":None, "typeDonnee":"texte", "align":"left", "largeur":200, "stringConverter":None, "actif":True, "afficher":True},
     {"label":_("Repres_Mails"), "code":"R_mails", "champ":None, "typeDonnee":"texte", "align":"left", "largeur":200, "stringConverter":None, "actif":True, "afficher":True},
     ]
 
@@ -146,7 +146,7 @@ class ListView(GroupListView):
         elif len(self.listeGroupes) == 1 : conditionGroupes = "(%d)" % self.listeGroupes[0]
         else : conditionGroupes = str(tuple(self.listeGroupes))
 
-        # Condition Catégories
+        # Condition CatÃ©gories
         if len(self.listeCategories) == 0 : conditionCategories = " "
         elif len(self.listeCategories) == 1 : conditionCategories = "AND inscriptions.IDcategorie_tarif in (%d)" % self.listeCategories[0]
         else : conditionCategories = "AND inscriptions.IDcategorie_tarif IN " + str(tuple(self.listeCategories))
@@ -154,10 +154,10 @@ class ListView(GroupListView):
         # Infos sur tous les individus
         GetDictInfosIndividus()
         
-        # Récupération de la facturation
+        # RÃ©cupÃ©ration de la facturation
         dictFacturation = {}
 
-        # Récupère les prestations
+        # RÃ©cupÃ¨re les prestations
         req = """SELECT IDfamille, IDindividu, SUM(montant)
         FROM prestations
         WHERE IDactivite=%d
@@ -168,7 +168,7 @@ class ListView(GroupListView):
         for IDfamille, IDindividu, total_prestations in listePrestations :
             dictFacturation[(IDfamille, IDindividu)] = {"prestations":total_prestations, "ventilation":0.0}
 
-        # Récupère la ventilation
+        # RÃ©cupÃ¨re la ventilation
         req = """SELECT IDfamille, IDindividu, SUM(ventilation.montant)
         FROM ventilation
         LEFT JOIN prestations ON prestations.IDprestation = ventilation.IDprestation
@@ -180,7 +180,7 @@ class ListView(GroupListView):
         for IDfamille, IDindividu, total_ventilation in listeVentilations :
             dictFacturation[(IDfamille, IDindividu)]["ventilation"] = total_ventilation
 
-        # Récupère les pièces
+        # RÃ©cupÃ¨re les piÃ¨ces
         dictPieces = {}
         req = """SELECT pieIDindividu, pieNature
                 FROM matPieces
@@ -197,14 +197,14 @@ class ListView(GroupListView):
                     if nature != None :
                         dictPieces[IDindividu] = nature
 
-        # Récupération des données sur les individus inscrits
+        # RÃ©cupÃ©ration des donnÃ©es sur les individus inscrits
         self.listeChamps = []
         for dictChamp in LISTE_CHAMPS1 :
             champ = dictChamp["champ"]
             if champ != None :
                 self.listeChamps.append(champ)
         strChamps = ",".join(self.listeChamps)
-        # les champs avec fonction SUM MIN MAX ne doivent pas être dans le 'group by'
+        # les champs avec fonction SUM MIN MAX ne doivent pas Ãªtre dans le 'group by'
         lstgroupby = [x for x in self.listeChamps if "(" not in x]
         strgroupby = ",".join(lstgroupby)
         req = """
@@ -232,7 +232,7 @@ class ListView(GroupListView):
 
             lstInscriptions.append(IDinscription)
             
-            # Infos issues directement de la requête
+            # Infos issues directement de la requÃªte
             index = 0
             for dictChamp in LISTE_CHAMPS1 :
                 if dictChamp["champ"] != None :
@@ -240,7 +240,7 @@ class ListView(GroupListView):
                     dictTemp[code] = valeurs[index]
                     index += 1
                 
-            # Infos sur la civilité
+            # Infos sur la civilitÃ©
             IDcivilite = dictTemp["IDcivilite"]
             if IDcivilite == None :
                 IDcivilite = 1
@@ -292,7 +292,7 @@ class ListView(GroupListView):
             if dictTemp["nomCategorie"] == None:
                 dictTemp["nomCategorie"] = "TARIF SUPPRIME DE L'ACTIVITE !!!"
 
-            #Nature pièce
+            #Nature piÃ¨ce
             IDindividu = dictTemp["IDindividu"]
             if IDindividu in dictPieces:
                 nature = dictPieces[IDindividu]
@@ -322,7 +322,7 @@ class ListView(GroupListView):
                 dictTitulaires[IDinscription] = {'designation':intitule,'IDcorrespondant':IDcorrespondant,'lstIDtitulaires':[]}
             dictTitulaires[IDinscription]['lstIDtitulaires'].append(IDtitulaire)
 
-        # reprise des inscriptions pour compléments famille
+        # reprise des inscriptions pour complÃ©ments famille
         for IDinscription, dictTemp in dictInscriptions.items():
             dictTemp["C_designation"] = dictTitulaires[IDinscription]["designation"]
             IDcorresp = dictTitulaires[IDinscription]["IDcorrespondant"]
@@ -340,14 +340,14 @@ class ListView(GroupListView):
                 dictTemp["R_professions"] += DICT_INFOS_INDIVIDUS[titulaire]["profession"]
             # Formatage sous forme de TRACK
             track = Track(dictTemp)
-            # on écarte les pièces avoir qui ont généré une absence de nature
+            # on Ã©carte les piÃ¨ces avoir qui ont gÃ©nÃ©rÃ© une absence de nature
             if track.nature != "sans":
                 listeListeView.append(track)
 
         return listeListeView
 
     def InitObjectListView(self):
-        # Création du imageList
+        # CrÃ©ation du imageList
         for categorie, civilites in Civilites.LISTE_CIVILITES :
             for IDcivilite, CiviliteLong, CiviliteAbrege, nomImage, genre in civilites :
                 indexImg = self.AddNamedImages(nomImage, wx.Bitmap(Chemins.GetStaticPath("Images/16x16/%s" % nomImage), wx.BITMAP_TYPE_PNG))
@@ -400,7 +400,7 @@ class ListView(GroupListView):
         # Filtre des colonnes
         self.SetChampsAffiches(self.lstChampsAffiches)
 
-        # Création des colonnes
+        # CrÃ©ation des colonnes
         listeColonnes = []
         for dictChamp in LISTE_CHAMPS :
             if dictChamp["afficher"] == True :
@@ -422,7 +422,7 @@ class ListView(GroupListView):
                     else : imageGetter = None
                 else:
                     imageGetter = None
-                # Création de la colonne
+                # CrÃ©ation de la colonne
                 colonne = ColumnDefn(dictChamp["label"], dictChamp["align"], dictChamp["largeur"], dictChamp["code"], typeDonnee=dictChamp["typeDonnee"], stringConverter=stringConverter, imageGetter=imageGetter)
                 listeColonnes.append(colonne)
         self.SetColumns(listeColonnes)
@@ -473,11 +473,11 @@ class ListView(GroupListView):
         else:
             self.selectionID = None
             self.selectionTrack = None
-        attente = wx.BusyInfo(_("Recherche des données..."), self)
+        attente = wx.BusyInfo(_("Recherche des donnÃ©es..."), self)
         self.InitModel()
         self.InitObjectListView()
         del attente
-        # Sélection d'un item
+        # SÃ©lection d'un item
         if self.selectionTrack != None :
             self.SelectObject(self.selectionTrack, deselectOthers=True, ensureVisible=True)
         self.selectionID = None
@@ -501,7 +501,7 @@ class ListView(GroupListView):
     
     def OnContextMenu(self, event):
         """Ouverture du menu contextuel """        
-        # Création du menu contextuel
+        # CrÃ©ation du menu contextuel
         menuPop = wx.Menu()
 
         # Item Ouverture fiche famille
@@ -513,7 +513,7 @@ class ListView(GroupListView):
 
         menuPop.AppendSeparator()
 
-        # Génération automatique des fonctions standards
+        # GÃ©nÃ©ration automatique des fonctions standards
         self.GenerationContextMenu(menuPop, dictParametres=self.GetParametresImpression())
 
         self.PopupMenu(menuPop)
@@ -531,7 +531,7 @@ class ListView(GroupListView):
     def OuvrirFicheFamille(self, event):
         if UTILS_Utilisateurs.VerificationDroitsUtilisateurActuel("familles_fiche", "consulter") == False : return
         if len(self.Selection()) == 0 :
-            dlg = wx.MessageDialog(self, _(u"Vous n'avez sélectionné aucune fiche famille à ouvrir !"), _(u"Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _(u"Vous n'avez sÃ©lectionnÃ© aucune fiche famille Ã  ouvrir !"), _(u"Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return
@@ -552,7 +552,7 @@ class ListView(GroupListView):
     def EnvoyerEmail(self, event):
         """ Envoyer l'inscription par Email """
         if len(self.Selection()) == 0 :
-            dlg = wx.MessageDialog(self, _(u"Vous n'avez sélectionné aucune inscription à envoyer par Email !"), _(u"Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _(u"Vous n'avez sÃ©lectionnÃ© aucune inscription Ã  envoyer par Email !"), _(u"Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return
@@ -568,7 +568,7 @@ class ListView(GroupListView):
         prt.Print()
 
     def CreationPDF(self, nomDoc="", afficherDoc=True):
-        """ Création du PDF pour Email """
+        """ CrÃ©ation du PDF pour Email """
         IDinscription = self.Selection()[0].IDinscription
         from Utils import UTILS_Inscriptions
         inscription = UTILS_Inscriptions.Inscription()
@@ -659,7 +659,7 @@ class MyFrame(wx.Frame):
 def GetDictFacturation():
     DB = GestionDB.DB()
 
-    # Récupère les prestations
+    # RÃ©cupÃ¨re les prestations
     req = """SELECT IDfamille, IDindividu, SUM(montant)
     FROM prestations
     WHERE IDactivite=%d
@@ -672,7 +672,7 @@ def GetDictFacturation():
         dictPrestations[(IDfamille, IDindividu)] = {"prestations":total_prestations, "ventilation":0.0}
 
 
-    # Récupère la ventilation
+    # RÃ©cupÃ¨re la ventilation
     req = """SELECT IDfamille, IDindividu, SUM(ventilation.montant)
     FROM ventilation
     LEFT JOIN prestations ON prestations.IDprestation = ventilation.IDprestation

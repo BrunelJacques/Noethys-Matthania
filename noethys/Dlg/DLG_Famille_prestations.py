@@ -1,8 +1,8 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
 # Application :    Noethys branche Matthania,
-# seulement modifié pour chaîner sur OL_Perstations
+# seulement modifiÃ© pour chaÃ®ner sur OL_Perstations
 # Site internet :  www.noethys.com
 # Auteur:           Ivan LUCAS, JB
 # Copyright:       (c) 2010-11 Ivan LUCAS, JB
@@ -18,7 +18,7 @@ import wx.lib.agw.hyperlink as Hyperlink
 from Utils import UTILS_Utilisateurs
 from Utils import UTILS_Config
 from Utils.UTILS_Decimal import FloatToDecimal as FloatToDecimal
-SYMBOLE = UTILS_Config.GetParametre("monnaie_symbole", "¤")
+SYMBOLE = UTILS_Config.GetParametre("monnaie_symbole", "â‚¬")
 
 class CTRL_Solde(wx.Panel):
     def __init__(self, parent):
@@ -122,9 +122,9 @@ class Hyperlien_periodes(Hyperlink.HyperLinkCtrl):
             listePeriodes = dlg.GetListePeriodes()
             # Label
             if listePeriodes == None :
-                self.SetLabel(_("Toutes les périodes"))
+                self.SetLabel(_("Toutes les pÃ©riodes"))
             else:
-                self.SetLabel(_("Sélection"))
+                self.SetLabel(_("SÃ©lection"))
             # MAJ
             self.parent.ctrl_prestations.SetListePeriodes(listePeriodes)
 ##            self.parent.MAJtotal()
@@ -225,11 +225,11 @@ class Panel(wx.Panel):
         #self.olv.Bind(wx.EVT_COMMAND_LEFT_CLICK, self.OnSwapCheck)
         self.olv.Bind(wx.EVT_CHOICE, self.OnActivated)
 
-        # Propriétés
+        # PropriÃ©tÃ©s
         self.bouton_ajouter.SetToolTip(_("Cliquez ici pour saisir une prestation"))
-        self.bouton_modifier.SetToolTip(_("Cliquez ici pour modifier la prestation sélectionnée"))
-        self.bouton_supprimer.SetToolTip(_("Cliquez ici pour supprimer la prestation sélectionnée"))
-        self.bouton_dupliquer.SetToolTip(_("Dupliquer la prestation sélectionnée"))
+        self.bouton_modifier.SetToolTip(_("Cliquez ici pour modifier la prestation sÃ©lectionnÃ©e"))
+        self.bouton_supprimer.SetToolTip(_("Cliquez ici pour supprimer la prestation sÃ©lectionnÃ©e"))
+        self.bouton_dupliquer.SetToolTip(_("Dupliquer la prestation sÃ©lectionnÃ©e"))
 
 
         # Layout
@@ -307,11 +307,11 @@ class Panel(wx.Panel):
             noSelection = False
             ID = self.ctrl_prestations.Selection()[0].IDprestation
                 
-        # Création du menu contextuel
+        # CrÃ©ation du menu contextuel
         menuPop = wx.Menu()
         
         # Item Apercu avant impression
-        item = wx.MenuItem(menuPop, 20, _("Aperçu avant impression"))
+        item = wx.MenuItem(menuPop, 20, _("AperÃ§u avant impression"))
         bmp = wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Apercu.png"), wx.BITMAP_TYPE_PNG)
         item.SetBitmap(bmp)
         menuPop.Append(item)
@@ -355,7 +355,7 @@ class Panel(wx.Panel):
         self.ctrl_total.SetLabel(_("Total : %.2f %s") % (self.ctrl_prestations.GetTotal(), SYMBOLE))
             
     def ValidationData(self):
-        """ Return True si les données sont valides et pretes à être sauvegardées """
+        """ Return True si les donnÃ©es sont valides et pretes Ã  Ãªtre sauvegardÃ©es """
         return True
     
     def Sauvegarde(self):

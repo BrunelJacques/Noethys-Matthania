@@ -1,7 +1,7 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
-# Application :    Noethys, gestion multi-activités
+# Application :    Noethys, gestion multi-activitÃ©s
 # Site internet :  www.noethys.com
 # Auteur:          Ivan LUCAS
 # Copyright:       (c) 2010-20 Ivan LUCAS
@@ -47,7 +47,7 @@ class Table():
         self.condition_sql = condition_sql
         self.sql = sql
 
-        # Recherche des données
+        # Recherche des donnÃ©es
         self.liste_objets = self.Get_data()
 
     def Get_data(self):
@@ -78,7 +78,7 @@ class Table():
 
                 if nom_champ not in self.exclure_champs:
 
-                    # Fonction personnalisée
+                    # Fonction personnalisÃ©e
                     if hasattr(self, nom_champ):
                         valeur = getattr(self, nom_champ)(valeur=valeur)
 
@@ -95,21 +95,21 @@ class Table():
                         rep_images = self.nom_table
                         rep_images_complet = os.path.join(self.parent.rep_medias, rep_images)
 
-                        # Création du répertoire images
+                        # CrÃ©ation du rÃ©pertoire images
                         if not os.path.exists(rep_images_complet):
                             os.makedirs(rep_images_complet)
 
                         # Ouverture de l'image
                         image = PIL.Image.open(io.BytesIO(valeur))
 
-                        # Création du nom du fichier image
+                        # CrÃ©ation du nom du fichier image
                         nom_fichier_image = "%s.%s" % (uuid.uuid4(), image.format.lower())
 
-                        # Sauvegarde de l'image dans le répertoire
+                        # Sauvegarde de l'image dans le rÃ©pertoire
                         image.save(os.path.join(rep_images_complet, nom_fichier_image), format=image.format)
                         valeur = rep_images + "/" + nom_fichier_image
 
-                    # Mémorisation de la valeur
+                    # MÃ©morisation de la valeur
                     dictTemp["fields"][nom_champ.lower()] = valeur
                     dictData["fields"][nom_champ.lower()] = valeur
 
@@ -122,7 +122,7 @@ class Table():
                     valeur = getattr(self, nom_champ)(data=dictData)
                 dictTemp["fields"][nom_champ.lower()] = valeur
 
-            # Mémorisation de l'objet
+            # MÃ©morisation de l'objet
             liste_objets.append(dictTemp)
 
         return liste_objets
@@ -149,12 +149,12 @@ class Export:
         self.mdp = mdp
         self.liste_objets = []
 
-        # Création du répertoire de travail
+        # CrÃ©ation du rÃ©pertoire de travail
         self.rep = UTILS_Fichiers.GetRepTemp(fichier="noethysweb")
         if not os.path.exists(self.rep):
             os.makedirs(self.rep)
 
-        # Création du répertoire medias
+        # CrÃ©ation du rÃ©pertoire medias
         self.rep_medias = os.path.join(self.rep, "media")
         if not os.path.exists(self.rep_medias):
             os.makedirs(self.rep_medias)
@@ -163,7 +163,7 @@ class Export:
         self.liste_objets.extend(table.Get_objets())
 
     def Finaliser(self):
-        # Création du fichier json
+        # CrÃ©ation du fichier json
         nom_fichier_json = os.path.join(self.rep, "core.json")
         with open(nom_fichier_json, 'w') as outfile:
             json.dump(self.liste_objets, outfile, indent=4, cls=MyEncoder)
@@ -171,7 +171,7 @@ class Export:
         # with io.open(self.nom_fichier, encoding='utf-8') as f:
         #     f.write(json.dumps(self.liste_objets, cls=MyEncoder, ensure_ascii=False))
 
-        # Création du ZIP
+        # CrÃ©ation du ZIP
         fichier_zip = shutil.make_archive(UTILS_Fichiers.GetRepTemp("exportweb"), 'zip', self.rep)
 
         # Crypte le fichier
@@ -190,14 +190,14 @@ class Export_all(Export):
         # Ouverture de la DB
         self.DB = GestionDB.DB()
 
-        # Récupération des comptes payeurs
+        # RÃ©cupÃ©ration des comptes payeurs
         req = """SELECT IDcompte_payeur, IDfamille FROM comptes_payeurs;"""
         self.DB.ExecuterReq(req,MsgBox="ExecuterReq")
         self.dictComptesPayeurs = {}
         for IDcompte_payeur, IDfamille in self.DB.ResultatReq():
             self.dictComptesPayeurs[IDcompte_payeur] = IDfamille
 
-        # Tables à exporter
+        # Tables Ã  exporter
         self.Ajouter(Table_structures(self))
 
         self.Ajouter(Table(self, nom_table="categories_medicales", nouveau_nom_table="core.CategorieInformation"))
@@ -451,7 +451,7 @@ class Export_all(Export):
 
 class Table_structures(Table):
     def Get_data(self):
-        return [{"model": "core.Structure", "pk": 1, "fields": {"nom": "Structure par défaut"}},]
+        return [{"model": "core.Structure", "pk": 1, "fields": {"nom": "Structure par dÃ©faut"}},]
 
 
 class Table_ecoles(Table):
@@ -483,7 +483,7 @@ class Table_activites(Table):
     def __init__(self, parent, **kwds):
         self.parent = parent
 
-        # Récupération des types de groupes d'activités
+        # RÃ©cupÃ©ration des types de groupes d'activitÃ©s
         req = """SELECT IDtype_groupe_activite, nom FROM types_groupes_activites;"""
         self.parent.DB.ExecuterReq(req,MsgBox="ExecuterReq")
         self.liste_types_groupes_activites = []
@@ -592,7 +592,7 @@ class Table_familles(Table):
     def __init__(self, parent, **kwds):
         self.parent = parent
 
-        # Récupération des allocataires
+        # RÃ©cupÃ©ration des allocataires
         req = """SELECT IDindividu, nom FROM individus;"""
         self.parent.DB.ExecuterReq(req,MsgBox="ExecuterReq")
         self.liste_individus = []
@@ -644,11 +644,11 @@ class Table_individus(Table):
         for IDindividu, photo in listePhotos:
             self.dictPhotos[IDindividu] = photo
 
-        # Création du répertoire photos
+        # CrÃ©ation du rÃ©pertoire photos
         self.rep_images = "individus"
         self.rep_images_complet = os.path.join(self.parent.rep_medias, self.rep_images)
 
-        # Création du répertoire images
+        # CrÃ©ation du rÃ©pertoire images
         if not os.path.exists(self.rep_images_complet):
             os.makedirs(self.rep_images_complet)
 
@@ -693,7 +693,7 @@ class Table_prestations(Table):
         return valeur
 
     def IDfacture(self, valeur=None):
-        # Vérifie que la facture existe bien
+        # VÃ©rifie que la facture existe bien
         if valeur and valeur in self.dictFactures:
             return valeur
         return None
@@ -711,7 +711,7 @@ class Table_consommations(Table):
         Table.__init__(self, parent, **kwds)
 
     def IDprestation(self, valeur=None):
-        # Vérifie que la prestation existe bien
+        # VÃ©rifie que la prestation existe bien
         if valeur and valeur in self.dictPrestations:
             return valeur
         return None
@@ -766,7 +766,7 @@ class Table_combi_aides(Table):
         self.dictMontants = {}
         for IDaide_combi, IDaide_montant, montant in self.parent.DB.ResultatReq():
             self.dictMontants[IDaide_combi] = montant
-        # Importation des unités
+        # Importation des unitÃ©s
         req = """SELECT IDaide_combi, IDunite FROM aides_combi_unites;"""
         self.parent.DB.ExecuterReq(req,MsgBox="ExecuterReq")
         self.dictUnites = {}
@@ -795,7 +795,7 @@ class Table_documents_modeles(Table):
     def __init__(self, parent, **kwds):
         self.parent = parent
 
-        # Importation de tous les objets des modèles
+        # Importation de tous les objets des modÃ¨les
         listeChamps = []
         for nom, type_champ, info in DICT_CHAMPS["documents_objets"]:
             listeChamps.append(nom)
@@ -814,13 +814,13 @@ class Table_documents_modeles(Table):
         Table.__init__(self, parent, **kwds)
 
     def IDfond(self, valeur=None):
-        """ Changement de valeur par défaut """
+        """ Changement de valeur par dÃ©faut """
         if valeur == 0:
             valeur = None
         return valeur
 
     def objets(self, data={}):
-        """ Création d'un champ supplémentaire """
+        """ CrÃ©ation d'un champ supplÃ©mentaire """
         liste_objets = []
         IDmodele = data["pk"]
         if IDmodele in self.dict_objets:
@@ -930,7 +930,7 @@ class Table_documents_modeles(Table):
                             "strokeDashArray": self.ConvertTrait(dict_objet["styleTrait"]),
                         })
 
-                # Spécial
+                # SpÃ©cial
                 if dict_objet["categorie"] == "special":
                     objet = {
                         "type": "rect", "categorie": "special", "nom": dict_objet["nom"],
@@ -990,7 +990,7 @@ class Table_questions(Table):
                 self.dict_choix[IDquestion] = []
             self.dict_choix[IDquestion].append(label)
 
-        # Importation de la table des catégories
+        # Importation de la table des catÃ©gories
         req = "SELECT IDcategorie, type, label FROM questionnaire_categories ORDER BY ordre;"
         self.parent.DB.ExecuterReq(req,MsgBox="ExecuterReq")
         self.dict_categories = {}
@@ -1061,7 +1061,7 @@ class Table_reglements(Table):
     def IDpayeur(self, valeur=None):
         if valeur not in self.liste_payeurs:
             try:
-                # Le payeur n'existe plus, on essaie de trouver un autre payeur de la même famille
+                # Le payeur n'existe plus, on essaie de trouver un autre payeur de la mÃªme famille
                 req = "SELECT IDreglement, IDcompte_payeur FROM reglements WHERE IDpayeur=%d;" % valeur
                 self.parent.DB.ExecuterReq(req,MsgBox="ExecuterReq")
                 IDreglement, IDcompte_payeur = self.parent.DB.ResultatReq()[0]
@@ -1082,7 +1082,7 @@ class Table_ventilation(Table):
 class Table_recus(Table):
     def __init__(self, parent, **kwds):
         self.parent = parent
-        # Importation de la table des règlements
+        # Importation de la table des rÃ¨glements
         req = "SELECT IDreglement, IDcompte_payeur FROM reglements;"
         self.parent.DB.ExecuterReq(req,MsgBox="ExecuterReq")
         self.liste_reglements = []

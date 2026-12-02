@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
 # Application :    Noethys branche Matthania
 # Site internet :  www.noethys.com
@@ -19,47 +19,47 @@ CATEGORIES = {
     1 : _("Ouverture d'un fichier"),
     2 : _("Fermeture d'un fichier"),
     3 : _("Nouvel utilisateur"),
-    4 : _("Création d'une famille"),
+    4 : _("CrÃ©ation d'une famille"),
     5 : _("Suppression d'une famille"),
-    6 : _("Saisie d'un règlement"),
-    7 : _("Modification d'un règlement"),
-    8 : _("Suppression d'un règlement"),
+    6 : _("Saisie d'un rÃ¨glement"),
+    7 : _("Modification d'un rÃ¨glement"),
+    8 : _("Suppression d'un rÃ¨glement"),
     9 : _("Saisie de consommations"),
     10 : _("Suppression de consommations"),
-    11 : _("Création d'un individu"),
+    11 : _("CrÃ©ation d'un individu"),
     12 : _("Suppression d'un individu"),
     13 : _("Rattachement d'un individu"),
-    14 : _("Détachement d'un individu"),
-    15 : _("Saisie d'une pièce"),
-    16 : _("Modification d'une pièce"),
-    17 : _("Suppression d'une pièce"),
-    18 : _("Inscription à une activité"),
-    19 : _("Désinscription d'une activité"),
-    20 : _("Modification de l'inscription à une activité"),
+    14 : _("DÃ©tachement d'un individu"),
+    15 : _("Saisie d'une piÃ¨ce"),
+    16 : _("Modification d'une piÃ¨ce"),
+    17 : _("Suppression d'une piÃ¨ce"),
+    18 : _("Inscription Ã  une activitÃ©"),
+    19 : _("DÃ©sinscription d'une activitÃ©"),
+    20 : _("Modification de l'inscription Ã  une activitÃ©"),
     21 : _("Saisie d'une cotisation"),
     22 : _("Modification d'une cotisation"),
     23 : _("Suppression d'une cotisation"),
     24 : _("Saisie d'un message"),
     25 : _("Modification d'un message"),
     26 : _("Suppression d'un message"),
-    27 : _("Edition d'une attestation de présence"),
-    28 : _("Edition d'un reçu de règlement"),
+    27 : _("Edition d'une attestation de prÃ©sence"),
+    28 : _("Edition d'un reÃ§u de rÃ¨glement"),
     29 : _("Modification de consommations"),
     30 : _("Inscription scolaire"),
     31 : _("Modification d'une inscription scolaire"),
     32 : _("Suppression d'une inscription scolaire"),
     33 : _("Envoi d'un Email"),
     34 : _("Edition d'une confirmation d'inscription"),
-    35 : _("Génération d'un fichier XML SEPA"),
+    35 : _("GÃ©nÃ©ration d'un fichier XML SEPA"),
     72 : _("Transfert en compta"),
-    73 : _("Cohérence automatique"),
+    73 : _("CohÃ©rence automatique"),
     74 : _("Suppression Facturation"),
     75 : _("Modification Facturation"),
     76 : _("Facturation"),
     77 : _("Suppression Inscription"),
     78 : _("Modification Inscription"),
     79 : _("Inscription"),
-    80 : _("Diagnostic cohérence")
+    80 : _("Diagnostic cohÃ©rence")
     }
 
 DICT_COULEURS = {
@@ -104,10 +104,10 @@ def InsertActions(listeActions=[], DB=None):
         else :
             action = ""
         if len(action) >= 500 :
-            action = action[:495] + "..." # Texte limité à 499 caractères
+            action = action[:495] + "..." # Texte limitÃ© Ã  499 caractÃ¨res
 
         lstData = [date, heure, IDutilisateur, IDfamille, IDindividu, IDcategorie, action]
-        # élude les ID non entiers
+        # Ã©lude les ID non entiers
         for ix in range(len(lstData[2:-1])):
             if lstData[ix + 2] and not isinstance(lstData[ix + 2 ],int):
                 lstData[ix + 2] = None

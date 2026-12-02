@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
 # Application :    Noethys branche Matthania
 # Site internet :  www.noethys.com
@@ -23,7 +23,7 @@ class Dialog(wx.Dialog):
         wx.Dialog.__init__(self, parent, -1, style=wx.DEFAULT_DIALOG_STYLE|wx.RESIZE_BORDER|wx.MAXIMIZE_BOX|wx.MINIMIZE_BOX)
         self.parent = parent
         self.saisie_pays = ""
-        intro = _("Vous pouvez ici saisir, modifier ou supprimer des pays utilisés dans les adresses")
+        intro = _("Vous pouvez ici saisir, modifier ou supprimer des pays utilisÃ©s dans les adresses")
         titre = _("Gestion des pays postaux")
         self.ctrl_bandeau = CTRL_Bandeau.Bandeau(self, titre=titre, texte=intro, hauteurHtml=30, nomImage="Images/32x32/Secteur.png")
         self.ctrl_listview = OL_Secteurs.ListView(self, id=-1, style=wx.LC_REPORT|wx.SUNKEN_BORDER|wx.LC_SINGLE_SEL|wx.LC_HRULES|wx.LC_VRULES)
@@ -48,12 +48,12 @@ class Dialog(wx.Dialog):
 
     def __set_properties(self):
         self.SetTitle(_("DLG_Secteurs"))
-        self.bouton_ajouter.SetToolTip(wx.ToolTip(_("Cliquez ici pour ajouter un secteur géographique")))
-        self.bouton_modifier.SetToolTip(wx.ToolTip(_("Cliquez ici pour modifier le secteur géographique dans la liste")))
-        self.bouton_supprimer.SetToolTip(wx.ToolTip(_("Cliquez ici pour supprimer le secteur géographique sélectionné dans la liste")))
+        self.bouton_ajouter.SetToolTip(wx.ToolTip(_("Cliquez ici pour ajouter un secteur gÃ©ographique")))
+        self.bouton_modifier.SetToolTip(wx.ToolTip(_("Cliquez ici pour modifier le secteur gÃ©ographique dans la liste")))
+        self.bouton_supprimer.SetToolTip(wx.ToolTip(_("Cliquez ici pour supprimer le secteur gÃ©ographique sÃ©lectionnÃ© dans la liste")))
         self.bouton_aide.SetToolTip(wx.ToolTip(_("Cliquez ici pour obtenir de l'aide")))
         self.bouton_fermer.SetToolTip(wx.ToolTip(_("Cliquez ici pour fermer")))
-        self.bouton_importer.SetToolTip(_("Cliquez ici pour importer le pays sélectionné dans la liste"))
+        self.bouton_importer.SetToolTip(_("Cliquez ici pour importer le pays sÃ©lectionnÃ© dans la liste"))
         self.SetMinSize((500, 500))
 
     def __do_layout(self):
@@ -104,7 +104,7 @@ class Dialog(wx.Dialog):
     def OnBoutonChoisir(self, event):
         selection= self.ctrl_listview.Selection()
         if len(selection) == 0:
-            dlg = wx.MessageDialog(self, _("Vous n'avez effectué aucune sélection dans la liste !"),
+            dlg = wx.MessageDialog(self, _("Vous n'avez effectuÃ© aucune sÃ©lection dans la liste !"),
                                    _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()

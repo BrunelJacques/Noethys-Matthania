@@ -1,9 +1,9 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
 # Application :    Noethys branche Matthania
 # Site internet :  www.noethys.com
-# Auteur:           Ivan LUCAS, JB, modifié JB pour provisions
+# Auteur:           Ivan LUCAS, JB, modifiÃ© JB pour provisions
 # Copyright:       (c) 2010-11 Ivan LUCAS, JB
 # Licence:         Licence GNU GPL
 #------------------------------------------------------------------------
@@ -18,7 +18,7 @@ from Utils import UTILS_Titulaires
 from Utils.UTILS_Decimal import FloatToDecimal as FloatToDecimal
 from Utils import UTILS_Utilisateurs
 from Utils import UTILS_Config
-SYMBOLE = UTILS_Config.GetParametre("monnaie_symbole", "¤")
+SYMBOLE = UTILS_Config.GetParametre("monnaie_symbole", "â‚¬")
 
 from Ctrl.CTRL_ObjectListView import FastObjectListView, ColumnDefn, Filter, CTRL_Outils, PanelAvecFooter
 from Utils.UTILS_Dates import DateEngFr
@@ -54,7 +54,7 @@ def Importation(situation, afficherDebit, afficherCredit, afficherNul, afficherC
         fComptaRegl  = ""
         fPrest = "1=1"
         fRegl = "1=1"
-    # Récupère les comptes payeurs et les soldes
+    # RÃ©cupÃ¨re les comptes payeurs et les soldes
     req = """
         SELECT comptes_payeurs.IDcompte_payeur, mttPrest.Prest, mttRegl.Regl
         FROM comptes_payeurs
@@ -81,7 +81,7 @@ def Importation(situation, afficherDebit, afficherCredit, afficherNul, afficherC
     listeIDpayeurs = []
     dictSoldes = {}
 
-    # constitution du dict des soldes et des lignes à instruire
+    # constitution du dict des soldes et des lignes Ã  instruire
     for IDcompte_payeur,total_prestations, total_reglements in listeComptes :
         solde = Nz(total_prestations) - Nz(total_reglements)
         if afficherDebit == False and solde > 0.0 :
@@ -96,7 +96,7 @@ def Importation(situation, afficherDebit, afficherCredit, afficherNul, afficherC
         dictSoldes[IDcompte_payeur]['debits'] = [0,] * nbannee
         dictSoldes[IDcompte_payeur]['credits'] = [0,] * nbannee
 
-    # Récupère les antériorités de créances
+    # RÃ©cupÃ¨re les antÃ©rioritÃ©s de crÃ©ances
     fID = "(" + str(listeIDpayeurs)[1:-1] + ")"
     for age in range(nbannee):
         an = situation.year - age
@@ -144,14 +144,14 @@ def Importation(situation, afficherDebit, afficherCredit, afficherNul, afficherC
             dictSoldes[IDcompte_payeur]['credits'][age]= Nz(total_reglements)
     DB.Close()
 
-    # Récupération des titulaires de familles
+    # RÃ©cupÃ©ration des titulaires de familles
     dictTitulaires = UTILS_Titulaires.GetTitulaires(listeIDpayeurs)
     
-    # Traitement des données
+    # Traitement des donnÃ©es
     lstLstView = []
     for IDfamille in list(dictSoldes.keys()):
 
-        # Mémorisation
+        # MÃ©morisation
         item = {"IDfamille" : IDfamille,
                     "solde" : dictSoldes[IDfamille]['solde'],}
         for age in range(nbannee):
@@ -160,7 +160,7 @@ def Importation(situation, afficherDebit, afficherCredit, afficherNul, afficherC
             debit = dictSoldes[IDfamille]['debits'][age]
             credits = sum(dictSoldes[IDfamille]['credits'])
             debitsAnte = sum(dictSoldes[IDfamille]['debits'][age:])
-            # formule = MAX(0;MIN(debit de l'année;-SOMME(credits)+SOMME(debits >= age)))
+            # formule = MAX(0;MIN(debit de l'annÃ©e;-SOMME(credits)+SOMME(debits >= age)))
             item[code] = max(0.0,min(debit, -credits + debitsAnte))
         lstLstView.append(Track(dictTitulaires, item))
     return lstLstView
@@ -181,7 +181,7 @@ class Track(object):
 
 class ListView(FastObjectListView):
     def __init__(self, *args, **kwds):
-        # Récupération des paramètres perso
+        # RÃ©cupÃ©ration des paramÃ¨tres perso
         self.selectionID = None
         self.selectionTrack = None
         self.criteres = ""
@@ -226,7 +226,7 @@ class ListView(FastObjectListView):
         liste_Colonnes = [
             ColumnDefn(_("IDfamille"), "left", 80, "IDfamille", typeDonnee="entier"),
             ColumnDefn(_("Famille"), 'left', 200, "nomsTitulaires", typeDonnee="texte"),
-            ColumnDefn(_("SoldeDû"), 'right', 110, "solde", typeDonnee="montant", stringConverter=FormateSolde),
+            ColumnDefn(_("SoldeDÃ»"), 'right', 110, "solde", typeDonnee="montant", stringConverter=FormateSolde),
             ColumnDefn(_("<1an"), 'right', 110, "an1", typeDonnee="montant", stringConverter=FormateMontant),
             ColumnDefn(_("2ans"), 'right', 110, "an2", typeDonnee="montant", stringConverter=FormateMontant),
             ColumnDefn(_("3ans"), 'right', 110, "an3", typeDonnee="montant", stringConverter=FormateMontant),
@@ -251,7 +251,7 @@ class ListView(FastObjectListView):
 
     def OnContextMenu(self, event):
         """Ouverture du menu contextuel """        
-        # Création du menu contextuel
+        # CrÃ©ation du menu contextuel
         menuPop = wx.Menu()
 
         # Item Ouverture fiche famille
@@ -264,7 +264,7 @@ class ListView(FastObjectListView):
         menuPop.AppendSeparator()
         
         # Item Apercu avant impression
-        item = wx.MenuItem(menuPop, 40, _("Aperçu avant impression"))
+        item = wx.MenuItem(menuPop, 40, _("AperÃ§u avant impression"))
         bmp = wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Apercu.png"), wx.BITMAP_TYPE_PNG)
         item.SetBitmap(bmp)
         menuPop.Append(item)
@@ -315,7 +315,7 @@ class ListView(FastObjectListView):
     def OuvrirFicheFamille(self, event):
         if UTILS_Utilisateurs.VerificationDroitsUtilisateurActuel("familles_fiche", "consulter") == False : return
         if len(self.Selection()) == 0 :
-            dlg = wx.MessageDialog(self, _("Vous n'avez sélectionné aucune fiche famille à ouvrir !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Vous n'avez sÃ©lectionnÃ© aucune fiche famille Ã  ouvrir !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return

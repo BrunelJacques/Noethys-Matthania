@@ -1,7 +1,7 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #-----------------------------------------------------------
-# Application :    Noethys, gestion multi-activités
+# Application :    Noethys, gestion multi-activitÃ©s
 # Site internet :  www.noethys.com
 # Auteur:           Ivan LUCAS
 # Copyright:       (c) 2010-11 Ivan LUCAS
@@ -10,16 +10,16 @@
 
 
 DICT_TYPES_LIENS = {
-    1 : { "M" : "père", "F" : "mère", "public" : "A", "lien" : 2, "type" : "parent", "texte" : { "M" : "est son père", "F" : "est sa mère"} },
+    1 : { "M" : "pÃ¨re", "F" : "mÃ¨re", "public" : "A", "lien" : 2, "type" : "parent", "texte" : { "M" : "est son pÃ¨re", "F" : "est sa mÃ¨re"} },
     2 : { "M" : "fils", "F" : "fille", "public" : "AE", "lien" : 1, "type" : "enfant", "texte" : { "M" : "est son fils", "F" : "est sa fille"} },
     
-    3 : { "M" : "frère", "F" : "soeur", "public" : "AE", "lien" : 3, "type" : None, "texte" : { "M" : "est son frère", "F" : "est sa soeur"} },
+    3 : { "M" : "frÃ¨re", "F" : "soeur", "public" : "AE", "lien" : 3, "type" : None, "texte" : { "M" : "est son frÃ¨re", "F" : "est sa soeur"} },
     
-    4 : { "M" : "grand-père", "F" : "grand-mère", "public" : "A", "lien" : 5, "type" : None, "texte" : { "M" : "est son grand-père", "F" : "est sa grand-mère"} },
+    4 : { "M" : "grand-pÃ¨re", "F" : "grand-mÃ¨re", "public" : "A", "lien" : 5, "type" : None, "texte" : { "M" : "est son grand-pÃ¨re", "F" : "est sa grand-mÃ¨re"} },
     5 : { "M" : "petit-fils", "F" : "petite-fille", "public" : "AE", "lien" : 4, "type" : None, "texte" : { "M" : "est son petit-fils", "F" : "est sa petite-fille"} },
     
     6 : { "M" : "oncle", "F" : "tante", "public" : "A", "lien" : 7, "type" : None, "texte" : { "M" : "est son oncle", "F" : "est sa tante"} },
-    7 : { "M" : "neveu", "F" : "nièce", "public" : "AE", "lien" : 6, "type" : None, "texte" : { "M" : "est son neveu", "F" : "est sa nièce"} },
+    7 : { "M" : "neveu", "F" : "niÃ¨ce", "public" : "AE", "lien" : 6, "type" : None, "texte" : { "M" : "est son neveu", "F" : "est sa niÃ¨ce"} },
     
 ##    8 : { "M" : "parrain", "F" : "marraine", "public" : "AE", "lien" : 9 },
 ##    9 : { "M" : "filleul", "F" : "filleule", "public" : "AE", "lien" : 8 },
@@ -30,10 +30,10 @@ DICT_TYPES_LIENS = {
     
     12 : { "M" : "veuf", "F" : "veuve", "public" : "A", "lien" : 12, "type" : "couple", "texte" : { "M" : "est son veuf", "F" : "est sa veuve"}},
 
-    13 : { "M" : "beau-père", "F" : "belle-mère", "public" : "A", "lien" : 14, "type" : None, "texte" : { "M" : "est son beau-père", "F" : "est sa belle-mère"} },
+    13 : { "M" : "beau-pÃ¨re", "F" : "belle-mÃ¨re", "public" : "A", "lien" : 14, "type" : None, "texte" : { "M" : "est son beau-pÃ¨re", "F" : "est sa belle-mÃ¨re"} },
     14 : { "M" : "beau-fils", "F" : "belle-fille", "public" : "AE", "lien" : 13, "type" : None, "texte" : { "M" : "est son beau-fils", "F" : "est sa belle-fille"} },
     
-    15 : { "M" : "pacsé", "F" : "pacsée", "public" : "A", "lien" : 15, "type" : "couple", "texte" : { "M" : "est son pacsé", "F" : "est sa pacsée"} },
+    15 : { "M" : "pacsÃ©", "F" : "pacsÃ©e", "public" : "A", "lien" : 15, "type" : "couple", "texte" : { "M" : "est son pacsÃ©", "F" : "est sa pacsÃ©e"} },
     
     16 : { "M" : "ex-mari", "F" : "ex-femme", "public" : "A", "lien" : 16, "type" : "ex-couple", "texte" : { "M" : "est son ex-mari", "F" : "est son ex-femme"} },
     
@@ -53,9 +53,9 @@ DICT_TYPES_LIENS = {
 
 
 DICT_AUTORISATIONS = {
-    1 : { "M" : "Responsable légal", "F" : "Responsable légale", "img" : "Responsable_legal.png"},
+    1 : { "M" : "Responsable lÃ©gal", "F" : "Responsable lÃ©gale", "img" : "Responsable_legal.png"},
     2 : { "M" : "Contacter en cas d'urgence", "F" : "Contacter en cas d'urgence", "img" : "Telephone.png"},
-    3 : { "M" : "Raccompagnement autorisé", "F" : "Raccompagnement autorisé", "img" : "Sortir.png"},
+    3 : { "M" : "Raccompagnement autorisÃ©", "F" : "Raccompagnement autorisÃ©", "img" : "Sortir.png"},
     4 : { "M" : "Raccompagnement interdit", "F" : "Raccompagnement interdit", "img" : "Interdit2.png"},
     }
 

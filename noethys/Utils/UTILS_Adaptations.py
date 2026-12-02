@@ -1,7 +1,7 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
-# Application :    Noethys, gestion multi-activités
+# Application :    Noethys, gestion multi-activitÃ©s
 # Site internet :  www.noethys.com
 # Auteur:          Ivan LUCAS, JB
 # Copyright:       (c) 2010-17 Ivan LUCAS
@@ -21,7 +21,7 @@ def Import(nom_module=""):
     except ImportError:
         pass
 
-    # Recherche si le module est déjà chargé
+    # Recherche si le module est dÃ©jÃ  chargÃ©
     if nom_module in sys.modules:
         module = sys.modules[nom_module]
         return module
@@ -51,7 +51,7 @@ class Menu(wx.Menu):
         if len(args) >= 3 and isinstance(args[0], int) and isinstance(args[2], wx.Menu):
             _id, text, submenu = args[:3]
             warnings.warn(
-                "\nLa forme AppendMenu(id, text, submenu) est obsolète\n"
+                "\nLa forme AppendMenu(id, text, submenu) est obsolÃ¨te\n"
                 f"Modifier en: AppendMenu(submenu, text) dans module Parent",
                 DeprecationWarning,
                 stacklevel=2

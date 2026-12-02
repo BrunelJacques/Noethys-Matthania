@@ -1,7 +1,7 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
-# Application :    Noethys, gestion multi-activités
+# Application :    Noethys, gestion multi-activitÃ©s
 # Site internet :  www.noethys.com
 # Auteur:           Ivan LUCAS
 # Copyright:       (c) 2010-12 Ivan LUCAS
@@ -19,7 +19,7 @@ from Utils import UTILS_Json
 
 
 def InfosFichier(fichier=""):
-    """ Récupère les infos principales sur un fichier """
+    """ RÃ©cupÃ¨re les infos principales sur un fichier """
     if os.path.isfile(fichier) == False :
         print("Pas de fichier a cet emplacement !")
         return None
@@ -46,7 +46,7 @@ class Exporter():
         self.DB.Close()
                 
     def GetListeChamps(self, nomTable=''):
-        """ Récupération des champs de la table """
+        """ RÃ©cupÃ©ration des champs de la table """
         listeColonnes = self.DB.GetListeChamps2(nomTable)
         if not listeColonnes:
             return
@@ -62,15 +62,15 @@ class Exporter():
         return sql
         
     def Exporter(self, ID=None):
-        """ Fonction à surcharger """
+        """ Fonction Ã  surcharger """
         self.ExporterTable("activites", "IDactivite=%d" % ID)
         self.ExporterTable("groupes", "IDactivite=%d" % ID)
         self.ExporterTable("agrements", "IDactivite=%d" % ID)
-        # Unités
+        # UnitÃ©s
         self.ExporterTable("unites", "IDactivite=%d" % ID)
         self.ExporterTable("unites_groupes", self.FormateCondition("IDunite", self.dictID["unites"]))
         self.ExporterTable("unites_incompat", self.FormateCondition("IDunite", self.dictID["unites"]))
-        # Unités de remplissage
+        # UnitÃ©s de remplissage
         self.ExporterTable("unites_remplissage", "IDactivite=%d" % ID)
         self.ExporterTable("unites_remplissage_unites", self.FormateCondition("IDunite_remplissage", self.dictID["unites_remplissage"]))
         # Calendrier
@@ -89,7 +89,7 @@ class Exporter():
         self.ExporterTable("combi_tarifs_unites", self.FormateCondition("IDtarif", self.dictID["tarifs"]))
         self.ExporterTable("tarifs_lignes", "IDactivite=%d" % ID)
 
-        # Correspondances spéciales
+        # Correspondances spÃ©ciales
         self.correspondances_speciales.append({"table" : "etiquettes", "champ" : "parent", "champ_reference" : "IDetiquette"})
         self.correspondances_speciales.append({"table" : "activites", "champ" : "psu_unite_prevision", "champ_reference" : "IDunite"})
         self.correspondances_speciales.append({"table" : "activites", "champ" : "psu_unite_presence", "champ_reference" : "IDunite"})
@@ -98,7 +98,7 @@ class Exporter():
 
 
     def ExporterTable(self, nomTable="", condition="", chainesListes=[], remplacement=None):
-        """ Exporter une table donnée """
+        """ Exporter une table donnÃ©e """
         getLst = self.GetListeChamps(nomTable)
         if not getLst:
             return
@@ -121,7 +121,7 @@ class Exporter():
                 nomChamp = listeColonnes[indexColonne][0]
                 typeChamp = listeColonnes[indexColonne][1]
                 
-                # Mémorisation de l'ID de la ligne
+                # MÃ©morisation de l'ID de la ligne
                 if nomChamp == champCle :
                     listeID.append(donnee)
                 
@@ -160,7 +160,7 @@ class Importer():
     def __init__(self, fichier=None, contenu=None):
         self.fichier = fichier
         
-        # Get Données
+        # Get DonnÃ©es
         if fichier != None :
             dictInfos = InfosFichier(self.fichier)
             self.categorie = dictInfos["categorie"]
@@ -171,7 +171,7 @@ class Importer():
     
     def DemandeChoix(self):
         listeContenu = self.GetNomContenu() 
-        dlg = wx.MultiChoiceDialog(None, _("Sélectionnez le contenu à importer :"), _("Importation"), listeContenu)
+        dlg = wx.MultiChoiceDialog(None, _("SÃ©lectionnez le contenu Ã  importer :"), _("Importation"), listeContenu)
         dlg.SetSelections(range(0, len(listeContenu)))
         if dlg.ShowModal() == wx.ID_OK :
             selections = dlg.GetSelections()
@@ -205,7 +205,7 @@ class Importer():
         del dlgAttente
 
     def GetTypesChamps(self, nomTable=''):
-        """ Récupération des types de champs de la table """
+        """ RÃ©cupÃ©ration des types de champs de la table """
         listeColonnes = self.DB.GetListeChamps2(nomTable)
         dictChamps = {}
         for nomChamp, typeChamp in listeColonnes :
@@ -214,12 +214,12 @@ class Importer():
         return dictChamps, champCle
 
     def Importer(self, listeTables=[], correspondances_speciales=[]):
-        """ Procédure d'importation """
+        """ ProcÃ©dure d'importation """
         # Importation des tables
         for nomTable, listeLignes, chainesListes in listeTables:
             self.ImporterTable(nomTable, listeLignes, chainesListes)
 
-        # MAJ des correspondances spéciales
+        # MAJ des correspondances spÃ©ciales
         for dictCorr in correspondances_speciales :
             table = dictCorr["table"]
             champ = dictCorr["champ"]
@@ -243,7 +243,7 @@ class Importer():
                             if nomChamp == champCle :
                                 newIDligne = self.dictID[champCle][valeur]
 
-                            # recherche le champ à remplacer
+                            # recherche le champ Ã  remplacer
                             if nomChamp == champ and valeur != None :
                                 if valeur in self.dictID[champ_reference] :
                                     valeur_remplacement = self.dictID[champ_reference][valeur]
@@ -257,7 +257,7 @@ class Importer():
     def ImporterTable(self, nomTable="", listeLignes=[], chainesListes=[]):
         if len(listeLignes) == 0 : return
         
-        # Récupère les types de champs
+        # RÃ©cupÃ¨re les types de champs
         dictTypesChamps, champCle = self.GetTypesChamps(nomTable)
 
         # Recherche le prochain ID
@@ -270,7 +270,7 @@ class Importer():
         listeBlobs = []
 
         for ligne in listeLignes :
-            # Récupération des valeurs
+            # RÃ©cupÃ©ration des valeurs
             dictDonnees = {}
             ancienID = None
             newID = prochainID
@@ -278,7 +278,7 @@ class Importer():
             for nomChamp, valeur in ligne.items() :
                 champExt = nomChamp
                 if 'ID' in champExt:
-                    #enlève le préfixe table
+                    #enlÃ¨ve le prÃ©fixe table
                     lstRad = nomChamp.split('ID')
                     champExt = nomChamp[len(lstRad[0]):]
 
@@ -297,13 +297,13 @@ class Importer():
                         if valeur in self.dictID[champExt] :
                             valeur = self.dictID[champExt][valeur]
 
-                    # Remplacement d'un champ 'parent' (Prévu pour les étiquettes dans les activités)
+                    # Remplacement d'un champ 'parent' (PrÃ©vu pour les Ã©tiquettes dans les activitÃ©s)
                     #if nomChamp == "parent" and valeur != None :
                     #    if self.dictID.has_key(champCle) :
                     #        if self.dictID[champCle].has_key(valeur) :
                     #            valeur = self.dictID[champCle][valeur]
 
-                    # Chaîne de liste
+                    # ChaÃ®ne de liste
                     for nomChampChaine, champRemplacement, separateur in chainesListes :
                         if nomChamp == nomChampChaine :
                             if valeur == None or champRemplacement == None :
@@ -318,13 +318,13 @@ class Importer():
                                     listeTemp.append(str(donnee))
                                 valeur = separateur.join(listeTemp)
                             
-                    # Mémorisation des valeurs
+                    # MÃ©morisation des valeurs
                     if nomChamp != champCle or not newID:
                         dictDonnees[nomChamp] = valeur
                         if nomChamp not in liste_champs :
                             liste_champs.append(nomChamp)
 
-            # Formatage des données pour executermany
+            # Formatage des donnÃ©es pour executermany
             listeDonnees = []
             for nomChamp in liste_champs :
                 if nomChamp in dictDonnees :
@@ -333,7 +333,7 @@ class Importer():
             # Enregistrement
             liste_ajouts.append(listeDonnees)
 
-            # Mémorisation de L'ID dans la table des correspondances
+            # MÃ©morisation de L'ID dans la table des correspondances
             if (champCle in self.dictID) == False :
                 self.dictID[champCle] = {}
             if newID != None:
@@ -343,7 +343,7 @@ class Importer():
                     prochainID += 1
             index_ligne += 1
 
-        # Executermany sur toute la table à importer
+        # Executermany sur toute la table Ã  importer
         texteChampsTemp = ", ".join(liste_champs)
         listeInterrogations = []
         for champ in liste_champs :
@@ -352,7 +352,7 @@ class Importer():
 
         self.DB.Executermany("INSERT INTO %s (%s) VALUES (%s)" % (nomTable, texteChampsTemp, texteInterrogations), liste_ajouts, commit=True)
 
-        # Enregistrement des blobs à part
+        # Enregistrement des blobs Ã  part
         for dictblob in listeBlobs :
             self.DB.MAJimage(table=dictblob["table"], key=dictblob["champCle"], IDkey=dictblob["newID"], blobImage=dictblob["valeur"], nomChampBlob=dictblob["nomChamp"])
 
@@ -361,14 +361,14 @@ class Importer():
     def ImporterTable_methodelente(self, nomTable="", listeLignes=[], chainesListes=[]):
         if len(listeLignes) == 0 : return
 
-        # Récupère les types de champs
+        # RÃ©cupÃ¨re les types de champs
         dictTypesChamps, champCle = self.GetTypesChamps(nomTable)
 
         # Duplique les lignes
         index_ligne = 0
         for ligne in listeLignes :
 
-            # Récupération des valeurs
+            # RÃ©cupÃ©ration des valeurs
             listeDonnees = []
             dictBlobs = {}
             ancienID = None
@@ -389,13 +389,13 @@ class Importer():
                         if valeur in self.dictID[nomChamp] :
                             valeur = self.dictID[nomChamp][valeur]
 
-                    # Remplacement d'un champ 'parent' (Prévu pour les étiquettes dans les activités)
+                    # Remplacement d'un champ 'parent' (PrÃ©vu pour les Ã©tiquettes dans les activitÃ©s)
                     # if nomChamp == "parent" and valeur != None :
                     #     if self.dictID.has_key(champCle) :
                     #         if self.dictID[champCle].has_key(valeur) :
                     #             valeur = self.dictID[champCle][valeur]
 
-                    # Chaîne de liste
+                    # ChaÃ®ne de liste
                     for nomChampChaine, champRemplacement, separateur in chainesListes :
                         if nomChamp == nomChampChaine :
                             if valeur == None or champRemplacement == None :
@@ -410,18 +410,18 @@ class Importer():
                                     listeTemp.append(str(donnee))
                                 valeur = separateur.join(listeTemp)
 
-                    # Mémorisation des valeurs
+                    # MÃ©morisation des valeurs
                     if nomChamp != champCle :
                         listeDonnees.append((nomChamp, valeur))
 
             # Enregistrement
             newID = self.DB.ReqInsert(nomTable, listeDonnees)
 
-            # Enregistrement des blobs à part
+            # Enregistrement des blobs Ã  part
             for nomChampBlob, blob in dictBlobs.items() :
                 self.DB.MAJimage(table=nomTable, key=champCle, IDkey=newID, blobImage=blob, nomChampBlob=nomChampBlob)
 
-            # Mémorisation de L'ID dans la table des correspondances
+            # MÃ©morisation de L'ID dans la table des correspondances
             if (champCle in self.dictID) == False :
                 self.dictID[champCle] = {}
             self.dictID[champCle][ancienID] = newID
@@ -442,7 +442,7 @@ if __name__ == "__main__":
     
     # print "Exportation..."
     # exportation = Exporter(categorie="activite")
-    # exportation.Ajouter(ID=2, nom=_("Activité1"))
+    # exportation.Ajouter(ID=2, nom=_("ActivitÃ©1"))
     # exportation.Enregistrer(fichier="Tests/test.npa")
 
     # print "Importation..."

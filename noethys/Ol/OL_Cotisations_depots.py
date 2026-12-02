@@ -1,7 +1,7 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
-# Application :    Noethys, gestion multi-activités
+# Application :    Noethys, gestion multi-activitÃ©s
 # Site internet :  www.noethys.com
 # Auteur:           Ivan LUCAS
 # Copyright:       (c) 2010-11 Ivan LUCAS
@@ -26,7 +26,7 @@ from Ctrl.CTRL_ObjectListView import FastObjectListView, ColumnDefn, Filter, CTR
     
 class ListView(FastObjectListView):
     def __init__(self, *args, **kwds):
-        # Récupération des paramètres perso
+        # RÃ©cupÃ©ration des paramÃ¨tres perso
         self.inclus = kwds.pop("inclus", True)
         self.selectionPossible = kwds.pop("selectionPossible", True)
         self.selectionID = None
@@ -54,9 +54,9 @@ class ListView(FastObjectListView):
     def Deplacer(self):
         if len(self.Selection()) == 0 :
             if self.inclus == True :
-                message = _("Vous devez d'abord sélectionner une cotisation à retirer du dépôt !")
+                message = _("Vous devez d'abord sÃ©lectionner une cotisation Ã  retirer du dÃ©pÃ´t !")
             else:
-                message = _("Vous devez d'abord sélectionner une cotisation disponible à ajouter au dépôt !")
+                message = _("Vous devez d'abord sÃ©lectionner une cotisation disponible Ã  ajouter au dÃ©pÃ´t !")
             dlg = wx.MessageDialog(self, message, _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
@@ -91,7 +91,7 @@ class ListView(FastObjectListView):
         self.evenRowsBackColor = wx.Colour(255, 255, 255)
         self.useExpansionColumn = True
         
-        # Préparation de la listeImages
+        # PrÃ©paration de la listeImages
         imgOk = self.AddNamedImages("ok", wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Ok.png"), wx.BITMAP_TYPE_PNG))
         imgPasOk = self.AddNamedImages("pasok", wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Interdit.png"), wx.BITMAP_TYPE_PNG))
         
@@ -105,7 +105,7 @@ class ListView(FastObjectListView):
         
         def FormateDate(dateDD):
             if dateDD == None : return ""
-            if dateDD == "2999-01-01" : return _("Illimitée")
+            if dateDD == "2999-01-01" : return _("IllimitÃ©e")
             date = str(dateDD)
             text = str(date[8:10]) + "/" + str(date[5:7]) + "/" + str(date[:4])
             return text
@@ -122,15 +122,15 @@ class ListView(FastObjectListView):
             ColumnDefn(_("Famille"), 'left', 130, "nomTitulaires", typeDonnee="texte"),
             ColumnDefn(_("Individu"), 'left', 130, "individu", typeDonnee="texte"),
             ColumnDefn(_("Nom"), 'left', 270, "nomCotisation", typeDonnee="texte"),
-            ColumnDefn(_("Numéro"), 'left', 80, "numero", typeDonnee="texte"),
-            ColumnDefn(_("Création carte"), 'left', 100, "date_creation_carte", typeDonnee="date", stringConverter=FormateDate, imageGetter=GetImageCreation),
-            ColumnDefn(_("Activités"), 'left', 150, "activitesStr"),
+            ColumnDefn(_("NumÃ©ro"), 'left', 80, "numero", typeDonnee="texte"),
+            ColumnDefn(_("CrÃ©ation carte"), 'left', 100, "date_creation_carte", typeDonnee="date", stringConverter=FormateDate, imageGetter=GetImageCreation),
+            ColumnDefn(_("ActivitÃ©s"), 'left', 150, "activitesStr"),
             ColumnDefn(_("Notes"), 'left', 150, "observations"),
             ]
         
         self.SetColumns(liste_Colonnes)
         if self.inclus == True :
-            self.SetEmptyListMsg(_("Aucune cotisation dans ce dépôt"))
+            self.SetEmptyListMsg(_("Aucune cotisation dans ce dÃ©pÃ´t"))
         else:
             self.SetEmptyListMsg(_("Aucune cotisation disponible"))
         self.SetEmptyListMsgFont(wx.FFont(11, wx.DEFAULT, False, "Tekton"))
@@ -142,7 +142,7 @@ class ListView(FastObjectListView):
         self.labelParametres = labelParametres
         self.InitModel(tracks)
         self.InitObjectListView()
-        # Sélection d'un item
+        # SÃ©lection d'un item
         if selectionTrack != None :
             self.SelectObject(selectionTrack, deselectOthers=True, ensureVisible=True)
             if self.GetSelectedObject() == None :
@@ -162,7 +162,7 @@ class ListView(FastObjectListView):
             noSelection = False
             ID = self.Selection()[0].IDcotisation
                 
-        # Création du menu contextuel
+        # CrÃ©ation du menu contextuel
         menuPop = UTILS_Adaptations.Menu()
 
 ##        # Item Modifier
@@ -184,7 +184,7 @@ class ListView(FastObjectListView):
 ##        menuPop.AppendSeparator()
     
         # Item Apercu avant impression
-        item = wx.MenuItem(menuPop, 40, _("Aperçu avant impression"))
+        item = wx.MenuItem(menuPop, 40, _("AperÃ§u avant impression"))
         bmp = wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Apercu.png"), wx.BITMAP_TYPE_PNG)
         item.SetBitmap(bmp)
         menuPop.AppendItem(item)
@@ -218,7 +218,7 @@ class ListView(FastObjectListView):
 
     def Impression(self, mode="preview"):
         if self.donnees == None or len(self.donnees) == 0 :
-            dlg = wx.MessageDialog(self, _("Il n'y a aucune donnée à imprimer !"), _("Erreur"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Il n'y a aucune donnÃ©e Ã  imprimer !"), _("Erreur"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return
@@ -247,7 +247,7 @@ class ListView(FastObjectListView):
 
     def Modifier(self, event):
         if len(self.Selection()) == 0 :
-            dlg = wx.MessageDialog(self, _("Vous n'avez sélectionné aucune cotisation à modifier dans la liste !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Vous n'avez sÃ©lectionnÃ© aucune cotisation Ã  modifier dans la liste !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return
@@ -264,7 +264,7 @@ class ListView(FastObjectListView):
 
     def Supprimer(self, event):
         if len(self.Selection()) == 0 :
-            dlg = wx.MessageDialog(self, _("Vous n'avez sélectionné aucune cotisation à supprimer dans la liste"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Vous n'avez sÃ©lectionnÃ© aucune cotisation Ã  supprimer dans la liste"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return

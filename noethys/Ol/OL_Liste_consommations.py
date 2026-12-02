@@ -1,7 +1,7 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
-# Application :    Noethys, gestion multi-activités
+# Application :    Noethys, gestion multi-activitÃ©s
 # Site internet :  www.noethys.com
 # Auteur:          Ivan LUCAS
 # Copyright:       (c) 2010-20 Ivan LUCAS
@@ -19,7 +19,7 @@ from Utils import UTILS_Utilisateurs
 from Utils import UTILS_Gestion
 from Utils import UTILS_Config
 from Utils import UTILS_Titulaires
-SYMBOLE = UTILS_Config.GetParametre("monnaie_symbole", "¤")
+SYMBOLE = UTILS_Config.GetParametre("monnaie_symbole", "â‚¬")
 from Utils import UTILS_Interface, UTILS_Dates
 from Ctrl.CTRL_ObjectListView import FastObjectListView, ColumnDefn, Filter, CTRL_Outils, PanelAvecFooter
 from Utils.UTILS_Decimal import FloatToDecimal as FloatToDecimal
@@ -48,7 +48,7 @@ class Track(object):
         self.label_prestation = donnees[16]
         self.montant_prestation = donnees[17]
 
-        # Récupération du nom des titulaires
+        # RÃ©cupÃ©ration du nom des titulaires
         try :
             self.nomTitulaires = self.parent.dict_titulaires[self.IDfamille]["titulairesSansCivilite"]
         except :
@@ -58,7 +58,7 @@ class Track(object):
     
 class ListView(FastObjectListView):
     def __init__(self, *args, **kwds):
-        # Récupération des paramètres perso
+        # RÃ©cupÃ©ration des paramÃ¨tres perso
         self.selectionID = None
         self.selectionTrack = None
         self.criteres = ""
@@ -79,7 +79,7 @@ class ListView(FastObjectListView):
         self.donnees = self.GetTracks()
 
     def GetTracks(self):
-        """ Récupération des données """
+        """ RÃ©cupÃ©ration des donnÃ©es """
         criteres = ""
 
         # Filtres
@@ -134,17 +134,17 @@ class ListView(FastObjectListView):
                 return UTILS_Dates.DateEngFr(str(dateDD))
 
         def Formate_forfait(forfait):
-            if forfait == 1: return "Forfait non verrouillé"
-            if forfait == 2: return "Forfait verrouillé"
+            if forfait == 1: return "Forfait non verrouillÃ©"
+            if forfait == 2: return "Forfait verrouillÃ©"
             return ""
 
         def FormateEtat(etat):
-            if etat == "reservation": return _("Réservation")
+            if etat == "reservation": return _("RÃ©servation")
             if etat == "attente": return _("Attente")
             if etat == "refus": return _("Refus")
-            if etat == "present": return _("Présent")
-            if etat == "absentj": return _("Absence justifiée")
-            if etat == "absenti": return _("Absence injustifiée")
+            if etat == "present": return _("PrÃ©sent")
+            if etat == "absentj": return _("Absence justifiÃ©e")
+            if etat == "absenti": return _("Absence injustifiÃ©e")
 
         def FormateMontant(montant):
             if montant == None : return ""
@@ -153,18 +153,18 @@ class ListView(FastObjectListView):
         liste_Colonnes = [
             ColumnDefn(_("ID"), "left", 0, "IDconso", typeDonnee="entier"),
             ColumnDefn(_("Date"), 'left', 90, "date", typeDonnee="date", stringConverter=FormateDateCourt),
-            ColumnDefn(_("Activité"), 'left', 120, "nom_activite", typeDonnee="texte"),
-            ColumnDefn(_("Unité"), 'left', 100, "nom_unite", typeDonnee="texte"),
+            ColumnDefn(_("ActivitÃ©"), 'left', 120, "nom_activite", typeDonnee="texte"),
+            ColumnDefn(_("UnitÃ©"), 'left', 100, "nom_unite", typeDonnee="texte"),
             ColumnDefn(_("Etat"), 'left', 100, "etat", typeDonnee="texte", stringConverter=FormateEtat),
             ColumnDefn(_("Groupe"), 'left', 100, "nom_groupe", typeDonnee="texte"),
             ColumnDefn(_("Nom"), 'left', 120, "nom", typeDonnee="texte"),
-            ColumnDefn(_("Prénom"), 'left', 120, "prenom", typeDonnee="texte"),
+            ColumnDefn(_("PrÃ©nom"), 'left', 120, "prenom", typeDonnee="texte"),
             ColumnDefn(_("Famille"), 'left', 160, "nomTitulaires", typeDonnee="texte"),
             ColumnDefn(_("Date de saisie"), 'left', 90, "date", typeDonnee="date_saisie", stringConverter=FormateDateCourt),
-            ColumnDefn(_("Début"), 'left', 60, "heure_debut", typeDonnee="texte"),
+            ColumnDefn(_("DÃ©but"), 'left', 60, "heure_debut", typeDonnee="texte"),
             ColumnDefn(_("Fin"), 'left', 60, "heure_fin", typeDonnee="texte"),
             ColumnDefn(_("Forfait"), 'left', 100, "forfait", typeDonnee="texte", stringConverter=Formate_forfait),
-            ColumnDefn(_("Evénement"), 'left', 110, "evenement", typeDonnee="texte"),
+            ColumnDefn(_("EvÃ©nement"), 'left', 110, "evenement", typeDonnee="texte"),
             ColumnDefn(_("IDprestation"), "left", 80, "IDprestation", typeDonnee="entier"),
             ColumnDefn(_("Label prestation"), 'left', 140, "label_prestation", typeDonnee="texte"),
             ColumnDefn(_("Montant prestation"), 'left', 120, "montant_prestation", typeDonnee="montant", stringConverter=FormateMontant),
@@ -185,7 +185,7 @@ class ListView(FastObjectListView):
             self.selectionTrack = None
         self.InitModel()
         self.InitObjectListView()
-        # Sélection d'un item
+        # SÃ©lection d'un item
         if self.selectionTrack != None :
             self.SelectObject(self.selectionTrack, deselectOthers=True, ensureVisible=True)
         self.selectionID = None
@@ -204,7 +204,7 @@ class ListView(FastObjectListView):
             noSelection = False
             ID = self.Selection()[0].IDconso
                 
-        # Création du menu contextuel
+        # CrÃ©ation du menu contextuel
         menuPop = UTILS_Adaptations.Menu()
 
         # Item Supprimer
@@ -216,7 +216,7 @@ class ListView(FastObjectListView):
 
         menuPop.AppendSeparator()
     
-        # Génération automatique des fonctions standards
+        # GÃ©nÃ©ration automatique des fonctions standards
         self.GenerationContextMenu(menuPop, dictParametres=self.GetParametresImpression())
 
         self.PopupMenu(menuPop)
@@ -234,26 +234,26 @@ class ListView(FastObjectListView):
 
     def Supprimer(self, event):
         if len(self.Selection()) == 0 :
-            dlg = wx.MessageDialog(self, _("Vous n'avez sélectionné aucune consommation à supprimer dans la liste !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Vous n'avez sÃ©lectionnÃ© aucune consommation Ã  supprimer dans la liste !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return
         track = self.Selection()[0]
 
-        # Vérifie l'état
+        # VÃ©rifie l'Ã©tat
         if track.etat in ("present", "absenti", "absentj"):
-            dlg = wx.MessageDialog(self, _("Cette consommation ne peut pas être supprimée car elle a déjà été pointée !"), _("Suppression impossible"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Cette consommation ne peut pas Ãªtre supprimÃ©e car elle a dÃ©jÃ  Ã©tÃ© pointÃ©e !"), _("Suppression impossible"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return
 
-        # Vérifie que le règlement n'est pas dans une période de gestion
+        # VÃ©rifie que le rÃ¨glement n'est pas dans une pÃ©riode de gestion
         gestion = UTILS_Gestion.Gestion(None)
         if gestion.Verification("consommations", track.date) == False: return False
 
-        # Demande confirmation si prestation associée
+        # Demande confirmation si prestation associÃ©e
         if track.IDprestation:
-            dlg = wx.MessageDialog(self, _("Attention, cette consommation est associée à la prestation ID%d %s. Cette prestation ne sera pas supprimée automatiquement. Souhaitez-vous tout de même continuer ?") % (track.IDprestation, track.label_prestation), _("Avertissement"), wx.YES_NO|wx.NO_DEFAULT|wx.CANCEL|wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Attention, cette consommation est associÃ©e Ã  la prestation ID%d %s. Cette prestation ne sera pas supprimÃ©e automatiquement. Souhaitez-vous tout de mÃªme continuer ?") % (track.IDprestation, track.label_prestation), _("Avertissement"), wx.YES_NO|wx.NO_DEFAULT|wx.CANCEL|wx.ICON_EXCLAMATION)
             if dlg.ShowModal() != wx.ID_YES:
                 return False
 
@@ -263,7 +263,7 @@ class ListView(FastObjectListView):
             DB = GestionDB.DB()
             DB.ReqDEL("consommations", "IDconso", track.IDconso)
             DB.Close()
-            # Mémorise l'action dans l'historique
+            # MÃ©morise l'action dans l'historique
             UTILS_Historique.InsertActions([{
                 "IDfamille": track.IDfamille,
                 "IDcategorie": 10,

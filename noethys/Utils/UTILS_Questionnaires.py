@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
 # Application :    Noethys branche Matthania
 # Site internet :  www.noethys.com
@@ -168,7 +168,7 @@ class Questionnaires():
 
 
     def GetReponses(self, type="individu"):
-        """ Récupération des réponses des questionnaires """
+        """ RÃ©cupÃ©ration des rÃ©ponses des questionnaires """
         # Importation des questions
         DB = GestionDB.DB()
         req = """SELECT IDreponse, questionnaire_reponses.IDquestion, IDindividu, IDfamille, reponse, 
@@ -179,7 +179,7 @@ class Questionnaires():
         WHERE questionnaire_categories.type='%s'
         %s
         ;""" %(type,self.conditionFamille)
-        ret = DB.ExecuterReq(req, MsgBox="UTILS_Questionnaires.GetRéponses")
+        ret = DB.ExecuterReq(req, MsgBox="UTILS_Questionnaires.GetRÃ©ponses")
         listeReponses = DB.ResultatReq()
         DB.Close() 
         
@@ -188,13 +188,13 @@ class Questionnaires():
             filtre = self.GetFiltre(controle)
             if filtre != None :
                 
-                # Formatage de la réponse
+                # Formatage de la rÃ©ponse
                 if reponse == None :
                     texteReponse = ""
                 else :
                     texteReponse = self.FormatageReponse(reponse, controle)
 
-                # Mémorisation
+                # MÃ©morisation
                 if IDindividu != None :
                     ID = IDindividu
                 elif IDfamille != None :
@@ -215,7 +215,7 @@ class Questionnaires():
         LEFT JOIN questionnaire_questions ON questionnaire_questions.IDquestion = questionnaire_reponses.IDquestion
         WHERE questionnaire_reponses.IDquestion=%d AND (IDindividu=%d OR IDfamille=%d)
         ;""" % (IDquestion, IDindividu, IDfamille)
-        DB.ExecuterReq(req, MsgBox="UTILS_Questionnaires.GetRéponse2")
+        DB.ExecuterReq(req, MsgBox="UTILS_Questionnaires.GetRÃ©ponse2")
         listeReponses = DB.ResultatReq()
         DB.Close() 
         if len(listeReponses) == 0 :
@@ -225,7 +225,7 @@ class Questionnaires():
         filtre = self.GetFiltre(controle)
         texteReponse = None
         if filtre != None :
-            # Formatage de la réponse
+            # Formatage de la rÃ©ponse
             if reponse == None :
                 texteReponse = ""
             else :
@@ -233,7 +233,7 @@ class Questionnaires():
         return texteReponse
 
 class ChampsEtReponses():
-    """ Retourne une donnée de type "{QUESTION_24}" = valeur """
+    """ Retourne une donnÃ©e de type "{QUESTION_24}" = valeur """
     def __init__(self, type="individu",lstIDfamilles=[]):
         Q = Questionnaires(lstIDfamilles=lstIDfamilles)
         self.listeQuestions = Q.GetQuestions(type=type)

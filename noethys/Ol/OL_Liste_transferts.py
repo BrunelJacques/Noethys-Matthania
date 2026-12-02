@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
 # Application :    Noethys branche Matthania
 # Site internet :  www.noethys.com
@@ -67,7 +67,7 @@ class ListView(FastObjectListView):
         self.donnees = self.GetTracks()
 
     def GetTracks(self):
-        """ Récupération des données groupées par date de transfert"""
+        """ RÃ©cupÃ©ration des donnÃ©es groupÃ©es par date de transfert"""
         DB = GestionDB.DB()        
 
         """     CALCULS DES MONTANTS COMPTA PAR DATE DE TRANSFERTS      """
@@ -76,11 +76,11 @@ class ListView(FastObjectListView):
         self.dateDeb, self.dateFin = DB.GetExercice(self.dateFin, alertes=True, approche=True)
         strDateMin = str(self.dateDeb)
         strDateMax = str(self.dateFin)
-        # conditions de ruptures sur dates d'écritures
+        # conditions de ruptures sur dates d'Ã©critures
         jusquAN = "< '%s'"%strDateMin
         avant = "BETWEEN '%s' AND '%s'" %(strDateMin, strDateMax)
         apres = "> '%s'" %strDateMax
-        lstConditions = [(0,"Exercices précédents",jusquAN),
+        lstConditions = [(0,"Exercices prÃ©cÃ©dents",jusquAN),
                          (1,"Exercice %s"%strDateMax[:4],avant),
                          (2,"Ecritures post %s"%DateEngDateFr(strDateMax),apres)]
         
@@ -90,11 +90,11 @@ class ListView(FastObjectListView):
                     "reglements": 0.0,
                     "mvt":0.0,
                     "cumul":0.0}
-        # déroulé des trois périodes de ruptures 
+        # dÃ©roulÃ© des trois pÃ©riodes de ruptures 
         for rupture, lblCondition, condition in lstConditions:
             dictTransferts[(rupture,"")] = copy.deepcopy(dictVide)
             dictTransferts[(rupture, "")]["transfert"]: lblCondition
-            # Lecture des prestations hors 'conso' et transférées
+            # Lecture des prestations hors 'conso' et transfÃ©rÃ©es
             req = """SELECT compta,Sum(montant)
             FROM prestations
             WHERE (categorie NOT LIKE 'conso%%') 
@@ -116,7 +116,7 @@ class ListView(FastObjectListView):
                 dictTransferts[labels]["prestations"] = montant
                 dictTransferts[labels]["reglements"] = 0.00
 
-            # Lecture des transports sur les pièces factures
+            # Lecture des transports sur les piÃ¨ces factures
             req = """SELECT matPieces.pieComptaFac, Sum(matPieces.piePrixTranspAller), Sum(matPieces.piePrixTranspRetour)
                     FROM matPieces
                     WHERE (matPieces.pieComptaFac IS NOT NULL) AND matPieces.pieDateFacturation %s
@@ -136,7 +136,7 @@ class ListView(FastObjectListView):
                     dictTransferts[labels]["transfert"] = transfert
                 dictTransferts[labels]["prestations"] += montant
 
-            # Lecture des lignes des pièces factures
+            # Lecture des lignes des piÃ¨ces factures
             req = """SELECT matPieces.pieComptaFac, Sum(matPiecesLignes.ligMontant)
                     FROM (  matPieces
                             LEFT JOIN matPiecesLignes ON matPieces.pieIDnumPiece = matPiecesLignes.ligIDnumPiece)
@@ -219,13 +219,13 @@ class ListView(FastObjectListView):
                 if not labels in dictTransferts:
                     dictTransferts[labels] = copy.deepcopy(dictVide)
                     dictTransferts[labels]["transfert"] = transfert
-                # Analyse des opérations
+                # Analyse des opÃ©rations
                 dictTransferts[labels]["reglements"] += montant
         dictTransferts[(99,"")] = copy.deepcopy(dictVide)
 
         """     REPRISE SUR RUPTURES PUIS PAR DATE TRANSFERTS     """
 
-        #calcul ID et génération lignes et calcul des cumuls
+        #calcul ID et gÃ©nÃ©ration lignes et calcul des cumuls
         listeListeView = []
         cumul = 0.00
         noLigne = 1
@@ -236,7 +236,7 @@ class ListView(FastObjectListView):
         for (rupture,transfert) in sorted(lstKeys):
             if rupture == 0:
                 if transfert == "":
-                    # pour l'antérieur on ne cumule que le transféré
+                    # pour l'antÃ©rieur on ne cumule que le transfÃ©rÃ©
                     #dictAnteNoTrans = dictTransferts[(rupture,transfert)]
                     continue
                 else:
@@ -249,7 +249,7 @@ class ListView(FastObjectListView):
             if rupture != oldRupture:
                 oldTransfert = lstConditions[oldRupture][1]
                 if oldRupture == 0:
-                    # pose l'antérieur sur une seule ligne
+                    # pose l'antÃ©rieur sur une seule ligne
                     dictAnterieur["transfert"] = oldTransfert
                     dictAnterieur["noLigne"] = noLigne
                     cumul += dictAnterieur["mvt"]
@@ -259,15 +259,15 @@ class ListView(FastObjectListView):
                     #dictTransferts[(oldRupture, "")] = dictAnteNoTrans
                 dictNoTrans = dictTransferts[(oldRupture, "")]
                 dictNoTrans["mvt"] = dictNoTrans["prestations"] - dictNoTrans["reglements"]
-                # pose le non transféré groupé de la rupture
+                # pose le non transfÃ©rÃ© groupÃ© de la rupture
                 if dictNoTrans["mvt"] != 0.0:
-                    dictNoTrans["transfert"] = "Non transféré %s"%oldTransfert
+                    dictNoTrans["transfert"] = "Non transfÃ©rÃ© %s"%oldTransfert
                     dictNoTrans["noLigne"] = noLigne
                     #cumul += dictNoTrans["mvt"]
                     dictNoTrans["cumul"] = cumul
                     listeListeView.append(Track(dictNoTrans))
                     noLigne += 1
-                # pose une ligne séparation
+                # pose une ligne sÃ©paration
                 if rupture < 3:
                     track = TrackSepare(lstConditions[rupture][1], noLigne)
                     listeListeView.append(track)
@@ -275,7 +275,7 @@ class ListView(FastObjectListView):
                 oldRupture = rupture
                 
             if transfert == "":
-                # le non transféré sera repris au changement de rupture
+                # le non transfÃ©rÃ© sera repris au changement de rupture
                 continue
             dictTrans = dictTransferts[(rupture,transfert)]
             dictTrans["noLigne"] = noLigne
@@ -296,7 +296,7 @@ class ListView(FastObjectListView):
         recordset = DB.ResultatReq()
         lastReglement = recordset[0][0]
         strLastReglement = DateEngDateFr(lastReglement)
-        track = TrackSepare("Dernier dépôt transféré: %s"%strLastReglement,noLigne)
+        track = TrackSepare("Dernier dÃ©pÃ´t transfÃ©rÃ©: %s"%strLastReglement,noLigne)
         listeListeView.append(track)
         noLigne += 1
 
@@ -330,9 +330,9 @@ class ListView(FastObjectListView):
             ColumnDefn("Ligne", "left", 45, "noLigne", typeDonnee="entier", stringConverter=FormateEntier),
             ColumnDefn("Transferts", "left", 200, "transfert", typeDonnee="texte", stringConverter=FormateDate),
             ColumnDefn(_("Prestations"), 'right', 90, "prestations", typeDonnee="montant", stringConverter=FormateMontant,),
-            ColumnDefn(_("Règlements"), 'right', 90, "reglements", typeDonnee="montant", stringConverter=FormateMontant),
+            ColumnDefn(_("RÃ¨glements"), 'right', 90, "reglements", typeDonnee="montant", stringConverter=FormateMontant),
             ColumnDefn(_("Mvt Clients"), "right", 90, "mvt", typeDonnee="montant", stringConverter=FormateMontant),
-            ColumnDefn(_("Transféré"), "right", 120, "cumul", typeDonnee="montant", stringConverter=FormateMontant),
+            ColumnDefn(_("TransfÃ©rÃ©"), "right", 120, "cumul", typeDonnee="montant", stringConverter=FormateMontant),
             ]
 
         self.SetColumns(liste_Colonnes)
@@ -345,7 +345,7 @@ class ListView(FastObjectListView):
         self.Freeze()
         self.InitModel()
         self.InitObjectListView()
-        # Sélection d'un item
+        # SÃ©lection d'un item
         if track != None :
             self.SelectObject(track, deselectOthers=True, ensureVisible=True)
         # MAJ listctrl
@@ -363,14 +363,14 @@ class ListView(FastObjectListView):
             noSelection = False
             ID = self.Selection()[0].noLigne
                 
-        # Création du menu contextuel
+        # CrÃ©ation du menu contextuel
         menuPop = wx.Menu()
 
 
         menuPop.AppendSeparator()
     
         # Item Apercu avant impression
-        item = wx.MenuItem(menuPop, 40, _("Aperçu avant impression"))
+        item = wx.MenuItem(menuPop, 40, _("AperÃ§u avant impression"))
         bmp = wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Apercu.png"), wx.BITMAP_TYPE_PNG)
         item.SetBitmap(bmp)
         menuPop.Append(item)

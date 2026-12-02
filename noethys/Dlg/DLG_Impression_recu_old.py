@@ -1,7 +1,7 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
-# Application :    Noethys, gestion multi-activités
+# Application :    Noethys, gestion multi-activitÃ©s
 # Site internet :  www.noethys.com
 # Auteur:           Ivan LUCAS
 # Copyright:       (c) 2010-11 Ivan LUCAS
@@ -16,7 +16,7 @@ from Ctrl import CTRL_Bouton_image
 import datetime
 import wx.grid as gridlib
 from Utils import UTILS_Config
-SYMBOLE = UTILS_Config.GetParametre("monnaie_symbole", "¤")
+SYMBOLE = UTILS_Config.GetParametre("monnaie_symbole", "â‚¬")
 
 from Ctrl import CTRL_Bandeau
 from Ctrl import CTRL_Choix_modele
@@ -40,10 +40,10 @@ from Utils.UTILS_Dates import DateEngEnDateDD, DateEngFr, DateFrEng, DateComplet
 DICT_CIVILITES = Civilites.GetDictCivilites()
 
 LISTE_DONNEES = [
-    { "nom" : _("Reçu"), "champs" : [
-        { "code" : "numero", "label" : _("Numéro")},
-        { "code" : "date", "label" : _("Date d'édition")},
-        { "code" : "lieu", "label" : _("Lieu d'édition")},
+    { "nom" : _("ReÃ§u"), "champs" : [
+        { "code" : "numero", "label" : _("NumÃ©ro")},
+        { "code" : "date", "label" : _("Date d'Ã©dition")},
+        { "code" : "lieu", "label" : _("Lieu d'Ã©dition")},
         ] },
     { "nom" : _("Destinataire"), "champs" : [
         { "code" : "nom", "label" : "Nom"}, 
@@ -51,12 +51,12 @@ LISTE_DONNEES = [
         { "code" : "ville", "label" : "CP + Ville"},
         ] },
     { "nom" : _("Organisme"), "champs" : [
-        { "code" : "siret", "label" : _("Numéro SIRET")},
+        { "code" : "siret", "label" : _("NumÃ©ro SIRET")},
         { "code" : "ape", "label" : "Code APE"}, 
         ] },
     ]
 
-TEXTE_INTRO = "Je soussigné{GENRE} {NOM}, {FONCTION}, certifie avoir reçu pour la famille de {FAMILLE} la somme de {MONTANT}."
+TEXTE_INTRO = "Je soussignÃ©{GENRE} {NOM}, {FONCTION}, certifie avoir reÃ§u pour la famille de {FAMILLE} la somme de {MONTANT}."
 
 DICT_DONNEES = {}
 
@@ -118,7 +118,7 @@ class CTRL_Signataires(wx.ComboBox):
         return self.dictSignataires[index]["ID"]
     
     def GetInfos(self):
-        """ Récupère les infos sur le signataire sélectionné """
+        """ RÃ©cupÃ¨re les infos sur le signataire sÃ©lectionnÃ© """
         index = self.GetSelection()
         if index == -1 :
             txt = self.GetValue()
@@ -154,7 +154,7 @@ class CTRL_Donnees(gridlib.Grid):
             for dictChamp in dictCategorie["champs"] :
                 nbreLignes += 1
         
-        # Création de la grille
+        # CrÃ©ation de la grille
         self.CreateGrid(nbreLignes, 2)
         self.SetColSize(0, 150)
         self.SetColSize(1, 330)
@@ -163,12 +163,12 @@ class CTRL_Donnees(gridlib.Grid):
         self.SetRowLabelSize(1)
         self.SetColLabelSize(1)
         
-        # Remplissage avec les données
+        # Remplissage avec les donnÃ©es
         key = 0
         for dictCategorie in LISTE_DONNEES :
             nomCategorie = dictCategorie["nom"]
             
-            # Création d'une ligne CATEGORIE
+            # CrÃ©ation d'une ligne CATEGORIE
             self.SetRowLabelValue(key, "")
             self.SetCellFont(key, 0, wx.Font(8, wx.DEFAULT , wx.NORMAL, wx.BOLD))
             self.SetCellBackgroundColour(key, 0, "#C5DDFA")
@@ -182,7 +182,7 @@ class CTRL_Donnees(gridlib.Grid):
             
             key += 1
             
-            # Création d'une ligne de données
+            # CrÃ©ation d'une ligne de donnÃ©es
             for dictChamp in dictCategorie["champs"] :
                 code = dictChamp["code"]
                 label = dictChamp["label"]
@@ -194,14 +194,14 @@ class CTRL_Donnees(gridlib.Grid):
                 # Entete de ligne
                 self.SetRowLabelValue(key, "")
                 
-                # Création de la cellule LABEL
+                # CrÃ©ation de la cellule LABEL
                 self.SetCellValue(key, 0, label)
                 self.SetCellBackgroundColour(key, 0, "#EEF4FB")
                 self.SetReadOnly(key, 0, True)
                 self.SetCellAlignment(key, 0, wx.ALIGN_CENTRE, wx.ALIGN_CENTRE)
                 self.SetCellValue(key, 1, valeur)
             
-                # Mémorisation dans le dictionnaire des données
+                # MÃ©morisation dans le dictionnaire des donnÃ©es
                 self.dictCodes[key] = code
                 key += 1
             
@@ -210,7 +210,7 @@ class CTRL_Donnees(gridlib.Grid):
         self.moveTo = (1, 1)
 
     def OnCellChange(self, evt):
-        # Modification de la valeur dans le dict de données
+        # Modification de la valeur dans le dict de donnÃ©es
         numRow = evt.GetRow()
         valeur = self.GetCellValue(numRow, 1)
         code = self.dictCodes[numRow]
@@ -233,10 +233,10 @@ class CTRL_Donnees(gridlib.Grid):
         DICT_DONNEES[code] = valeur
 
     def MAJ_CTRL_Donnees(self):
-        """ Importe les valeurs de base dans le GRID Données """
+        """ Importe les valeurs de base dans le GRID DonnÃ©es """
         DB = GestionDB.DB()
         
-        # Récupération des infos sur l'attestation
+        # RÃ©cupÃ©ration des infos sur l'attestation
         dateDuJour = str(datetime.date.today())
         self.SetValeur("date", DateEngFr(dateDuJour))
         
@@ -255,7 +255,7 @@ class CTRL_Donnees(gridlib.Grid):
             numero = 0
         self.SetValeur("numero", "%06d" % numero)
         
-        # Récupération des infos sur l'organisme
+        # RÃ©cupÃ©ration des infos sur l'organisme
         req = """SELECT nom, num_siret, code_ape, ville
         FROM organisateur
         WHERE IDorganisateur=1;""" 
@@ -276,7 +276,7 @@ class CTRL_Donnees(gridlib.Grid):
             else :
                 self.SetValeur("lieu", "")
         
-        # Récupération des données sur le destinataire
+        # RÃ©cupÃ©ration des donnÃ©es sur le destinataire
         dictNomsTitulaires = UTILS_Titulaires.GetTitulaires([self.parent.IDfamille,]) 
         dictInfosTitulaires = dictNomsTitulaires[self.parent.IDfamille]
         nomsTitulairesAvecCivilite = dictInfosTitulaires["titulairesAvecCivilite"]
@@ -303,29 +303,29 @@ class Dialog(wx.Dialog):
         self.dictSave = {}
         self.listeAdresses = []
         
-        # Importation des données
+        # Importation des donnÃ©es
         self.dictReglement = self.Importation()
         self.IDfamille = self.dictReglement["IDfamille"]
                 
         # Bandeau
-        intro = _("Vous pouvez ici éditer un reçu de règlement au format PDF. Pour un reçu standard, cliquez tout simplement sur 'Aperçu' ou sur 'Envoyer Par Email'.")
-        titre = _("Edition d'un reçu de règlement")
+        intro = _("Vous pouvez ici Ã©diter un reÃ§u de rÃ¨glement au format PDF. Pour un reÃ§u standard, cliquez tout simplement sur 'AperÃ§u' ou sur 'Envoyer Par Email'.")
+        titre = _("Edition d'un reÃ§u de rÃ¨glement")
         self.ctrl_bandeau = CTRL_Bandeau.Bandeau(self, titre=titre, texte=intro, hauteurHtml=30, nomImage="Images/32x32/Imprimante.png")
         
-        # Données
-        self.stbDonnees = wx.StaticBox(self, -1, _("Données"))
+        # DonnÃ©es
+        self.stbDonnees = wx.StaticBox(self, -1, _("DonnÃ©es"))
         self.ctrl_donnees = CTRL_Donnees(self.stbDonnees)
 
         # Options
         self.stbOptions = wx.StaticBox(self, -1, _("Options"))
 
-        self.label_email = wx.StaticText(self.stbOptions, -1, _("Modèle email:"))
+        self.label_email = wx.StaticText(self.stbOptions, -1, _("ModÃ¨le email:"))
         self.ctrl_email = CTRL_Choix_modele.CTRL_Choice(self.stbOptions,
                                                         categorie="recu_reglement",
                                                         table="modeles_emails")
         self.bouton_email_modeles = wx.BitmapButton(self.stbOptions, -1, wx.Bitmap(Chemins.GetStaticPath(u"Images/16x16/Mecanisme.png"), wx.BITMAP_TYPE_ANY))
 
-        self.label_modele = wx.StaticText(self.stbOptions, -1, _("Modèle pdf:"))
+        self.label_modele = wx.StaticText(self.stbOptions, -1, _("ModÃ¨le pdf:"))
         self.ctrl_modele = CTRL_Choix_modele.CTRL_Choice(self.stbOptions, categorie="reglement")
         self.bouton_gestion_modeles = wx.BitmapButton(self.stbOptions, -1, wx.Bitmap(Chemins.GetStaticPath(u"Images/16x16/Mecanisme.png"), wx.BITMAP_TYPE_ANY))
 
@@ -337,12 +337,12 @@ class Dialog(wx.Dialog):
         self.ctrl_intro.SetValue(True)
         self.ctrl_texte_intro = wx.TextCtrl(self.stbOptions, -1, TEXTE_INTRO)
         self.label_prestations = wx.StaticText(self.stbOptions, -1, _("Prestations :"))
-        self.ctrl_prestations = wx.CheckBox(self.stbOptions, -1, _("Afficher la liste des prestations payées avec ce règlement"))
+        self.ctrl_prestations = wx.CheckBox(self.stbOptions, -1, _("Afficher la liste des prestations payÃ©es avec ce rÃ¨glement"))
 
         # Boutons
         self.bouton_aide = CTRL_Bouton_image.CTRL(self, texte=_("Aide"), cheminImage="Images/32x32/Aide.png")
         self.bouton_email = CTRL_Bouton_image.CTRL(self, texte=_("Envoyer par Email"), cheminImage="Images/32x32/Emails_exp.png")
-        self.bouton_ok = CTRL_Bouton_image.CTRL(self, texte=_("Aperçu"), cheminImage="Images/32x32/Apercu.png")
+        self.bouton_ok = CTRL_Bouton_image.CTRL(self, texte=_("AperÃ§u"), cheminImage="Images/32x32/Apercu.png")
         self.bouton_annuler = CTRL_Bouton_image.CTRL(self, texte=_("Fermer"), cheminImage="Images/32x32/Fermer.png")
 
         self.__set_properties(parent)
@@ -357,7 +357,7 @@ class Dialog(wx.Dialog):
         self.Bind(wx.EVT_BUTTON, self.OnBoutonAnnuler, self.bouton_annuler)
         self.Bind(wx.EVT_CLOSE, self.OnBoutonAnnuler)
 
-        # Importation des paramètres perso
+        # Importation des paramÃ¨tres perso
 
         dictValeursDefaut = {
             "intro_activer" : True,
@@ -369,7 +369,7 @@ class Dialog(wx.Dialog):
                                                               categorie="impression_recu",
                                                               dictParametres=dictValeursDefaut)
         
-        # Init contrôles
+        # Init contrÃ´les
         self.ctrl_intro.SetValue(dictParametres["intro_activer"])
         if dictParametres["intro_texte"] != None :
             self.ctrl_texte_intro.SetValue(dictParametres["intro_texte"])
@@ -392,15 +392,15 @@ class Dialog(wx.Dialog):
             nomParent = parent.Name
         else: nomParent = "Test"
         self.SetTitle(f"{nomParent}-DLG_Impression_recu")
-        self.ctrl_donnees.SetToolTip(wx.ToolTip(_("Vous pouvez modifier ici les données de base")))
-        self.ctrl_email.SetToolTip(wx.ToolTip(_("Selectionnez un modèle de texte mail")))
-        self.ctrl_modele.SetToolTip(wx.ToolTip(_("Selectionnez un modèle de documents")))
-        self.ctrl_signataire.SetToolTip(wx.ToolTip(_("Sélectionnez ici le signataire du document")))
-        self.ctrl_intro.SetToolTip(wx.ToolTip(_("Cochez cette case pour inclure le texte d'introduction : 'Je soussigné... atteste...' ")))
-        self.ctrl_texte_intro.SetToolTip(wx.ToolTip(_("Vous pouvez modifier ici le texte d'introduction. \n\nUtilisez les mots-clés {GENRE}, {NOM}, {FONCTION}, {ENFANTS}, \n{DATE_DEBUT} et {DATE_FIN} pour inclure dynamiquement les \nvaleurs correspondantes.")))
-        self.ctrl_prestations.SetToolTip(wx.ToolTip(_("Afficher la liste des prestations payées avec ce règlement")))
-        self.bouton_gestion_modeles.SetToolTip(wx.ToolTip(_("Cliquez ici pour accéder à la gestion des modèles de documents PDF")))
-        self.bouton_email_modeles.SetToolTip(wx.ToolTip(_("Cliquez ici pour accéder à la gestion des modèles de texte email")))
+        self.ctrl_donnees.SetToolTip(wx.ToolTip(_("Vous pouvez modifier ici les donnÃ©es de base")))
+        self.ctrl_email.SetToolTip(wx.ToolTip(_("Selectionnez un modÃ¨le de texte mail")))
+        self.ctrl_modele.SetToolTip(wx.ToolTip(_("Selectionnez un modÃ¨le de documents")))
+        self.ctrl_signataire.SetToolTip(wx.ToolTip(_("SÃ©lectionnez ici le signataire du document")))
+        self.ctrl_intro.SetToolTip(wx.ToolTip(_("Cochez cette case pour inclure le texte d'introduction : 'Je soussignÃ©... atteste...' ")))
+        self.ctrl_texte_intro.SetToolTip(wx.ToolTip(_("Vous pouvez modifier ici le texte d'introduction. \n\nUtilisez les mots-clÃ©s {GENRE}, {NOM}, {FONCTION}, {ENFANTS}, \n{DATE_DEBUT} et {DATE_FIN} pour inclure dynamiquement les \nvaleurs correspondantes.")))
+        self.ctrl_prestations.SetToolTip(wx.ToolTip(_("Afficher la liste des prestations payÃ©es avec ce rÃ¨glement")))
+        self.bouton_gestion_modeles.SetToolTip(wx.ToolTip(_("Cliquez ici pour accÃ©der Ã  la gestion des modÃ¨les de documents PDF")))
+        self.bouton_email_modeles.SetToolTip(wx.ToolTip(_("Cliquez ici pour accÃ©der Ã  la gestion des modÃ¨les de texte email")))
         self.bouton_aide.SetToolTip(wx.ToolTip(_("Cliquez ici pour obtenir de l'aide")))
         self.bouton_email.SetToolTip(wx.ToolTip(_("Cliquez ici pour envoyer ce document par Email")))
         self.bouton_ok.SetToolTip(wx.ToolTip(_("Cliquez ici pour afficher le PDF")))
@@ -411,7 +411,7 @@ class Dialog(wx.Dialog):
         grid_sizer_base = wx.FlexGridSizer(rows=4, cols=1, vgap=10, hgap=10)
         grid_sizer_base.Add(self.ctrl_bandeau, 0, wx.EXPAND, 0)
                 
-        # Données
+        # DonnÃ©es
         staticbox_donnees = wx.StaticBoxSizer(self.stbDonnees, wx.VERTICAL)
         staticbox_donnees.Add(self.ctrl_donnees, 1, wx.ALL|wx.EXPAND, 5)
         grid_sizer_base.Add(staticbox_donnees, 1, wx.EXPAND|wx.LEFT|wx.RIGHT, 10)
@@ -420,7 +420,7 @@ class Dialog(wx.Dialog):
         staticbox_options = wx.StaticBoxSizer(self.stbOptions, wx.VERTICAL)
         grid_sizer_options = wx.FlexGridSizer(rows=5, cols=2, vgap=5, hgap=10)
         
-        # Modèle email
+        # ModÃ¨le email
         grid_sizer_options.Add(self.label_email, 0, wx.ALIGN_RIGHT|wx.ALIGN_CENTER_VERTICAL, 0)
         grid_sizer_email = wx.FlexGridSizer(rows=1, cols=2, vgap=5, hgap=5)
         grid_sizer_email.Add(self.ctrl_email, 0, wx.EXPAND, 0)
@@ -428,7 +428,7 @@ class Dialog(wx.Dialog):
         grid_sizer_email.AddGrowableCol(0)
         grid_sizer_options.Add(grid_sizer_email, 1, wx.EXPAND, 0)
 
-        # Modèle pdf
+        # ModÃ¨le pdf
         grid_sizer_options.Add(self.label_modele, 0, wx.ALIGN_RIGHT|wx.ALIGN_CENTER_VERTICAL, 0)
         grid_sizer_modele = wx.FlexGridSizer(rows=1, cols=2, vgap=5, hgap=5)
         grid_sizer_modele.Add(self.ctrl_modele, 0, wx.EXPAND, 0)
@@ -500,7 +500,7 @@ class Dialog(wx.Dialog):
         self.ctrl_modele.MAJ()
     
     def Importation(self):
-        # Récupération des informations sur le règlement
+        # RÃ©cupÃ©ration des informations sur le rÃ¨glement
         DB = GestionDB.DB()
         req = """SELECT 
         reglements.IDreglement, 
@@ -556,13 +556,13 @@ class Dialog(wx.Dialog):
         return dictReglements
 
     def OnBoutonAnnuler(self, event):
-        # Mémoriser le reçu
+        # MÃ©moriser le reÃ§u
         self.Sauvegarder() 
 
-        # Mémorisation des paramètres perso
+        # MÃ©morisation des paramÃ¨tres perso
         self.MemorisationParametres() 
 
-        # Fermeture de la fenêtre
+        # Fermeture de la fenÃªtre
         self.EndModal(wx.ID_OK)
 
     def OnBoutonAide(self, event):
@@ -570,13 +570,13 @@ class Dialog(wx.Dialog):
         UTILS_Aide.Aide("Rglements1")
 
     def Sauvegarder(self, demander=True):
-        """ Sauvegarder la trace du reçu """
+        """ Sauvegarder la trace du reÃ§u """
         if len(self.dictSave) == 0 : 
             return
         
         # Demande la confirmation de sauvegarde
         if demander == True :
-            dlg = wx.MessageDialog(self, _("Souhaitez-vous mémoriser le reçu édité ?\n\n(Cliquez NON si c'était juste un test sinon cliquez OUI)"), _("Sauvegarde"), wx.YES_NO|wx.YES_DEFAULT|wx.CANCEL|wx.ICON_QUESTION)
+            dlg = wx.MessageDialog(self, _("Souhaitez-vous mÃ©moriser le reÃ§u Ã©ditÃ© ?\n\n(Cliquez NON si c'Ã©tait juste un test sinon cliquez OUI)"), _("Sauvegarde"), wx.YES_NO|wx.YES_DEFAULT|wx.CANCEL|wx.ICON_QUESTION)
             reponse = dlg.ShowModal() 
             dlg.Destroy()
             if reponse != wx.ID_YES :
@@ -594,14 +594,14 @@ class Dialog(wx.Dialog):
         IDrecu = DB.ReqInsert("recus", listeDonnees)        
         DB.Close()
         
-        # Mémorisation de l'action dans l'historique
+        # MÃ©morisation de l'action dans l'historique
         UTILS_Historique.InsertActions([{
                 "IDfamille" : self.IDfamille,
                 "IDcategorie" : 28, 
-                "action" : _("Edition d'un reçu pour le règlement ID%d") % self.dictSave["IDreglement"],
+                "action" : _("Edition d'un reÃ§u pour le rÃ¨glement ID%d") % self.dictSave["IDreglement"],
                 },])
 
-    # Génération du pdf et son affichage
+    # GÃ©nÃ©ration du pdf et son affichage
     def OnBoutonOk(self, event): 
         self.CreationPDF()
 
@@ -609,7 +609,7 @@ class Dialog(wx.Dialog):
     def OnBoutonEmail(self, event):
         IDmodelEmail = self.ctrl_email.GetID()
         if IDmodelEmail == None :
-            dlg = wx.MessageDialog(self, _("Vous devez obligatoirement sélectionner un modèle de texte mail!"), _("Erreur"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Vous devez obligatoirement sÃ©lectionner un modÃ¨le de texte mail!"), _("Erreur"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return
@@ -625,16 +625,16 @@ class Dialog(wx.Dialog):
                                              CreationPDF=self.CreationPDF,
                                              IDmodel=IDmodelEmail)
 
-    # appelé par UTILS_Envoi_email.EnvoiEmailFamilles ou par self.OnBoutonOk
+    # appelÃ© par UTILS_Envoi_email.EnvoiEmailFamilles ou par self.OnBoutonOk
     def CreationPDF(self, nomDoc=None, afficherDoc=True, **kw):
         if not nomDoc:
             nomDoc = FonctionsPerso.GenerationNomDoc("RECU_REGLEMENT", "pdf")
         dictChampsFusion = {}
 
-        # Récupération des valeurs de base
+        # RÃ©cupÃ©ration des valeurs de base
         dictDonnees = DICT_DONNEES
 
-        # Récupération des infos sur l'organisme
+        # RÃ©cupÃ©ration des infos sur l'organisme
         dictOrganisme = self.GetDictOrganisme()
 
         date_edition = dictDonnees["date"]
@@ -643,7 +643,7 @@ class Dialog(wx.Dialog):
         except:
             date_editionDD = ""
 
-        # Insertion des données de base dans le dictValeurs
+        # Insertion des donnÃ©es de base dans le dictValeurs
         IDfamille = self.IDfamille
         dictValeurs = {
             "IDfamille": self.IDfamille,
@@ -672,14 +672,14 @@ class Dialog(wx.Dialog):
             "{ORGANISATEUR_APE}": dictOrganisme["code_ape"],
         }
 
-        # Récupération des infos de base individus et familles
+        # RÃ©cupÃ©ration des infos de base individus et familles
         self.infosIndividus = UTILS_Infos_individus.Informations(
             lstIDfamilles=[self.IDfamille, ])
         dictValeurs.update(self.infosIndividus.GetDictValeurs(mode="famille",
                                                               ID=IDfamille,
                                                               formatChamp=True))
 
-        # Récupération des questionnaires
+        # RÃ©cupÃ©ration des questionnaires
         Questionnaires = UTILS_Questionnaires.ChampsEtReponses(type="famille")
         for dictReponse in Questionnaires.GetDonnees(IDfamille):
             dictValeurs[dictReponse["champ"]] = dictReponse["reponse"]
@@ -687,13 +687,13 @@ class Dialog(wx.Dialog):
                 dictValeurs["{CODEBARRES_QUESTION_%d}" % dictReponse["IDquestion"]] = \
                 dictReponse["reponse"]
 
-        # Récupération du texte d'intro
+        # RÃ©cupÃ©ration du texte d'intro
         if self.ctrl_intro.GetValue() == True:
             dictValeurs["intro"] = self.GetTexteIntro()
         else:
             dictValeurs["intro"] = None
 
-        # Envoi des informations sur le règlement
+        # Envoi des informations sur le rÃ¨glement
         for key, valeur in self.dictReglement.items():
             dictValeurs[key] = valeur
 
@@ -716,13 +716,13 @@ class Dialog(wx.Dialog):
         else:
             dictValeurs["{DATE_DIFFERE}"] = ""
 
-        # Récupération liste des prestations
+        # RÃ©cupÃ©ration liste des prestations
         if self.ctrl_prestations.GetValue() == True:
             dictValeurs["prestations"] = self.GetPrestations()
         else:
             dictValeurs["prestations"] = []
 
-        # Préparation des données pour une sauvegarde de l'attestation
+        # PrÃ©paration des donnÃ©es pour une sauvegarde de l'attestation
         self.dictSave = {}
         self.dictSave["numero"] = dictDonnees["numero"]
         self.dictSave["IDfamille"] = self.IDfamille
@@ -730,11 +730,11 @@ class Dialog(wx.Dialog):
         self.dictSave["IDutilisateur"] = dictValeurs['IDutilisateur']
         self.dictSave["IDreglement"] = self.IDreglement
 
-        # Récupération du modèle
+        # RÃ©cupÃ©ration du modÃ¨le
         IDmodele = self.ctrl_modele.GetID()
         if IDmodele == None:
             dlg = wx.MessageDialog(self,
-                                   _("Vous devez obligatoirement sélectionner un modèle !"),
+                                   _("Vous devez obligatoirement sÃ©lectionner un modÃ¨le !"),
                                    _("Erreur"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
@@ -814,10 +814,10 @@ class Dialog(wx.Dialog):
     def GetTexteIntro(self):
         # Transpose les champs du texte Intro
         dictDonnees = DICT_DONNEES
-        # Récupération du signataire
+        # RÃ©cupÃ©ration du signataire
         infosSignataire = self.ctrl_signataire.GetInfos()
         if infosSignataire == None:
-            dlg = wx.MessageDialog(self, _("Vous n'avez sélectionné aucun signataire !"),
+            dlg = wx.MessageDialog(self, _("Vous n'avez sÃ©lectionnÃ© aucun signataire !"),
                                    _("Annulation"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
@@ -831,7 +831,7 @@ class Dialog(wx.Dialog):
         else:
             genreSignataire = "e"
 
-        # Récupération et transformation du texte d'intro
+        # RÃ©cupÃ©ration et transformation du texte d'intro
         textIntro = self.ctrl_texte_intro.GetValue()
         textIntro = textIntro.replace("{GENRE}", genreSignataire)
         textIntro = textIntro.replace("{NOM}", nomSignataire)
@@ -842,7 +842,7 @@ class Dialog(wx.Dialog):
 
         return textIntro
 
-    # Récupération des infos sur l'organisme
+    # RÃ©cupÃ©ration des infos sur l'organisme
     def GetDictOrganisme(self):
         DB = GestionDB.DB()
         req = """SELECT nom, rue, cp, ville, tel, fax, mail, site, num_agrement, num_siret, code_ape
@@ -868,7 +868,7 @@ class Dialog(wx.Dialog):
         DB.Close()
         return dictOrganisme
 
-    # Récup les infos de l'utilsateur courant
+    # RÃ©cup les infos de l'utilsateur courant
     def GetDictUtilisateur(self):
         dUser = UTILS_Identification.GetDictUtilisateur()
         if not dUser:

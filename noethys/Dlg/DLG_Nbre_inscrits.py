@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #-----------------------------------------------------------
 # Application :    Noethys branche Matthania
 # Site internet :  www.noethys.com
@@ -59,7 +59,7 @@ class Renderer_gauge(object):
         if self.nbrePlacesDispo > 0 :
             texte += _(" / %d places") % self.nbrePlacesDispo
         else :
-            texte += _(" / places illimitées")
+            texte += _(" / places illimitÃ©es")
         textWidth, dummy = mdc.GetTextExtent(texte)
         mdc.SetTextForeground(COULEUR_TEXTE)
         #x = rect.width/2 - textWidth/2
@@ -136,8 +136,8 @@ class CTRL(ULC.UltimateListCtrl):
         # self.couleurFond = wx.SystemSettings.GetColour(wx.SYS_COLOUR_FRAMEBK)
         self.SetBackgroundColour(self.couleurFond)
         
-        # Création des colonnes
-        self.InsertColumn(0, _("Nom de l'activité"), width=200, format=ULC.ULC_FORMAT_RIGHT)
+        # CrÃ©ation des colonnes
+        self.InsertColumn(0, _("Nom de l'activitÃ©"), width=200, format=ULC.ULC_FORMAT_RIGHT)
         self.InsertColumn(1, _("Nbre inscrits"), width=200, format=ULC.ULC_FORMAT_CENTRE)
         
         # Binds        
@@ -153,7 +153,7 @@ class CTRL(ULC.UltimateListCtrl):
     def MAJ(self, forcerActualisation=False):
         condition = ""
         
-        # Recherche des paramètres
+        # Recherche des paramÃ¨tres
         activites = UTILS_Config.GetParametre("nbre_inscrits_parametre_activites", defaut=None)
         if activites and ("###" in activites ):
             label, activites = activites.split("###")
@@ -185,7 +185,7 @@ class CTRL(ULC.UltimateListCtrl):
         # Seuil d'alerte
         self.seuil_alerte = UTILS_Config.GetParametre("nbre_inscrits_parametre_alerte", 5)
 
-        # Recherche des données
+        # Recherche des donnÃ©es
         DB = GestionDB.DB()
         if DB.echec > 0:
             return
@@ -212,7 +212,7 @@ class CTRL(ULC.UltimateListCtrl):
                     txRemplis = 101.0
             else:
                 txRemplis = round(100 * float(inscrits) / float(places) ,2)
-            # pour différencier les exequos sans places dispos, ajout de décimale sur nbre d'inscrits
+            # pour diffÃ©rencier les exequos sans places dispos, ajout de dÃ©cimale sur nbre d'inscrits
             txRemplis += float(inscrits) / 100
             return  txRemplis
 
@@ -226,7 +226,7 @@ class CTRL(ULC.UltimateListCtrl):
                                        "nbrePlacesDispo" : nbre_inscrits_max,
                                        "nbrePlacesPrises" : nbre_inscrits,
                                        "txRemplis" : tauxRemplis(nbre_inscrits,nbre_inscrits_max),
-                                       "nbrePlacesAttente" : 0}) # nbrePlacesAttente à coder plus tard
+                                       "nbrePlacesAttente" : 0}) # nbrePlacesAttente Ã  coder plus tard
         def takeFirst(item):
             return item[0]
 
@@ -237,22 +237,22 @@ class CTRL(ULC.UltimateListCtrl):
                 rev = True
             else: rev = False
             lstActivitesPourTri.sort(reverse=rev, key=takeFirst)
-            # oublie la clé de tri pour refaire la liste initiale
+            # oublie la clÃ© de tri pour refaire la liste initiale
             listeActivitesTemp = [y for (x,y) in lstActivitesPourTri]
 
-        # Pour éviter l'actualisation de l'affichage si aucune modification des données
+        # Pour Ã©viter l'actualisation de l'affichage si aucune modification des donnÃ©es
         if self.listeActivites != listeActivitesTemp or forcerActualisation == True :
             self.listeActivites = listeActivitesTemp
         else :
             return
         
-        # MAJ du contrôle
+        # MAJ du contrÃ´le
         self.DeleteAllItems() 
         
         self.dictRenderers = {}
         index = 0
         for dictActivite in self.listeActivites :
-            # Colonne Activité
+            # Colonne ActivitÃ©
             label = " " + dictActivite["nom"]
             self.InsertStringItem(index, label)
             self.SetItemData(index, dictActivite)
@@ -269,14 +269,14 @@ class CTRL(ULC.UltimateListCtrl):
         self.SetColumnWidth(0, wx.LIST_AUTOSIZE)
         self.SetColumnWidth(1, ULC.ULC_AUTOSIZE_FILL)
         
-        # Actualiser l'affichage pour éviter bug de positionnement
+        # Actualiser l'affichage pour Ã©viter bug de positionnement
         try :
             self.DoLayout() 
         except :
             pass
             
     def Tests(self):
-        """ UNIQUEMENT POUR TESTS : Test de mise à jour des gauges sur 50 """
+        """ UNIQUEMENT POUR TESTS : Test de mise Ã  jour des gauges sur 50 """
         import random
         for index in range(0, self.GetItemCount()) :
             renderer = self.dictRenderers[index]
@@ -298,9 +298,9 @@ class Panel(wx.Panel):
         
         # Commandes
         self.bouton_parametres = wx.BitmapButton(self, -1, wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Mecanisme.png"), wx.BITMAP_TYPE_PNG))
-        self.bouton_parametres.SetToolTip(_("Cliquez ici pour modifier les paramètres d'affichage"))
+        self.bouton_parametres.SetToolTip(_("Cliquez ici pour modifier les paramÃ¨tres d'affichage"))
         self.bouton_outils = wx.BitmapButton(self, -1,wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Outils.png"), wx.BITMAP_TYPE_PNG))
-        self.bouton_outils.SetToolTip(_("Cliquez ici pour accéder aux outils"))
+        self.bouton_outils.SetToolTip(_("Cliquez ici pour accÃ©der aux outils"))
 
         self.__do_layout()
         
@@ -332,7 +332,7 @@ class Panel(wx.Panel):
             self.ctrl_inscriptions.MAJ(forcerActualisation=True) 
         
     def OnBoutonOutils(self, event):
-        # Création du menu contextuel
+        # CrÃ©ation du menu contextuel
         menuPop = wx.Menu()
 
         # Item Actualiser

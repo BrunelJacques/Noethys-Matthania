@@ -1,7 +1,7 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
-# Application :    Noethys, gestion multi-activités
+# Application :    Noethys, gestion multi-activitÃ©s
 # Site internet :  www.noethys.com
 # Auteur:           Ivan LUCAS
 # Copyright:       (c) 2010-13 Ivan LUCAS
@@ -21,7 +21,7 @@ from Ctrl import CTRL_Saisie_date
 from Ctrl import CTRL_Saisie_euros
 
 from Utils import UTILS_Config
-SYMBOLE = UTILS_Config.GetParametre("monnaie_symbole", "¤")
+SYMBOLE = UTILS_Config.GetParametre("monnaie_symbole", "â‚¬")
 
 
 def DateEngFr(textDate):
@@ -31,7 +31,7 @@ def DateEngFr(textDate):
 # ----------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 def GetTexteFiltres(filtres):
-    """ Transforme la liste de filtres en texte pour le contrôle HTML """
+    """ Transforme la liste de filtres en texte pour le contrÃ´le HTML """
     if filtres == None :
         filtres = []
     
@@ -41,21 +41,21 @@ def GetTexteFiltres(filtres):
          if filtre["type"] == "cpta" :
             listeTextes.append(_("Transfert compta: '%s'") % str(filtre["item"]))
         
-        # Date d'émission
+        # Date d'Ã©mission
          if filtre["type"] == "date_emission" :
-            listeTextes.append(_("Date d'émission de %s à %s") % (DateEngFr(str(filtre["date_min"])), DateEngFr(str(filtre["date_max"]))))
+            listeTextes.append(_("Date d'Ã©mission de %s Ã  %s") % (DateEngFr(str(filtre["date_min"])), DateEngFr(str(filtre["date_max"]))))
 
-        # Date d'échéance
+        # Date d'Ã©chÃ©ance
          if filtre["type"] == "date_echeance" :
-            listeTextes.append(_("Date d'échéance de %s à %s") % (DateEngFr(str(filtre["date_min"])), DateEngFr(str(filtre["date_max"]))))
+            listeTextes.append(_("Date d'Ã©chÃ©ance de %s Ã  %s") % (DateEngFr(str(filtre["date_min"])), DateEngFr(str(filtre["date_max"]))))
 
-        # Numéros Intervalle
+        # NumÃ©ros Intervalle
          if filtre["type"] == "numero_intervalle" :
-            listeTextes.append(_("Numéros de factures de %s à %s") % (filtre["numero_min"], filtre["numero_max"]))
+            listeTextes.append(_("NumÃ©ros de factures de %s Ã  %s") % (filtre["numero_min"], filtre["numero_max"]))
 
-        # Numéros Liste
+        # NumÃ©ros Liste
          if filtre["type"] == "numero_liste" :
-            listeTextes.append(_("Numéros de factures suivants : %s") % ";".join([str(x) for x in filtre["liste"]]))
+            listeTextes.append(_("NumÃ©ros de factures suivants : %s") % ";".join([str(x) for x in filtre["liste"]]))
 
         # Montant initial
          if filtre["type"] == "montant_initial" :
@@ -73,19 +73,19 @@ def GetTexteFiltres(filtres):
             if operateur == ">" : operateur = "&#62;"
             listeTextes.append(_("Solde actuel %s %.2f %s") % (operateur, filtre["montant"], SYMBOLE))
 
-        # Prélèvement
+        # PrÃ©lÃ¨vement
          if filtre["type"] == "prelevement" :
             if filtre["choix"] == True :
-                listeTextes.append(_("Familles demandant un prélèvement automatique"))
+                listeTextes.append(_("Familles demandant un prÃ©lÃ¨vement automatique"))
             else :
-                listeTextes.append(_("Familles ne demandant pas un prélèvement automatique"))
+                listeTextes.append(_("Familles ne demandant pas un prÃ©lÃ¨vement automatique"))
 
         # Email
          if filtre["type"] == "email" :
             if filtre["choix"] == True :
-                listeTextes.append(_("Factures nécessitant un envoi par Email"))
+                listeTextes.append(_("Factures nÃ©cessitant un envoi par Email"))
             else :
-                listeTextes.append(_("Factures ne nécessitant pas un envoi par Email"))
+                listeTextes.append(_("Factures ne nÃ©cessitant pas un envoi par Email"))
     
     if len(listeTextes) > 0 :
         texte = " | ".join(listeTextes) + "."
@@ -126,9 +126,9 @@ class CTRL_Filtres(wx.Panel):
         couleurFond=wx.Colour(255, 255, 255)
         self.SetBackgroundColour(couleurFond)
         
-        self.ctrl_html = MyHtml(self, texte=_("Aucun filtre de sélection."), couleurFond=couleurFond, hauteur=25)
+        self.ctrl_html = MyHtml(self, texte=_("Aucun filtre de sÃ©lection."), couleurFond=couleurFond, hauteur=25)
         self.bouton_parametres = wx.BitmapButton(self, -1, wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Filtre.png"), wx.BITMAP_TYPE_ANY))#wx.Bitmap("Images/32x32/Configuration2.png"), wx.BITMAP_TYPE_ANY))
-        self.bouton_parametres.SetToolTip(wx.ToolTip(_("Cliquez ici pour modifier les filtres de sélection des factures")))
+        self.bouton_parametres.SetToolTip(wx.ToolTip(_("Cliquez ici pour modifier les filtres de sÃ©lection des factures")))
         
         self.Bind(wx.EVT_BUTTON, self.OnBoutonParametres, self.bouton_parametres)
         
@@ -138,7 +138,7 @@ class CTRL_Filtres(wx.Panel):
         self.SetSizer(sizer)
         sizer.Fit(self)
         
-        # Init contrôles
+        # Init contrÃ´les
         self.MAJ() 
     
 ##    def SetTexte(self, texte=u""):
@@ -154,7 +154,7 @@ class CTRL_Filtres(wx.Panel):
         
     def MAJ(self):
         # MAJ du HTML
-        texte = _("<FONT SIZE=-1><B>Choix de sélection :</B> %s</FONT>") % GetTexteFiltres(self.filtres)
+        texte = _("<FONT SIZE=-1><B>Choix de sÃ©lection :</B> %s</FONT>") % GetTexteFiltres(self.filtres)
         self.ctrl_html.SetTexte(texte)
         # MAJ du CTRL_Factures
         if self.ctrl_factures != None :
@@ -169,9 +169,9 @@ class Dialog(wx.Dialog):
         self.parent = parent
         
         # Bandeau
-        intro = _("Sélectionnez ici les filtres de sélection de votre choix à appliquer sur la liste des factures.")
-        titre = _("Filtres de sélection des factures")
-        lstItemsCpta = ["Factures transférées ou pas","Transférées en compta seulement", "Non encore transférées"]
+        intro = _("SÃ©lectionnez ici les filtres de sÃ©lection de votre choix Ã  appliquer sur la liste des factures.")
+        titre = _("Filtres de sÃ©lection des factures")
+        lstItemsCpta = ["Factures transfÃ©rÃ©es ou pas","TransfÃ©rÃ©es en compta seulement", "Non encore transfÃ©rÃ©es"]
         self.SetTitle(titre)
         self.ctrl_bandeau = CTRL_Bandeau.Bandeau(self, titre=titre, texte=intro, hauteurHtml=30, nomImage="Images/32x32/Filtre.png")
         
@@ -179,24 +179,24 @@ class Dialog(wx.Dialog):
         self.check_cpta = wx.CheckBox(self, -1, _("Transfert en compta situation:"))
         self.ctrl_cpta = CTRL_Choice(self, lstItemsCpta)
         
-        self.check_emission = wx.CheckBox(self, -1, _("Date d'émission de"))
+        self.check_emission = wx.CheckBox(self, -1, _("Date d'Ã©mission de"))
         self.ctrl_emission_min = CTRL_Saisie_date.Date2(self)
-        self.label_emission_a = wx.StaticText(self, -1, "à")
+        self.label_emission_a = wx.StaticText(self, -1, "Ã ")
         self.ctrl_emission_max = CTRL_Saisie_date.Date2(self)
         
-        self.check_echeance = wx.CheckBox(self, -1, _("Date d'échéance de"))
+        self.check_echeance = wx.CheckBox(self, -1, _("Date d'Ã©chÃ©ance de"))
         self.ctrl_echeance_min = CTRL_Saisie_date.Date2(self)
-        self.label_echeance_a = wx.StaticText(self, -1, "à")
+        self.label_echeance_a = wx.StaticText(self, -1, "Ã ")
         self.ctrl_echeance_max = CTRL_Saisie_date.Date2(self)
 
-        self.check_numeros_intervalle = wx.CheckBox(self, -1, _("Numéros de factures de"))
+        self.check_numeros_intervalle = wx.CheckBox(self, -1, _("NumÃ©ros de factures de"))
         self.ctrl_numeros_intervalle_min = wx.SpinCtrl(self, -1, "", min=0, max=9999999)
         self.ctrl_numeros_intervalle_min.SetMinSize((70, -1))
-        self.label_numeros_intervalle_a = wx.StaticText(self, -1, "à")
+        self.label_numeros_intervalle_a = wx.StaticText(self, -1, "Ã ")
         self.ctrl_numeros_intervalle_max = wx.SpinCtrl(self, -1, "", min=0, max=9999999)
         self.ctrl_numeros_intervalle_max.SetMinSize((70, -1))
 
-        self.check_numeros_liste = wx.CheckBox(self, -1, _("Numéros de factures suivants :"))
+        self.check_numeros_liste = wx.CheckBox(self, -1, _("NumÃ©ros de factures suivants :"))
         self.ctrl_numeros_liste = wx.TextCtrl(self, -1, "")
         
         listeOperateurs = (u"=", "<>", ">", "<", ">=", "<=")
@@ -211,11 +211,11 @@ class Dialog(wx.Dialog):
         self.ctrl_solde_actuel_operateur.SetSelection(0)
         self.ctrl_solde_actuel_montant = CTRL_Saisie_euros.CTRL(self)
         
-        self.check_prelevement = wx.CheckBox(self, -1, _("Prélèvement automatique demandé"))
+        self.check_prelevement = wx.CheckBox(self, -1, _("PrÃ©lÃ¨vement automatique demandÃ©"))
         self.ctrl_prelevement = wx.Choice(self, -1, choices=["Oui", _("Non")])
         self.ctrl_prelevement.SetSelection(0)
 
-        self.check_email = wx.CheckBox(self, -1, _("Envoi par Email demandé"))
+        self.check_email = wx.CheckBox(self, -1, _("Envoi par Email demandÃ©"))
         self.ctrl_email = wx.Choice(self, -1, choices=["Oui", _("Non")])
         self.ctrl_email.SetSelection(0)
 
@@ -240,31 +240,31 @@ class Dialog(wx.Dialog):
         self.Bind(wx.EVT_BUTTON, self.OnBoutonOk, self.bouton_ok)
         self.Bind(wx.EVT_BUTTON, self.OnBoutonAnnuler, self.bouton_annuler)
         
-        # Init contrôles
+        # Init contrÃ´les
         self.OnCheck(None)
 
 
     def __set_properties(self):
         self.check_cpta.SetToolTip(wx.ToolTip(_("Filtre sur le transfert en compta")))
-        self.ctrl_cpta.SetToolTip(wx.ToolTip(_("Sélectionnez la situation comptable des factures dans la liste")))
-        self.check_emission.SetToolTip(wx.ToolTip(_("Filtre Date d'émission")))
-        self.ctrl_emission_min.SetToolTip(wx.ToolTip(_("Sélectionnez une date min")))
-        self.ctrl_emission_max.SetToolTip(wx.ToolTip(_("Sélectionnez une date max")))
-        self.check_echeance.SetToolTip(wx.ToolTip(_("Filtre Date d'échéance")))
-        self.ctrl_echeance_min.SetToolTip(wx.ToolTip(_("Sélectionnez une date min")))
-        self.ctrl_echeance_max.SetToolTip(wx.ToolTip(_("Sélectionnez une date max")))
-        self.check_numeros_intervalle.SetToolTip(wx.ToolTip(_("Filtre Intervalle de numéros de facture")))
-        self.ctrl_numeros_intervalle_min.SetToolTip(wx.ToolTip(_("Saisissez un numéro de facture min")))
-        self.ctrl_numeros_intervalle_max.SetToolTip(wx.ToolTip(_("Saisissez un numéro de facture max")))
-        self.check_numeros_liste.SetToolTip(wx.ToolTip(_("Filtre Liste de numéros de factures")))
-        self.ctrl_numeros_liste.SetToolTip(wx.ToolTip(_("Saisissez les numéros de factures souhaités en les séparant par un point-virgule (;)")))
+        self.ctrl_cpta.SetToolTip(wx.ToolTip(_("SÃ©lectionnez la situation comptable des factures dans la liste")))
+        self.check_emission.SetToolTip(wx.ToolTip(_("Filtre Date d'Ã©mission")))
+        self.ctrl_emission_min.SetToolTip(wx.ToolTip(_("SÃ©lectionnez une date min")))
+        self.ctrl_emission_max.SetToolTip(wx.ToolTip(_("SÃ©lectionnez une date max")))
+        self.check_echeance.SetToolTip(wx.ToolTip(_("Filtre Date d'Ã©chÃ©ance")))
+        self.ctrl_echeance_min.SetToolTip(wx.ToolTip(_("SÃ©lectionnez une date min")))
+        self.ctrl_echeance_max.SetToolTip(wx.ToolTip(_("SÃ©lectionnez une date max")))
+        self.check_numeros_intervalle.SetToolTip(wx.ToolTip(_("Filtre Intervalle de numÃ©ros de facture")))
+        self.ctrl_numeros_intervalle_min.SetToolTip(wx.ToolTip(_("Saisissez un numÃ©ro de facture min")))
+        self.ctrl_numeros_intervalle_max.SetToolTip(wx.ToolTip(_("Saisissez un numÃ©ro de facture max")))
+        self.check_numeros_liste.SetToolTip(wx.ToolTip(_("Filtre Liste de numÃ©ros de factures")))
+        self.ctrl_numeros_liste.SetToolTip(wx.ToolTip(_("Saisissez les numÃ©ros de factures souhaitÃ©s en les sÃ©parant par un point-virgule (;)")))
         self.check_montant_initial.SetToolTip(wx.ToolTip(_("Filtre Montant initial")))
-        self.ctrl_montant_initial_operateur.SetToolTip(wx.ToolTip(_("Sélectionnez un opération de comparaison")))
+        self.ctrl_montant_initial_operateur.SetToolTip(wx.ToolTip(_("SÃ©lectionnez un opÃ©ration de comparaison")))
         self.ctrl_montant_initial_montant.SetToolTip(wx.ToolTip(_("Saisissez un montant")))
         self.check_solde_actuel.SetToolTip(wx.ToolTip(_("Filtre Solde actuel")))
-        self.ctrl_solde_actuel_operateur.SetToolTip(wx.ToolTip(_("Sélectionnez un opération de comparaison")))
+        self.ctrl_solde_actuel_operateur.SetToolTip(wx.ToolTip(_("SÃ©lectionnez un opÃ©ration de comparaison")))
         self.ctrl_solde_actuel_montant.SetToolTip(wx.ToolTip(_("Saisissez un montant")))
-        self.check_prelevement.SetToolTip(wx.ToolTip(_("Filtre Prélèvement automatique")))
+        self.check_prelevement.SetToolTip(wx.ToolTip(_("Filtre PrÃ©lÃ¨vement automatique")))
         self.ctrl_prelevement.SetToolTip(wx.ToolTip(_("Oui/Non")))
         self.check_email.SetToolTip(wx.ToolTip(_("Filtre Envoi par Email")))
         self.ctrl_email.SetToolTip(wx.ToolTip(_("Oui/Non")))
@@ -392,49 +392,49 @@ class Dialog(wx.Dialog):
             IDcpta = self.ctrl_cpta.GetSelection()
             item = self.ctrl_cpta.GetStringSelection()
             if IDcpta == None :
-                dlg = wx.MessageDialog(self, _("Filtre sitation comptable des factures : Vous n'avez sélectionné aucune option dans la liste proposée !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
+                dlg = wx.MessageDialog(self, _("Filtre sitation comptable des factures : Vous n'avez sÃ©lectionnÃ© aucune option dans la liste proposÃ©e !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
                 dlg.ShowModal()
                 dlg.Destroy()
                 return False
             
             filtres.append({"type":"cpta", "IDcpta":IDcpta, "item":item})
 
-        # Date d'émission
+        # Date d'Ã©mission
         if self.check_emission.GetValue() == True :
             date_min = self.ctrl_emission_min.GetDate()
             date_max = self.ctrl_emission_max.GetDate()
             if date_min == None or date_max == None :
-                dlg = wx.MessageDialog(self, _("Filtre Date d'émission : Les dates saisies ne sont pas valides !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
+                dlg = wx.MessageDialog(self, _("Filtre Date d'Ã©mission : Les dates saisies ne sont pas valides !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
                 dlg.ShowModal()
                 dlg.Destroy()
                 return False
         
             filtres.append({"type" : "date_emission", "date_min" : date_min, "date_max" : date_max})
 
-        # Date d'échéance
+        # Date d'Ã©chÃ©ance
         if self.check_echeance.GetValue() == True :
             date_min = self.ctrl_echeance_min.GetDate()
             date_max = self.ctrl_echeance_max.GetDate()
             if date_min == None or date_max == None :
-                dlg = wx.MessageDialog(self, _("Filtre Date d'échéance : Les dates saisies ne sont pas valides !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
+                dlg = wx.MessageDialog(self, _("Filtre Date d'Ã©chÃ©ance : Les dates saisies ne sont pas valides !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
                 dlg.ShowModal()
                 dlg.Destroy()
                 return False
         
             filtres.append({"type" : "date_echeance", "date_min" : date_min, "date_max" : date_max})
 
-        # Numéros Intervalle
+        # NumÃ©ros Intervalle
         if self.check_numeros_intervalle.GetValue() == True :
             numero_min = int(self.ctrl_numeros_intervalle_min.GetValue())
             numero_max = int(self.ctrl_numeros_intervalle_max.GetValue())
         
             filtres.append({"type" : "numero_intervalle", "numero_min" : numero_min, "numero_max" : numero_max})
 
-        # Numéros Liste
+        # NumÃ©ros Liste
         if self.check_numeros_liste.GetValue() == True :
             listeTemp = self.ctrl_numeros_liste.GetValue()
             if listeTemp == "" :
-                dlg = wx.MessageDialog(self, _("Filtre Liste de numéros : Vous n'avez saisi aucun numéro de facture dans la liste !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
+                dlg = wx.MessageDialog(self, _("Filtre Liste de numÃ©ros : Vous n'avez saisi aucun numÃ©ro de facture dans la liste !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
                 dlg.ShowModal()
                 dlg.Destroy()
                 return False
@@ -443,7 +443,7 @@ class Dialog(wx.Dialog):
                 for numero in listeTemp.split(";") :
                     listeNumeros.append(int(numero))
             except :
-                dlg = wx.MessageDialog(self, _("Filtre Liste de numéros : Les numéros de factures saisis ne sont pas valides !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
+                dlg = wx.MessageDialog(self, _("Filtre Liste de numÃ©ros : Les numÃ©ros de factures saisis ne sont pas valides !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
                 dlg.ShowModal()
                 dlg.Destroy()
                 return False
@@ -474,7 +474,7 @@ class Dialog(wx.Dialog):
         
             filtres.append({"type" : "solde_actuel", "operateur" : operateur, "montant" : montant})
 
-        # Prélèvement
+        # PrÃ©lÃ¨vement
         if self.check_prelevement.GetValue() == True :
             if self.ctrl_prelevement.GetSelection() == 0 :
                 choix = True
@@ -514,13 +514,13 @@ class Dialog(wx.Dialog):
                 self.check_cpta.SetValue(True)
                 self.ctrl_cpta.SetSelection(filtre["IDcpta"])
         
-            # Date d'émission
+            # Date d'Ã©mission
             if filtre["type"] == "date_emission" :
                 self.check_emission.SetValue(True)
                 self.ctrl_emission_min.SetDate(filtre["date_min"])
                 self.ctrl_emission_max.SetDate(filtre["date_max"])
 
-            # Date d'échéance
+            # Date d'Ã©chÃ©ance
             if filtre["type"] == "date_echeance" :
                 self.check_echeance.SetValue(True)
                 self.ctrl_echeance_min.SetDate(filtre["date_min"])
@@ -549,7 +549,7 @@ class Dialog(wx.Dialog):
                 self.ctrl_solde_actuel_operateur.SetStringSelection(filtre["operateur"])
                 self.ctrl_solde_actuel_montant.SetMontant(filtre["montant"])
                             
-            # Prélèvement
+            # PrÃ©lÃ¨vement
             if filtre["type"] == "prelevement" :
                 self.check_prelevement.SetValue(True)
                 self.ctrl_prelevement.SetSelection(not int(filtre["choix"]))

@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
 # Application :    Noethys branche Matthania
 # Site internet :  www.noethys.com
@@ -52,7 +52,7 @@ class CTRL_header_rattachement(html.HtmlWindow):
         IDfamille = int(linkinfo.GetHref())
 
 class Notebook(wx.Notebook):
-    # Aiguillage vers toutes les pages de la création d'un individu
+    # Aiguillage vers toutes les pages de la crÃ©ation d'un individu
     def __init__(self, parent, id=-1, IDindividu=None, IDfamille=None, dictFamillesRattachees=None):
         wx.Notebook.__init__(self, parent, id, name="notebook_individu", style= wx.BK_DEFAULT | wx.NB_MULTILINE) 
         self.IDindividu = IDindividu
@@ -62,16 +62,16 @@ class Notebook(wx.Notebook):
         self.dictFamillesRattachees = dictFamillesRattachees
         self.dictPages = {}
         self.listePages = [
-            ("activites", _("Activités"), "DLG_Individu_inscriptions.Panel(self, IDindividu=IDindividu, dictFamillesRattachees=dictFamillesRattachees)", "Activite.png"),
-            ("identite", _("Identité"), "DLG_Individu_identite.Panel_identite(self, IDindividu=IDindividu)", "Identite.png"),
-            ("coords", _("Coordonnées"), "DLG_Individu_coords.Panel_coords(self, IDindividu=IDindividu, IDfamille=self.IDfamille)", "Maison.png"),
+            ("activites", _("ActivitÃ©s"), "DLG_Individu_inscriptions.Panel(self, IDindividu=IDindividu, dictFamillesRattachees=dictFamillesRattachees)", "Activite.png"),
+            ("identite", _("IdentitÃ©"), "DLG_Individu_identite.Panel_identite(self, IDindividu=IDindividu)", "Identite.png"),
+            ("coords", _("CoordonnÃ©es"), "DLG_Individu_coords.Panel_coords(self, IDindividu=IDindividu, IDfamille=self.IDfamille)", "Maison.png"),
             ("liens", _("Liens"), "DLG_Individu_liens.Panel_liens(self, IDindividu=IDindividu)", "Famille.png"),
             ("informations", _("Infos Contrats"), "DLG_Individu_informations.Panel(self, IDindividu=IDindividu, dictFamillesRattachees=dictFamillesRattachees)", "Information.png"),
             ("questionnaire", _("Questionnaire"), "DLG_Individu_questionnaire.Panel(self, IDindividu=IDindividu)", "Questionnaire.png"),
-            ("scolarite", _("Scolarité"), "DLG_Individu_scolarite.Panel(self, IDindividu=IDindividu, dictFamillesRattachees=dictFamillesRattachees)", "Classe.png"),
-            ("pieces", _("Pièces"), "DLG_Individu_pieces.Panel(self, IDindividu=IDindividu, dictFamillesRattachees=dictFamillesRattachees)", "Dupliquer.png"),
+            ("scolarite", _("ScolaritÃ©"), "DLG_Individu_scolarite.Panel(self, IDindividu=IDindividu, dictFamillesRattachees=dictFamillesRattachees)", "Classe.png"),
+            ("pieces", _("PiÃ¨ces"), "DLG_Individu_pieces.Panel(self, IDindividu=IDindividu, dictFamillesRattachees=dictFamillesRattachees)", "Dupliquer.png"),
             ("transports", _("Transports"), "DLG_Individu_transports.Panel(self, IDindividu=IDindividu, dictFamillesRattachees=dictFamillesRattachees)", "Transport.png"),
-            ("medical", _("Médical"), "DLG_Individu_medical.Panel(self, IDindividu=IDindividu)", "Medical.png"),
+            ("medical", _("MÃ©dical"), "DLG_Individu_medical.Panel(self, IDindividu=IDindividu)", "Medical.png"),
             ]
         self.antiboucle = False
             
@@ -83,7 +83,7 @@ class Notebook(wx.Notebook):
             index += 1
         self.AssignImageList(il)
 
-        # Création des pages
+        # CrÃ©ation des pages
         dictParametres = self.GetParametres()
 
         index = 0
@@ -107,7 +107,7 @@ class Notebook(wx.Notebook):
     def OnPageChanged(self, event):
         if self.antiboucle:
             return
-        """ Quand une page du notebook est sélectionnée """
+        """ Quand une page du notebook est sÃ©lectionnÃ©e """
         ixOld = event.GetOldSelection()
         if ixOld ==-1: return
         ret = self.SauveOldPage(ixOld)
@@ -131,7 +131,7 @@ class Notebook(wx.Notebook):
         return dictParametres
 
     def SelectionParametresPages(self):
-        # Préparation de l'affichage des pages
+        # PrÃ©paration de l'affichage des pages
         dictParametres = self.GetParametres()
         listeLabels = []
         listeSelections = []
@@ -146,8 +146,8 @@ class Notebook(wx.Notebook):
                 listeCodes.append(codePage)
                 index += 1
 
-        # Demande la sélection des pages
-        dlg = wx.MultiChoiceDialog( self, _(u"Cochez ou décochez les onglets à afficher ou à masquer :"), _(u"Afficher/masquer des onglets"), listeLabels)
+        # Demande la sÃ©lection des pages
+        dlg = wx.MultiChoiceDialog( self, _(u"Cochez ou dÃ©cochez les onglets Ã  afficher ou Ã  masquer :"), _(u"Afficher/masquer des onglets"), listeLabels)
         dlg.SetSelections(listeSelections)
         dlg.SetSize((300, 350))
         dlg.CenterOnScreen()
@@ -157,7 +157,7 @@ class Notebook(wx.Notebook):
         if reponse != wx.ID_OK :
             return False
 
-        # Mémorisation des pages cochées
+        # MÃ©morisation des pages cochÃ©es
         dictParametres = {}
         index = 0
         for codePage in listeCodes:
@@ -169,12 +169,12 @@ class Notebook(wx.Notebook):
         UTILS_Config.SetParametre("fiche_individu_pages", dictParametres)
 
         # Info
-        dlg = wx.MessageDialog(self, _(u"Fermez cette fiche pour appliquer les modifications demandées !"), _(u"Information"), wx.OK | wx.ICON_INFORMATION)
+        dlg = wx.MessageDialog(self, _(u"Fermez cette fiche pour appliquer les modifications demandÃ©es !"), _(u"Information"), wx.OK | wx.ICON_INFORMATION)
         dlg.ShowModal()
         dlg.Destroy()
 
     def SauveOldPage(self,ixPage):
-        # Validation des données avant sauvegarde
+        # Validation des donnÃ©es avant sauvegarde
         if not (ixPage >0 and ixPage <3):
             return False
         listePages = (None,"identite","coords")
@@ -187,7 +187,7 @@ class Notebook(wx.Notebook):
             if not self.antiboucle:
                 self.AffichePage(codePage)
             return
-        # Sauvegarde des données
+        # Sauvegarde des donnÃ©es
         page.Sauvegarde()
 
 class Dialog(wx.Dialog):
@@ -200,7 +200,7 @@ class Dialog(wx.Dialog):
             IDindividu = dictRattach['IDindividu']
 
         if not IDindividu:
-            raise "Programmer différement, ajouter_individu est en GestionComposition"
+            raise "Programmer diffÃ©rement, ajouter_individu est en GestionComposition"
         self.IDindividu = IDindividu
         self.IDfamille = IDfamille
         if not self.IDfamille and hasattr(dictRattach,'IDfamille'):
@@ -213,17 +213,17 @@ class Dialog(wx.Dialog):
         from Utils import UTILS_Linux
         UTILS_Linux.AdaptePolice(self)
 
-        # Recherche des familles rattachées
+        # Recherche des familles rattachÃ©es
         if self.IDindividu != None :
             self.dictFamillesRattachees = self.GetFamillesRattachees()
         else:
             self.dictFamillesRattachees = {}
         
-        self.ctrl_ID = wx.StaticText(self, -1, "Rattaché à aucune famille | ID : %d"% self.IDindividu)
+        self.ctrl_ID = wx.StaticText(self, -1, "RattachÃ© Ã  aucune famille | ID : %d"% self.IDindividu)
         self.ctrl_ligne = wx.StaticLine(self, -1)
-        self.ctrl_nom = wx.StaticText(self, -1, _("NOM, Prénom"))
+        self.ctrl_nom = wx.StaticText(self, -1, _("NOM, PrÃ©nom"))
         self.ctrl_datenaiss = wx.StaticText(self, -1, _("Date de naissance inconnue"))
-        self.ctrl_adresse = wx.StaticText(self, -1, _("Lieu de résidence inconnu"))
+        self.ctrl_adresse = wx.StaticText(self, -1, _("Lieu de rÃ©sidence inconnu"))
         couleurFond = self.ctrl_adresse.GetBackgroundColour() #wx.SystemSettings.GetColour(30)
         self.ctrl_liens = CTRL_header_rattachement(self, couleurFond=couleurFond) #wx.StaticText(self, -1, _("Aucun rattachement"))
         self.ctrl_photo = CTRL_Photo.CTRL_Photo(self, style=wx.SUNKEN_BORDER)
@@ -248,11 +248,11 @@ class Dialog(wx.Dialog):
         self.Bind(wx.EVT_BUTTON, self.OnBoutonAnnuler, self.bouton_annuler)
         self.Bind(wx.EVT_CLOSE, self.OnClose)
 
-        # Importation des données
+        # Importation des donnÃ©es
         self.ctrl_notebook.GetPageAvecCode("identite").MAJ()
         self.ctrl_notebook.GetPageAvecCode("coords").MAJ()
 
-        # Saisie des infos par défaut pour la nouvelle fiche
+        # Saisie des infos par dÃ©faut pour la nouvelle fiche
         if self.nouvelleFiche == True :
             pageIdentite = self.ctrl_notebook.GetPageAvecCode("identite")
             pageIdentite.SetValeursDefaut(
@@ -268,7 +268,7 @@ class Dialog(wx.Dialog):
                 pageCoords.lstContacts[0].radio_adresse_manuelle.SetValue(True)
                 pageCoords.lstContacts[0].OnRadioAdresseManu(None)
 
-        # Mise à jour du header
+        # Mise Ã  jour du header
         self.MAJtexteRattachementHeader() 
         
         # MAJ de l'onglet Informations
@@ -276,12 +276,12 @@ class Dialog(wx.Dialog):
         
     def __set_properties(self):
         if self.IDindividu != None :
-            self.SetTitle(_("Fiche individu n°%d") % self.IDindividu)
+            self.SetTitle(_("Fiche individu nÂ°%d") % self.IDindividu)
         self.ctrl_ID.SetFont(wx.Font(7, wx.FONTFAMILY_DEFAULT, wx.NORMAL, wx.NORMAL, 0, ""))
         self.ctrl_nom.SetFont(wx.Font(16, wx.FONTFAMILY_DEFAULT, wx.NORMAL, wx.BOLD, 0, ""))
-        self.ctrl_photo.SetToolTip(_("Cliquez sur le bouton droit de la souris\npour accéder aux outils photo"))
+        self.ctrl_photo.SetToolTip(_("Cliquez sur le bouton droit de la souris\npour accÃ©der aux outils photo"))
         self.bouton_aide.SetToolTip(_("Cliquez ici pour obtenir de l'aide"))
-        self.bouton_outils.SetToolTip(_("Cliquez ici pour accéder aux outils"))
+        self.bouton_outils.SetToolTip(_("Cliquez ici pour accÃ©der aux outils"))
         self.bouton_ok.SetToolTip(_("Cliquez ici pour valider et fermer la fiche"))
         self.bouton_annuler.SetToolTip(_("Cliquez ici pour annuler la\nsaisie et fermer la fiche"))
 
@@ -320,7 +320,7 @@ class Dialog(wx.Dialog):
         self.CentreOnScreen()
 
     def Set_Header(self, nomLigne="", texte=""):
-        """ Met à jour les lignes du header """
+        """ Met Ã  jour les lignes du header """
         # nomLigne = ID | nom | datenaiss | adresse | liens
         if nomLigne == "ID" : self.ctrl_ID.SetLabel(texte)
         if nomLigne == "nom" : self.ctrl_nom.SetLabel(texte)
@@ -336,11 +336,11 @@ class Dialog(wx.Dialog):
         self.Annuler()
 
     def OnBoutonOutils(self, event):
-        # Création du menu contextuel
+        # CrÃ©ation du menu contextuel
         menuPop = wx.Menu()
 
-        # Item Edition d'étiquettes et de badges
-        item = wx.MenuItem(menuPop, 30, _("Edition d'étiquettes et de badges"))
+        # Item Edition d'Ã©tiquettes et de badges
+        item = wx.MenuItem(menuPop, 30, _("Edition d'Ã©tiquettes et de badges"))
         bmp = wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Etiquette2.png"), wx.BITMAP_TYPE_PNG)
         item.SetBitmap(bmp)
         menuPop.Append(item)
@@ -372,26 +372,26 @@ class Dialog(wx.Dialog):
         self.Fermeture()
 
     def Fermeture(self):
-        # Validation des données avant sauvegarde
+        # Validation des donnÃ©es avant sauvegarde
         listePages = ("identite", "liens", "questionnaire", "coords")
         for codePage in listePages :
             page = self.ctrl_notebook.GetPageAvecCode(codePage)
             if page.majEffectuee == True and page.ValidationData() == False : 
                 self.ctrl_notebook.AffichePage(codePage)
                 return
-        # Sauvegarde des données
+        # Sauvegarde des donnÃ©es
         for codePage in listePages :
             page = self.ctrl_notebook.GetPageAvecCode(codePage)
             if page.majEffectuee == True :
                 page.Sauvegarde()
-        # Fermeture de la fenêtre
+        # Fermeture de la fenÃªtre
         try :
             self.EndModal(wx.ID_OK)
         except :
             pass
 
     def GetFamillesRattachees(self):
-        # Recherche des familles rattachées
+        # Recherche des familles rattachÃ©es
         db = GestionDB.DB()
         req = """SELECT IDrattachement, rattachements.IDfamille, IDcategorie, titulaire, IDcompte_payeur
         FROM rattachements 
@@ -403,7 +403,7 @@ class Dialog(wx.Dialog):
         dictFamilles = {}
         nomCategorie = ""
         for IDrattachement, IDfamille, IDcategorie, titulaire, IDcompte_payeur in listeRattachements :
-            if IDcategorie == 1 : nomCategorie = "représentant"
+            if IDcategorie == 1 : nomCategorie = "reprÃ©sentant"
             if IDcategorie == 2 : nomCategorie = "enfant"
             if IDcategorie == 3 : nomCategorie = "contact"
             dictFamilles[IDfamille] = {"nomsTitulaires" : "", "listeNomsTitulaires" : [],
@@ -445,7 +445,7 @@ class Dialog(wx.Dialog):
             for IDfamille, dictFamille in self.dictFamillesRattachees.items() :
                 nomsTitulaires = dictFamille["nomsTitulaires"]
                 nomCategorie = dictFamille["nomCategorie"]
-                texte += _("Est rattaché à la famille de <A HREF='%s'>%s</A> en tant que %s.<BR>") % (str(IDfamille), nomsTitulaires, nomCategorie)
+                texte += _("Est rattachÃ© Ã  la famille de <A HREF='%s'>%s</A> en tant que %s.<BR>") % (str(IDfamille), nomsTitulaires, nomCategorie)
             if nbreFamilles > 0 :
                 texte = texte[:-4]
         # Envoie du texte au header
@@ -454,21 +454,21 @@ class Dialog(wx.Dialog):
         # MAJ du header ID
         texteID = "???"
         if len(self.dictFamillesRattachees) == 0 :
-            texteID = "Rattaché à aucune famille | ID : %d" % self.IDindividu
+            texteID = "RattachÃ© Ã  aucune famille | ID : %d" % self.IDindividu
         if len(self.dictFamillesRattachees) == 1 :
-            texteID = "Rattaché à 1 famille | ID : %d" % self.IDindividu
+            texteID = "RattachÃ© Ã  1 famille | ID : %d" % self.IDindividu
         if len(self.dictFamillesRattachees) > 1 :
-            texteID = "Rattaché à %d familles | ID : %d" % (len(self.dictFamillesRattachees), self.IDindividu)
+            texteID = "RattachÃ© Ã  %d familles | ID : %d" % (len(self.dictFamillesRattachees), self.IDindividu)
         self.Set_Header("ID", texteID)
 
     def Annuler(self):
         """ Annulation des modifications """
         if self.nouvelleFiche == True and self.IDindividu != None :
             
-            # Vérifie si des informations non supprimables
+            # VÃ©rifie si des informations non supprimables
             DB = GestionDB.DB()
         
-            # Vérifie si des pièces n'existent pas
+            # VÃ©rifie si des piÃ¨ces n'existent pas
             req = """
             SELECT IDpiece, IDtype_piece
             FROM pieces
@@ -477,13 +477,13 @@ class Dialog(wx.Dialog):
             DB.ExecuterReq(req,MsgBox="ExecuterReq")
             listeDonnees = DB.ResultatReq()
             if len(listeDonnees) > 0 :
-                dlg = wx.MessageDialog(self, _("Vous ne pouvez pas détacher cette fiche car %d pièce(s) existent déjà pour cet individu sur cette fiche famille.\n\nSupprimez les pièces avant la suppression de l'individu !") % len(listeDonnees), _("Détachement impossible"), wx.OK | wx.ICON_ERROR)
+                dlg = wx.MessageDialog(self, _("Vous ne pouvez pas dÃ©tacher cette fiche car %d piÃ¨ce(s) existent dÃ©jÃ  pour cet individu sur cette fiche famille.\n\nSupprimez les piÃ¨ces avant la suppression de l'individu !") % len(listeDonnees), _("DÃ©tachement impossible"), wx.OK | wx.ICON_ERROR)
                 dlg.ShowModal()
                 dlg.Destroy()
                 DB.Close()
                 return False
 
-            # Vérifie si des cotisations n'existent pas
+            # VÃ©rifie si des cotisations n'existent pas
             req = """
             SELECT IDcotisation, IDfamille
             FROM cotisations
@@ -492,13 +492,13 @@ class Dialog(wx.Dialog):
             DB.ExecuterReq(req,MsgBox="ExecuterReq")
             listeDonnees = DB.ResultatReq()
             if len(listeDonnees) > 0 :
-                dlg = wx.MessageDialog(self, _("Vous ne pouvez pas détacher cette fiche car %d cotisation(s) individuelle(s) existe(nt) déjà pour cet individu sur cette fiche famille.\n\nSupprimez les cotisations avant la suppression de l'individu !") % len(listeDonnees), _("Détachement impossible"), wx.OK | wx.ICON_ERROR)
+                dlg = wx.MessageDialog(self, _("Vous ne pouvez pas dÃ©tacher cette fiche car %d cotisation(s) individuelle(s) existe(nt) dÃ©jÃ  pour cet individu sur cette fiche famille.\n\nSupprimez les cotisations avant la suppression de l'individu !") % len(listeDonnees), _("DÃ©tachement impossible"), wx.OK | wx.ICON_ERROR)
                 dlg.ShowModal()
                 dlg.Destroy()
                 DB.Close()
                 return False
             
-            # Vérifie si des inscriptions n'existent pas
+            # VÃ©rifie si des inscriptions n'existent pas
             req = """
             SELECT IDinscription, IDactivite
             FROM inscriptions
@@ -507,7 +507,7 @@ class Dialog(wx.Dialog):
             DB.ExecuterReq(req,MsgBox="ExecuterReq")
             listeDonnees = DB.ResultatReq()
             if len(listeDonnees) > 0 :
-                dlg = wx.MessageDialog(self, _("Vous ne pouvez pas détacher cette fiche car cet individu est déjà inscrit à %d activité(s) sur cette fiche famille.\n\nSupprimez l'inscription avant la suppression de l'individu !") % len(listeDonnees), _("Détachement impossible"), wx.OK | wx.ICON_ERROR)
+                dlg = wx.MessageDialog(self, _("Vous ne pouvez pas dÃ©tacher cette fiche car cet individu est dÃ©jÃ  inscrit Ã  %d activitÃ©(s) sur cette fiche famille.\n\nSupprimez l'inscription avant la suppression de l'individu !") % len(listeDonnees), _("DÃ©tachement impossible"), wx.OK | wx.ICON_ERROR)
                 dlg.ShowModal()
                 dlg.Destroy()
                 DB.Close()
@@ -516,7 +516,7 @@ class Dialog(wx.Dialog):
             DB.Close()
             
             # Demande de confirmation
-            dlg = wx.MessageDialog(self, _("Souhaitez-vous vraiment annuler la création de cette nouvelle fiche ?"), _("Annulation"), wx.YES_NO|wx.NO_DEFAULT|wx.CANCEL|wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Souhaitez-vous vraiment annuler la crÃ©ation de cette nouvelle fiche ?"), _("Annulation"), wx.YES_NO|wx.NO_DEFAULT|wx.CANCEL|wx.ICON_EXCLAMATION)
             if dlg.ShowModal() == wx.ID_YES :
                 # Efface de la base la fiche individu 
                 DB = GestionDB.DB()
@@ -534,7 +534,7 @@ class Dialog(wx.Dialog):
                     "IDfamille": self.IDfamille,
                     "IDindividu": self.IDindividu,
                     "IDcategorie": 5,
-                    "action": "Abandon création individu",
+                    "action": "Abandon crÃ©ation individu",
                 }, ])
                 DB.Close()
                 # Suppression de la photo 
@@ -542,14 +542,14 @@ class Dialog(wx.Dialog):
                 DB.ReqDEL("photos", "IDindividu", self.IDindividu)
                 DB.Close()
                 dlg.Destroy()
-                # Ferme la fenêtre
+                # Ferme la fenÃªtre
                 self.Destroy()
             else:
                 # annulation de la fermeture
                 dlg.Destroy()
                 return
         else:
-            # Ferme la fenêtre
+            # Ferme la fenÃªtre
             try :
                 self.Destroy()
             except :

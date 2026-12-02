@@ -1,7 +1,7 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
-# Application :    Noethys, gestion multi-activités
+# Application :    Noethys, gestion multi-activitÃ©s
 # Site internet :  www.noethys.com
 # Auteur:           Ivan LUCAS
 # Copyright:       (c) 2010-11 Ivan LUCAS
@@ -29,10 +29,10 @@ LISTE_IMAGES = [
         (_("Pilote"), "Hommepilote"),
         (_("Barbare"), "Barbare"),
         (_("Cowboy"), "Cowboy"),
-        (_("Marié"), "Marie"),
-        (_("Père Noël"), "Perenoel"),
+        (_("MariÃ©"), "Marie"),
+        (_("PÃ¨re NoÃ«l"), "Perenoel"),
         (_("Ouvrier"), "Ouvrier"),
-        (_("Garçon"), "Garcon"),
+        (_("GarÃ§on"), "Garcon"),
         ]],
         
     [_("Femmes"), [
@@ -41,11 +41,11 @@ LISTE_IMAGES = [
         (_("Femme 3"), "Femme3"),
         (_("Cowgirl"), "Cowgirl"),
         (_("Viking"), "Viking"),
-        (_("Mariée"), "Mariee"),
+        (_("MariÃ©e"), "Mariee"),
         (_("Pilote"), "Femmepilote"),
-        (_("Secrétaire"), "Femmesecretaire"),
-        (_("Mère Noël"), "Merenoel"),
-        (_("Ouvrière"), "Ouvriere"),
+        (_("SecrÃ©taire"), "Femmesecretaire"),
+        (_("MÃ¨re NoÃ«l"), "Merenoel"),
+        (_("OuvriÃ¨re"), "Ouvriere"),
         (_("Fille"), "Fille"),
         ]],
         
@@ -115,7 +115,7 @@ class CTRL_Image(wx.StaticBitmap):
         self.SetMinSize(self.tailleImage) 
         self.SetSize(self.tailleImage) 
         self.SetBackgroundColour(wx.Colour(0, 0, 0))
-        self.SetToolTip(wx.ToolTip(_("Cliquez sur le bouton droit de votre souris\npour sélectionner un avatar")))
+        self.SetToolTip(wx.ToolTip(_("Cliquez sur le bouton droit de votre souris\npour sÃ©lectionner un avatar")))
         
         self.Bind(wx.EVT_LEFT_DOWN, self.ContextMenu)
         self.Bind(wx.EVT_RIGHT_DOWN, self.ContextMenu)
@@ -123,11 +123,11 @@ class CTRL_Image(wx.StaticBitmap):
         self.MAJ() 
 
     def ContextMenu(self, event=None):
-        # Création du menu contextuel
+        # CrÃ©ation du menu contextuel
         menuPop = UTILS_Adaptations.Menu()
         
         # Automatique
-        item = wx.MenuItem(menuPop, 999, _("Automatique (Défaut)"))
+        item = wx.MenuItem(menuPop, 999, _("Automatique (DÃ©faut)"))
         menuPop.AppendItem(item)
         self.Bind(wx.EVT_MENU, self.OnItemMenu, id=999)
         
@@ -171,7 +171,7 @@ class CTRL_Image(wx.StaticBitmap):
         
     def ConvertTailleImage(self, bitmap=None, taille=None):
         """ Convertit la taille d'une image """
-        # Réduction de l'image
+        # RÃ©duction de l'image
         bitmap = bitmap.ConvertToImage()
         bitmap = bitmap.Rescale(width=taille[0], height=taille[1], quality=wx.IMAGE_QUALITY_HIGH) 
         bitmap = bitmap.ConvertToBitmap()
@@ -244,7 +244,7 @@ class DLG_Saisie_mdp(wx.Dialog):
         if not titre: titre = "Modification du mot de passe"
         if not intro:
             intro = "Veuillez saisir un nouveau mot de passe :"
-            intro += "\n\n (avec %d caractères, %d majuscule, %d minuscule, %d chiffre)"%EXIGEMDP
+            intro += "\n\n (avec %d caractÃ¨res, %d majuscule, %d minuscule, %d chiffre)"%EXIGEMDP
 
         wx.Dialog.__init__(self, parent, id=-1, name="DLG_nouveau_mdp_utilisateur",
                            style=wx.DEFAULT_DIALOG_STYLE|wx.RESIZE_BORDER)
@@ -273,7 +273,7 @@ class DLG_Saisie_mdp(wx.Dialog):
 
     def Set_properties(self):
         self.checkHideMdp.SetValue(self.checkHideValue)
-        self.checkHideMdp.SetToolTip(wx.ToolTip("Pour voir votre saisie décochez"))
+        self.checkHideMdp.SetToolTip(wx.ToolTip("Pour voir votre saisie dÃ©cochez"))
         self.ctrl_mdp.SetToolTip(wx.ToolTip(_("Saisissez un mot de passe, mini 6 car, dont 1 Maj, 1Min, 1Maj")))
         self.ctrl_confirm.SetToolTip(wx.ToolTip(_("Confirmez le mot de passe en le saisissant une nouvelle fois")))
         self.bouton_ok.SetToolTip(wx.ToolTip(_("Cliquez ici pour valider")))
@@ -318,7 +318,7 @@ class DLG_Saisie_mdp(wx.Dialog):
         return self.ctrl_mdp.GetValue()
 
     def OnBoutonOk(self, event):
-        """ Validation des données saisies """
+        """ Validation des donnÃ©es saisies """
         if (not self.UniciteMdp()) or  (not self.Security(self.ctrl_mdp.GetValue())):
             self.ctrl_mdp.SetFocus()
             return False
@@ -368,7 +368,7 @@ class DLG_Saisie_mdp(wx.Dialog):
         self.ctrl_mdp.SetFocus()
 
     def UniciteMdp(self):
-        # Vérifie que le code d'accès n'est pas déjà utilisé
+        # VÃ©rifie que le code d'accÃ¨s n'est pas dÃ©jÃ  utilisÃ©
         IDutilisateur = self.IDutilisateur
         if not IDutilisateur: IDutilisateur = 0
         DB = GestionDB.DB()
@@ -383,8 +383,8 @@ class DLG_Saisie_mdp(wx.Dialog):
             listeDonnees = DB.ResultatReq()
         DB.Close()
         if len(listeDonnees) >= NBCARMDP:
-            mess = "Désolé, mot impossible\n\n"
-            mess +="La racine '%s' a déja été utilisée, il faut en utiliser une autre"%self.GetMdp()[:NBCARMDP]
+            mess = "DÃ©solÃ©, mot impossible\n\n"
+            mess +="La racine '%s' a dÃ©ja Ã©tÃ© utilisÃ©e, il faut en utiliser une autre"%self.GetMdp()[:NBCARMDP]
             dlg = wx.MessageDialog(self,mess,"Erreur de saisie", wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
@@ -394,7 +394,7 @@ class DLG_Saisie_mdp(wx.Dialog):
         return False
 
     def Security(self,mdp, mute=False):
-        # Test sur les exigences de complexité
+        # Test sur les exigences de complexitÃ©
         nbdigit, nbupper,nblower =0,0,0
         nbcar = len(mdp)
         for a in mdp:
@@ -407,7 +407,7 @@ class DLG_Saisie_mdp(wx.Dialog):
             return True
         else:
             mess = "Mot de passe insatisfaisant\n\n"
-            if nbcar < 6: mess += "n'a pas au moins 6 caractères\n"
+            if nbcar < 6: mess += "n'a pas au moins 6 caractÃ¨res\n"
             if nbdigit < NBDIGMDP: mess += "ne contient pas assez de chiffre\n"
             if nbupper < NBUPPMDP: mess += "ne contient pas assez de majuscule\n"
             if nblower < NBLOWMDP: mess += "ne contient pas assez de minuscule\n"
@@ -434,10 +434,10 @@ class DLG_Saisie_mdp(wx.Dialog):
                             IDutilisateur)
             DB.Close()
         if ret == 'ok':
-            mess = "Mot de passe enregistré !\n\nà utiliser lors de la prochaine connection"
+            mess = "Mot de passe enregistrÃ© !\n\nÃ  utiliser lors de la prochaine connection"
             style = wx.ICON_INFORMATION
         else:
-            mess = "Mot de passe inchangé!\n\n%s\nChangement redemandé à la prochaine connection"%ret
+            mess = "Mot de passe inchangÃ©!\n\n%s\nChangement redemandÃ© Ã  la prochaine connection"%ret
             style =wx.ICON_EXCLAMATION
         wx.MessageBox(mess,'Changement MDP',style=style)
 
@@ -455,13 +455,13 @@ class Dialog(wx.Dialog):
             IDutilisateur = DB.GetProchainID("utilisateurs")
             DB.Close()
 
-        # Identité
-        self.stbIdentite = wx.StaticBox(self, -1, _("Identité"))
+        # IdentitÃ©
+        self.stbIdentite = wx.StaticBox(self, -1, _("IdentitÃ©"))
         self.label_sexe = wx.StaticText(self.stbIdentite, -1, _("Sexe :"))
         self.ctrl_sexe = wx.Choice(self.stbIdentite, -1, choices=[_("Homme"), _("Femme")])
         self.label_nom = wx.StaticText(self.stbIdentite, -1, _("Nom :"))
         self.ctrl_nom = wx.TextCtrl(self.stbIdentite, -1, "")
-        self.label_prenom = wx.StaticText(self.stbIdentite, -1, _("Prénom :"))
+        self.label_prenom = wx.StaticText(self.stbIdentite, -1, _("PrÃ©nom :"))
         self.ctrl_prenom = wx.TextCtrl(self.stbIdentite, -1, "")
         
         # Image
@@ -469,8 +469,8 @@ class Dialog(wx.Dialog):
         self.ctrl_image = CTRL_Image(self.stbImage)
         self.hyper_image = Hyperlien(self.stbImage, label=_("Choisir un avatar"), infobulle=_("Cliquez ici pour modifier l'avatar de l'utilisateur"), URL="")
         
-        # Accès
-        self.stbAcces = wx.StaticBox(self, -1, _("Accès"))
+        # AccÃ¨s
+        self.stbAcces = wx.StaticBox(self, -1, _("AccÃ¨s"))
         self.ctrl_actif = wx.CheckBox(self.stbAcces, -1, "Utilisateur actif")
         self.ctrl_actif.SetValue(True)
         self.bouton_modif_mdp = CTRL_Bouton_image.CTRL(self.stbAcces, texte="", cheminImage="Images/32x32/Cle.png")
@@ -486,9 +486,9 @@ class Dialog(wx.Dialog):
         # Droits
         self.stbDroits = wx.StaticBox(self, -1, _("Droits"))
         self.radio_droits_admin = wx.RadioButton(self.stbDroits, -1, _("Administrateur"), style=wx.RB_GROUP)
-        self.radio_droits_modele = wx.RadioButton(self.stbDroits, -1, _("Le modèle de droits suivant :"))
+        self.radio_droits_modele = wx.RadioButton(self.stbDroits, -1, _("Le modÃ¨le de droits suivant :"))
         self.ctrl_modele_droits = CTRL_Modeles_droits(self.stbDroits)
-        self.radio_droits_perso = wx.RadioButton(self.stbDroits, -1, _("Les droits personnalisés suivants :"))
+        self.radio_droits_perso = wx.RadioButton(self.stbDroits, -1, _("Les droits personnalisÃ©s suivants :"))
         self.ctrl_droits = CTRL_Droits.CTRL(self.stbDroits, IDutilisateur=self.IDutilisateur)
         self.ctrl_droits.MAJ()
         
@@ -514,7 +514,7 @@ class Dialog(wx.Dialog):
         if self.IDutilisateur == None :
             self.SetTitle(_("Saisie d'un utilisateur"))
 
-            # Création des codes internet
+            # CrÃ©ation des codes internet
             internet_identifiant = UTILS_Internet.CreationIdentifiant(IDutilisateur=IDutilisateur)
             internet_mdp = UTILS_Internet.CreationMDP(nbreCaract=8)
             self.ctrl_compte_internet.SetDonnees({"internet_actif": 0, "internet_identifiant": internet_identifiant, "internet_mdp": internet_mdp})
@@ -527,18 +527,18 @@ class Dialog(wx.Dialog):
         self.MAJboutonMdp()
 
     def __set_properties(self):
-        self.bouton_modifier.SetToolTip(wx.ToolTip(_("Modifier les paramètres du compte internet")))
-        #self.bouton_envoi_mail.SetToolTip(wx.ToolTip(_("Envoyer un couriel à la famille avec les codes d'accès au portail Internet")))
-        self.bouton_envoi_pressepapiers.SetToolTip(wx.ToolTip(_("Copier les codes d'accès dans le presse-papiers afin de les coller ensuite dans un document ou un email par exemple")))
+        self.bouton_modifier.SetToolTip(wx.ToolTip(_("Modifier les paramÃ¨tres du compte internet")))
+        #self.bouton_envoi_mail.SetToolTip(wx.ToolTip(_("Envoyer un couriel Ã  la famille avec les codes d'accÃ¨s au portail Internet")))
+        self.bouton_envoi_pressepapiers.SetToolTip(wx.ToolTip(_("Copier les codes d'accÃ¨s dans le presse-papiers afin de les coller ensuite dans un document ou un email par exemple")))
         #self.bouton_historique.SetToolTip(wx.ToolTip(_("Consulter et traiter les demandes de l'utilisateur")))
-        self.ctrl_sexe.SetToolTip(wx.ToolTip(_("Sélectionnez le sexe de l'utilisateur")))
+        self.ctrl_sexe.SetToolTip(wx.ToolTip(_("SÃ©lectionnez le sexe de l'utilisateur")))
         self.ctrl_sexe.SetSelection(0)
         self.ctrl_nom.SetToolTip(wx.ToolTip(_("Saisissez ici le nom de famille de l'utilisateur")))
-        self.ctrl_prenom.SetToolTip(wx.ToolTip(_("Saisissez ici le prénom de l'utilisateur")))
-        self.radio_droits_admin.SetToolTip(wx.ToolTip(_("Sélectionnez l'option 'Administrateur' pour donner tous les droits à cet utilisateur")))
-        self.radio_droits_modele.SetToolTip(wx.ToolTip(_("Sélectionnez cette option pour attribuer un modèle de droits à cet utilisateur")))
-        self.radio_droits_perso.SetToolTip(wx.ToolTip(_("Sélectionnez cette option pour attribuer des droits personnalisés à cet utilisateur")))
-        self.ctrl_actif.SetToolTip(wx.ToolTip(_("Décochez cette case pour désactiver l'utilisateur. L'utilisateur n'aura plus accès à ce fichier de données.")))
+        self.ctrl_prenom.SetToolTip(wx.ToolTip(_("Saisissez ici le prÃ©nom de l'utilisateur")))
+        self.radio_droits_admin.SetToolTip(wx.ToolTip(_("SÃ©lectionnez l'option 'Administrateur' pour donner tous les droits Ã  cet utilisateur")))
+        self.radio_droits_modele.SetToolTip(wx.ToolTip(_("SÃ©lectionnez cette option pour attribuer un modÃ¨le de droits Ã  cet utilisateur")))
+        self.radio_droits_perso.SetToolTip(wx.ToolTip(_("SÃ©lectionnez cette option pour attribuer des droits personnalisÃ©s Ã  cet utilisateur")))
+        self.ctrl_actif.SetToolTip(wx.ToolTip(_("DÃ©cochez cette case pour dÃ©sactiver l'utilisateur. L'utilisateur n'aura plus accÃ¨s Ã  ce fichier de donnÃ©es.")))
         self.bouton_modif_mdp.SetToolTip(wx.ToolTip(_("Cliquez ici pour saisir un nouveau mot de passe pour cet utilisateur")))
         self.bouton_aide.SetToolTip(wx.ToolTip(_("Cliquez ici pour obtenir de l'aide")))
         self.bouton_ok.SetToolTip(wx.ToolTip(_("Cliquez ici pour valider")))
@@ -550,7 +550,7 @@ class Dialog(wx.Dialog):
         grid_sizer_haut = wx.FlexGridSizer(rows=1, cols=3, vgap=10, hgap=10)
         grid_sizer_haut_gauche = wx.FlexGridSizer(rows=2, cols=1, vgap=10, hgap=10)
         
-        # Identité
+        # IdentitÃ©
         staticbox_identite = wx.StaticBoxSizer(self.stbIdentite, wx.VERTICAL)
         grid_sizer_identite = wx.FlexGridSizer(rows=3, cols=2, vgap=5, hgap=10)
         grid_sizer_identite.Add(self.label_sexe, 0, wx.ALIGN_RIGHT|wx.ALIGN_CENTER_VERTICAL, 0)
@@ -564,7 +564,7 @@ class Dialog(wx.Dialog):
         staticbox_identite.Add(grid_sizer_identite, 1, wx.ALL|wx.EXPAND, 10)
         grid_sizer_haut_gauche.Add(staticbox_identite, 1, wx.EXPAND, 0)
         
-        # Accès
+        # AccÃ¨s
         staticbox_acces = wx.StaticBoxSizer(self.stbAcces, wx.VERTICAL)
         self.grid_sizer_acces = wx.FlexGridSizer(rows=1, cols=5, vgap=10, hgap=10)
         self.grid_sizer_acces.Add(self.ctrl_actif, 0, wx.ALIGN_CENTER_VERTICAL, 0)
@@ -673,7 +673,7 @@ class Dialog(wx.Dialog):
         self.grid_sizer_acces.Layout()
 
     def OnBoutonOk(self, event): 
-        # Vérification des données
+        # VÃ©rification des donnÃ©es
         if len(self.ctrl_nom.GetValue()) == 0 :
             dlg = wx.MessageDialog(self, _("Vous devez obligatoirement saisir un nom !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
@@ -692,7 +692,7 @@ class Dialog(wx.Dialog):
         else:
             IDutilisateurTmp = self.IDutilisateur
 
-        # Vérifie qu'il reste au moins un administrateur dans la base de données
+        # VÃ©rifie qu'il reste au moins un administrateur dans la base de donnÃ©es
         if self.radio_droits_admin.GetValue() == False :
             DB = GestionDB.DB()
             req = """SELECT IDutilisateur, profil
@@ -707,7 +707,7 @@ class Dialog(wx.Dialog):
                 dlg.Destroy()
                 return
 
-        # Vérifie qu'il reste au moins un administrateur ACTIF dans la base de données
+        # VÃ©rifie qu'il reste au moins un administrateur ACTIF dans la base de donnÃ©es
         if self.ctrl_actif.GetValue() == False :
             DB = GestionDB.DB()
             req = """SELECT IDutilisateur, profil, actif
@@ -725,15 +725,15 @@ class Dialog(wx.Dialog):
         # Droits
         if self.radio_droits_modele.GetValue() == True :
             if self.ctrl_modele_droits.GetID() == None :
-                dlg = wx.MessageDialog(self, _("Vous n'avez sélectionné aucun modèle de droits !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
+                dlg = wx.MessageDialog(self, _("Vous n'avez sÃ©lectionnÃ© aucun modÃ¨le de droits !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
                 dlg.ShowModal()
                 dlg.Destroy()
                 return
 
-        # Vérifie que le compte n'est pas inactif alors que le compte internet est actif
+        # VÃ©rifie que le compte n'est pas inactif alors que le compte internet est actif
         dictCompteInternet = self.ctrl_compte_internet.GetDonnees()
         if dictCompteInternet["internet_actif"] == 1 and self.ctrl_actif.GetValue() == False :
-            dlg = wx.MessageDialog(self, _("Vous devez désactiver le compte internet si vous souhaitez désactiver cet utilisateur !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Vous devez dÃ©sactiver le compte internet si vous souhaitez dÃ©sactiver cet utilisateur !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return False
@@ -741,7 +741,7 @@ class Dialog(wx.Dialog):
         # Sauvegarde
         self.Sauvegarde()
         
-        # Fermeture de la fenêtre
+        # Fermeture de la fenÃªtre
         self.EndModal(wx.ID_OK)
 
     def GetIDutilisateur(self):
@@ -758,14 +758,14 @@ class Dialog(wx.Dialog):
         DB.Close()
         if len(listeDonnees) == 0 : return
         sexe, nom, prenom, mdp, mdpcrypt, profil, actif, image, internet_actif, internet_identifiant, internet_mdp = listeDonnees[0]
-        # Identité
+        # IdentitÃ©
         if sexe == "M" :
             self.ctrl_sexe.Select(0)
         else:
             self.ctrl_sexe.Select(1)
         self.ctrl_nom.SetValue(nom)
         self.ctrl_prenom.SetValue(prenom)
-        # Accès
+        # AccÃ¨s
         self.mdp = mdp
         self.mdpcrypt = mdpcrypt
         if actif == 1 :
@@ -789,7 +789,7 @@ class Dialog(wx.Dialog):
 
     def Sauvegarde(self):
         """ Sauvegarde """
-        # Identité
+        # IdentitÃ©
         if self.ctrl_sexe.GetSelection() == 0 :
             sexe = "M"
         else:
@@ -797,7 +797,7 @@ class Dialog(wx.Dialog):
         nom = self.ctrl_nom.GetValue() 
         prenom = self.ctrl_prenom.GetValue() 
         
-        # Accès
+        # AccÃ¨s
         if self.ctrl_actif.GetValue() == True :
             actif = 1
         else:

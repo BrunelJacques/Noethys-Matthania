@@ -1,7 +1,7 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
-# Application :    Noethys, gestion multi-activités
+# Application :    Noethys, gestion multi-activitÃ©s
 # Site internet :  www.noethys.com
 # Auteur:          Ivan LUCAS
 # Copyright:       (c) 2010-19 Ivan LUCAS
@@ -53,7 +53,7 @@ class ListView(FastObjectListView):
         self.donnees = self.GetTracks()
 
     def GetTracks(self):
-        """ Récupération des données """
+        """ RÃ©cupÃ©ration des donnÃ©es """
         if self.date_debut == None or self.date_fin == None :
             listeDonnees = []
         else :
@@ -101,9 +101,9 @@ class ListView(FastObjectListView):
             ColumnDefn(_("ID"), "left", 0, "IDconso", typeDonnee="entier"),
             ColumnDefn(_("Date"), 'center', 80, "date", typeDonnee="date", stringConverter=FormateDate),
             ColumnDefn(_("Individu"), 'left', 180, "nom_individu", typeDonnee="date"),
-            ColumnDefn(_("Unité"), 'left', 100, "nom_unite", typeDonnee="date"),
-            ColumnDefn(_("Début"), 'center', 65, "heure_debut", typeDonnee="texte", stringConverter=FormateHeure),
-            ColumnDefn(_("Badgeage début"), 'center', 125, "badgeage_debut", typeDonnee="dateheure", stringConverter=FormateHorodatage),
+            ColumnDefn(_("UnitÃ©"), 'left', 100, "nom_unite", typeDonnee="date"),
+            ColumnDefn(_("DÃ©but"), 'center', 65, "heure_debut", typeDonnee="texte", stringConverter=FormateHeure),
+            ColumnDefn(_("Badgeage dÃ©but"), 'center', 125, "badgeage_debut", typeDonnee="dateheure", stringConverter=FormateHorodatage),
             ColumnDefn(_("Fin"), 'center', 65, "heure_fin", typeDonnee="texte", stringConverter=FormateHeure),
             ColumnDefn(_("Badgeage fin"), 'center', 125, "badgeage_fin", typeDonnee="dateheure", stringConverter=FormateHorodatage),
         ]
@@ -124,10 +124,10 @@ class ListView(FastObjectListView):
 
     def OnContextMenu(self, event):
         """Ouverture du menu contextuel """
-        # Création du menu contextuel
+        # CrÃ©ation du menu contextuel
         menuPop = UTILS_Adaptations.Menu()
 
-        # Génération automatique des fonctions standards
+        # GÃ©nÃ©ration automatique des fonctions standards
         self.GenerationContextMenu(menuPop, dictParametres=self.GetParametresImpression())
 
         self.PopupMenu(menuPop)
@@ -135,7 +135,7 @@ class ListView(FastObjectListView):
 
     def GetParametresImpression(self):
         dictParametres = {
-            "titre": _("Liste des consommations badgées"),
+            "titre": _("Liste des consommations badgÃ©es"),
             "total": _("> %s consommations") % len(self.donnees),
             "orientation": wx.PORTRAIT,
         }

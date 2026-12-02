@@ -1,7 +1,7 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
-# Application :    Noethys, gestion multi-activités
+# Application :    Noethys, gestion multi-activitÃ©s
 # Site internet :  www.noethys.com
 # Auteur:           Ivan LUCAS
 # Copyright:       (c) 2010-11 Ivan LUCAS
@@ -36,20 +36,20 @@ class CTRL_Regroupement(wx.Choice):
         self.listeDonnees = [
             {"label": _("Jour"), "code": "jour"},
             {"label": _("Mois"), "code": "mois"},
-            {"label": _("Année"), "code": "annee"},
+            {"label": _("AnnÃ©e"), "code": "annee"},
             {"label": _("Label de la prestation"), "code": "label_prestation"},
-            {"label": _("Activité"), "code": "activite"},
-            {"label": _("Catégorie de tarif"), "code": "categorie_tarif"},
+            {"label": _("ActivitÃ©"), "code": "activite"},
+            {"label": _("CatÃ©gorie de tarif"), "code": "categorie_tarif"},
             {"label": _("Famille"), "code": "famille"},
             {"label": _("Individu"), "code": "individu"},
-            {"label": _("Ville de résidence"), "code": "ville_residence"},
-            {"label": _("Secteur géographique"), "code": "secteur"},
+            {"label": _("Ville de rÃ©sidence"), "code": "ville_residence"},
+            {"label": _("Secteur gÃ©ographique"), "code": "secteur"},
             {"label": _("Age"), "code": "age"},
             {"label": _("Ville de naissance"), "code": "ville_naissance"},
             {"label": _("Ecole"), "code": "nom_ecole"},
             {"label": _("Classe"), "code": "nom_classe"},
             {"label": _("Niveau scolaire"), "code": "nom_niveau_scolaire"},
-            {"label": _("Régime social"), "code": "regime"},
+            {"label": _("RÃ©gime social"), "code": "regime"},
             {"label": _("Caisse d'allocations"), "code": "caisse"},
             {"label": _("Quotient familial - Tranches tarifs"), "code": "qf_tarifs"},
             {"label": _("Quotient familial - Tranches de 100"), "code": "qf_100"},
@@ -58,7 +58,7 @@ class CTRL_Regroupement(wx.Choice):
         if option_aucun == True :
             self.listeDonnees.insert(0, {"label": _("Aucun"), "code": ""})
 
-        # Intégration des questionnaires
+        # IntÃ©gration des questionnaires
         q = UTILS_Questionnaires.Questionnaires()
         for public in ("famille", "individu"):
             for dictTemp in q.GetQuestions(public):
@@ -96,18 +96,18 @@ class CTRL_Mode(wx.Choice):
         self.listeDonnees = [
             (_("Nombre de prestations"), "nbre"),
             (_("Montant des prestations"), "facture"),
-            (_("Montant des prestations réglées"), "regle"),
-            (_("Montant des prestations impayées"), "impaye"),
+            (_("Montant des prestations rÃ©glÃ©es"), "regle"),
+            (_("Montant des prestations impayÃ©es"), "impaye"),
             (u"---------------------------------------------", None),
-            (_("Nombre de prestations facturées"), "nbre_facturees"),
-            (_("Montant des prestations facturées"), "facture_facturees"),
-            (_("Montant des prestations réglées et facturées"), "regle_facturees"),
-            (_("Montant des prestations impayées et facturées"), "impaye_facturees"),
+            (_("Nombre de prestations facturÃ©es"), "nbre_facturees"),
+            (_("Montant des prestations facturÃ©es"), "facture_facturees"),
+            (_("Montant des prestations rÃ©glÃ©es et facturÃ©es"), "regle_facturees"),
+            (_("Montant des prestations impayÃ©es et facturÃ©es"), "impaye_facturees"),
             (u"---------------------------------------------", None),
-            (_("Nombre de prestations non facturées"), "nbre_nonfacturees"),
-            (_("Montant des prestations non facturées"), "facture_nonfacturees"),
-            (_("Montant des prestations réglées et non facturées"), "regle_nonfacturees"),
-            (_("Montant des prestations impayées et non facturées"), "impaye_nonfacturees"),
+            (_("Nombre de prestations non facturÃ©es"), "nbre_nonfacturees"),
+            (_("Montant des prestations non facturÃ©es"), "facture_nonfacturees"),
+            (_("Montant des prestations rÃ©glÃ©es et non facturÃ©es"), "regle_nonfacturees"),
+            (_("Montant des prestations impayÃ©es et non facturÃ©es"), "impaye_nonfacturees"),
             ]
         self.Remplissage() 
     
@@ -148,9 +148,9 @@ class ChoixPeriode(wx.Panel):
         self.label_au = wx.StaticText(self, -1, _("au"))
         self.ctrl_date_fin = CTRL_Saisie_date.Date(self)
         
-        # Propriétés
+        # PropriÃ©tÃ©s
         self.check.SetToolTip(wx.ToolTip(infobulle))
-        self.ctrl_date_debut.SetToolTip(wx.ToolTip(_("Saisissez la date de début")))
+        self.ctrl_date_debut.SetToolTip(wx.ToolTip(_("Saisissez la date de dÃ©but")))
         self.ctrl_date_fin.SetToolTip(wx.ToolTip(_("Saisissez la date de fin")))
         self.ctrl_date_debut.SetFont(wx.Font(8, wx.SWISS, wx.NORMAL, wx.NORMAL))
         self.ctrl_date_debut.SetMinSize((70, 18))
@@ -171,7 +171,7 @@ class ChoixPeriode(wx.Panel):
         grid_sizer.Add(grid_sizer_dates, 0, wx.LEFT|wx.EXPAND, 18)
         self.SetSizer(grid_sizer)
 
-        # Init contrôles
+        # Init contrÃ´les
         self.ActiveControles() 
     
     def ActiveControles(self):
@@ -201,8 +201,8 @@ class Parametres(wx.Panel):
         wx.Panel.__init__(self, parent, id=-1, name="panel_parametres", style=wx.TAB_TRAVERSAL)
         self.parent = parent
         
-        # Période
-        self.staticbox_periode_staticbox = wx.StaticBox(self, -1, _("Période de référence"))
+        # PÃ©riode
+        self.staticbox_periode_staticbox = wx.StaticBox(self, -1, _("PÃ©riode de rÃ©fÃ©rence"))
         self.label_date_debut = wx.StaticText(self, -1, "Du")
         self.ctrl_date_debut = CTRL_Saisie_date.Date(self)
         self.bouton_date_debut = wx.BitmapButton(self, -1, wx.Bitmap(Chemins.GetStaticPath(u"Images/16x16/Calendrier.png"), wx.BITMAP_TYPE_ANY))
@@ -221,19 +221,19 @@ class Parametres(wx.Panel):
         self.radio_locations.SetValue(True)
         self.radio_autres.SetValue(True)
         
-        # Activités
-        self.staticbox_activites_staticbox = wx.StaticBox(self, -1, _("Activités"))
+        # ActivitÃ©s
+        self.staticbox_activites_staticbox = wx.StaticBox(self, -1, _("ActivitÃ©s"))
         self.ctrl_activites = CTRL_Selection_activites_groupes.CTRL(self)
         self.ctrl_activites.SetMinSize((-1, 90))
         
         # Options
         self.staticbox_options_staticbox = wx.StaticBox(self, -1, _("Options"))
-##        self.options_cotisations = ChoixPeriode(self, type="cotisations", label=_("Uniquement les cotisations déposées"))
-        self.options_reglements = ChoixPeriode(self, type="reglements", label=_("Uniquement les règlements saisis"), infobulle=_("Ne seront considérés dans le calcul que les règlements saisis sur la période indiquée"))
-        self.options_depots = ChoixPeriode(self, type="depots", label=_("Uniquement les règlements déposés"), infobulle=_("Ne seront considérés dans le calcul que les règlements qui ont été déposés en banque sur la période indiquée"))
+##        self.options_cotisations = ChoixPeriode(self, type="cotisations", label=_("Uniquement les cotisations dÃ©posÃ©es"))
+        self.options_reglements = ChoixPeriode(self, type="reglements", label=_("Uniquement les rÃ¨glements saisis"), infobulle=_("Ne seront considÃ©rÃ©s dans le calcul que les rÃ¨glements saisis sur la pÃ©riode indiquÃ©e"))
+        self.options_depots = ChoixPeriode(self, type="depots", label=_("Uniquement les rÃ¨glements dÃ©posÃ©s"), infobulle=_("Ne seront considÃ©rÃ©s dans le calcul que les rÃ¨glements qui ont Ã©tÃ© dÃ©posÃ©s en banque sur la pÃ©riode indiquÃ©e"))
         
         # Boutons Actualiser
-        self.bouton_actualiser = CTRL_Bouton_image.CTRL(self, texte=_("Rafraîchir la liste"), cheminImage="Images/32x32/Actualiser.png")
+        self.bouton_actualiser = CTRL_Bouton_image.CTRL(self, texte=_("RafraÃ®chir la liste"), cheminImage="Images/32x32/Actualiser.png")
         self.bouton_actualiser.SetMinSize((-1, 50)) 
 
         self.__set_properties()
@@ -248,20 +248,20 @@ class Parametres(wx.Panel):
         self.Bind(wx.EVT_BUTTON, self.OnBoutonActualiser, self.bouton_actualiser)
         
     def __set_properties(self):
-        self.ctrl_date_debut.SetToolTip(wx.ToolTip(_("Saisissez la date de début de période")))
-        self.bouton_date_debut.SetToolTip(wx.ToolTip(_("Cliquez ici pour sélectionner la date de début dans un calendrier")))
-        self.ctrl_date_fin.SetToolTip(wx.ToolTip(_("Saisissez la date de fin de période")))
-        self.bouton_date_fin.SetToolTip(wx.ToolTip(_("Cliquez ici pour sélectionner la date de fin dans un calendrier")))
-        self.radio_cotisations.SetToolTip(wx.ToolTip(_("Cochez cette case pour afficher les cotisations dans la synthèse")))
-        self.radio_consommations.SetToolTip(wx.ToolTip(_("Cochez cette case pour afficher les consommations dans la synthèse")))
-        self.radio_locations.SetToolTip(wx.ToolTip(_("Cochez cette case pour afficher les locations dans la synthèse")))
-        self.radio_autres.SetToolTip(wx.ToolTip(_("Cochez cette case pour afficher les autres types de prestations dans la synthèse")))
-        self.bouton_actualiser.SetToolTip(wx.ToolTip(_("Cliquez ici pour actualiser les résultats en fonction des paramètres sélectionnés")))
+        self.ctrl_date_debut.SetToolTip(wx.ToolTip(_("Saisissez la date de dÃ©but de pÃ©riode")))
+        self.bouton_date_debut.SetToolTip(wx.ToolTip(_("Cliquez ici pour sÃ©lectionner la date de dÃ©but dans un calendrier")))
+        self.ctrl_date_fin.SetToolTip(wx.ToolTip(_("Saisissez la date de fin de pÃ©riode")))
+        self.bouton_date_fin.SetToolTip(wx.ToolTip(_("Cliquez ici pour sÃ©lectionner la date de fin dans un calendrier")))
+        self.radio_cotisations.SetToolTip(wx.ToolTip(_("Cochez cette case pour afficher les cotisations dans la synthÃ¨se")))
+        self.radio_consommations.SetToolTip(wx.ToolTip(_("Cochez cette case pour afficher les consommations dans la synthÃ¨se")))
+        self.radio_locations.SetToolTip(wx.ToolTip(_("Cochez cette case pour afficher les locations dans la synthÃ¨se")))
+        self.radio_autres.SetToolTip(wx.ToolTip(_("Cochez cette case pour afficher les autres types de prestations dans la synthÃ¨se")))
+        self.bouton_actualiser.SetToolTip(wx.ToolTip(_("Cliquez ici pour actualiser les rÃ©sultats en fonction des paramÃ¨tres sÃ©lectionnÃ©s")))
         
     def __do_layout(self):
         grid_sizer_base = wx.FlexGridSizer(rows=5, cols=1, vgap=10, hgap=10)
         
-        # Date de référence
+        # Date de rÃ©fÃ©rence
         staticbox_periode = wx.StaticBoxSizer(self.staticbox_periode_staticbox, wx.VERTICAL)
         grid_sizer_periode = wx.FlexGridSizer(rows=2, cols=3, vgap=5, hgap=5)
         grid_sizer_periode.Add(self.label_date_debut, 0, wx.ALIGN_CENTER_VERTICAL, 0)
@@ -283,7 +283,7 @@ class Parametres(wx.Panel):
         staticbox_affichage.Add(grid_sizer_affichage, 1, wx.ALL|wx.EXPAND, 5)
         grid_sizer_base.Add(staticbox_affichage, 1, wx.RIGHT|wx.EXPAND, 5)
         
-        # Activités
+        # ActivitÃ©s
         staticbox_activites = wx.StaticBoxSizer(self.staticbox_activites_staticbox, wx.VERTICAL)
         staticbox_activites.Add(self.ctrl_activites, 1, wx.ALL|wx.EXPAND, 5)
         grid_sizer_base.Add(staticbox_activites, 1, wx.RIGHT|wx.EXPAND, 5)
@@ -336,11 +336,11 @@ class Parametres(wx.Panel):
         self.parent.MAJ()
 
     def OnBoutonActualiser(self, event):
-        """ Validation des données saisies """
-        # Vérifie date de référence
+        """ Validation des donnÃ©es saisies """
+        # VÃ©rifie date de rÃ©fÃ©rence
         date_debut = self.ctrl_date_debut.GetDate()
         if self.ctrl_date_debut.FonctionValiderDate() == False or date_debut == None :
-            dlg = wx.MessageDialog(self, _("La date de début de période ne semble pas valide !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("La date de dÃ©but de pÃ©riode ne semble pas valide !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             self.ctrl_date_debut.SetFocus()
@@ -348,13 +348,13 @@ class Parametres(wx.Panel):
 
         date_fin = self.ctrl_date_fin.GetDate()
         if self.ctrl_date_fin.FonctionValiderDate() == False or date_fin == None :
-            dlg = wx.MessageDialog(self, _("La date de fin de période ne semble pas valide !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("La date de fin de pÃ©riode ne semble pas valide !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             self.ctrl_date_fin.SetFocus()
             return False
         
-        # Envoi des données
+        # Envoi des donnÃ©es
         self.parent.MAJ()
         
         return True
@@ -374,22 +374,22 @@ class Dialog(wx.Dialog):
         self.parent = parent
         
         # Bandeau
-        intro = _("Cette fonction vous permet de quantifier précisément les prestations facturées sur une période donnée. Commencez par saisir une période puis sélectionnez un groupe d'activités.")
-        titre = _("Synthèse des prestations")
+        intro = _("Cette fonction vous permet de quantifier prÃ©cisÃ©ment les prestations facturÃ©es sur une pÃ©riode donnÃ©e. Commencez par saisir une pÃ©riode puis sÃ©lectionnez un groupe d'activitÃ©s.")
+        titre = _("SynthÃ¨se des prestations")
         self.ctrl_bandeau = CTRL_Bandeau.Bandeau(self, titre=titre, texte=intro, hauteurHtml=30, nomImage="Images/32x32/Diagramme.png")
         self.SetTitle(titre)
         
-        # Panel Paramètres
+        # Panel ParamÃ¨tres
         self.ctrl_parametres = Parametres(self)
         
-        # CTRL résultats
-        self.staticbox_stats_staticbox = wx.StaticBox(self, -1, _("Résultats"))
+        # CTRL rÃ©sultats
+        self.staticbox_stats_staticbox = wx.StaticBox(self, -1, _("RÃ©sultats"))
 
         self.label_lignes_1 = wx.StaticText(self, -1, _("Ligne :"))
         self.ctrl_lignes_1 = CTRL_Regroupement(self)
         self.ctrl_lignes_1.SetMinSize((50, -1))
 
-        self.label_lignes_2 = wx.StaticText(self, -1, _("Détail :"))
+        self.label_lignes_2 = wx.StaticText(self, -1, _("DÃ©tail :"))
         self.ctrl_lignes_2 = CTRL_Regroupement(self, option_aucun=True)
         self.ctrl_lignes_2.SetMinSize((50, -1))
 
@@ -397,7 +397,7 @@ class Dialog(wx.Dialog):
         self.ctrl_colonnes = CTRL_Regroupement(self)
         self.ctrl_colonnes.SetMinSize((50, -1))
 
-        self.label_mode_affichage = wx.StaticText(self, -1, _("Données :"))
+        self.label_mode_affichage = wx.StaticText(self, -1, _("DonnÃ©es :"))
         self.ctrl_mode = CTRL_Mode(self)
         self.ctrl_mode.SetMinSize((50, -1))
 
@@ -408,8 +408,8 @@ class Dialog(wx.Dialog):
         self.bouton_apercu = wx.BitmapButton(self, -1, wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Apercu.png"), wx.BITMAP_TYPE_ANY))
         self.bouton_excel = wx.BitmapButton(self, -1, wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Excel.png"), wx.BITMAP_TYPE_ANY))
 
-        # Commandes de résultats
-        self.check_details_total = wx.CheckBox(self, -1, _("Afficher le détail de la ligne total"))
+        # Commandes de rÃ©sultats
+        self.check_details_total = wx.CheckBox(self, -1, _("Afficher le dÃ©tail de la ligne total"))
         self.check_details_total.SetValue(True)
 
         self.hyper_developper = self.Build_Hyperlink_developper()
@@ -434,12 +434,12 @@ class Dialog(wx.Dialog):
         self.__set_properties()
         self.__do_layout()
                 
-        # Initialisation des contrôles
+        # Initialisation des contrÃ´les
         anneeActuelle = datetime.date.today().year
         self.ctrl_parametres.ctrl_date_debut.SetDate(datetime.date(anneeActuelle, 1, 1))
         self.ctrl_parametres.ctrl_date_fin.SetDate(datetime.date(anneeActuelle, 12, 31))
 
-        # Récupération des paramètres
+        # RÃ©cupÃ©ration des paramÃ¨tres
         dictParametres = {"ligne" : "activite", "detail" : "label_prestation", "colonnes" : "mois", "donnees" : "facture", "detail_total" : False}
         dictParametres = UTILS_Parametres.ParametresCategorie(mode="get", categorie="dlg_synthese_prestations", dictParametres=dictParametres)
 
@@ -455,10 +455,10 @@ class Dialog(wx.Dialog):
     def __set_properties(self):
         self.bouton_aide.SetToolTip(wx.ToolTip(_("Cliquez ici pour obtenir de l'aide")))
         self.bouton_fermer.SetToolTip(wx.ToolTip(_("Cliquez ici pour fermer")))
-        self.bouton_apercu.SetToolTip(wx.ToolTip(_("Cliquez ici pour créer un aperçu avant impression des résultats (PDF)")))
-        self.bouton_excel.SetToolTip(wx.ToolTip(_("Cliquez ici pour exporter les résultats au format MS Excel")))
-        self.ctrl_mode.SetToolTip(wx.ToolTip(_("Sélectionnez le mode d'affichage souhaité")))
-        self.check_details_total.SetToolTip(wx.ToolTip(_("Cliquez ici pour afficher les détails de la ligne total")))
+        self.bouton_apercu.SetToolTip(wx.ToolTip(_("Cliquez ici pour crÃ©er un aperÃ§u avant impression des rÃ©sultats (PDF)")))
+        self.bouton_excel.SetToolTip(wx.ToolTip(_("Cliquez ici pour exporter les rÃ©sultats au format MS Excel")))
+        self.ctrl_mode.SetToolTip(wx.ToolTip(_("SÃ©lectionnez le mode d'affichage souhaitÃ©")))
+        self.check_details_total.SetToolTip(wx.ToolTip(_("Cliquez ici pour afficher les dÃ©tails de la ligne total")))
         self.SetMinSize((990, 730))
 
     def __do_layout(self):
@@ -467,10 +467,10 @@ class Dialog(wx.Dialog):
         
         grid_sizer_contenu = wx.FlexGridSizer(rows=1, cols=2, vgap=5, hgap=5)
         
-        # Panel des paramètres
+        # Panel des paramÃ¨tres
         grid_sizer_contenu.Add(self.ctrl_parametres, 1, wx.EXPAND, 0)
         
-        # Résultats
+        # RÃ©sultats
         staticbox_stats= wx.StaticBoxSizer(self.staticbox_stats_staticbox, wx.VERTICAL)
         grid_sizer_contenu2 = wx.FlexGridSizer(rows=3, cols=2, vgap=5, hgap=5)
 
@@ -543,14 +543,14 @@ class Dialog(wx.Dialog):
     def Build_Hyperlink_developper(self) :
         """ Construit un hyperlien """
         self.SetFont(wx.Font(8, wx.SWISS, wx.NORMAL, wx.NORMAL, False))
-        hyper = hl.HyperLinkCtrl(self, -1, _("Tout développer"), URL="")
+        hyper = hl.HyperLinkCtrl(self, -1, _("Tout dÃ©velopper"), URL="")
         hyper.Bind(hl.EVT_HYPERLINK_LEFT, self.OnLeftLink_developper)
         hyper.AutoBrowse(False)
         hyper.SetColours("BLUE", "BLUE", "BLUE")
         hyper.EnableRollover(True)
         hyper.SetUnderlines(False, False, True)
         hyper.SetBold(False)
-        hyper.SetToolTip(wx.ToolTip(_("Tout développer")))
+        hyper.SetToolTip(wx.ToolTip(_("Tout dÃ©velopper")))
         hyper.UpdateLink()
         hyper.DoPopup(False)
         return hyper
@@ -561,14 +561,14 @@ class Dialog(wx.Dialog):
     def Build_Hyperlink_reduire(self) :
         """ Construit un hyperlien """
         self.SetFont(wx.Font(8, wx.SWISS, wx.NORMAL, wx.NORMAL, False))
-        hyper = hl.HyperLinkCtrl(self, -1, _("Tout réduire"), URL="")
+        hyper = hl.HyperLinkCtrl(self, -1, _("Tout rÃ©duire"), URL="")
         hyper.Bind(hl.EVT_HYPERLINK_LEFT, self.OnLeftLink_reduire)
         hyper.AutoBrowse(False)
         hyper.SetColours("BLUE", "BLUE", "BLUE")
         hyper.EnableRollover(True)
         hyper.SetUnderlines(False, False, True)
         hyper.SetBold(False)
-        hyper.SetToolTip(wx.ToolTip(_("Tout réduire")))
+        hyper.SetToolTip(wx.ToolTip(_("Tout rÃ©duire")))
         hyper.UpdateLink()
         hyper.DoPopup(False)
         return hyper
@@ -621,7 +621,7 @@ class Dialog(wx.Dialog):
         date_fin = self.ctrl_parametres.ctrl_date_fin.GetDate()
         if date_debut == None : date_debut = "---"
         if date_fin == None : date_fin= "---"
-        listeParametres.append(_("Période du %s au %s") % (DateEngFr(str(date_debut)), DateEngFr(str(date_fin))))
+        listeParametres.append(_("PÃ©riode du %s au %s") % (DateEngFr(str(date_debut)), DateEngFr(str(date_fin))))
         
         # Affichage
         listeAffichage = []
@@ -630,29 +630,29 @@ class Dialog(wx.Dialog):
         if self.ctrl_parametres.radio_locations.GetValue(): listeAffichage.append("Locations")
         if self.ctrl_parametres.radio_autres.GetValue() : listeAffichage.append("Autres")
         affichage = ", ".join(listeAffichage)
-        listeParametres.append(_("Eléments affichés : %s") % affichage)
+        listeParametres.append(_("ElÃ©ments affichÃ©s : %s") % affichage)
         
-        # Activités
+        # ActivitÃ©s
         activites = ", ".join(self.ctrl_parametres.ctrl_activites.GetLabelActivites())
         if activites == "" : 
             activites = _("Aucune")
-        listeParametres.append(_("Activités : %s") % activites)
+        listeParametres.append(_("ActivitÃ©s : %s") % activites)
         
-        # Règlements
+        # RÃ¨glements
         if self.ctrl_parametres.options_reglements.GetEtat() == True :
             date_debut_reglement = self.ctrl_parametres.options_reglements.GetDateDebut()
             if date_debut_reglement == None : date_debut_reglement = "---"
             date_fin_reglement = self.ctrl_parametres.options_reglements.GetDateFin()
             if date_fin_reglement == None : date_fin_reglement = "---"
-            listeParametres.append(_("Uniquement les règlements saisis du %s au %s") % (date_debut_reglement, date_fin_reglement))
+            listeParametres.append(_("Uniquement les rÃ¨glements saisis du %s au %s") % (date_debut_reglement, date_fin_reglement))
         
-        # Dépôts
+        # DÃ©pÃ´ts
         if self.ctrl_parametres.options_depots.GetEtat() == True :
             date_debut_depot = self.ctrl_parametres.options_depots.GetDateDebut()
             if date_debut_depot == None : date_debut_depot = "---"
             date_fin_depot = self.ctrl_parametres.options_depots.GetDateFin()
             if date_fin_depot == None : date_fin_depot = "---"
-            listeParametres.append(_("Uniquement les règlements déposés du %s au %s") % (date_debut_depot, date_fin_depot))
+            listeParametres.append(_("Uniquement les rÃ¨glements dÃ©posÃ©s du %s au %s") % (date_debut_depot, date_fin_depot))
         
         # Mode d'affichage
         mode = self.ctrl_mode.GetLabel()

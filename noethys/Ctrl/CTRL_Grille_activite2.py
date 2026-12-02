@@ -1,7 +1,7 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #-----------------------------------------------------------
-# Application :    Noethys, gestion multi-activités
+# Application :    Noethys, gestion multi-activitÃ©s
 # Site internet :  www.noethys.com
 # Auteur:           Ivan LUCAS
 # Copyright:       (c) 2010-11 Ivan LUCAS
@@ -18,8 +18,8 @@ LARGEUR_COLONNE_GROUPE = 120
 class Choice_groupe(wx.Choice):
     def __init__(self, parent, IDactivite=None, IDindividu=None, listeGroupes=[], IDdefaut=None):
         """ typeIndividu = "A" ou "E" (adulte ou enfant) """
-        """ sexeIndividu = "M" ou "F" (masculin ou féminin) """
-        """ Lien = ID type lien par défaut """
+        """ sexeIndividu = "M" ou "F" (masculin ou fÃ©minin) """
+        """ Lien = ID type lien par dÃ©faut """
         wx.Choice.__init__(self, parent, id=-1, size=(LARGEUR_COLONNE_GROUPE-2, -1)) 
         self.parent = parent
 
@@ -34,10 +34,10 @@ class Choice_groupe(wx.Choice):
         self.MAJ()
         self.Bind(wx.EVT_CHOICE, self.OnChoice)
         self.SetToolTip(wx.ToolTip(
-u"""Le groupe par défaut est signalé par une *.\n 
-Vous pouvez sélectionner ponctuellement 
+u"""Le groupe par dÃ©faut est signalÃ© par une *.\n 
+Vous pouvez sÃ©lectionner ponctuellement 
 un autre groupe dans la liste. Le groupe par 
-défaut n'en sera pas pour autant modifié."""))
+dÃ©faut n'en sera pas pour autant modifiÃ©."""))
         
     def MAJ(self):
         index = 0
@@ -50,10 +50,10 @@ défaut n'en sera pas pour autant modifié."""))
             index += 1
                             
     def OnChoice(self, event):
-        """ Met à jour la grille """
+        """ Met Ã  jour la grille """
         if hasattr(self.parent.GetGrandParent(),'panel_grille'):
             self.parent.GetGrandParent().panel_grille.grille.MAJ()
-        else: wx.MessageBox("Mise à jour non faite","info")
+        else: wx.MessageBox("Mise Ã  jour non faite","info")
     def GetIDgroupe(self):
         if self.GetSelection() == -1 :
             return None
@@ -106,7 +106,7 @@ class CTRL_Activites(ULC.UltimateListCtrl):
             print("Erreur dans le SetListeSelectionIndividus du ultimatelistctrl.")
     
     def Importation(self):
-        # Récupération des activités
+        # RÃ©cupÃ©ration des activitÃ©s
         listeActivites = []
         for IDindividu, dictIndividu in self.dictIndividus.items() :
             if IDindividu in self.listeSelectionIndividus :
@@ -123,7 +123,7 @@ class CTRL_Activites(ULC.UltimateListCtrl):
         listeNomsIndividus = self.GetListeIndividus() 
         self.dictInscriptions = self.GetDictInscriptions()
         
-        # Création des colonnes
+        # CrÃ©ation des colonnes
         self.InsertColumn(0, "", width=LARGEUR_COLONNE_ACTIVITE)
         indexCol = 1
         for nomIndividu, IDindividu in listeNomsIndividus :
@@ -136,7 +136,7 @@ class CTRL_Activites(ULC.UltimateListCtrl):
         listeItems = []
         index = 0
         for nom, IDactivite in self.listeActivites :
-            # Ecrit le nom de l'activité
+            # Ecrit le nom de l'activitÃ©
             self.InsertStringItem(index, nom, it_kind=1)
             self.SetItemPyData(index, IDactivite)
             # Ecrit le wx.Choice pour chaque individu
@@ -170,7 +170,7 @@ class CTRL_Activites(ULC.UltimateListCtrl):
         self._mainWin.RecalculatePositions()
     
     def GetIDgroupe(self, IDactivite=None, IDindividu=None):
-        """ Permet de récupérer l'IDgroupe de l'individu à partir de la grille """
+        """ Permet de rÃ©cupÃ©rer l'IDgroupe de l'individu Ã  partir de la grille """
         if (IDactivite, IDindividu) in self.dictControles :
             controle = self.dictControles[(IDactivite, IDindividu)]
             return controle.GetIDgroupe() 
@@ -213,14 +213,14 @@ class CTRL_Activites(ULC.UltimateListCtrl):
         return None
 
     def OnCheck(self, event=None):
-        """ Quand une sélection d'activités est effectuée... """
+        """ Quand une sÃ©lection d'activitÃ©s est effectuÃ©e... """
         listeSelections = self.GetIDcoches()
         try :
             self.GetGrandParent().SetListeSelectionActivites(listeSelections)
             self.GetGrandParent().MAJ_grille(autoCocheActivites=False)
         except :
             print("Erreur dans le Check du ultimatelistctrl.", listeSelections)
-        # Déselectionne l'item après la coche
+        # DÃ©selectionne l'item aprÃ¨s la coche
         if event != None :
             itemIndex = event.m_itemIndex
             self.Select(itemIndex, False)
@@ -247,7 +247,7 @@ class CTRL_Activites(ULC.UltimateListCtrl):
                 item.Check(True)
     
     def CocheActivitesOuvertes(self, date_min=None, date_max=None):
-        """ Coche uniquement les activités ouvertes """
+        """ Coche uniquement les activitÃ©s ouvertes """
         listeIDactivites = []
         for index in range(0, len(self.listeActivites)):
             item = self.GetItem(index, 0)
@@ -300,7 +300,7 @@ if __name__ == '__main__':
     #wx.InitAllImageHandlers()
     frame_1 = MyFrame(None, -1,
                       dictIndividus= {18912: {'IDcivilite': 90, 'civiliteAbrege': '', 'nom': 'AFNOM',
-                                              'prenom': 'Secrétaire général', 'date_naiss': None,
+                                              'prenom': 'SecrÃ©taire gÃ©nÃ©ral', 'date_naiss': None,
                                               'age': None, 'IDcategorie': 1, 'titulaire': 1,
                                               'inscriptions': [{'IDinscription': 21362, 'IDactivite': 678, 'IDgroupe': 1866,'IDcategorie_tarif': 1513, 'nomCategorie_tarif': 'Tarif PENSION COMPLETE'},
                                                                {'IDinscription': 23660, 'IDactivite': 736, 'IDgroupe': 2248,'IDcategorie_tarif': 1635,'nomCategorie_tarif': 'Tarif PENSION COMPLETE'},

@@ -1,7 +1,7 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
-# Application :    Noethys, gestion multi-activités
+# Application :    Noethys, gestion multi-activitÃ©s
 # Site internet :  www.noethys.com
 # Auteur:           Ivan LUCAS
 # Copyright:       (c) 2010-11 Ivan LUCAS
@@ -23,7 +23,7 @@ from Utils.UTILS_Dates import DateEngFr
 
 
 def PeriodeComplete(mois, annee):
-    listeMois = (_("Janvier"), _("Février"), _("Mars"), _("Avril"), _("Mai"), _("Juin"), _("Juillet"), _("Août"), _("Septembre"), _("Octobre"), _("Novembre"), _("Décembre"))
+    listeMois = (_("Janvier"), _("FÃ©vrier"), _("Mars"), _("Avril"), _("Mai"), _("Juin"), _("Juillet"), _("AoÃ»t"), _("Septembre"), _("Octobre"), _("Novembre"), _("DÃ©cembre"))
     periodeComplete = "%s %d" % (listeMois[mois-1], annee)
     return periodeComplete
 
@@ -38,7 +38,7 @@ class CTRL(HTL.HyperTreeList):
         from Utils import UTILS_Linux
         UTILS_Linux.AdaptePolice(self)
                 
-        # Création des colonnes
+        # CrÃ©ation des colonnes
         listeColonnes = [
             ( _("Label/Famille"), 400, wx.ALIGN_LEFT),
             ( _("Date"), 90, wx.ALIGN_LEFT),
@@ -68,7 +68,7 @@ class CTRL(HTL.HyperTreeList):
         # Importation des prestations sans consommations
         DB = GestionDB.DB()
         
-        # Récupération des prestations
+        # RÃ©cupÃ©ration des prestations
         req = """SELECT IDprestation, label, date, IDfamille, prestations.IDindividu,
         individus.nom, individus.prenom
         FROM prestations
@@ -79,7 +79,7 @@ class CTRL(HTL.HyperTreeList):
         DB.ExecuterReq(req,MsgBox="ExecuterReq")
         listePrestations = DB.ResultatReq()
         
-        # Récupération des consommations
+        # RÃ©cupÃ©ration des consommations
         req = """SELECT IDconso, IDprestation FROM consommations;""" 
         DB.ExecuterReq(req,MsgBox="ExecuterReq")
         listeConsommations = DB.ResultatReq()
@@ -123,7 +123,7 @@ class CTRL(HTL.HyperTreeList):
         return listeDonnees
     
     def MAJ(self):
-        """ Met à jour (redessine) tout le contrôle """
+        """ Met Ã  jour (redessine) tout le contrÃ´le """
         self.DeleteAllItems()
         self.root = self.AddRoot(_("Racine"))
         self.Remplissage()
@@ -166,12 +166,12 @@ class CTRL(HTL.HyperTreeList):
         item = self.GetSelection()
         dictItem = self.GetMainWindow().GetItemPyData(item)
         if dictItem == None :
-            dlg = wx.MessageDialog(self, _("Double-cliquez sur le nom de l'individu pour accéder à sa fiche famille !"), _("Astuce"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Double-cliquez sur le nom de l'individu pour accÃ©der Ã  sa fiche famille !"), _("Astuce"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return            
     
-        # Création du menu contextuel
+        # CrÃ©ation du menu contextuel
         menuPop = UTILS_Adaptations.Menu()
 
         # Item Ouvrir fiche famille
@@ -209,7 +209,7 @@ class Dialog(wx.Dialog):
         wx.Dialog.__init__(self, parent, -1, style=wx.DEFAULT_DIALOG_STYLE|wx.RESIZE_BORDER|wx.MAXIMIZE_BOX|wx.MINIMIZE_BOX)
         self.parent = parent
         
-        intro = _("Vous pouvez ici consulter la liste des prestations qui ne possèdent pas de consommations associées. Double-cliquez sur une ligne pour ouvrir la fiche famille correspondante.")
+        intro = _("Vous pouvez ici consulter la liste des prestations qui ne possÃ¨dent pas de consommations associÃ©es. Double-cliquez sur une ligne pour ouvrir la fiche famille correspondante.")
         titre = _("Prestations sans consommations")
         self.SetTitle(titre)
         self.ctrl_bandeau = CTRL_Bandeau.Bandeau(self, titre=titre, texte=intro, hauteurHtml=30, nomImage="Images/32x32/Configuration2.png")
@@ -229,7 +229,7 @@ class Dialog(wx.Dialog):
         self.Bind(wx.EVT_BUTTON, self.OnBoutonAide, self.bouton_aide)
 
     def __set_properties(self):
-        self.bouton_ouvrir_fiche.SetToolTip(wx.ToolTip(_("Cliquez ici pour ouvrir la fiche famille sélectionnée dans la liste")))
+        self.bouton_ouvrir_fiche.SetToolTip(wx.ToolTip(_("Cliquez ici pour ouvrir la fiche famille sÃ©lectionnÃ©e dans la liste")))
         self.bouton_aide.SetToolTip(wx.ToolTip(_("Cliquez ici pour obtenir de l'aide")))
         self.bouton_fermer.SetToolTip(wx.ToolTip(_("Cliquez ici pour fermer")))
         self.SetMinSize((860, 600))

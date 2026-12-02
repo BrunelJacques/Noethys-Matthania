@@ -1,7 +1,7 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
-# Application :    Noethys, gestion multi-activités
+# Application :    Noethys, gestion multi-activitÃ©s
 # Site internet :  www.noethys.com
 # Auteur:          Ivan LUCAS
 # Copyright:       (c) 2010-20 Ivan LUCAS
@@ -26,27 +26,27 @@ class Dialog(wx.Dialog):
         self.parent = parent
         self.IDcontact = IDcontact
         
-        self.stbIdentite = wx.StaticBox(self, -1, _("Identité"))
+        self.stbIdentite = wx.StaticBox(self, -1, _("IdentitÃ©"))
         self.label_nom = wx.StaticText(self.stbIdentite, -1, _("Nom :"))
         self.ctrl_nom = wx.TextCtrl(self.stbIdentite, -1, "")
-        self.label_prenom = wx.StaticText(self.stbIdentite, -1, _("Prénom :"))
+        self.label_prenom = wx.StaticText(self.stbIdentite, -1, _("PrÃ©nom :"))
         self.ctrl_prenom = wx.TextCtrl(self.stbIdentite, -1, "")
 
-        self.stbCoords = wx.StaticBox(self, -1, _("Coordonnées"))
+        self.stbCoords = wx.StaticBox(self, -1, _("CoordonnÃ©es"))
         self.label_rue = wx.StaticText(self.stbCoords, -1, _("Rue :"))
         self.ctrl_rue = wx.TextCtrl(self.stbCoords, -1, "")
         self.label_cp = wx.StaticText(self.stbCoords, -1, _("C.P. :"))
         self.ctrl_ville = CTRL_Saisie_adresse.Adresse(self.stbCoords)
-        self.label_tel = wx.StaticText(self.stbCoords, -1, _("Tél. fixe :"))
+        self.label_tel = wx.StaticText(self.stbCoords, -1, _("TÃ©l. fixe :"))
         self.ctrl_tel = CTRL_Saisie_tel.Tel(self.stbCoords, intitule=_("domicile"))
-        self.label_mobile = wx.StaticText(self.stbCoords, -1, _("Tél. portable :"))
+        self.label_mobile = wx.StaticText(self.stbCoords, -1, _("TÃ©l. portable :"))
         self.ctrl_mobile = CTRL_Saisie_tel.Tel(self.stbCoords, intitule=_("mobile"))
         self.label_mail = wx.StaticText(self.stbCoords, -1, _("Email :"))
         self.ctrl_mail = CTRL_Saisie_mail.Mail(self.stbCoords)
         self.label_site = wx.StaticText(self.stbCoords, -1, _("Site internet :"))
         self.ctrl_site = wx.TextCtrl(self.stbCoords, -1, "")
 
-        self.stbMemo = wx.StaticBox(self, -1, _("Mémo"))
+        self.stbMemo = wx.StaticBox(self, -1, _("MÃ©mo"))
         self.ctrl_memo = wx.TextCtrl(self.stbMemo, -1, "", style=wx.TE_MULTILINE)
         self.ctrl_memo.SetMinSize((300, 90))
 
@@ -67,10 +67,10 @@ class Dialog(wx.Dialog):
     def __set_properties(self):
         self.SetTitle(_("Saisie d'un contact"))
         self.ctrl_nom.SetToolTip(wx.ToolTip(_("Saisissez le nom du contact")))
-        self.ctrl_prenom.SetToolTip(wx.ToolTip(_("Saisissez le prénom du contact")))
+        self.ctrl_prenom.SetToolTip(wx.ToolTip(_("Saisissez le prÃ©nom du contact")))
         self.ctrl_rue.SetToolTip(wx.ToolTip(_("Saisissez la rue du contact")))
-        self.ctrl_tel.SetToolTip(wx.ToolTip(_("Saisissez le numéro de téléphone fixe du contact")))
-        self.ctrl_mobile.SetToolTip(wx.ToolTip(_("Saisissez le numéro de portable du contact")))
+        self.ctrl_tel.SetToolTip(wx.ToolTip(_("Saisissez le numÃ©ro de tÃ©lÃ©phone fixe du contact")))
+        self.ctrl_mobile.SetToolTip(wx.ToolTip(_("Saisissez le numÃ©ro de portable du contact")))
         self.bouton_aide.SetToolTip(wx.ToolTip(_("Cliquez ici pour obtenir de l'aide")))
         self.bouton_ok.SetToolTip(wx.ToolTip(_("Cliquez ici pour valider et fermer")))
         self.bouton_annuler.SetToolTip(wx.ToolTip(_("Cliquez ici pour annuler et fermer")))
@@ -78,7 +78,7 @@ class Dialog(wx.Dialog):
     def __do_layout(self):
         grid_sizer_base = wx.FlexGridSizer(rows=5, cols=1, vgap=10, hgap=10)
 
-        # Identité
+        # IdentitÃ©
         staticbox_identite = wx.StaticBoxSizer(self.stbIdentite, wx.VERTICAL)
         grid_sizer_identite = wx.FlexGridSizer(rows=2, cols=2, vgap=10, hgap=10)
         grid_sizer_identite.Add(self.label_nom, 0, wx.ALIGN_RIGHT|wx.ALIGN_CENTER_VERTICAL, 0)
@@ -89,7 +89,7 @@ class Dialog(wx.Dialog):
         staticbox_identite.Add(grid_sizer_identite, 1, wx.ALL|wx.EXPAND, 5)
         grid_sizer_base.Add(staticbox_identite, 1, wx.LEFT|wx.RIGHT|wx.TOP|wx.EXPAND, 10)
 
-        # Coordonnées
+        # CoordonnÃ©es
         staticbox_coords = wx.StaticBoxSizer(self.stbCoords, wx.VERTICAL)
         grid_sizer_coords = wx.FlexGridSizer(rows=8, cols=2, vgap=10, hgap=10)
         grid_sizer_coords.Add(self.label_rue, 0, wx.ALIGN_RIGHT|wx.ALIGN_CENTER_VERTICAL, 0)
@@ -112,7 +112,7 @@ class Dialog(wx.Dialog):
         staticbox_coords.Add(grid_sizer_coords, 1, wx.ALL|wx.EXPAND, 5)
         grid_sizer_base.Add(staticbox_coords, 1, wx.LEFT|wx.RIGHT|wx.EXPAND, 10)
 
-        # Mémo
+        # MÃ©mo
         staticbox_memo = wx.StaticBoxSizer(self.stbMemo, wx.VERTICAL)
         staticbox_memo.Add(self.ctrl_memo, 1, wx.ALL|wx.EXPAND, 10)
         grid_sizer_base.Add(staticbox_memo, 1, wx.LEFT|wx.RIGHT|wx.EXPAND, 10)

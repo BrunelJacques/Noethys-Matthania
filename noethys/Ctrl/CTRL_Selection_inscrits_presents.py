@@ -1,7 +1,7 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #-----------------------------------------------------------
-# Application :    Noethys, gestion multi-activités
+# Application :    Noethys, gestion multi-activitÃ©s
 # Site internet :  www.noethys.com
 # Auteur:          Ivan LUCAS
 # Copyright:       (c) 2010-18 Ivan LUCAS
@@ -21,17 +21,17 @@ class CTRL(wx.Panel):
         self.parent = parent
 
         # Mode
-        self.stbMode = wx.StaticBox(self, -1, _("Mode de sélection sur la période"))
+        self.stbMode = wx.StaticBox(self, -1, _("Mode de sÃ©lection sur la pÃ©riode"))
         self.radio_inscrits = wx.RadioButton(self.stbMode, -1, _("Inscrits"), style=wx.RB_GROUP)
-        self.radio_presents = wx.RadioButton(self.stbMode, -1, _("Présents"))
+        self.radio_presents = wx.RadioButton(self.stbMode, -1, _("PrÃ©sents"))
 
         # Calendrier
-        self.stbDate = wx.StaticBox(self, -1, _("Période"))
+        self.stbDate = wx.StaticBox(self, -1, _("PÃ©riode"))
         self.ctrl_periode = CTRL_Saisie_date.Periode(self.stbDate)
         self.ctrl_periode.SetMinSize((200, 100))
 
-        # Activités
-        self.stbActivite = wx.StaticBox(self, -1, _("Activités"))
+        # ActivitÃ©s
+        self.stbActivite = wx.StaticBox(self, -1, _("ActivitÃ©s"))
         self.ctrl_activites = CTRL_Selection_activites_groupes.CTRL(self.stbActivite,modeGroupes=True)
         self.ctrl_activites.SetMinSize((100, 100))
 
@@ -44,9 +44,9 @@ class CTRL(wx.Panel):
         self.__Layout()
 
     def __Property(self):
-        # Propriétés
-        self.radio_inscrits.SetToolTip(wx.ToolTip(_("Sélectionnez le mode de sélection des individus")))
-        self.radio_presents.SetToolTip(wx.ToolTip(_("Sélectionnez le mode de sélection des individus")))
+        # PropriÃ©tÃ©s
+        self.radio_inscrits.SetToolTip(wx.ToolTip(_("SÃ©lectionnez le mode de sÃ©lection des individus")))
+        self.radio_presents.SetToolTip(wx.ToolTip(_("SÃ©lectionnez le mode de sÃ©lection des individus")))
 
         # Binds
         self.Bind(wx.EVT_RADIOBUTTON, self.OnRadioMode, self.radio_inscrits)
@@ -67,7 +67,7 @@ class CTRL(wx.Panel):
         staticbox_mode.Add(grid_sizer_mode, 0, wx.ALL | wx.EXPAND, 10)
         grid_sizer_gauche.Add(staticbox_mode, 1, wx.EXPAND, 0)
 
-        # Période
+        # PÃ©riode
         staticbox_date = wx.StaticBoxSizer(self.stbDate, wx.VERTICAL)
         staticbox_date.Add(self.ctrl_periode, 1, wx.ALL | wx.EXPAND, 10)
         grid_sizer_gauche.Add(staticbox_date, 1, wx.EXPAND, 0)
@@ -78,7 +78,7 @@ class CTRL(wx.Panel):
         # Sizer DROIT
         grid_sizer_droit = wx.FlexGridSizer(rows=2, cols=1, vgap=10, hgap=10)
 
-        # Activités
+        # ActivitÃ©s
         staticbox_activites = wx.StaticBoxSizer(self.stbActivite, wx.VERTICAL)
 
         staticbox_activites.Add(self.ctrl_activites, 1, wx.ALL | wx.EXPAND, 10)

@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #-----------------------------------------------------------
 # Application :    Noethys, Matthania adaptation saisie nombre
 # Site internet :  www.noethys.com
@@ -36,7 +36,7 @@ class CTRL(wx.TextCtrl):
         if event != None : event.Skip() 
     
     def Validation(self):
-        # Vérifie si montant vide
+        # VÃ©rifie si montant vide
         montantStr = self.GetValue()
         if montantStr == "":
             montantStr = "0"

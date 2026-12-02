@@ -1,7 +1,7 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
-# Application :    Noethys, gestion multi-activités
+# Application :    Noethys, gestion multi-activitÃ©s
 # Site internet :  www.noethys.com
 # Auteur:           Ivan LUCAS
 # Copyright:       (c) 2010-11 Ivan LUCAS
@@ -19,55 +19,55 @@ import GestionDB
 DICT_PROCEDURES = {
     "A3687" : _("Transformation des QF de tarifs_lignes unicode->float"),
     "A3688" : _("Suppression des ouvertures avec IDunite=5"),
-    "X1234" : _("Exportation des données d'une table dans la table DEFAUT"),
+    "X1234" : _("Exportation des donnÃ©es d'une table dans la table DEFAUT"),
     "S1290" : _("Modification du IDcategorie_tarif"),
     "D1051" : _("Ajout du champ type dans la table Documents"),
-    "E4072" : _("Suppression des prestations sans consommations associées"),
-    "X0202" : _("Ajout de du champ forfait_date_debut à la table Prestations"),
+    "E4072" : _("Suppression des prestations sans consommations associÃ©es"),
+    "X0202" : _("Ajout de du champ forfait_date_debut Ã  la table Prestations"),
     "G2345" : _("Attribution d'un ordre aux groupes"),
     "A4567" : _("Suppression de toutes les perspectives de la page d'accueil"),
-    "A5000" : _("Réalisation d'une requête"),
-    "A5134" : _("Exécution de l'ancienne version de l'état global des consommations"),
+    "A5000" : _("RÃ©alisation d'une requÃªte"),
+    "A5134" : _("ExÃ©cution de l'ancienne version de l'Ã©tat global des consommations"),
     "A5200" : _("Correction des arrondis"),
-    "A5300" : _("Nettoyage des groupes d'activités"),
-    "A5400" : _("Réparation de l'autoincrement sqlite de la table tarifs_lignes"),
-    "A5500" : _("Réparation des liens prestations/factures"),
-    "A7650" : _("Renseignement automatique du titulaire Hélios dans toutes les fiches familles"),
-    "A8120" : _("Renseignement automatique du type comptable du mode de règlement (banque ou caisse)"),
-    "A8260" : _("Modification de la table Paramètres"),
+    "A5300" : _("Nettoyage des groupes d'activitÃ©s"),
+    "A5400" : _("RÃ©paration de l'autoincrement sqlite de la table tarifs_lignes"),
+    "A5500" : _("RÃ©paration des liens prestations/factures"),
+    "A7650" : _("Renseignement automatique du titulaire HÃ©lios dans toutes les fiches familles"),
+    "A8120" : _("Renseignement automatique du type comptable du mode de rÃ¨glement (banque ou caisse)"),
+    "A8260" : _("Modification de la table ParamÃ¨tres"),
     "A8452" : _("Nettoyage des liens superflus"),
-    "A8574" : _("Mise à niveau de la base de données"),
-    "A8623" : _("Remplacement des exercices comptables par les dates budgétaires"),
+    "A8574" : _("Mise Ã  niveau de la base de donnÃ©es"),
+    "A8623" : _("Remplacement des exercices comptables par les dates budgÃ©taires"),
     "A8733" : _("Correction des IDinscription disparus"),
-    "A8823" : _("Création de tous les index"),
+    "A8823" : _("CrÃ©ation de tous les index"),
     "A8836" : _("Suppression des consommations avec prestation disparue"),
-    "A8941" : _("Remplit automatiquement le champ états de la table Tarifs"),
-    "A8956" : _("Réparation des factures : Rapprochement des factures et des prestations détachées"),
-    "A8967" : _("Transfert des numéros des numéros des factures vers le champ str"),
-    "A8971" : _("Attribution du type de quotient CAF à tous les quotients existants"),
+    "A8941" : _("Remplit automatiquement le champ Ã©tats de la table Tarifs"),
+    "A8956" : _("RÃ©paration des factures : Rapprochement des factures et des prestations dÃ©tachÃ©es"),
+    "A8967" : _("Transfert des numÃ©ros des numÃ©ros des factures vers le champ str"),
+    "A8971" : _("Attribution du type de quotient CAF Ã  tous les quotients existants"),
     "A9001" : _("Modification de la structure de la table Documents"),
     "A9023" : _("Correction des ouvertures avec IDgroupe=0"),
-    "A9054" : _("Importation des modèles d'Emails depuis la base défaut"),
+    "A9054" : _("Importation des modÃ¨les d'Emails depuis la base dÃ©faut"),
     "A9061" : _("Modification de la structure de la table Documents"),
     "A9073" : _("Cryptage des mots de passe utilisateurs"),
     "A9074" : _("Cryptage des mots de passe utilisateurs dans nouveau champ mdpcrypt"),
     "A9075" : _("Suppression des mots de passe utilisateurs en clair"),
     "A9078" : _("Suppression des suppressions des consommations avec IDinscription null"),
-    "A9079" : _("Création de la table PHOTOS"),
-    "A9080" : _("Création de la table DOCUMENTS"),
-    "A9081" : _("Création du profil de configuration par défaut pour la liste des infos médicales"),
-    "A9102" : _("Suppression des données personnelles"),
+    "A9079" : _("CrÃ©ation de la table PHOTOS"),
+    "A9080" : _("CrÃ©ation de la table DOCUMENTS"),
+    "A9081" : _("CrÃ©ation du profil de configuration par dÃ©faut pour la liste des infos mÃ©dicales"),
+    "A9102" : _("Suppression des donnÃ©es personnelles"),
     "A9105" : _("Remplissage du champ statut de la table inscriptions"),
     "A9120" : _("Effacement de toutes les actions du portail"),
-    "A9122" : _("Réparation des prestations : Rapprochement des prestations et des consommations détachées"),
+    "A9122" : _("RÃ©paration des prestations : Rapprochement des prestations et des consommations dÃ©tachÃ©es"),
     "A9130" : _("Remplissage du champ moteur de la table adresses_mail"),
-    "A9135" : _("Vérifie le total des factures"),
+    "A9135" : _("VÃ©rifie le total des factures"),
     "A9006" : _("Custom 1"),
     "A9007" : _("Correction Module Custom 1"),
     "A9011" : _("Custom SMDH - Suppression inscriptions"),
     "A9012" : _("Custom SMDH - Saisie inscriptions"),
-    "A9038" : _("Mise à jour de l'historique des locations"),
-    "A9045" : _("Mise à jour du format des lots PES"),
+    "A9038" : _("Mise Ã  jour de l'historique des locations"),
+    "A9045" : _("Mise Ã  jour du format des lots PES"),
     "A9050" : _("Cryptage des mots de passe des utilisateurs du portail"),
     "A9052" : _("Validation des actions du portail en doublon"),
 }
@@ -77,15 +77,15 @@ DICT_PROCEDURES = {
 # -------------------------------------------------------------------------------------------------------------------------
 
 def Procedure(code=""):
-    # Recherche si procédure existe
+    # Recherche si procÃ©dure existe
     if (code in DICT_PROCEDURES) == False :
-        dlg = wx.MessageDialog(None, _("Désolé, cette procédure n'existe pas..."), _("Erreur"), wx.OK | wx.ICON_ERROR)
+        dlg = wx.MessageDialog(None, _("DÃ©solÃ©, cette procÃ©dure n'existe pas..."), _("Erreur"), wx.OK | wx.ICON_ERROR)
         dlg.ShowModal()
         dlg.Destroy()
         return
     titre = DICT_PROCEDURES[code]
     # Demande de confirmation de lancement
-    dlg = wx.MessageDialog(None, _("Souhaitez-vous vraiment lancer la procédure suivante ?\n\n   -> %s   ") % titre, _("Lancement de la procédure"), wx.YES_NO|wx.YES_DEFAULT|wx.CANCEL|wx.ICON_EXCLAMATION)
+    dlg = wx.MessageDialog(None, _("Souhaitez-vous vraiment lancer la procÃ©dure suivante ?\n\n   -> %s   ") % titre, _("Lancement de la procÃ©dure"), wx.YES_NO|wx.YES_DEFAULT|wx.CANCEL|wx.ICON_EXCLAMATION)
     reponse = dlg.ShowModal() 
     dlg.Destroy()
     if reponse != wx.ID_YES :
@@ -95,12 +95,12 @@ def Procedure(code=""):
     try :
         globals()[code]()
     except Exception as err :
-        dlg = wx.MessageDialog(None, _("Désolé, une erreur a été rencontrée :\n\n-> %s  ") % err, _("Erreur"), wx.OK | wx.ICON_ERROR)
+        dlg = wx.MessageDialog(None, _("DÃ©solÃ©, une erreur a Ã©tÃ© rencontrÃ©e :\n\n-> %s  ") % err, _("Erreur"), wx.OK | wx.ICON_ERROR)
         dlg.ShowModal()
         dlg.Destroy()
         return
     # Fin
-    # dlg = wx.MessageDialog(None, _("La procédure s'est terminée avec succès."), _("Procédure terminée"), wx.OK | wx.ICON_INFORMATION)
+    # dlg = wx.MessageDialog(None, _("La procÃ©dure s'est terminÃ©e avec succÃ¨s."), _("ProcÃ©dure terminÃ©e"), wx.OK | wx.ICON_INFORMATION)
     # dlg.ShowModal()
     # dlg.Destroy()
     print("Fin de la procedure '%s'." % code)
@@ -119,7 +119,7 @@ def EcritStatusbar(texte=u""):
 
 def A3687():
     """
-    Vérifie que le montant du QF dans la table tarifs_lignes est un float et non un unicode
+    VÃ©rifie que le montant du QF dans la table tarifs_lignes est un float et non un unicode
     """
     DB = GestionDB.DB()
     req = """SELECT IDligne, qf_min, qf_max
@@ -137,14 +137,14 @@ def A3688():
     DB.Close()
 
 def X1234():
-    """ Exportation des données d'une table vers la table DEFAUT """
-    # Demande le nom de la table à exporter
+    """ Exportation des donnÃ©es d'une table vers la table DEFAUT """
+    # Demande le nom de la table Ã  exporter
     DB = GestionDB.DB()
     listeTablesTemp = DB.GetListeTables() 
     listeTables = []
     for donnees in listeTablesTemp :
         listeTables.append(donnees)
-    dlg = wx.MultiChoiceDialog(None, _("Cochez les tables à exporter :"), _("Exportation vers la table DEFAUT"), listeTables)
+    dlg = wx.MultiChoiceDialog(None, _("Cochez les tables Ã  exporter :"), _("Exportation vers la table DEFAUT"), listeTables)
     if dlg.ShowModal() == wx.ID_OK :
         selections = dlg.GetSelections()
         nomsTable = [listeTables[x] for x in selections]
@@ -155,12 +155,12 @@ def X1234():
 
 def S1290():
     """
-    Récupère le IDcategorie_tarif pour le mettre dans le nouveau champ 
+    RÃ©cupÃ¨re le IDcategorie_tarif pour le mettre dans le nouveau champ 
     "categories_tarifs" de la table "tarifs"
     """
     DB = GestionDB.DB()
     
-    # Déplace le champ IDcategorie_tarif dans la table tarifs
+    # DÃ©place le champ IDcategorie_tarif dans la table tarifs
     req = """SELECT IDtarif, IDcategorie_tarif, IDnom_tarif FROM tarifs; """ 
     DB.ExecuterReq(req,MsgBox="ExecuterReq")
     listeTarifs = DB.ResultatReq()
@@ -186,7 +186,7 @@ def S1290():
         # Vidage du champ IDcategorie_tarif de la table noms_tarifs
         DB.ReqMAJ("noms_tarifs", [("IDcategorie_tarif", None),], "IDnom_tarif", IDnom_tarif)
 
-        # Regroupement par activité
+        # Regroupement par activitÃ©
         if (IDactivite in dictDonnees) == False :
             dictDonnees[IDactivite] = {}
         
@@ -195,7 +195,7 @@ def S1290():
             dictDonnees[IDactivite][nom] = []
         dictDonnees[IDactivite][nom].append(IDnom_tarif)
     
-    # Regroupement par activités et noms de tarifs
+    # Regroupement par activitÃ©s et noms de tarifs
     for IDactivite, dictNoms in dictDonnees.items() :
         for nom, listeIDnom_tarif in dictNoms.items() :
             # Conservation du premier IDnom_tarif
@@ -205,13 +205,13 @@ def S1290():
                 for IDnom_tarif in listeIDnom_tarif[1:] :
                     # Suppression des IDnom_tarifs suivants
                     DB.ReqDEL("noms_tarifs", "IDnom_tarif", IDnom_tarif)
-                    # Ré-attribution du nouvel IDnom_tarif aux tarifs
+                    # RÃ©-attribution du nouvel IDnom_tarif aux tarifs
                     DB.ReqMAJ("tarifs", [("IDnom_tarif", newIDnom_tarif),], "IDnom_tarif", IDnom_tarif)
     
     DB.Close()
 
 def D1051():
-    """ Création du champ TYPE dans la table DOCUMENTS """
+    """ CrÃ©ation du champ TYPE dans la table DOCUMENTS """
     DB = GestionDB.DB(suffixe="DOCUMENTS") 
     DB.AjoutChamp("documents", "type", "VARCHAR(50)")
     DB.AjoutChamp("documents", "label", "VARCHAR(400)")
@@ -219,17 +219,17 @@ def D1051():
     DB.Close()
     
 def E4072():
-    """ Suppression des prestations sans consommations associées """    
+    """ Suppression des prestations sans consommations associÃ©es """    
     print("Lancement de la procedure E4072...")
     DB = GestionDB.DB()
     
-    # Récupération des prestations
+    # RÃ©cupÃ©ration des prestations
     req = """SELECT IDprestation, label FROM prestations 
     WHERE categorie='consommation' AND IDfacture IS NULL;"""
     DB.ExecuterReq(req,MsgBox="ExecuterReq")
     listePrestations = DB.ResultatReq()
     
-    # Récupération des consommations
+    # RÃ©cupÃ©ration des consommations
     req = """SELECT IDconso, IDprestation FROM consommations;""" 
     DB.ExecuterReq(req,MsgBox="ExecuterReq")
     listeConsommations = DB.ResultatReq()
@@ -259,12 +259,12 @@ def E4072():
     for texte, label, listePrestationsTemp in listeDonnees :
         listeLabels.append(texte)
     
-    message = _("Cochez les prestations sans consommations associées que vous souhaitez supprimer.\n(Pensez à sauvegarder votre fichier avant d'effectuer cette procédure !)")
-    dlg = wx.MultiChoiceDialog(None, message, _("Suppression des prestations sans consommations associées"), listeLabels)
+    message = _("Cochez les prestations sans consommations associÃ©es que vous souhaitez supprimer.\n(Pensez Ã  sauvegarder votre fichier avant d'effectuer cette procÃ©dure !)")
+    dlg = wx.MultiChoiceDialog(None, message, _("Suppression des prestations sans consommations associÃ©es"), listeLabels)
     dlg.SetSize((450, 500))
     dlg.CenterOnScreen() 
     if dlg.ShowModal() == wx.ID_OK:
-        message = _("Veuillez patienter durant la procédure...")
+        message = _("Veuillez patienter durant la procÃ©dure...")
         dlgAttente = wx.BusyInfo(message, None)
         if 'phoenix' not in wx.PlatformInfo:
             wx.Yield()
@@ -280,7 +280,7 @@ def E4072():
     print("Fin de la procedure E4072.")
     
 def X0202():
-    """ Ajout du champ forfait_date_debut à la table Prestations """
+    """ Ajout du champ forfait_date_debut Ã  la table Prestations """
     DB = GestionDB.DB() 
     DB.AjoutChamp("prestations", "forfait_date_debut", "VARCHAR(10)")
     DB.Close()
@@ -288,7 +288,7 @@ def X0202():
 def G2345():
     """ Attribution d'un ordre aux groupes """
     DB = GestionDB.DB() 
-    # Récupération des groupes
+    # RÃ©cupÃ©ration des groupes
     req = """SELECT IDgroupe, IDactivite FROM groupes ORDER BY IDactivite, IDgroupe;""" 
     DB.ExecuterReq(req,MsgBox="ExecuterReq")
     listeGroupes = DB.ResultatReq()
@@ -297,7 +297,7 @@ def G2345():
         if (IDactivite in dictGroupes) == False :
             dictGroupes[IDactivite] = []
         dictGroupes[IDactivite].append(IDgroupe)
-    # Attribution d'un numéro d'ordre
+    # Attribution d'un numÃ©ro d'ordre
     for IDactivite, listeGroupes in dictGroupes.items() :
         ordre = 1
         for IDgroupe in listeGroupes :
@@ -311,16 +311,16 @@ def A4567():
     topWindow.SupprimeToutesPerspectives()
 
 def A5000():
-    """ Requete sur base de données active """
-    # Demande la requête souhaitée
-    dlg = wx.TextEntryDialog(None, _("Saisissez la requête :"), _("Requête"), "")
+    """ Requete sur base de donnÃ©es active """
+    # Demande la requÃªte souhaitÃ©e
+    dlg = wx.TextEntryDialog(None, _("Saisissez la requÃªte :"), _("RequÃªte"), "")
     if dlg.ShowModal() == wx.ID_OK:
         req = dlg.GetValue()
         dlg.Destroy()
     else :
         dlg.Destroy()
         return
-    # Réalisation de la requête
+    # RÃ©alisation de la requÃªte
     try :
         DB = GestionDB.DB()
         DB.ExecuterReq(req,MsgBox="ExecuterReq")
@@ -337,20 +337,20 @@ def A5134():
     dlg.Destroy()
 
 def A5200():
-    """ Arrondi de toutes les prestations et ventilations de la base de données !!! """
+    """ Arrondi de toutes les prestations et ventilations de la base de donnÃ©es !!! """
     from Utils.UTILS_Decimal import FloatToDecimal as FloatToDecimal
     DB = GestionDB.DB() 
 
-    dlgAttente = wx.BusyInfo(_("Veuillez patienter durant la procédure... Celle-ci peut nécessiter quelques minutes..."), None)
+    dlgAttente = wx.BusyInfo(_("Veuillez patienter durant la procÃ©dure... Celle-ci peut nÃ©cessiter quelques minutes..."), None)
     if 'phoenix' not in wx.PlatformInfo:
         wx.Yield()
 
-    # Récupère les prestations
+    # RÃ©cupÃ¨re les prestations
     req = """SELECT IDprestation, montant FROM prestations;"""
     DB.ExecuterReq(req,MsgBox="ExecuterReq")
     listePrestations = DB.ResultatReq() 
     
-    # Récupère la ventilation
+    # RÃ©cupÃ¨re la ventilation
     req = """SELECT IDventilation, montant FROM ventilation;"""
     DB.ExecuterReq(req,MsgBox="ExecuterReq")
     listeVentilations = DB.ResultatReq() 
@@ -360,12 +360,12 @@ def A5200():
     index = 0
     
     for IDprestation, montant in listePrestations :
-        EcritStatusbar(_("Correction des arrondis... Merci de patienter...             -> %d %% effectués") % (index * 100 / total))
+        EcritStatusbar(_("Correction des arrondis... Merci de patienter...             -> %d %% effectuÃ©s") % (index * 100 / total))
         DB.ReqMAJ("prestations", [("montant", FloatToDecimal(montant, plusProche=True)),], "IDprestation", IDprestation)
         index += 1
     
     for IDventilation, montant in listeVentilations :
-        EcritStatusbar(_("Correction des arrondis... Merci de patienter...             - > %d %% effectués") % (index * 100 / total))
+        EcritStatusbar(_("Correction des arrondis... Merci de patienter...             - > %d %% effectuÃ©s") % (index * 100 / total))
         DB.ReqMAJ("ventilation", [("montant", FloatToDecimal(montant, plusProche=True)),], "IDventilation", IDventilation)
         index += 1
         
@@ -374,7 +374,7 @@ def A5200():
     del dlgAttente
 
 def A5300():
-    """ Nettoyage des groupes d'activités en double """
+    """ Nettoyage des groupes d'activitÃ©s en double """
     DB = GestionDB.DB() 
     req = """SELECT IDgroupe_activite, IDtype_groupe_activite, IDactivite
     FROM groupes_activites;"""
@@ -390,7 +390,7 @@ def A5300():
     DB.Close()
     
 def A5400():
-    """ Réparation de l'autoincrement sqlite de la table tarifs_lignes """
+    """ RÃ©paration de l'autoincrement sqlite de la table tarifs_lignes """
     nomTable = "tarifs_lignes"
     DB = GestionDB.DB() 
     if DB.isNetwork == False :
@@ -399,20 +399,20 @@ def A5400():
         DB.ExecuterReq(req,MsgBox="ExecuterReq")
         listeTemp = DB.ResultatReq()
         if len(listeTemp) > 0 :
-            # Recherche si la table est présente dans la table sqlite_seq
+            # Recherche si la table est prÃ©sente dans la table sqlite_seq
             req = """SELECT name, seq
             FROM sqlite_sequence
             WHERE name='%s';""" % nomTable
             DB.ExecuterReq(req,MsgBox="ExecuterReq")
             listeDonnees = DB.ResultatReq()    
             if len(listeDonnees) == 0 :
-                # Si aucune référence dans la table sqlite_sequence, on répare la table
+                # Si aucune rÃ©fÃ©rence dans la table sqlite_sequence, on rÃ©pare la table
                 DB.ReparationTable(nomTable)
     DB.Close()
     
     
 def A5500():
-    """ Réparation des liens prestations/factures """
+    """ RÃ©paration des liens prestations/factures """
     from Utils import UTILS_Dates
     import time
     from Dlg import DLG_Selection_dates
@@ -448,7 +448,7 @@ def A5500():
     nbrePrestations = len(listePrestations)
     
     # Demande de confirmation
-    dlg = wx.MessageDialog(None, _("Souhaitez-vous vraiment lancer cette procédure pour %d prestations ?\n\n(Vous pourrez suivre la progression dans la barre d'état)") % nbrePrestations, _("Confirmation"), wx.YES_NO|wx.NO_DEFAULT|wx.CANCEL|wx.ICON_QUESTION)
+    dlg = wx.MessageDialog(None, _("Souhaitez-vous vraiment lancer cette procÃ©dure pour %d prestations ?\n\n(Vous pourrez suivre la progression dans la barre d'Ã©tat)") % nbrePrestations, _("Confirmation"), wx.YES_NO|wx.NO_DEFAULT|wx.CANCEL|wx.ICON_QUESTION)
     if dlg.ShowModal() != wx.ID_YES :
         dlg.Destroy()
         return
@@ -476,14 +476,14 @@ def A5500():
     DB.Close()
     
     # Fin du traitement
-    dlg = wx.MessageDialog(None, _("Procédure terminée !\n\n%d prestations sur %s ont été rattachées avec succès !") % (nbreSucces, nbrePrestations), _("Fin"), wx.OK | wx.ICON_INFORMATION)
+    dlg = wx.MessageDialog(None, _("ProcÃ©dure terminÃ©e !\n\n%d prestations sur %s ont Ã©tÃ© rattachÃ©es avec succÃ¨s !") % (nbreSucces, nbrePrestations), _("Fin"), wx.OK | wx.ICON_INFORMATION)
     dlg.ShowModal()
     dlg.Destroy()
     
     
 def A7650():
-    """ Renseignement automatique du titulaire Hélios dans toutes les fiches familles """
-    # Recherche des titulaires potentiels pour chaque famille (les pères en priorité)
+    """ Renseignement automatique du titulaire HÃ©lios dans toutes les fiches familles """
+    # Recherche des titulaires potentiels pour chaque famille (les pÃ¨res en prioritÃ©)
     DB = GestionDB.DB()
     req = """SELECT IDfamille, individus.IDindividu, IDcivilite, nom, prenom
     FROM rattachements
@@ -525,7 +525,7 @@ def A7650():
 
 
 def A8120():
-    """ Renseignement automatique du type comptable du mode de règlement (banque ou caisse) """
+    """ Renseignement automatique du type comptable du mode de rÃ¨glement (banque ou caisse) """
     DB = GestionDB.DB() 
     DB.ExecuterReq("UPDATE modes_reglements SET type_comptable='caisse' WHERE IDmode=1")
     DB.ExecuterReq("UPDATE modes_reglements SET type_comptable='banque' WHERE IDmode<>1")
@@ -533,7 +533,7 @@ def A8120():
     DB.Close()
 
 def A8260():
-    """ Modification de la table Paramètres sur les fichiers réseau """
+    """ Modification de la table ParamÃ¨tres sur les fichiers rÃ©seau """
     DB = GestionDB.DB() 
     if DB.isNetwork == True :
         DB.ExecuterReq("ALTER TABLE parametres MODIFY parametre VARCHAR(455)")
@@ -564,7 +564,7 @@ def A8452():
     for IDfamille, dictKeys in dictLiens.items() :
         for key, listeIDlien in dictKeys.items() :
             if len(listeIDlien) > 1 :
-                # Suppression des liens obsolètes
+                # Suppression des liens obsolÃ¨tes
                 for IDlien in listeIDlien[1:] :
                     DB.ReqDEL("liens", "IDlien", IDlien)
                     listeLiensASupprimer.append(IDlien)
@@ -575,10 +575,10 @@ def A8452():
     print(listeIDfamille)
 
 def A8623():
-    """ Remplacement des exercices comptables par les dates budgétaires """
+    """ Remplacement des exercices comptables par les dates budgÃ©taires """
     DB = GestionDB.DB()
     
-    # Remplacement dans la ventilation des opérations de trésorerie
+    # Remplacement dans la ventilation des opÃ©rations de trÃ©sorerie
     req = """SELECT IDventilation, compta_ventilation.IDexercice, date_budget, compta_exercices.date_debut
     FROM compta_ventilation
     LEFT JOIN compta_exercices ON compta_exercices.IDexercice = compta_ventilation.IDexercice
@@ -604,7 +604,7 @@ def A8733():
     """ Correction des IDinscription disparus """
     DB = GestionDB.DB()
     
-    # Récupération des tous les IDinscription
+    # RÃ©cupÃ©ration des tous les IDinscription
     req = """SELECT IDinscription, IDindividu, IDactivite, IDcompte_payeur
     FROM inscriptions;"""
     DB.ExecuterReq(req,MsgBox="ExecuterReq")
@@ -645,7 +645,7 @@ def A8823():
     DB.Close() 
 
 def A8836():
-    """ Suppression des consommations dont la prestation a été supprimée """
+    """ Suppression des consommations dont la prestation a Ã©tÃ© supprimÃ©e """
     # Recherche
     DB = GestionDB.DB()
     req = """SELECT IDconso, consommations.IDindividu, IDinscription, consommations.date, IDunite, consommations.IDprestation, prestations.IDprestation, consommations.etat FROM consommations
@@ -655,7 +655,7 @@ def A8836():
     DB.ExecuterReq(req,MsgBox="ExecuterReq")
     listeDonnees = DB.ResultatReq()
     DB.Close() 
-    print("Nbre consommations avec prestations supprimées : ", len(listeDonnees))
+    print("Nbre consommations avec prestations supprimÃ©es : ", len(listeDonnees))
     listeConso = []
     for listeTemp in listeDonnees :
         listeConso.append(listeTemp[0])
@@ -666,14 +666,14 @@ def A8836():
     DB.Close()
     
 def A8941():
-    """ Remplit automatiquement le champs états de la table Tarifs """
+    """ Remplit automatiquement le champs Ã©tats de la table Tarifs """
     DB = GestionDB.DB()
     DB.ExecuterReq("""UPDATE tarifs SET etats='reservation;present;absenti';""")
     DB.Commit()
     DB.Close()
 
 def A8956():
-    """ Réparation des factures : Rapprochement des factures et des prestations détachées """
+    """ RÃ©paration des factures : Rapprochement des factures et des prestations dÃ©tachÃ©es """
     from Utils.UTILS_Decimal import FloatToDecimal
     from Utils import UTILS_Dates
     import copy
@@ -715,7 +715,7 @@ def A8956():
         date_fin = UTILS_Dates.DateEngEnDateDD(date_fin)
         total_facture = FloatToDecimal(total_facture)
 
-        # Vérifie si le total des prestations correspond bien au total de la facture
+        # VÃ©rifie si le total des prestations correspond bien au total de la facture
         if IDfacture in dictPrestationsFactures:
             total_prestations = dictPrestationsFactures[IDfacture]["total"]
         else :
@@ -724,7 +724,7 @@ def A8956():
         if total_prestations < total_facture :
             #print "PROBLEME : ", IDcompte_payeur, IDfacture, total_prestations, total_facture
 
-            # Recherche les possibles prestations à rattacher
+            # Recherche les possibles prestations Ã  rattacher
             listePrestationsTrouvees = []
             totalPrestationsTrouvees = copy.copy(total_prestations)
             if IDcompte_payeur in dictPrestations :
@@ -744,13 +744,13 @@ def A8956():
     DB.Close()
 
     # Message de fin
-    dlg = wx.MessageDialog(None, _("Résultats :\n\nNombre de factures réparées = %d\nNombre de prestations réparées = %d" % (len(listeFacturesReparees), len(listePrestationsReparees))), _("Fin de la procédure"), wx.OK | wx.ICON_INFORMATION)
+    dlg = wx.MessageDialog(None, _("RÃ©sultats :\n\nNombre de factures rÃ©parÃ©es = %d\nNombre de prestations rÃ©parÃ©es = %d" % (len(listeFacturesReparees), len(listePrestationsReparees))), _("Fin de la procÃ©dure"), wx.OK | wx.ICON_INFORMATION)
     dlg.ShowModal()
     dlg.Destroy()
 
 
 def A8967():
-    """ Transfert des numéros des numéros des factures vers le champ str """
+    """ Transfert des numÃ©ros des numÃ©ros des factures vers le champ str """
     DB = GestionDB.DB()
 
     # Recherche des IDinscription NULL dans les consommations
@@ -769,7 +769,7 @@ def A8967():
         DB.Commit()
 
 def A8971():
-    """ Attribution du type de quotient CAF à tous les quotients existants """
+    """ Attribution du type de quotient CAF Ã  tous les quotients existants """
     # Recherche des types de quotients existants
     DB = GestionDB.DB()
     req = """SELECT IDtype_quotient, nom FROM types_quotients;"""
@@ -797,7 +797,7 @@ def A9023():
     """ Correction des ouvertures avec IDgroupe=0 """
     DB = GestionDB.DB()
 
-    # Récupération des groupes
+    # RÃ©cupÃ©ration des groupes
     req = """SELECT IDgroupe, IDactivite FROM groupes;"""
     DB.ExecuterReq(req,MsgBox="ExecuterReq")
     liste_groupes = DB.ResultatReq()
@@ -807,14 +807,14 @@ def A9023():
             dict_groupes[IDactivite] = []
         dict_groupes[IDactivite].append(IDgroupe)
 
-    # Récupération des ouvertures
+    # RÃ©cupÃ©ration des ouvertures
     req = """SELECT IDouverture, IDactivite, IDgroupe FROM ouvertures;"""
     DB.ExecuterReq(req,MsgBox="ExecuterReq")
     liste_ouvertures = DB.ResultatReq()
     liste_modifications = []
     for IDouverture, IDactivite, IDgroupe in liste_ouvertures :
         if IDgroupe == 0 :
-            # Recherche un groupe pour cette activité
+            # Recherche un groupe pour cette activitÃ©
             if IDactivite in dict_groupes :
                 if len(dict_groupes[IDactivite]) == 1 :
                     IDgroupe = dict_groupes[IDactivite][0]
@@ -822,15 +822,15 @@ def A9023():
 
     print("Procedure A9023 : Nbre ouvertures a corriger =", len(liste_modifications))
 
-    # Enoi des modifications à la DB
+    # Enoi des modifications Ã  la DB
     DB.Executermany("UPDATE ouvertures SET IDgroupe=? WHERE IDouverture=?", liste_modifications, commit=True)
     DB.Close()
 
 
 def A9054():
-    """ Importation des modèles d'Emails depuis la base défaut """
+    """ Importation des modÃ¨les d'Emails depuis la base dÃ©faut """
 
-    # Récupération des modèles d'Emails dans la base Défaut
+    # RÃ©cupÃ©ration des modÃ¨les d'Emails dans la base DÃ©faut
     DB = GestionDB.DB(nomFichier=Chemins.GetStaticPath("Databases/Defaut.dat"), suffixe=None)
     req = """SELECT IDmodele, categorie, nom, description, objet, texte_xml, IDadresse, defaut
     FROM modeles_emails;"""
@@ -838,20 +838,20 @@ def A9054():
     liste_modeles_defaut = DB.ResultatReq()
     DB.Close()
 
-    # Récupération des modèles d'Emails de la base actuelle
+    # RÃ©cupÃ©ration des modÃ¨les d'Emails de la base actuelle
     DB = GestionDB.DB()
     req = """SELECT IDmodele, categorie
     FROM modeles_emails;"""
     DB.ExecuterReq(req,MsgBox="ExecuterReq")
     liste_modeles = DB.ResultatReq()
 
-    # Recensement des catégories pour lesquelles des modèles existant déjà
+    # Recensement des catÃ©gories pour lesquelles des modÃ¨les existant dÃ©jÃ 
     liste_categories_presentes = []
     for IDmodele, categorie in liste_modeles :
         if categorie not in liste_categories_presentes :
             liste_categories_presentes.append(categorie)
 
-    # Ajout des modèles dans les catégories qui n'ont aucun modèle existant
+    # Ajout des modÃ¨les dans les catÃ©gories qui n'ont aucun modÃ¨le existant
     nbre_ajouts = 0
     for IDmodele, categorie, nom, description, objet, texte_xml, IDadresse, defaut in liste_modeles_defaut :
         if categorie not in liste_categories_presentes :
@@ -895,7 +895,7 @@ def A9073():
         mdp_crypte = sha256(mdp.encode('utf-8')).hexdigest()
         liste_modifications.append((mdp_crypte, IDutilisateur))
 
-    # Enregistrement des mots de passe cryptés
+    # Enregistrement des mots de passe cryptÃ©s
     DB.Executermany("UPDATE utilisateurs SET mdp=? WHERE IDutilisateur=?", liste_modifications, commit=True)
     DB.Close()
 
@@ -915,7 +915,7 @@ def A9074():
             mdp_crypte = mdp
         liste_modifications.append((mdp_crypte, IDutilisateur))
 
-    # Enregistrement des mots de passe cryptés
+    # Enregistrement des mots de passe cryptÃ©s
     DB.Executermany("UPDATE utilisateurs SET mdpcrypt=? WHERE IDutilisateur=?", liste_modifications, commit=True)
     DB.Close()
 
@@ -933,11 +933,11 @@ def A9078():
     DB.Close()
 
 def A9079():
-    """ Création de la table PHOTOS """
+    """ CrÃ©ation de la table PHOTOS """
     from Data import DATA_Tables as Tables
     DB = GestionDB.DB(suffixe="PHOTOS", modeCreation=True)
     if DB.echec == 1:
-        dlg = wx.MessageDialog(None, _("Erreur dans la création du fichier de photos.\n\nErreur : %s") % DB.erreur, _("Erreur de création de fichier"), wx.OK | wx.ICON_ERROR)
+        dlg = wx.MessageDialog(None, _("Erreur dans la crÃ©ation du fichier de photos.\n\nErreur : %s") % DB.erreur, _("Erreur de crÃ©ation de fichier"), wx.OK | wx.ICON_ERROR)
         dlg.ShowModal()
         dlg.Destroy()
         return False
@@ -945,11 +945,11 @@ def A9079():
     DB.Close()
 
 def A9080():
-    """ Création de la table DOCUMENTS """
+    """ CrÃ©ation de la table DOCUMENTS """
     from Data import DATA_Tables as Tables
     DB = GestionDB.DB(suffixe="DOCUMENTS", modeCreation=True)
     if DB.echec == 1:
-        dlg = wx.MessageDialog(None, _("Erreur dans la création du fichier de documents.\n\nErreur : %s") % DB.erreur, _("Erreur de création de fichier"), wx.OK | wx.ICON_ERROR)
+        dlg = wx.MessageDialog(None, _("Erreur dans la crÃ©ation du fichier de documents.\n\nErreur : %s") % DB.erreur, _("Erreur de crÃ©ation de fichier"), wx.OK | wx.ICON_ERROR)
         dlg.ShowModal()
         dlg.Destroy()
         return False
@@ -957,14 +957,14 @@ def A9080():
     DB.Close()
 
 def A9081():
-    """ Création du profil de configuration par défaut pour la liste des infos médicales """
+    """ CrÃ©ation du profil de configuration par dÃ©faut pour la liste des infos mÃ©dicales """
     DB = GestionDB.DB()
-    IDprofil = DB.ReqInsert("profils", [("label", "Liste par défaut"), ("categorie", "impression_infos_medicales"), ("defaut", 1)])
+    IDprofil = DB.ReqInsert("profils", [("label", "Liste par dÃ©faut"), ("categorie", "impression_infos_medicales"), ("defaut", 1)])
     DB.ReqInsert("profils_parametres", [("IDprofil", IDprofil), ("nom", "colonnes"), ("type_donnee", "autre"), ("parametre", "[(u'Informations alimentaires', '2'), (u'Autres informations', '0')]")])
     DB.Close()
 
 def A9102():
-    """ Suppression des données personnelles """
+    """ Suppression des donnÃ©es personnelles """
     import random
 
     DB = GestionDB.DB()
@@ -1041,7 +1041,7 @@ def A9120():
     DB.Close()
 
 def A9122():
-    """ Réparation des prestations : Rapprochement des prestations et des consommations détachées """
+    """ RÃ©paration des prestations : Rapprochement des prestations et des consommations dÃ©tachÃ©es """
     from Utils.UTILS_Decimal import FloatToDecimal
     from Utils.UTILS_Divers import DictionnaireImbrique
     DB = GestionDB.DB()
@@ -1079,7 +1079,7 @@ def A9122():
         dict_IDprestation_consos[IDprestation] = None
         dict_consos_regroupements = DictionnaireImbrique(dictionnaire=dict_consos_regroupements, cles=[IDindividu, date, IDunite], valeur=IDconso)
 
-    # Importation des tarifs et des unités de conso
+    # Importation des tarifs et des unitÃ©s de conso
     req = """SELECT IDcombi_tarif_unite, IDcombi_tarif, IDtarif, IDunite FROM combi_tarifs_unites;"""
     DB.ExecuterReq(req,MsgBox="ExecuterReq")
     listeConsommations = DB.ResultatReq()
@@ -1099,7 +1099,7 @@ def A9122():
 
     print("liste_consos_malades=", len(liste_consos_malades))
 
-    # Recherche les prestations sans consommations associées
+    # Recherche les prestations sans consommations associÃ©es
     liste_prestations_sans_conso = []
     for IDprestation in list(dict_prestations.keys()):
         if (IDprestation in dict_IDprestation_consos) == False :
@@ -1107,7 +1107,7 @@ def A9122():
 
     print("liste_prestations_sans_conso=", len(liste_prestations_sans_conso))
 
-    # Recherche les consommations qui pourraient associées à des prestations
+    # Recherche les consommations qui pourraient associÃ©es Ã  des prestations
     dict_rapprochements = {}
     liste_IDprestation_corrigees = []
     for dict_prestation in liste_prestations_sans_conso:
@@ -1118,7 +1118,7 @@ def A9122():
             IDindividu = dict_prestation["IDindividu"]
             date = dict_prestation["date"]
 
-            # Recherche les combinaisons d'unités du tarif
+            # Recherche les combinaisons d'unitÃ©s du tarif
             if IDtarif in dict_unites_tarifs:
                 for IDcombi_tarif, combi_unites in dict_unites_tarifs.get(IDtarif, {}).items():
                     if len(combi_unites) > 0 :
@@ -1127,7 +1127,7 @@ def A9122():
                             if (date in dict_consos_regroupements[IDindividu]) == False or IDunite not in list(dict_consos_regroupements[IDindividu][date].keys()):
                                 combi_found = False
 
-                        # Si combi trouvée, on cherche les conso potentielles :
+                        # Si combi trouvÃ©e, on cherche les conso potentielles :
                         if combi_found == True :
                             for IDunite in combi_unites:
                                 IDconso = dict_consos_regroupements[IDindividu][date][IDunite]
@@ -1138,7 +1138,7 @@ def A9122():
 
     print("liste_IDprestation_corrigees =", len(liste_IDprestation_corrigees))
 
-    # Réparation
+    # RÃ©paration
     for IDindividu, dict_individu in dict_rapprochements.items():
         for date, dict_prestations_temp in dict_individu.items():
             for IDprestation, liste_consos in dict_prestations_temp.items():
@@ -1148,7 +1148,7 @@ def A9122():
     DB.Close()
 
     # Message de fin
-    dlg = wx.MessageDialog(None, _("Réparation terminée : %d prestations corrigées.") % len(liste_IDprestation_corrigees), _("Fin de la procédure"), wx.OK | wx.ICON_INFORMATION)
+    dlg = wx.MessageDialog(None, _("RÃ©paration terminÃ©e : %d prestations corrigÃ©es.") % len(liste_IDprestation_corrigees), _("Fin de la procÃ©dure"), wx.OK | wx.ICON_INFORMATION)
     dlg.ShowModal()
     dlg.Destroy()
 
@@ -1161,7 +1161,7 @@ def A9130():
     DB.Close()
 
 def A9135():
-    """ Vérifie le total des factures """
+    """ VÃ©rifie le total des factures """
     from Utils.UTILS_Decimal import FloatToDecimal as FloatToDecimal
     from Utils import UTILS_Titulaires
     titulaires = UTILS_Titulaires.GetTitulaires()
@@ -1229,7 +1229,7 @@ def A9012():
     DB.ExecuterReq(req,MsgBox="ExecuterReq")
     listeInscriptions = DB.ResultatReq()
 
-    # Reproduit les inscriptions sur la nouvelle activité
+    # Reproduit les inscriptions sur la nouvelle activitÃ©
     index = 1
     for IDinscription, IDindividu, IDfamille, IDactivite, IDgroupe, IDcategorie_tarif, IDcompte_payeur, date_inscription, parti, date_desinscription, statut in listeInscriptions:
         # Modifications
@@ -1254,11 +1254,11 @@ def A9012():
     DB.Close()
 
 def A9038():
-    """ Mise à jour de l'historique des locations : Ajout de l'IDdonnee """
+    """ Mise Ã  jour de l'historique des locations : Ajout de l'IDdonnee """
     import re
     regex = re.compile(r"ID([0-9]+)")
     DB = GestionDB.DB()
-    # Lecture des actions liées à des locations
+    # Lecture des actions liÃ©es Ã  des locations
     req = """SELECT IDaction, action FROM historique
     WHERE IDcategorie IN (37, 38, 39) AND IDdonnee IS NULL;"""
     DB.ExecuterReq(req,MsgBox="ExecuterReq")
@@ -1267,7 +1267,7 @@ def A9038():
     for IDaction, action in listeDonnees:
         IDlocation = int(regex.findall(action)[0])
         liste_modifications.append((IDaction, IDlocation))
-    EcritStatusbar(u"%s actions de l'historique à modifier" % len(liste_modifications))
+    EcritStatusbar(u"%s actions de l'historique Ã  modifier" % len(liste_modifications))
     # Modification du IDdonnee dans l'historique
     for IDaction, IDlocation in liste_modifications:
         DB.ReqMAJ("historique", [("IDdonnee", IDlocation),], "IDaction", IDaction)
@@ -1275,7 +1275,7 @@ def A9038():
     EcritStatusbar("")
 
 def A9045():
-    """ Mise à jour du format dans les lots PES : Ajout du champ format """
+    """ Mise Ã  jour du format dans les lots PES : Ajout du champ format """
     DB = GestionDB.DB()
     DB.ExecuterReq("UPDATE pes_lots SET format='pes' WHERE format IS NULL")
     DB.Commit()
@@ -1333,7 +1333,7 @@ def A9052():
         else:
             dict_resultats[IDpaiement].append(IDaction)
 
-    # Applique l'état Validation
+    # Applique l'Ã©tat Validation
     for IDpaiement, liste_actions in dict_resultats.items():
         if liste_actions:
             print("Modification des actions :", liste_actions)

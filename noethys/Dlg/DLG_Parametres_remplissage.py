@@ -1,7 +1,7 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
-# Application :    Noethys, Matthania mofifié l'amplitude date pour liste activités
+# Application :    Noethys, Matthania mofifiÃ© l'amplitude date pour liste activitÃ©s
 # Site internet :  www.noethys.com
 # Auteur:           Ivan LUCAS, JB
 # Copyright:       (c) 2010-11 Ivan LUCAS, JB
@@ -23,7 +23,7 @@ class CTRL_activites(wx.CheckListBox):
         wx.CheckListBox.__init__(self, parent, -1)
         self.parent = parent
         self.data = []
-        self.SetToolTip(wx.ToolTip(_("Cochez les activités à afficher")))
+        self.SetToolTip(wx.ToolTip(_("Cochez les activitÃ©s Ã  afficher")))
         self.listeActivites = []
 
     def MAJ(self):
@@ -34,7 +34,7 @@ class CTRL_activites(wx.CheckListBox):
         self.SetIDcoches(coches)
     
     def Importation(self):
-        # Récupération des activités JB réduit la durée
+        # RÃ©cupÃ©ration des activitÃ©s JB rÃ©duit la durÃ©e
         if self.parent.ctrl_masquer_activites.GetValue() == True :
             conditions = "WHERE date_fin>'%s' " % (datetime.date.today() - datetime.timedelta(days=180))
         else :
@@ -97,28 +97,28 @@ class Dialog(wx.Dialog):
         self.parent = parent
         self.afficheLargeurColonneUnite = afficheLargeurColonneUnite
         
-        # Périodes
-        self.staticbox_periodes_staticbox = wx.StaticBox(self, -1, _("Période"))
+        # PÃ©riodes
+        self.staticbox_periodes_staticbox = wx.StaticBox(self, -1, _("PÃ©riode"))
         self.ctrl_periodes = CTRL_Grille_periode.CTRL(self)
         self.ctrl_periodes.SetMinSize((200, 230))
         
-        # Activités
-        self.staticbox_activites_staticbox = wx.StaticBox(self, -1, _("Activités"))
+        # ActivitÃ©s
+        self.staticbox_activites_staticbox = wx.StaticBox(self, -1, _("ActivitÃ©s"))
         self.ctrl_activites = CTRL_activites(self)
         self.ctrl_activites.SetMinSize((300, 150))
         
-        self.ctrl_masquer_activites = wx.CheckBox(self, -1, _("Masquer les anciennes activités"))
+        self.ctrl_masquer_activites = wx.CheckBox(self, -1, _("Masquer les anciennes activitÃ©s"))
         self.ctrl_masquer_activites.SetValue(UTILS_Parametres.Parametres(mode="get", categorie="parametres_remplissage", nom="masquer_anciennes_activites", valeur=0))
         self.ctrl_masquer_activites.SetFont(wx.Font(8, wx.DEFAULT, wx.NORMAL, wx.NORMAL, 0, ""))
         
         # Options d'affichage
         self.staticbox_options_staticbox = wx.StaticBox(self, -1, _("Options"))
         
-        self.label_largeurUnite = wx.StaticText(self, -1, _("Largeur des colonnes unités (60 par défaut) :"))
+        self.label_largeurUnite = wx.StaticText(self, -1, _("Largeur des colonnes unitÃ©s (60 par dÃ©faut) :"))
         self.ctrl_largeurUnite = wx.SpinCtrl(self, -1, str(largeurColonneUnite), size=(60, -1))
         self.ctrl_largeurUnite.SetRange(30, 300)
 
-        self.label_abregeGroupes = wx.StaticText(self, -1, _("Utiliser le nom abrégé des groupes :"))
+        self.label_abregeGroupes = wx.StaticText(self, -1, _("Utiliser le nom abrÃ©gÃ© des groupes :"))
         self.ctrl_abregeGroupes_oui = wx.RadioButton(self, -1, _("Oui"), style = wx.RB_GROUP)
         self.ctrl_abregeGroupes_non = wx.RadioButton(self, -1, _("Non"))
         if abregeGroupes == True :
@@ -126,7 +126,7 @@ class Dialog(wx.Dialog):
         else:
             self.ctrl_abregeGroupes_non.SetValue(True)
 
-        self.label_affichePresents = wx.StaticText(self, -1, _("Afficher les présents en temps réel :"))
+        self.label_affichePresents = wx.StaticText(self, -1, _("Afficher les prÃ©sents en temps rÃ©el :"))
         self.ctrl_affichePresents_oui = wx.RadioButton(self, -1, _("Oui"), style = wx.RB_GROUP)
         self.ctrl_affichePresents_non = wx.RadioButton(self, -1, _("Non"))
         if affichePresents == True :
@@ -157,16 +157,16 @@ class Dialog(wx.Dialog):
         self.Bind(wx.EVT_BUTTON, self.OnBoutonOk, self.bouton_ok)
         self.Bind(wx.EVT_CHECKBOX, self.OnCheckMasquerActivites, self.ctrl_masquer_activites)
         
-        # Init contrôles
+        # Init contrÃ´les
         self.ctrl_activites.MAJ() 
         
-        # Applique les valeurs par défaut
+        # Applique les valeurs par dÃ©faut
         self.ctrl_periodes.SetDictDonnees(dictDonnees)
         self.ctrl_activites.SetDictDonnees(dictDonnees)
 
     def __set_properties(self):
-        self.SetTitle(_("Paramètres d'affichage"))
-        self.ctrl_masquer_activites.SetToolTip(wx.ToolTip(_("Cochez cette case pour masquer de cette liste les activités vieilles de plus de 2 ans")))
+        self.SetTitle(_("ParamÃ¨tres d'affichage"))
+        self.ctrl_masquer_activites.SetToolTip(wx.ToolTip(_("Cochez cette case pour masquer de cette liste les activitÃ©s vieilles de plus de 2 ans")))
         self.bouton_ok.SetToolTip(wx.ToolTip(_("Cliquez ici pour valider")))
         self.bouton_annuler.SetToolTip(wx.ToolTip(_("Cliquez ici pour annuler")))
         self.SetMinSize((540, 420))
@@ -176,14 +176,14 @@ class Dialog(wx.Dialog):
     
         grid_sizer_contenu = wx.FlexGridSizer(rows=1, cols=2, vgap=10, hgap=10)
         
-        # Période
+        # PÃ©riode
         staticbox_periodes = wx.StaticBoxSizer(self.staticbox_periodes_staticbox, wx.VERTICAL)
         staticbox_periodes.Add(self.ctrl_periodes, 1, wx.EXPAND|wx.ALL, 10)
         grid_sizer_contenu.Add(staticbox_periodes, 1, wx.EXPAND, 0)
         
         grid_sizer_droit = wx.FlexGridSizer(rows=2, cols=1, vgap=10, hgap=10)
         
-        # Activités
+        # ActivitÃ©s
         staticbox_activites = wx.StaticBoxSizer(self.staticbox_activites_staticbox, wx.VERTICAL)
         grid_sizer_activites = wx.FlexGridSizer(rows=2, cols=1, vgap=5, hgap=5)
         grid_sizer_activites.Add(self.ctrl_activites, 1, wx.EXPAND, 0)
@@ -261,26 +261,26 @@ class Dialog(wx.Dialog):
         return int(self.ctrl_affichePresents_oui.GetValue())
 
     def OnBoutonOk(self, event):
-        # Largeur Colonnes Unités
+        # Largeur Colonnes UnitÃ©s
         newLargeur = self.ctrl_largeurUnite.GetValue()
         try :
             newLargeur = int(newLargeur)
         except :
-            dlg2 = wx.MessageDialog(self, _("La largeur des colonnes unités semble incorrecte !"), _("Erreur de saisie"), wx.OK | wx.ICON_INFORMATION)
+            dlg2 = wx.MessageDialog(self, _("La largeur des colonnes unitÃ©s semble incorrecte !"), _("Erreur de saisie"), wx.OK | wx.ICON_INFORMATION)
             dlg2.ShowModal()
             dlg2.Destroy()
             dlg.Destroy()
             return
         if newLargeur < 30 or newLargeur > 300 :
-            dlg2 = wx.MessageDialog(self, _("La largeur des colonnes unités doit être comprise entre 30 et 300 !"), _("Erreur de saisie"), wx.OK | wx.ICON_INFORMATION)
+            dlg2 = wx.MessageDialog(self, _("La largeur des colonnes unitÃ©s doit Ãªtre comprise entre 30 et 300 !"), _("Erreur de saisie"), wx.OK | wx.ICON_INFORMATION)
             dlg2.ShowModal()
             dlg2.Destroy()
             return
 
-        # Mémorisation paramètres
+        # MÃ©morisation paramÃ¨tres
         UTILS_Parametres.Parametres(mode="set", categorie="parametres_remplissage", nom="masquer_anciennes_activites", valeur=int(self.ctrl_masquer_activites.GetValue()))
         
-        # Fermeture de la fenêtre
+        # Fermeture de la fenÃªtre
         self.EndModal(wx.ID_OK)
 
 

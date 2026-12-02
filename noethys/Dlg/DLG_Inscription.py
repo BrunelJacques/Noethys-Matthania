@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
 # Application :    Noethys, Matthania condition d'age sur groupes
 # Site internet :  www.noethys.com
@@ -21,9 +21,9 @@ from Gest import GestionArticle
 
 
 STATUTS = [
-    {"code": "ok", "label_long": _("Inscription validée"), "label_court": _("Valide"), "image" : "Ok4.png"},
+    {"code": "ok", "label_long": _("Inscription validÃ©e"), "label_court": _("Valide"), "image" : "Ok4.png"},
     {"code": "attente", "label_long": _("Inscription en attente"), "label_court": _("Attente"), "image" : "Attente.png"},
-    {"code": "refus", "label_long": _("Inscription refusée"), "label_court": _("Refus"), "image" : "Interdit.png"},
+    {"code": "refus", "label_long": _("Inscription refusÃ©e"), "label_court": _("Refus"), "image" : "Interdit.png"},
 ]
 
 class Choix_famille(wx.Choice):
@@ -97,7 +97,7 @@ class ListBox(wx.ListBox):
                     label = "Inconnu (ID%d)" % dictValeurs["ID"]
                 listeItems.append(label)
         self.Set(listeItems)
-        # Si un seul item dans la liste, le sélectionne...
+        # Si un seul item dans la liste, le sÃ©lectionne...
         if self.type != "activites" and len(self.listeDonnees) == 1 :
             self.Select(0)
             self.OnSelection(None)
@@ -132,7 +132,7 @@ class ListBox(wx.ListBox):
         %s
         GROUP BY activites.IDactivite, nom, nbre_inscrits_max, activites.date_debut,activites.date_fin
         ORDER BY nom; """ % conditionDate
-        db.ExecuterReq(req,MsgBox="Appel des activités")
+        db.ExecuterReq(req,MsgBox="Appel des activitÃ©s")
         listeDonnees = db.ResultatReq()
         db.Close()
         for IDactivite, nom, nbre_inscrits_max, nbre_inscrits,dateDeb,dateFin in listeDonnees :
@@ -182,11 +182,11 @@ class ListBox(wx.ListBox):
         if self.IDcondition == None : return
         DB = GestionDB.DB()
 
-        IDactivite, campeur = self.IDcondition  # ID condition doit être un tuple d'IDs
+        IDactivite, campeur = self.IDcondition  # ID condition doit Ãªtre un tuple d'IDs
         if campeur == None:
             conditionCampeur = "true"
         elif campeur == 1:
-            conditionCampeur = "campeur in (0,1)" # un animateur '0' peut être mis dans un groupe campeurs '1'
+            conditionCampeur = "campeur in (0,1)" # un animateur '0' peut Ãªtre mis dans un groupe campeurs '1'
         elif campeur in (0,2) :
             conditionCampeur = "campeur=%d"%campeur
         else:
@@ -197,7 +197,7 @@ class ListBox(wx.ListBox):
         else:
             condGroupe = ""
 
-        # Recherche des catégories
+        # Recherche des catÃ©gories
         req = """
         SELECT
             categories_tarifs.IDcategorie_tarif,
@@ -264,13 +264,13 @@ class Dialog(wx.Dialog):
         self.cp = cp
         self.ville = ville
         self.mode = mode
-        intro = _("Sélectionner activité, groupe et catégorie de tarifs.")
-        titre = _("Inscription à une activité")
+        intro = _("SÃ©lectionner activitÃ©, groupe et catÃ©gorie de tarifs.")
+        titre = _("Inscription Ã  une activitÃ©")
         self.ctrl_bandeau = CTRL_Bandeau.Bandeau(self, titre=titre, texte=intro, hauteurHtml=20, nomImage="Images/22x22/Smiley_nul.png")
         
         self.ctrl_famille = Choix_famille(self)
         
-        self.stbActivite = wx.StaticBox(self, -1, _("1. Sélectionnez une activité"))
+        self.stbActivite = wx.StaticBox(self, -1, _("1. SÃ©lectionnez une activitÃ©"))
         self.ctrl_activites = ListBox(self.stbActivite, type="activites")
         self.ctrl_activites.SetMinSize((-1, 80))
 
@@ -278,21 +278,21 @@ class Dialog(wx.Dialog):
         self.SetAgeInconnu(False)
         self.ageConnu = False
 
-        self.ctrl_activites_valides = wx.CheckBox(self.stbActivite, -1, _("Afficher uniquement les activités ouvertes"))
+        self.ctrl_activites_valides = wx.CheckBox(self.stbActivite, -1, _("Afficher uniquement les activitÃ©s ouvertes"))
         self.ctrl_activites_valides.SetFont(wx.Font(7, wx.FONTFAMILY_DEFAULT, wx.NORMAL, wx.NORMAL))
         self.ctrl_activites_valides.SetValue(True)
         self.IDactivite = self.ctrl_activites.GetID()
 
-        self.stbGroupe = wx.StaticBox(self, -1, _("2. Sélectionnez un groupe"))
+        self.stbGroupe = wx.StaticBox(self, -1, _("2. SÃ©lectionnez un groupe"))
         self.ctrl_groupes = ListBox(self.stbGroupe, type="groupes", IDindividu = self.IDindividu)
         self.ctrl_groupes.SetMinSize((-1, 80))
         
-        self.ctrl_groupes_valides = wx.CheckBox(self.stbGroupe, -1, _("Filtrer les groupes selon l'âge de l'individu"))
+        self.ctrl_groupes_valides = wx.CheckBox(self.stbGroupe, -1, _("Filtrer les groupes selon l'Ã¢ge de l'individu"))
         self.ctrl_groupes_valides.SetFont(wx.Font(7, wx.FONTFAMILY_DEFAULT, wx.NORMAL, wx.NORMAL))
         self.ctrl_groupes_valides.SetValue(True) 
         
         
-        self.stbCategorie = wx.StaticBox(self, -1, _("3. Catégorie de tarif et type d'effectif"))
+        self.stbCategorie = wx.StaticBox(self, -1, _("3. CatÃ©gorie de tarif et type d'effectif"))
         self.ctrl_categories = ListBox(self.stbCategorie, type="categories")
         self.ctrl_categories.SetMinSize((-1, 50))
         
@@ -308,18 +308,18 @@ class Dialog(wx.Dialog):
         self.Bind(wx.EVT_CHECKBOX, self.OnCocheActivitesValides, self.ctrl_activites_valides)
         self.Bind(wx.EVT_CHECKBOX, self.OnCocheGroupesValides, self.ctrl_groupes_valides)
 
-        # Init contrôles
+        # Init contrÃ´les
         self.ctrl_activites.MAJ()
 
     def __set_properties(self):
-        self.ctrl_ageInconnu.SetToolTip("Les conditions d'âge sur les groupes ne pouvent être calculées")
+        self.ctrl_ageInconnu.SetToolTip("Les conditions d'Ã¢ge sur les groupes ne pouvent Ãªtre calculÃ©es")
         self.SetTitle(_("DLG_Inscription"))
-        self.ctrl_famille.SetToolTip(_("Sélectionnez une famille"))
-        self.ctrl_activites.SetToolTip(_("Sélectionnez une activité"))
-        self.ctrl_activites_valides.SetToolTip(_("Cochez cette case pour afficher uniquement les activités encore ouvertes à ce jour"))
-        self.ctrl_groupes.SetToolTip(_("Sélectionnez un groupe"))
-        self.ctrl_groupes_valides.SetToolTip(_("Cochez cette case pour afficher uniquement les groupes respectant les conditions d'âge"))
-        self.ctrl_categories.SetToolTip(_("Sélectionnez une catégorie de tarif"))
+        self.ctrl_famille.SetToolTip(_("SÃ©lectionnez une famille"))
+        self.ctrl_activites.SetToolTip(_("SÃ©lectionnez une activitÃ©"))
+        self.ctrl_activites_valides.SetToolTip(_("Cochez cette case pour afficher uniquement les activitÃ©s encore ouvertes Ã  ce jour"))
+        self.ctrl_groupes.SetToolTip(_("SÃ©lectionnez un groupe"))
+        self.ctrl_groupes_valides.SetToolTip(_("Cochez cette case pour afficher uniquement les groupes respectant les conditions d'Ã¢ge"))
+        self.ctrl_categories.SetToolTip(_("SÃ©lectionnez une catÃ©gorie de tarif"))
         self.bouton_aide.SetToolTip(_("Cliquez ici pour obtenir de l'aide"))
         self.bouton_ok.SetToolTip(_("Cliquez ici pour valider"))
         self.bouton_annuler.SetToolTip(_("Cliquez ici pour annuler"))
@@ -333,7 +333,7 @@ class Dialog(wx.Dialog):
         # Famille
         grid_sizer_base.Add(self.ctrl_famille, 1, wx.LEFT|wx.RIGHT|wx.EXPAND, 10)
         
-        # Activités
+        # ActivitÃ©s
         staticbox_activite = wx.StaticBoxSizer(self.stbActivite, wx.VERTICAL)
         grid_sizer_activite = wx.FlexGridSizer(rows=2, cols=1, vgap=2, hgap=2)
         grid_sizer_activite.Add(self.ctrl_activites, 1, wx.EXPAND, 0)
@@ -358,7 +358,7 @@ class Dialog(wx.Dialog):
         staticbox_groupe.Add(grid_sizer_groupe, 1, wx.ALL|wx.EXPAND, 5)
         grid_sizer_base.Add(staticbox_groupe, 1, wx.LEFT|wx.RIGHT|wx.EXPAND, 10)
         
-        # Catégories de tarifs
+        # CatÃ©gories de tarifs
         staticbox_categorie = wx.StaticBoxSizer(self.stbCategorie, wx.VERTICAL)
         staticbox_categorie.Add(self.ctrl_categories, 1, wx.ALL|wx.EXPAND, 5)
         grid_sizer_base.Add(staticbox_categorie, 1, wx.LEFT|wx.RIGHT|wx.EXPAND, 10)
@@ -397,38 +397,38 @@ class Dialog(wx.Dialog):
         UTILS_Aide.Aide("Activits1")
 
     def OnBoutonOk(self, event):
-        # Vérification des données saisies
+        # VÃ©rification des donnÃ©es saisies
         IDactivite = self.ctrl_activites.GetID()
         if  IDactivite == None :
-            dlg = wx.MessageDialog(self, _("Vous devez obligatoirement sélectionner une activité !"), _("Erreur"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Vous devez obligatoirement sÃ©lectionner une activitÃ© !"), _("Erreur"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return
         IDgroupe = self.ctrl_groupes.GetID()
         if  IDgroupe == None :
-            dlg = wx.MessageDialog(self, _("Vous devez obligatoirement sélectionner un groupe !"), _("Erreur"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Vous devez obligatoirement sÃ©lectionner un groupe !"), _("Erreur"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return
         infoGroupe = self.ctrl_groupes.GetInfosSelection()
 
         if self.ctrl_categories.GetID() == None and len(self.ctrl_categories.listeDonnees) > 0 :
-            dlg = wx.MessageDialog(self, _("Vous devez obligatoirement sélectionner une catégorie de tarifs !"), _("Erreur"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Vous devez obligatoirement sÃ©lectionner une catÃ©gorie de tarifs !"), _("Erreur"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return
         infoCategories = self.ctrl_categories.GetInfosSelection()
 
         if (not infoCategories) or (not infoGroupe):
-            mess = "Problème mineur de tarif ou groupe"
+            mess = "ProblÃ¨me mineur de tarif ou groupe"
             wx.MessageBox(mess,"DLG_Inscription.OnBoutonOk",style=wx.ICON_WARNING)
         elif infoCategories["campeur"] == 1 and (not self.ageConnu) and infoGroupe["conditionAge"]:
-            mess = "Risque sur la condition d'âge\n\n"
-            mess += "Vous avez choisi un tarif campeur, pour un groupe ayant des conditions sur l'âge,\n"
+            mess = "Risque sur la condition d'Ã¢ge\n\n"
+            mess += "Vous avez choisi un tarif campeur, pour un groupe ayant des conditions sur l'Ã¢ge,\n"
             mess += "et le campeur n'a pas de date de naissance connue. "
             wx.MessageBox(mess,"Info Non bloquante",style=wx.ICON_WARNING)
 
-        #vérification de la présence de jours d'ouverture de l'activité
+        #vÃ©rification de la prÃ©sence de jours d'ouverture de l'activitÃ©
         infosActivite = self.ctrl_activites.GetInfosSelection()
         conditionDate = " AND (ouvertures.date >= '%s') AND (ouvertures.date <= '%s') " %(infosActivite["dateDeb"],infosActivite["dateFin"])
 
@@ -441,12 +441,12 @@ class Dialog(wx.Dialog):
         recordset = db.ResultatReq()
         db.Close()
         if recordset[0][0] == 0 :
-            dlg = wx.MessageDialog(self, _("Il n'y a aucune date d'ouverture dans cette activité pour ce groupe!"), _("Inscription impossible"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Il n'y a aucune date d'ouverture dans cette activitÃ© pour ce groupe!"), _("Inscription impossible"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return
 
-        # Vérification du nombre d'inscrits max du groupe
+        # VÃ©rification du nombre d'inscrits max du groupe
         db = GestionDB.DB()
         req = """
             SELECT groupes.nbre_inscrits_max, Count(matPieces.pieIDnumPiece)
@@ -468,9 +468,9 @@ class Dialog(wx.Dialog):
                 nbrePlacesRestantes = nbre_inscrits_max - nbre_inscrits
                 if nbrePlacesRestantes <= 0 :
                     mess = "Nbre d'inscrit maximal atteint\n\n"
-                    mess += "Le nombre maximal d'inscrits autorisé pour ce groupe, a été atteint !\n"
-                    mess += "Vous êtes invité à mettre à jour les maximums prévus dans la gestion des activités\n\n"
-                    mess += "Souhaitez-vous tout de même inscrire cet individu ?"
+                    mess += "Le nombre maximal d'inscrits autorisÃ© pour ce groupe, a Ã©tÃ© atteint !\n"
+                    mess += "Vous Ãªtes invitÃ© Ã  mettre Ã  jour les maximums prÃ©vus dans la gestion des activitÃ©s\n\n"
+                    mess += "Souhaitez-vous tout de mÃªme inscrire cet individu ?"
                     dlg = wx.MessageDialog(None,mess, _("Avertissement NON bloquant"),
                                            wx.YES_NO|wx.NO_DEFAULT|wx.CANCEL|wx.ICON_INFORMATION)
                     reponse = dlg.ShowModal()
@@ -478,19 +478,19 @@ class Dialog(wx.Dialog):
                     if reponse != wx.ID_YES :
                         return
 
-        # Vérification du nombre d'inscrits max de l'activité
+        # VÃ©rification du nombre d'inscrits max de l'activitÃ©
         nbre_inscrits_max = infosActivite["nbre_inscrits_max"]
         nbre_inscrits = infosActivite["nbre_inscrits"]
         if nbre_inscrits_max != None and nbre_inscrits != None :
             nbrePlacesRestantes = nbre_inscrits_max - nbre_inscrits
             if nbrePlacesRestantes <= 0 :
-                dlg = wx.MessageDialog(None, _("Le nombre maximal d'inscrits autorisé pour cette activité a été atteint !\n\nSouhaitez-vous tout de même inscrire cet individu ?"), _("Nbre d'inscrit maximal atteint"), wx.YES_NO|wx.NO_DEFAULT|wx.CANCEL|wx.ICON_EXCLAMATION)
+                dlg = wx.MessageDialog(None, _("Le nombre maximal d'inscrits autorisÃ© pour cette activitÃ© a Ã©tÃ© atteint !\n\nSouhaitez-vous tout de mÃªme inscrire cet individu ?"), _("Nbre d'inscrit maximal atteint"), wx.YES_NO|wx.NO_DEFAULT|wx.CANCEL|wx.ICON_EXCLAMATION)
                 reponse = dlg.ShowModal()
                 dlg.Destroy()
                 if reponse != wx.ID_YES :
                     return
 
-        # Fermeture de la fenêtre
+        # Fermeture de la fenÃªtre
         self.EndModal(wx.ID_OK)
     
     def OnCocheActivitesValides(self, event):

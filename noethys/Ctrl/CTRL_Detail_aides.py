@@ -1,7 +1,7 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #-----------------------------------------------------------
-# Application :    Noethys, gestion multi-activités
+# Application :    Noethys, gestion multi-activitÃ©s
 # Site internet :  www.noethys.com
 # Auteur:           Ivan LUCAS
 # Copyright:       (c) 2010-11 Ivan LUCAS
@@ -17,7 +17,7 @@ import wx.lib.agw.hypertreelist as HTL
 import datetime
 
 from Utils import UTILS_Config
-SYMBOLE = UTILS_Config.GetParametre("monnaie_symbole", "¤")
+SYMBOLE = UTILS_Config.GetParametre("monnaie_symbole", "â‚¬")
 
 import GestionDB
 from Ol import OL_Detail_aides
@@ -29,7 +29,7 @@ DICT_INDIVIDUS = {}
 
 
 def PeriodeComplete(mois, annee):
-    listeMois = (_("Janvier"), _("Février"), _("Mars"), _("Avril"), _("Mai"), _("Juin"), _("Juillet"), _("Août"), _("Septembre"), _("Octobre"), _("Novembre"), _("Décembre"))
+    listeMois = (_("Janvier"), _("FÃ©vrier"), _("Mars"), _("Avril"), _("Mai"), _("Juin"), _("Juillet"), _("AoÃ»t"), _("Septembre"), _("Octobre"), _("Novembre"), _("DÃ©cembre"))
     periodeComplete = "%s %d" % (listeMois[mois-1], annee)
     return periodeComplete
 
@@ -77,7 +77,7 @@ class Track(object):
         else:
             self.valide = False
         
-        # Noms des bénéficiaires
+        # Noms des bÃ©nÃ©ficiaires
         self.texteBeneficiaires = ""
         if self.IDaide in DICT_INDIVIDUS :
             for IDindividu, nom, prenom in DICT_INDIVIDUS[self.IDaide] :
@@ -105,14 +105,14 @@ class CTRL(HTL.HyperTreeList):
         DB.Close()
         self.IDcompte_payeur = listeDonnees[0][0]
 
-        # Création des colonnes
+        # CrÃ©ation des colonnes
         listeColonnes = [
-            ( _("Période de validité"), 180, wx.ALIGN_LEFT),
+            ( _("PÃ©riode de validitÃ©"), 180, wx.ALIGN_LEFT),
             ( _("Nom"), 130, wx.ALIGN_LEFT),
-            ( _("Activité"), 70, wx.ALIGN_LEFT),
+            ( _("ActivitÃ©"), 70, wx.ALIGN_LEFT),
             ( _("Caisse"), 100, wx.ALIGN_LEFT),
-            ( _("Bénéficiaires"), 120, wx.ALIGN_LEFT),
-            ( _("Total des déductions"), 150, wx.ALIGN_LEFT),
+            ( _("BÃ©nÃ©ficiaires"), 120, wx.ALIGN_LEFT),
+            ( _("Total des dÃ©ductions"), 150, wx.ALIGN_LEFT),
             ( _("Nbre de dates"), 130, wx.ALIGN_LEFT),
             ]
         numColonne = 0
@@ -131,7 +131,7 @@ class CTRL(HTL.HyperTreeList):
         self.EnableSelectionVista(True)
                     
     def Importation(self):
-        """ Récupération des données """
+        """ RÃ©cupÃ©ration des donnÃ©es """
         global DICT_INDIVIDUS
         listeID = None
         criteresAides = ""
@@ -160,7 +160,7 @@ class CTRL(HTL.HyperTreeList):
         db.ExecuterReq(req,MsgBox="ExecuterReq")
         listeDonnees = db.ResultatReq()
         
-        # Récupération des noms des bénéficiaires
+        # RÃ©cupÃ©ration des noms des bÃ©nÃ©ficiaires
         req = """SELECT 
         aides_beneficiaires.IDaide_beneficiaire, aides_beneficiaires.IDaide, aides_beneficiaires.IDindividu,
         individus.nom, individus.prenom
@@ -189,10 +189,10 @@ class CTRL(HTL.HyperTreeList):
 
 
     def MAJ(self):
-        """ Met à jour (redessine) tout le contrôle """
+        """ Met Ã  jour (redessine) tout le contrÃ´le """
 ##        self.Freeze()
         self.DeleteAllItems()
-        # Création de la racine
+        # CrÃ©ation de la racine
         self.root = self.AddRoot(_("Racine"))
         self.Remplissage()
 ##        self.Thaw() 
@@ -200,7 +200,7 @@ class CTRL(HTL.HyperTreeList):
     def Remplissage(self):
         listeTracks = self.Importation() 
         
-        # Création des branches
+        # CrÃ©ation des branches
         for track in listeTracks :
             
             # Niveau 1
@@ -231,7 +231,7 @@ class CTRL(HTL.HyperTreeList):
                         
 ##        self.ExpandAllChildren(self.root)
         
-        # Pour éviter le bus de positionnement des contrôles
+        # Pour Ã©viter le bus de positionnement des contrÃ´les
         self.GetMainWindow().CalculatePositions() 
         
         self.listeTracks = listeTracks

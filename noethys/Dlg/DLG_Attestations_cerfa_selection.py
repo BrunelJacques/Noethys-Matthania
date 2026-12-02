@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
 # Application :    Noethys, Matthania
 # Site internet :  www.noethys.com
@@ -23,7 +23,7 @@ import wx.lib.agw.hyperlink as Hyperlink
 import wx.lib.agw.pybusyinfo as PBI
 
 
-TEXTE_INTRO = _("Veuillez trouver ci-dessous le montant réglé à notre organisme au titre des dons ouvrant droit à déduction fiscale :")
+TEXTE_INTRO = _("Veuillez trouver ci-dessous le montant rÃ©glÃ© Ã  notre organisme au titre des dons ouvrant droit Ã  dÃ©duction fiscale :")
 
 def DateEngFr(textDate):
     if textDate == None: return ""
@@ -32,7 +32,7 @@ def DateEngFr(textDate):
     return text
 
 def GetTexteNoms(listeNoms=[]):
-    """ Récupère les noms sous la forme David DUPOND et Maxime DURAND... """
+    """ RÃ©cupÃ¨re les noms sous la forme David DUPOND et Maxime DURAND... """
     texteNoms = ""
     nbreIndividus = len(listeNoms)
     if nbreIndividus == 0 : texteNoms = ""
@@ -45,7 +45,7 @@ def GetTexteNoms(listeNoms=[]):
     return texteNoms
 
 def Supprime_accent(texte):
-    liste = [ ("é", "e"), ("è", "e"), ("ê", "e"), ("ë", "e"), ("à", "a"), ("û", "u"), ("ô", "o"), ("ç", "c"), ("î", "i"), ("ï", "i"),]
+    liste = [ ("Ã©", "e"), ("Ã¨", "e"), ("Ãª", "e"), ("Ã«", "e"), ("Ã ", "a"), ("Ã»", "u"), ("Ã´", "o"), ("Ã§", "c"), ("Ã®", "i"), ("Ã¯", "i"),]
     for a, b in liste :
         texte = texte.replace(a, b)
         texte = texte.replace(a.upper(), b.upper())
@@ -80,7 +80,7 @@ class CTRL_Options(wx.Panel):
         wx.Panel.__init__(self, parent, id=-1, style=wx.TAB_TRAVERSAL)
         self.parent = parent
         
-        self.label_modele = wx.StaticText(self, -1, _("Modèle :"))
+        self.label_modele = wx.StaticText(self, -1, _("ModÃ¨le :"))
         self.ctrl_modele = CTRL_Choix_modele.CTRL_Choice(self, categorie="attestation_fiscale")
         self.bouton_gestion_modeles = wx.BitmapButton(self, -1, wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Mecanisme.png"), wx.BITMAP_TYPE_ANY))
 
@@ -91,7 +91,7 @@ class CTRL_Options(wx.Panel):
         self.__do_layout()
 
     def __set_properties(self):
-        self.ctrl_modele.SetToolTip(_("Sélectionnez un modèle de documents"))
+        self.ctrl_modele.SetToolTip(_("SÃ©lectionnez un modÃ¨le de documents"))
 
     def __do_layout(self):
         grid_sizer_base = wx.FlexGridSizer(rows=3, cols=1, vgap=10, hgap=10)
@@ -99,7 +99,7 @@ class CTRL_Options(wx.Panel):
         # Options
         grid_sizer_options = wx.FlexGridSizer(rows=3, cols=2, vgap=15, hgap=10)
         
-        # Modèle
+        # ModÃ¨le
         grid_sizer_options.Add(self.label_modele, 0, wx.ALIGN_RIGHT|wx.ALIGN_CENTER_VERTICAL|wx.TOP, 10)
         grid_sizer_modele = wx.FlexGridSizer(rows=1, cols=2, vgap=5, hgap=5)
         grid_sizer_modele.Add(self.ctrl_modele, 0, wx.EXPAND, 0)
@@ -132,13 +132,13 @@ class CTRL_Options(wx.Panel):
             "genre" : "",
             }
         
-        # Répertoire
+        # RÃ©pertoire
         repertoire = None
                 
-        # Récupération du modèle
+        # RÃ©cupÃ©ration du modÃ¨le
         IDmodele = self.ctrl_modele.GetID() 
         if IDmodele == None :
-            dlg = wx.MessageDialog(self, _("Vous devez obligatoirement sélectionner un modèle !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Vous devez obligatoirement sÃ©lectionner un modÃ¨le !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return False
@@ -163,7 +163,7 @@ class Panel(wx.Panel):
         self.ctrl_options = CTRL_Options(self)
         
         # Attestations
-        self.stbAttestations = wx.StaticBox(self, -1, _("Attestations à générer"))
+        self.stbAttestations = wx.StaticBox(self, -1, _("Attestations Ã  gÃ©nÃ©rer"))
         self.listviewAvecFooter = OL_Attestations_cerfa_selection.ListviewAvecFooter(self.stbAttestations,  kwargs={})
         self.ctrl_attestations = self.listviewAvecFooter.GetListview()
         self.ctrl_recherche = CTRL_Outils(self.stbAttestations, listview=self.ctrl_attestations, afficherCocher=True)
@@ -174,8 +174,8 @@ class Panel(wx.Panel):
         self.bouton_export_excel = wx.BitmapButton(self.stbAttestations, -1, wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Excel.png"), wx.BITMAP_TYPE_ANY))
 
         # Actions
-        self.bouton_generation = CTRL_Bouton_image.CTRL(self.stbAttestations, texte=_("Générer\nles Cerfas"), tailleImage=(32, 32), margesImage=(4, 4, 0, 0), margesTexte=(-5, 1), cheminImage="Images/32x32/Configuration2.png")
-        self.bouton_visualiser = CTRL_Bouton_image.CTRL(self.stbAttestations, texte=_("Prévisualiser"), tailleImage=(32, 32), margesImage=(4, 0, 0, 0), margesTexte=(-5, 1), cheminImage="Images/32x32/Apercu.png")
+        self.bouton_generation = CTRL_Bouton_image.CTRL(self.stbAttestations, texte=_("GÃ©nÃ©rer\nles Cerfas"), tailleImage=(32, 32), margesImage=(4, 4, 0, 0), margesTexte=(-5, 1), cheminImage="Images/32x32/Configuration2.png")
+        self.bouton_visualiser = CTRL_Bouton_image.CTRL(self.stbAttestations, texte=_("PrÃ©visualiser"), tailleImage=(32, 32), margesImage=(4, 0, 0, 0), margesTexte=(-5, 1), cheminImage="Images/32x32/Apercu.png")
         self.bouton_generation.SetMinSize((200, -1))
         self.bouton_visualiser.SetMinSize((200, -1))
         
@@ -190,12 +190,12 @@ class Panel(wx.Panel):
         self.Bind(wx.EVT_BUTTON, self.Apercu, self.bouton_visualiser)
 
     def __set_properties(self):
-        self.bouton_apercu_liste.SetToolTip(_("Cliquez ici pour afficher un aperçu avant impression de la liste"))
+        self.bouton_apercu_liste.SetToolTip(_("Cliquez ici pour afficher un aperÃ§u avant impression de la liste"))
         self.bouton_imprimer_liste.SetToolTip(_("Cliquez ici pour imprimer la liste"))
         self.bouton_export_texte.SetToolTip(_("Cliquez ici pour exporter la liste au format texte"))
         self.bouton_export_excel.SetToolTip(_("Cliquez ici pour exporter la liste au format Excel"))
-        self.bouton_generation.SetToolTip(_("Cliquez ici pour générer les Cerfas"))
-        self.bouton_visualiser.SetToolTip(_("Cliquez ici pour prévisualiser les Cerfas sans numéro ni signature"))
+        self.bouton_generation.SetToolTip(_("Cliquez ici pour gÃ©nÃ©rer les Cerfas"))
+        self.bouton_visualiser.SetToolTip(_("Cliquez ici pour prÃ©visualiser les Cerfas sans numÃ©ro ni signature"))
 
     def __do_layout(self):
 
@@ -257,7 +257,7 @@ class Panel(wx.Panel):
         #self.ctrl_options.ctrl_signataire.MAJ(listeActivites)
         self.bouton_generation.Enable(True)
 
-        dlgAttente = PBI.PyBusyInfo(_("Recherche des données..."), parent=None, title=_("Veuillez patienter..."), icon=wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Logo.png"), wx.BITMAP_TYPE_ANY))
+        dlgAttente = PBI.PyBusyInfo(_("Recherche des donnÃ©es..."), parent=None, title=_("Veuillez patienter..."), icon=wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Logo.png"), wx.BITMAP_TYPE_ANY))
         wx.Yield()
         listePrestations = self.GetParent().page1.GetPrestations()
         periode = self.GetParent().page1.GetPeriode()
@@ -282,42 +282,42 @@ class Panel(wx.Panel):
 
     def Generation(self, event=None):
 
-        # Génération des enregistrement Cerfas qui valent attribution d'un numéro
+        # GÃ©nÃ©ration des enregistrement Cerfas qui valent attribution d'un numÃ©ro
         if UTILS_Utilisateurs.VerificationDroitsUtilisateurActuel("familles_factures", "creer") == False :
-            GestionDB.MessageBox(self,"Vous n'avez pas les droits pour créer des factures auxquelles sont assimilées les attestations")
+            GestionDB.MessageBox(self,"Vous n'avez pas les droits pour crÃ©er des factures auxquelles sont assimilÃ©es les attestations")
             return
-        # Validation des données saisies
+        # Validation des donnÃ©es saisies
         tracks = self.ctrl_attestations.GetTracksCoches()
         if len(tracks) == 0 :
-            dlg = wx.MessageDialog(self, _("Vous n'avez sélectionné aucun reçu à générer !"), _("Erreur"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Vous n'avez sÃ©lectionnÃ© aucun reÃ§u Ã  gÃ©nÃ©rer !"), _("Erreur"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return
-        mess = "La génération est irréversible!\n\nConfirmez la génération de %d cerfa(s)"%len(tracks)
-        ok = wx.MessageBox(mess,"Génération Cerfas",style=wx.YES_NO)
+        mess = "La gÃ©nÃ©ration est irrÃ©versible!\n\nConfirmez la gÃ©nÃ©ration de %d cerfa(s)"%len(tracks)
+        ok = wx.MessageBox(mess,"GÃ©nÃ©ration Cerfas",style=wx.YES_NO)
         if ok == wx.YES:
             action = self.ctrl_attestations.Generation()
             if action:
-                # Après la génération aboutie le bouton est grisé pour ne pas relancer une deuxieme fois
+                # AprÃ¨s la gÃ©nÃ©ration aboutie le bouton est grisÃ© pour ne pas relancer une deuxieme fois
                 self.bouton_generation.Enable(False)
                 self.parent.Onbouton_suite(None)
 
     def Apercu(self, event=None): 
-        """ Aperçu PDF des attestations """
-        # Validation des données saisies
+        """ AperÃ§u PDF des attestations """
+        # Validation des donnÃ©es saisies
         tracks = self.ctrl_attestations.GetTracksCoches() 
         if len(tracks) == 0 : 
-            dlg = wx.MessageDialog(self, _("Vous n'avez sélectionné aucun reçu à visualiser !"), _("Erreur"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Vous n'avez sÃ©lectionnÃ© aucun reÃ§u Ã  visualiser !"), _("Erreur"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return
         
-        # Récupération des options
+        # RÃ©cupÃ©ration des options
         dictOptions = self.GetOptions() 
         if dictOptions == False :
             return False
         
-        # Impression des cotisations sélectionnées
+        # Impression des cotisations sÃ©lectionnÃ©es
         x = UTILS_Attestations_cerfa.Attestations_fiscales()
         x.Impression(tracks=tracks,
                      afficherDoc=True,

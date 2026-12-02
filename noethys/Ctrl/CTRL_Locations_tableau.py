@@ -1,7 +1,7 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #-----------------------------------------------------------
-# Application :    Noethys, gestion multi-activités
+# Application :    Noethys, gestion multi-activitÃ©s
 # Site internet :  www.noethys.com
 # Auteur:          Ivan LUCAS
 # Copyright:       (c) 2010-18 Ivan LUCAS
@@ -53,11 +53,11 @@ class Barre(object):
             else :
                 setattr(self, champ, None)
 
-        # Quantité
+        # QuantitÃ©
         if self.quantite == None :
             self.quantite = 1
 
-        # Période
+        # PÃ©riode
         if isinstance(self.date_debut, str) or isinstance(self.date_debut, str) :
             self.date_debut = datetime.datetime.strptime(self.date_debut, "%Y-%m-%d %H:%M:%S")
 
@@ -67,7 +67,7 @@ class Barre(object):
         if isinstance(self.date_fin, str) or isinstance(self.date_fin, str) :
             self.date_fin = datetime.datetime.strptime(self.date_fin, "%Y-%m-%d %H:%M:%S")
 
-        # Récupération des réponses des questionnaires
+        # RÃ©cupÃ©ration des rÃ©ponses des questionnaires
         # for dictQuestion in grid.liste_questions :
         #     setattr(self, "question_%d" % dictQuestion["IDquestion"], grid.GetReponse(dictQuestion["IDquestion"], self.IDproduit))
 
@@ -128,10 +128,10 @@ class Barre(object):
     def GetTexteStatusBar(self):
         debut = UTILS_Dates.DatetimeEnFr(self.date_debut)
         if self.date_fin.year == 2999:
-            fin = "\nFin non définie"
+            fin = "\nFin non dÃ©finie"
         else:
             fin = UTILS_Dates.DatetimeEnFr(self.date_fin)
-        texte = _("%s -> %s (de %s à %s)") % (self.nomTitulaires, self.parent.dict_produits[self.IDproduit]["nom"], debut, fin)
+        texte = _("%s -> %s (de %s Ã  %s)") % (self.nomTitulaires, self.parent.dict_produits[self.IDproduit]["nom"], debut, fin)
         return texte
 
     def Draw(self, dc=None, num_sousligne=1, rect_fenetre=None):
@@ -168,10 +168,10 @@ class Barre(object):
                 rect = wx.Rect(left + self.parent.delta[0], y, largeur, hauteur)
                 rect.Deflate(0, 6)
 
-                # Recherche si l'event doit apparaître dans le cadre
+                # Recherche si l'event doit apparaÃ®tre dans le cadre
                 if rect.Intersects(rect_fenetre) == True :
 
-                    # Sélection de la couleur de barre
+                    # SÃ©lection de la couleur de barre
                     if self.IDfamille in self.parent.dict_couleurs:
                         self.couleur_barre = self.parent.dict_couleurs[self.IDfamille]
                     else:
@@ -219,7 +219,7 @@ class Barre(object):
                     #texte_debut, texte_debut_largeur, texte_hauteur = GetTailleTexte(dc, texte_debut, texte_largeur_max)
                     texte_fin = self.date_fin.strftime("%Hh%M")
                     if self.date_fin.year == 2999:
-                        texte_fin = _("Illimitée")
+                        texte_fin = _("IllimitÃ©e")
                     else :
                         if self.parent.dict_options["date_debut"] <= self.date_fin.date() <= self.parent.dict_options["date_fin"]:
                             texte_fin = self.date_fin.strftime("%Hh%M")
@@ -238,7 +238,7 @@ class Barre(object):
                         dc.DrawText(texte_fin, rect.right - texte_fin_largeur - padding_h, rect.bottom - texte_hauteur)
 
 
-                    # Poignées
+                    # PoignÃ©es
                     if self.parent.barre_selectionnee == self :
                         dc.SetPen(wx.Pen(wx.BLACK))
                         dc.SetBrush(wx.Brush(wx.BLACK))
@@ -303,7 +303,7 @@ class CTRL(wx.Panel):
             "autoriser_changement_ligne" : True,
         }
 
-        # Contrôles
+        # ContrÃ´les
         self.ctrl_tableau = CTRL_Tableau(self)
         self.ctrl_infos_1 = CTRL_Infos(self, titre=_("POSITION"), min_size=(-1, 20), style=wx.BORDER_THEME)
         self.ctrl_infos_2 = CTRL_Infos(self, titre=_("SELECTION"), min_size=(-1, 20), style=wx.BORDER_THEME)
@@ -493,7 +493,7 @@ class Colonne(object):
         if self.date == datetime.date.today() :
             dc.SetTextForeground("red")
 
-        # Définit le texte du label
+        # DÃ©finit le texte du label
         if self.dict_options["case_largeur"] < 80 :
             texte = str(self.date.day)
         elif self.dict_options["case_largeur"] < 120 :
@@ -573,7 +573,7 @@ class CTRL_Tableau(wx.Panel):
 
         # Init Tooltip
         self.tip = STT.SuperToolTip(u"")
-        self.tip.SetEndDelay(10000) # Fermeture auto du tooltip après 10 secs
+        self.tip.SetEndDelay(10000) # Fermeture auto du tooltip aprÃ¨s 10 secs
         self.SetToolTip(wx.ToolTip(""))
 
         # Variables
@@ -601,7 +601,7 @@ class CTRL_Tableau(wx.Panel):
         return ""
 
     def Importation(self):
-        """ Importation des données """
+        """ Importation des donnÃ©es """
         # Importation des titulaires
         self.dict_titulaires = UTILS_Titulaires.GetTitulaires()
 
@@ -662,11 +662,11 @@ class CTRL_Tableau(wx.Panel):
         # Importation
         self.Importation()
 
-        # Mémorise la position du scroll
+        # MÃ©morise la position du scroll
         # posScrollH = self.parent.scrollbar_h.GetScrollPos(wx.HORIZONTAL)
         # posScrollV = self.parent.scrollbar_v.GetScrollPos(wx.VERTICAL)
 
-        # Création des colonnes
+        # CrÃ©ation des colonnes
         date_debut = self.dict_options["date_debut"]
         date_fin = self.dict_options["date_fin"]
         if date_debut == None or date_fin == None :
@@ -685,7 +685,7 @@ class CTRL_Tableau(wx.Panel):
 
         self.parent.ctrl_infos_2.SetTexte("")
 
-        # Sélection selon IDlocation
+        # SÃ©lection selon IDlocation
         if select_location != None:
             for barre in self.liste_barres:
                 if barre.IDlocation == select_location:
@@ -742,7 +742,7 @@ class CTRL_Tableau(wx.Panel):
         x, y = self.ScreenToClient(wx.GetMousePosition())
         self.ActiveTooltip(actif=False)
 
-        # Recherche la barre survolée
+        # Recherche la barre survolÃ©e
         barre = self.FindBarre(x, y)
 
         texte_infos = ""
@@ -759,7 +759,7 @@ class CTRL_Tableau(wx.Panel):
         if self.barre_selectionnee != None:
             date_debut = self.barre_selectionnee.date_debut.strftime("%d/%m/%Y %Hh%M")
             if self.barre_selectionnee.date_fin.year == 2999 :
-                date_fin = _("Illimitée")
+                date_fin = _("IllimitÃ©e")
                 duree = ""
             else :
                 date_fin = self.barre_selectionnee.date_fin.strftime("%d/%m/%Y %Hh%M")
@@ -881,7 +881,7 @@ class CTRL_Tableau(wx.Panel):
         if self.dragging != None and self.dragging["region"] in ("gauche", "droite"):
             x += self.dragging["ecart"]
 
-        # Recherche la case survolée
+        # Recherche la case survolÃ©e
         heure = None
         IDproduit = None
         texte_infos = ""
@@ -894,7 +894,7 @@ class CTRL_Tableau(wx.Panel):
             texte_infos = "%s : %s" % (heure.strftime("%d/%m/%Y %Hh%M"), nomProduit)
         self.parent.ctrl_infos_1.SetTexte(texte_infos)
 
-        # Recherche la barre survolée
+        # Recherche la barre survolÃ©e
         barre = self.FindBarre(x, y)
 
         # Tooltip
@@ -905,7 +905,7 @@ class CTRL_Tableau(wx.Panel):
         else:
             self.ActiveTooltip(actif=False)
 
-        # Mémorise la barre survolée
+        # MÃ©morise la barre survolÃ©e
         region = None
         if barre != None :
             self.barre_survolee = barre
@@ -913,7 +913,7 @@ class CTRL_Tableau(wx.Panel):
         else :
             self.barre_survolee = None
 
-        # Création d'une nouvelle barre
+        # CrÃ©ation d'une nouvelle barre
         nouvelle_barre = False
         if self.barre_selectionnee == None and heure != None and wx.GetKeyState(wx.WXK_CONTROL) and wx.GetMouseState().LeftIsDown():
             barre = Barre(self, donnees={"IDproduit": IDproduit, "date_debut": heure, "date_fin": heure + datetime.timedelta(minutes=10)})
@@ -922,7 +922,7 @@ class CTRL_Tableau(wx.Panel):
             self.barre_selectionnee = barre
             nouvelle_barre = True
             self.Redraw()
-            # Déplace la souris vers la poignée droite
+            # DÃ©place la souris vers la poignÃ©e droite
             x_poignee_droite = barre.poignees["droite"].left + barre.poignees["droite"].width / 2
             y_poignee_droite = barre.poignees["droite"].bottom + barre.poignees["droite"].height / 2
             self.WarpPointer(x_poignee_droite, y_poignee_droite)
@@ -944,11 +944,11 @@ class CTRL_Tableau(wx.Panel):
                     self.dragging["barre"].date_fin = heure
 
                 if region == "centre" :
-                    # Déplacement latéral
+                    # DÃ©placement latÃ©ral
                     self.dragging["barre"].date_debut = heure - self.dragging["delta_heure"]
                     self.dragging["barre"].date_fin = self.dragging["barre"].date_debut + self.dragging["duree"]
 
-                    # Déplacement vertical : Changement de ligne (de produit)
+                    # DÃ©placement vertical : Changement de ligne (de produit)
                     if self.dict_options["autoriser_changement_ligne"] == True :
                         self.dragging["barre"].IDproduit = IDproduit
 
@@ -1076,7 +1076,7 @@ class CTRL_Tableau(wx.Panel):
         self.Draw_entetes_colonnes(dc)
         self.Draw_entetes_lignes(dc)
 
-        # Calcule la taille de la fenetre affichée
+        # Calcule la taille de la fenetre affichÃ©e
         if 'phoenix' not in wx.PlatformInfo:
             taille_fenetre = self.GetClientSizeTuple()
         else :
@@ -1120,7 +1120,7 @@ class CTRL_Tableau(wx.Panel):
 
 
     def MAJ_colonnes(self):
-        # Création des colonnes
+        # CrÃ©ation des colonnes
         self.liste_colonnes = []
         self.dict_colonnes = {}
         liste_dates = list(rrule.rrule(rrule.DAILY, dtstart=self.dict_options["date_debut"], until=self.dict_options["date_fin"]))
@@ -1166,7 +1166,7 @@ class CTRL_Tableau(wx.Panel):
 
 
     def MAJ_lignes(self):
-        # Création des lignes
+        # CrÃ©ation des lignes
         self.liste_lignes = []
         self.dict_lignes = {}
         num_ligne = 0
@@ -1212,7 +1212,7 @@ class CTRL_Tableau(wx.Panel):
                 ligne.Draw(dc, rect)
                 self.liste_lignes_affichees.append(ligne)
 
-            # Prépare prochaine ligne
+            # PrÃ©pare prochaine ligne
             y += hauteur
 
         dc.DestroyClippingRegion()
@@ -1235,7 +1235,7 @@ class CTRL_Tableau(wx.Panel):
                 self.timerTip.Start(800)
                 self.tip.barre = barre
         else:
-            # Désactive le tooltip
+            # DÃ©sactive le tooltip
             if hasattr(self, "timerTip"):
                 if self.timerTip.IsRunning():
                     self.timerTip.Stop()
@@ -1245,10 +1245,10 @@ class CTRL_Tableau(wx.Panel):
             self.barre_survolee = None
 
     def AfficheTooltip(self):
-        """ Création du supertooltip """
+        """ CrÃ©ation du supertooltip """
         barre = self.tip.barre
 
-        # Paramétrage du tooltip
+        # ParamÃ©trage du tooltip
         font = self.GetFont()
         self.tip.SetHyperlinkFont(wx.Font(8, wx.FONTFAMILY_DEFAULT, wx.FONTSTYLE_NORMAL, wx.FONTWEIGHT_NORMAL, False, 'Arial'))
 
@@ -1280,21 +1280,21 @@ class CTRL_Tableau(wx.Panel):
             texte = ""
             texte += "Description : %s" % (barre.description or "")
             texte += "\nProduit : %s" % self.dict_produits[barre.IDproduit]["nom"]
-            texte += "\nCatégorie : %s" % self.dict_produits[barre.IDproduit]["nom_categorie"]
+            texte += "\nCatÃ©gorie : %s" % self.dict_produits[barre.IDproduit]["nom_categorie"]
             texte += "\n"
-            texte += "\nDébut : %s" % UTILS_Dates.DatetimeEnFr(barre.date_debut)
+            texte += "\nDÃ©but : %s" % UTILS_Dates.DatetimeEnFr(barre.date_debut)
             if barre.date_fin.year == 2999 :
-                texte += "\nFin : Non définie"
+                texte += "\nFin : Non dÃ©finie"
             else :
                 texte += "\nFin : %s" % UTILS_Dates.DatetimeEnFr(barre.date_fin)
             texte += "\n"
-            texte += "\nQuantité : %s" % barre.quantite
+            texte += "\nQuantitÃ© : %s" % barre.quantite
             if len(self.liste_questions) > 0 :
                 texte += "\n"
                 for dictQuestion in self.liste_questions :
                     texte += "\n%s : %s" % (dictQuestion["label"], self.GetReponse(dictQuestion["IDquestion"], barre.IDlocation))
         else :
-            texte = _("Aucune location n'est enregistrée à cette date.\n\n")
+            texte = _("Aucune location n'est enregistrÃ©e Ã  cette date.\n\n")
         self.tip.SetMessage(texte)
 
         # Pied du tooltip
@@ -1314,9 +1314,9 @@ class CTRL_Tableau(wx.Panel):
         self.tipFrame.SetPosition((x + 15, y + 17))
         self.tipFrame.DropShadow(True)
         self.tipFrame.Show()
-        #self.tipFrame.StartAlpha(True)  # ou .Show() pour un affichage immédiat
+        #self.tipFrame.StartAlpha(True)  # ou .Show() pour un affichage immÃ©diat
 
-        # Arrêt du timer
+        # ArrÃªt du timer
         self.timerTip.Stop()
         del self.timerTip
 
@@ -1329,7 +1329,7 @@ class CTRL_Tableau(wx.Panel):
             ]
         DB.ReqMAJ("locations", listeDonnees, "IDlocation", barre.IDlocation)
         label_produit = "%s (%s)" % (self.dict_produits[barre.IDproduit]["nom"], self.dict_produits[barre.IDproduit]["nom_categorie"])
-        periode = _("%s - %s") % (barre.date_debut.strftime("%d/%m/%Y %H:%M:%S"), barre.date_fin.strftime("%d/%m/%Y %H:%M:%S") if (barre.date_fin and barre.date_fin.year != 2999) else _("Illimitée"))
+        periode = _("%s - %s") % (barre.date_debut.strftime("%d/%m/%Y %H:%M:%S"), barre.date_fin.strftime("%d/%m/%Y %H:%M:%S") if (barre.date_fin and barre.date_fin.year != 2999) else _("IllimitÃ©e"))
         texte_historique = _("Modification de la location ID%d : %s %s") % (barre.IDlocation, label_produit, periode)
         UTILS_Historique.InsertActions([{"IDfamille": barre.IDfamille, "IDcategorie": 38, "action": texte_historique, "IDdonnee": barre.IDlocation}], DB=DB)
         DB.Close()
@@ -1342,7 +1342,7 @@ class CTRL_Tableau(wx.Panel):
         frame = wx.GetApp().GetTopWindow()
         if not printer.Print(frame, printout, True):
             if printer.GetLastError() == wx.PRINTER_ERROR:
-                wx.MessageBox(_("Problème d'impression. Peut-être votre imprimante n'est-elle pas configurée correctement ?"), "Impression", wx.OK)
+                wx.MessageBox(_("ProblÃ¨me d'impression. Peut-Ãªtre votre imprimante n'est-elle pas configurÃ©e correctement ?"), "Impression", wx.OK)
         else:
             self.printData = wx.PrintData( printer.GetPrintDialogData().GetPrintData() )
         printout.Destroy()
@@ -1353,10 +1353,10 @@ class CTRL_Tableau(wx.Panel):
         printout = TableauPrintout(self, False)
         self.preview = wx.PrintPreview(printout_preview, printout, data)
         if not self.preview.IsOk():
-            logging.debug(_("Impossible d'afficher l'aperçu avant impression...\n"))
+            logging.debug(_("Impossible d'afficher l'aperÃ§u avant impression...\n"))
             return
         frame = wx.GetApp().GetTopWindow()
-        pfrm = wx.PreviewFrame(self.preview, frame, _("Aperçu avant impression"))
+        pfrm = wx.PreviewFrame(self.preview, frame, _("AperÃ§u avant impression"))
         pfrm.Initialize()
         pfrm.SetPosition(frame.GetPosition())
         pfrm.SetSize(frame.GetSize())
@@ -1370,7 +1370,7 @@ class CTRL_Infos(wx.Panel):
         self.titre = titre
         self.texte = ""
 
-        # Propriétés
+        # PropriÃ©tÃ©s
         self.SetMinSize(min_size)
         self.SetBackgroundColour(wx.WHITE)
         self.SetBackgroundStyle(wx.BG_STYLE_CUSTOM)
@@ -1534,7 +1534,7 @@ class MyFrame(wx.Frame):
         sizer_1.Add(panel, 1, wx.ALL|wx.EXPAND)
         self.SetSizer(sizer_1)
 
-        # Contrôles
+        # ContrÃ´les
         self.ctrl_tableau = CTRL(panel)
 
         # Tests

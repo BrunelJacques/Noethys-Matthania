@@ -1,7 +1,7 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
-# Application :    Noethys, Modif pour gérer les zéros devant
+# Application :    Noethys, Modif pour gÃ©rer les zÃ©ros devant
 # Site internet :  www.noethys.com
 # Auteur:           Ivan LUCAS, JB, Jacques Brunel
 # Copyright:       (c) 2010-11 Ivan LUCAS, JB
@@ -40,7 +40,7 @@ class DLG_Saisie(wx.Dialog):
         if cp !=None :
             self.ctrl_cp.SetValue(cp)
 
-        self.label_pays = wx.StaticText(self, -1, _("Pays étranger :"))
+        self.label_pays = wx.StaticText(self, -1, _("Pays Ã©tranger :"))
         self.ctrl_pays = wx.TextCtrl(self, -1, "", size=(80, -1))
         if pays !=None :
             self.ctrl_pays.SetValue(pays)
@@ -128,7 +128,7 @@ class DLG_Saisie(wx.Dialog):
                 testPays = UTILS_SaisieAdresse.GetOnePays(pays)
                 pays = pays.upper()
                 if testPays != pays:
-                    dlg = wx.MessageDialog(self, _("Le pays '%s' n'est pas connu, veuillez le gérer !"%pays), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
+                    dlg = wx.MessageDialog(self, _("Le pays '%s' n'est pas connu, veuillez le gÃ©rer !"%pays), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
                     dlg.ShowModal()
                     dlg.Destroy()
                     return
@@ -155,7 +155,7 @@ class Track(object):
     
 class ListView(FastObjectListView):
     def __init__(self, *args, **kwds):
-        # Récupération des paramètres perso
+        # RÃ©cupÃ©ration des paramÃ¨tres perso
         self.selectionID = None
         self.selectionTrack = None
         self.criteres = ""
@@ -176,8 +176,8 @@ class ListView(FastObjectListView):
         self.donnees = self.GetTracks()
 
     def GetTracks(self):
-        """ Récupération des données """
-        # Critères
+        """ RÃ©cupÃ©ration des donnÃ©es """
+        # CritÃ¨res
         listeID = None
         self.criteres = ""
         # Liste de filtres
@@ -189,7 +189,7 @@ class ListView(FastObjectListView):
                 else:
                     self.criteres += " AND " + criteres
         
-        # Importation des villes par défaut
+        # Importation des villes par dÃ©faut
         DB = GestionDB.DB(nomFichier=Chemins.GetStaticPath("Databases/Geographie.dat"), suffixe=None)
         req = """SELECT IDville, nom, cp, NULL
         FROM villes %s
@@ -218,7 +218,7 @@ class ListView(FastObjectListView):
             if not pays: pays = ""
             if len(cp) < 5 and len(pays) == 0:
                 cp = ("00000" + cp)[-5:]
-            # Filtre de sélection
+            # Filtre de sÃ©lection
             valide = True
             if listeID != None :
                 if IDville not in listeID :
@@ -238,7 +238,7 @@ class ListView(FastObjectListView):
             if IDville > 100000 and mode == None :
                 mode = "ajout"
             
-            # Création des tracks
+            # CrÃ©ation des tracks
             if valide == True :
                 track = Track((IDville, nom, cp, pays, mode))
                 listeListeView.append(track)
@@ -256,7 +256,7 @@ class ListView(FastObjectListView):
             ColumnDefn("", "left", 0, "IDville", typeDonnee="entier"),
             ColumnDefn(_("Nom de la ville"), 'left', 250, "nom", typeDonnee="texte"),
             ColumnDefn("Code postal", "left", 120, "cp", typeDonnee="texte"),
-            ColumnDefn("Pays étranger", "left", 120, "pays", typeDonnee="texte"),
+            ColumnDefn("Pays Ã©tranger", "left", 120, "pays", typeDonnee="texte"),
             ]
         
         self.SetColumns(liste_Colonnes)
@@ -274,7 +274,7 @@ class ListView(FastObjectListView):
             self.selectionTrack = None
         self.InitModel()
         self.InitObjectListView()
-        # Sélection d'un item
+        # SÃ©lection d'un item
         if self.selectionTrack != None :
             self.SelectObject(self.selectionTrack, deselectOthers=True, ensureVisible=True)
         self.selectionID = None
@@ -290,7 +290,7 @@ class ListView(FastObjectListView):
         else:
             noSelection = False
                 
-        # Création du menu contextuel
+        # CrÃ©ation du menu contextuel
         menuPop = wx.Menu()
 
         # Item Ajouter
@@ -345,7 +345,7 @@ class ListView(FastObjectListView):
     def Modifier(self, event):
         if UTILS_Utilisateurs.VerificationDroitsUtilisateurActuel("parametrage_villes", "modifier") == False : return
         if len(self.Selection()) == 0 :
-            dlg = wx.MessageDialog(self, _("Vous n'avez sélectionné aucune ville à modifier dans la liste !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Vous n'avez sÃ©lectionnÃ© aucune ville Ã  modifier dans la liste !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return
@@ -361,7 +361,7 @@ class ListView(FastObjectListView):
             cp = dlg.GetCp()
             pays = dlg.GetPays()
             DB = GestionDB.DB()
-            # Si c'est une ville par défaut
+            # Si c'est une ville par dÃ©faut
             if IDville < 100000 :
                 IDcorrection = DB.ReqInsert("corrections_villes", [("mode", "modif"), ("IDville", IDville), ("nom", nom), ("cp", cp), ("pays", pays)])
                 self.MAJ(100000+IDcorrection)
@@ -376,7 +376,7 @@ class ListView(FastObjectListView):
     def Supprimer(self, event):
         if UTILS_Utilisateurs.VerificationDroitsUtilisateurActuel("parametrage_villes", "supprimer") == False : return
         if len(self.Selection()) == 0 :
-            dlg = wx.MessageDialog(self, _("Vous n'avez sélectionné aucune ville à supprimer dans la liste !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Vous n'avez sÃ©lectionnÃ© aucune ville Ã  supprimer dans la liste !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return
@@ -389,7 +389,7 @@ class ListView(FastObjectListView):
         dlg = wx.MessageDialog(self, _("Souhaitez-vous vraiment supprimer la ville '%s (%s)' ?") % (nom, cp), _("Suppression"), wx.YES_NO|wx.NO_DEFAULT|wx.CANCEL|wx.ICON_INFORMATION)
         if dlg.ShowModal() == wx.ID_YES :
             DB = GestionDB.DB()
-            # Si c'est une ville par défaut
+            # Si c'est une ville par dÃ©faut
             if IDville < 100000 :
                 IDcorrection = DB.ReqInsert("corrections_villes", [("mode", "suppr"), ("IDville", IDville)])
             else :

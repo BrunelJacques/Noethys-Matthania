@@ -1,7 +1,7 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
-# Application :    Noethys, gestion multi-activités
+# Application :    Noethys, gestion multi-activitÃ©s
 # Site internet :  www.noethys.com
 # Auteur:           Ivan LUCAS
 # Copyright:       (c) 2010-11 Ivan LUCAS
@@ -23,34 +23,34 @@ from Ctrl.CTRL_Questionnaire import LISTE_CONTROLES
 LISTE_CHAMPS_STANDARDS = [
     ("INDIVIDU_ID", _("ID de l'individu"), _("Individu"), _("IDIndividu"), 50),
     ("INDIVIDU_GENRE", _("Genre de l'individu (M/F)"), _("Individu"), _("Genre"), 70),
-    ("INDIVIDU_CIVILITE_LONG", _("Civilité de l'individu (long)"), _("Individu"), _("Civilité"), 80),
-    ("INDIVIDU_CIVILITE_COURT", _("Civilité de l'individu (court)"), _("Individu"), _("Civilité"), 80),
+    ("INDIVIDU_CIVILITE_LONG", _("CivilitÃ© de l'individu (long)"), _("Individu"), _("CivilitÃ©"), 80),
+    ("INDIVIDU_CIVILITE_COURT", _("CivilitÃ© de l'individu (court)"), _("Individu"), _("CivilitÃ©"), 80),
     ("INDIVIDU_NOM", _("Nom de l'individu"), _("Individu"), _("Nom"), 150),
-    ("INDIVIDU_PRENOM", _("Prénom de l'individu"), _("Individu"), _("Prénom"), 150),
+    ("INDIVIDU_PRENOM", _("PrÃ©nom de l'individu"), _("Individu"), _("PrÃ©nom"), 150),
     ("INDIVIDU_NOM_COMPLET", _("Nom complet de l'individu"), _("Individu"), _("Nom"), 200),
     ("INDIVIDU_DATE_NAISS", _("Date de naissance de l'individu"), _("Individu"), _("Date Naiss."), 80),
     ("INDIVIDU_AGE", _("Age de l'individu"), _("Individu"), _("Age"), 80),
-    ("INDIVIDU_NUM_SECU", _("Numéro de sécu de l'individu"), _("Individu"), _("Num. sécu."), 120),
+    ("INDIVIDU_NUM_SECU", _("NumÃ©ro de sÃ©cu de l'individu"), _("Individu"), _("Num. sÃ©cu."), 120),
     ("INDIVIDU_RUE", _("Adresse de l'individu - Rue"), _("Individu"), _("Rue"), 100),
     ("INDIVIDU_CP", _("Adresse de l'individu - CP"), _("Individu"), _("C.P."), 80),
     ("INDIVIDU_VILLE", _("Adresse de l'individu - Ville"), _("Individu"), _("Ville"), 80),
     ("INDIVIDU_SECTEUR", _("Adresse de l'individu - Secteur"), _("Individu"), _("Secteur"), 80),
 
     ("FAMILLE_ID", _("ID de la famille"), _("Famille"), _("IDfamille"), 50),
-    ("FAMILLE_TITULAIRES", _("Nom des titulaires"), _("Famille"), _("Représentants"), 200),
+    ("FAMILLE_TITULAIRES", _("Nom des titulaires"), _("Famille"), _("ReprÃ©sentants"), 200),
     ("FAMILLE_RUE", _("Adresse de la famille - Rue"), _("Famille"), _("Rue"), 200),
     ("FAMILLE_CP", _("Adresse de la famille - CP"), _("Famille"), _("C.P."), 80),
     ("FAMILLE_VILLE", _("Adresse de la famille - Ville"), _("Famille"), _("Ville"), 100),
     ("FAMILLE_SECTEUR", _("Adresse de la famille - Secteur"), _("Famille"), _("Secteur"), 100),
     ("FAMILLE_CAISSE", _("Nom de la caisse d'allocation"), _("Famille"), _("Caisse"), 100),
-    ("FAMILLE_NUM_ALLOCATAIRE", _("Numéro d'allocataire"), _("Famille"), _("Num. Alloc."), 80),
+    ("FAMILLE_NUM_ALLOCATAIRE", _("NumÃ©ro d'allocataire"), _("Famille"), _("Num. Alloc."), 80),
     ("FAMILLE_ALLOCATAIRE", _("Nom du titulaire allocataire"), _("Famille"), _("Allocataire"), 100),
     ("FAMILLE_QF", _("Quotient familial de la famille"), _("Famille"), _("QF"), 80),
     ] # (code, label, actif)
 
 
 def FormateLabelPrestation(label=u""):
-    liste1 = [u"é", "è", "ê", "à", "ù", "û", "ç", "ô", "î", "ï", "â", " ",]
+    liste1 = [u"Ã©", "Ã¨", "Ãª", "Ã ", "Ã¹", "Ã»", "Ã§", "Ã´", "Ã®", "Ã¯", "Ã¢", " ",]
     liste2 = [u"e", "e", "e", "a", "u", "u", "c", "o", "i", "i", "a", "_"]
     for i in range(len(liste1)):
         label = label.replace(liste1[i], liste2[i])
@@ -97,7 +97,7 @@ class Champs():
         return dictChamps
     
     def GetTracks(self):
-        """ Récupération des données """
+        """ RÃ©cupÃ©ration des donnÃ©es """
         listeListeView = []
 
         # Champs STANDARDS
@@ -113,13 +113,13 @@ class Champs():
             dictTemp = {"IDchamp":None, "code":"QUESTION%d" % IDquestion, "label":label, "type":"QUESTION", "categorie":categorie, "titre":label, "formule":None}
             listeListeView.append(Track(dictTemp))
             
-        # Quantité UNITES
+        # QuantitÃ© UNITES
         listeUnites = self.ImportationUnites() 
         for IDunite, IDactivite, nomUnite, typeUnite, nomActivite, abregeActivite in listeUnites :
-            listeListeView.append(Track({"IDchamp":None, "code":"NBRE_UNITE%d" % IDunite, "label":_("Quantité de '%s (%s)'") % (nomUnite, abregeActivite), "type":"NBRE_UNITE", "categorie":_("Consommation"), "titre":_("Qté %s") % nomUnite ,"formule":None}))
-            listeListeView.append(Track({"IDchamp":None, "code":"NBRE_GV_UNITE%d" % IDunite, "label":_("Quantité de '%s (%s)' durant les grandes vacances") % (nomUnite, abregeActivite), "type":"NBRE_UNITE", "categorie":_("Consommation"), "titre":_("Qté %s GV") % nomUnite ,"formule":None}))
-            listeListeView.append(Track({"IDchamp":None, "code":"NBRE_PV_UNITE%d" % IDunite, "label":_("Quantité de '%s (%s)' durant les petites vacances") % (nomUnite, abregeActivite), "type":"NBRE_UNITE", "categorie":_("Consommation"), "titre":_("Qté %s PV") % nomUnite ,"formule":None}))
-            listeListeView.append(Track({"IDchamp":None, "code":"NBRE_HV_UNITE%d" % IDunite, "label":_("Quantité de '%s (%s)' hors vacances") % (nomUnite, abregeActivite), "type":"NBRE_UNITE", "categorie":_("Consommation"), "titre":_("Qté %s HV") % nomUnite ,"formule":None}))
+            listeListeView.append(Track({"IDchamp":None, "code":"NBRE_UNITE%d" % IDunite, "label":_("QuantitÃ© de '%s (%s)'") % (nomUnite, abregeActivite), "type":"NBRE_UNITE", "categorie":_("Consommation"), "titre":_("QtÃ© %s") % nomUnite ,"formule":None}))
+            listeListeView.append(Track({"IDchamp":None, "code":"NBRE_GV_UNITE%d" % IDunite, "label":_("QuantitÃ© de '%s (%s)' durant les grandes vacances") % (nomUnite, abregeActivite), "type":"NBRE_UNITE", "categorie":_("Consommation"), "titre":_("QtÃ© %s GV") % nomUnite ,"formule":None}))
+            listeListeView.append(Track({"IDchamp":None, "code":"NBRE_PV_UNITE%d" % IDunite, "label":_("QuantitÃ© de '%s (%s)' durant les petites vacances") % (nomUnite, abregeActivite), "type":"NBRE_UNITE", "categorie":_("Consommation"), "titre":_("QtÃ© %s PV") % nomUnite ,"formule":None}))
+            listeListeView.append(Track({"IDchamp":None, "code":"NBRE_HV_UNITE%d" % IDunite, "label":_("QuantitÃ© de '%s (%s)' hors vacances") % (nomUnite, abregeActivite), "type":"NBRE_UNITE", "categorie":_("Consommation"), "titre":_("QtÃ© %s HV") % nomUnite ,"formule":None}))
 
         # Temps UNITES
         for IDunite, IDactivite, nomUnite, typeUnite, nomActivite, abregeActivite in listeUnites :
@@ -128,12 +128,12 @@ class Champs():
             listeListeView.append(Track({"IDchamp":None, "code":"TEMPS_PV_UNITE%d" % IDunite, "label":_("Temps de '%s (%s)' durant les petites vacances") % (nomUnite, abregeActivite), "type":"TEMPS_UNITE", "categorie":_("Consommation"), "titre":_("Temps %s PV") % nomUnite ,"formule":None}))
             listeListeView.append(Track({"IDchamp":None, "code":"TEMPS_HV_UNITE%d" % IDunite, "label":_("Temps de '%s (%s)' hors vacances") % (nomUnite, abregeActivite), "type":"TEMPS_UNITE", "categorie":_("Consommation"), "titre":_("Temps %s HV") % nomUnite ,"formule":None}))
 
-        # Temps facturé UNITES
+        # Temps facturÃ© UNITES
         for IDunite, IDactivite, nomUnite, typeUnite, nomActivite, abregeActivite in listeUnites :
-            listeListeView.append(Track({"IDchamp":None, "code":"TEMPS_FACTURE_UNITE%d" % IDunite, "label":_("Temps facturé de '%s (%s)'") % (nomUnite, abregeActivite), "type":"TEMPS_FACTURE_UNITE", "categorie":_("Consommation"), "titre":_("Temps facturé %s") % nomUnite ,"formule":None}))
-            listeListeView.append(Track({"IDchamp":None, "code":"TEMPS_FACTURE_GV_UNITE%d" % IDunite, "label":_("Temps facturé de '%s (%s)' durant les grandes vacances") % (nomUnite, abregeActivite), "type":"TEMPS_FACTURE_UNITE", "categorie":_("Consommation"), "titre":_("Temps facturé %s GV") % nomUnite ,"formule":None}))
-            listeListeView.append(Track({"IDchamp":None, "code":"TEMPS_FACTURE_PV_UNITE%d" % IDunite, "label":_("Temps facturé de '%s (%s)' durant les petites vacances") % (nomUnite, abregeActivite), "type":"TEMPS_FACTURE_UNITE", "categorie":_("Consommation"), "titre":_("Temps facturé %s PV") % nomUnite ,"formule":None}))
-            listeListeView.append(Track({"IDchamp":None, "code":"TEMPS_FACTURE_HV_UNITE%d" % IDunite, "label":_("Temps facturé de '%s (%s)' hors vacances") % (nomUnite, abregeActivite), "type":"TEMPS_FACTURE_UNITE", "categorie":_("Consommation"), "titre":_("Temps facturé %s HV") % nomUnite ,"formule":None}))
+            listeListeView.append(Track({"IDchamp":None, "code":"TEMPS_FACTURE_UNITE%d" % IDunite, "label":_("Temps facturÃ© de '%s (%s)'") % (nomUnite, abregeActivite), "type":"TEMPS_FACTURE_UNITE", "categorie":_("Consommation"), "titre":_("Temps facturÃ© %s") % nomUnite ,"formule":None}))
+            listeListeView.append(Track({"IDchamp":None, "code":"TEMPS_FACTURE_GV_UNITE%d" % IDunite, "label":_("Temps facturÃ© de '%s (%s)' durant les grandes vacances") % (nomUnite, abregeActivite), "type":"TEMPS_FACTURE_UNITE", "categorie":_("Consommation"), "titre":_("Temps facturÃ© %s GV") % nomUnite ,"formule":None}))
+            listeListeView.append(Track({"IDchamp":None, "code":"TEMPS_FACTURE_PV_UNITE%d" % IDunite, "label":_("Temps facturÃ© de '%s (%s)' durant les petites vacances") % (nomUnite, abregeActivite), "type":"TEMPS_FACTURE_UNITE", "categorie":_("Consommation"), "titre":_("Temps facturÃ© %s PV") % nomUnite ,"formule":None}))
+            listeListeView.append(Track({"IDchamp":None, "code":"TEMPS_FACTURE_HV_UNITE%d" % IDunite, "label":_("Temps facturÃ© de '%s (%s)' hors vacances") % (nomUnite, abregeActivite), "type":"TEMPS_FACTURE_UNITE", "categorie":_("Consommation"), "titre":_("Temps facturÃ© %s HV") % nomUnite ,"formule":None}))
 
         # Montant PRESTATIONS
 ##        listePrestations = self.ImportationPrestations() 
@@ -150,7 +150,7 @@ class Champs():
         # Aides
 ##        listeCaisses = self.ImportationCaisses() 
 ##        for IDcaisse, nomCaisse in listeCaisses :
-##            dictTemp = {"IDchamp":None, "code":"NBRE_AIDES%d" % IDcaisse, "label":_("Qté des aides %s") % nomCaisse, "type":"NBRE_AIDES", "categorie":_("Aide"), "titre":_("Qté Aides") ,"formule":None}
+##            dictTemp = {"IDchamp":None, "code":"NBRE_AIDES%d" % IDcaisse, "label":_("QtÃ© des aides %s") % nomCaisse, "type":"NBRE_AIDES", "categorie":_("Aide"), "titre":_("QtÃ© Aides") ,"formule":None}
 ##            listeListeView.append(Track(dictTemp))
 ##            dictTemp = {"IDchamp":None, "code":"MONTANT_AIDES%d" % IDcaisse, "label":_("Montant des aides %s") % nomCaisse, "type":"MONTANT_AIDES", "categorie":_("Aide"), "titre":_("Montant Aides") ,"formule":None}
 ##            listeListeView.append(Track(dictTemp))
@@ -158,7 +158,7 @@ class Champs():
         # Champs PERSO
         listeChamps = self.ImportationChampsPerso() 
         for IDchamp, code, label, formule, titre in listeChamps :
-            dictTemp = {"IDchamp":IDchamp, "code":code, "label":label, "type":"PERSO", "categorie":_("Personnalisé"), "titre":titre ,"formule":formule}
+            dictTemp = {"IDchamp":IDchamp, "code":code, "label":label, "type":"PERSO", "categorie":_("PersonnalisÃ©"), "titre":titre ,"formule":formule}
             listeListeView.append(Track(dictTemp))
         
         return listeListeView
@@ -185,7 +185,7 @@ class Champs():
         return listeResultats
 
     def ImportationUnites(self):
-        # Importation des unités de consommations
+        # Importation des unitÃ©s de consommations
         if len(self.listeActivites) == 0 : return []
         elif len(self.listeActivites) == 1 : conditionActivites = "unites.IDactivite=%d" % self.listeActivites[0]
         else : conditionActivites = "unites.IDactivite IN %s" % str(tuple(self.listeActivites))
@@ -202,7 +202,7 @@ class Champs():
         return listeUnites
 
     def ImportationPrestations(self):
-        # Importation des prestations de la période
+        # Importation des prestations de la pÃ©riode
         if len(self.listeActivites) == 0 : return []
         elif len(self.listeActivites) == 1 : conditionActivites = "prestations.IDactivite=%d" % self.listeActivites[0]
         else : conditionActivites = "prestations.IDactivite IN %s" % str(tuple(self.listeActivites))
@@ -232,7 +232,7 @@ class Champs():
         return listeCaisses
 
     def ImportationChampsPerso(self):
-        # Importation des champs personnalisés
+        # Importation des champs personnalisÃ©s
         DB = GestionDB.DB()
         req = """SELECT IDchamp, code, label, formule, titre
         FROM etat_nomin_champs
@@ -247,7 +247,7 @@ class Champs():
 
 class ListView(FastObjectListView):
     def __init__(self, *args, **kwds):
-        # Récupération des paramètres perso
+        # RÃ©cupÃ©ration des paramÃ¨tres perso
         self.selectionID = None
         self.selectionTrack = None
         self.criteres = ""
@@ -314,7 +314,7 @@ class ListView(FastObjectListView):
             ColumnDefn(_("Code"), "left", 200, "code", typeDonnee="texte", imageGetter=GetImageCode),
             ColumnDefn(_("Description"), 'left', 300, "label", typeDonnee="texte"),
             ColumnDefn(_("Titre"), 'left', 120, "titre", typeDonnee="texte"),
-            ColumnDefn(_("Catégorie"), 'left', 80, "categorie", typeDonnee="texte"),
+            ColumnDefn(_("CatÃ©gorie"), 'left', 80, "categorie", typeDonnee="texte"),
             ColumnDefn(_("Formule"), 'left', 150, "formule", typeDonnee="texte", imageGetter=GetImageFormule, isSpaceFilling=True),
             ]
         
@@ -335,7 +335,7 @@ class ListView(FastObjectListView):
         self.InitModel()
         self.InitObjectListView()
         self.CocheSelections(self.listeSelections) 
-        # Sélection d'un item
+        # SÃ©lection d'un item
         if self.selectionTrack != None :
             self.SelectObject(self.selectionTrack, deselectOthers=True, ensureVisible=True)
         self.selectionID = None
@@ -352,7 +352,7 @@ class ListView(FastObjectListView):
         else:
             noSelection = False
                 
-        # Création du menu contextuel
+        # CrÃ©ation du menu contextuel
         menuPop = UTILS_Adaptations.Menu()
 
         # Item Modifier
@@ -383,7 +383,7 @@ class ListView(FastObjectListView):
         menuPop.AppendSeparator()
     
         # Item Apercu avant impression
-        item = wx.MenuItem(menuPop, 40, _("Aperçu avant impression"))
+        item = wx.MenuItem(menuPop, 40, _("AperÃ§u avant impression"))
         bmp = wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Apercu.png"), wx.BITMAP_TYPE_PNG)
         item.SetBitmap(bmp)
         menuPop.AppendItem(item)
@@ -440,7 +440,7 @@ class ListView(FastObjectListView):
         return listeChamps
         
     def Ajouter(self, event):
-        # Ouverture de la fenêtre de saisie
+        # Ouverture de la fenÃªtre de saisie
         from Dlg import DLG_Etat_nomin_saisie
         dlg = DLG_Etat_nomin_saisie.Dialog(self, listeChamps=self.GetChamps())
         if dlg.ShowModal() == wx.ID_OK:
@@ -457,13 +457,13 @@ class ListView(FastObjectListView):
 
     def Modifier(self, event):
         if len(self.Selection()) == 0 :
-            dlg = wx.MessageDialog(self, _("Vous n'avez sélectionné aucun champ à modifier dans la liste !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Vous n'avez sÃ©lectionnÃ© aucun champ Ã  modifier dans la liste !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return
         track = self.Selection()[0]
         if track.type != "PERSO" :
-            dlg = wx.MessageDialog(self, _("Vous ne pouvez modifier que des champs personnalisés !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Vous ne pouvez modifier que des champs personnalisÃ©s !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return
@@ -483,13 +483,13 @@ class ListView(FastObjectListView):
 
     def Supprimer(self, event):
         if len(self.Selection()) == 0 :
-            dlg = wx.MessageDialog(self, _("Vous n'avez sélectionné aucun champ à supprimer dans la liste !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Vous n'avez sÃ©lectionnÃ© aucun champ Ã  supprimer dans la liste !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return
         track = self.Selection()[0]
         if track.type != "PERSO" :
-            dlg = wx.MessageDialog(self, _("Vous ne pouvez supprimer que des champs personnalisés !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Vous ne pouvez supprimer que des champs personnalisÃ©s !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return
@@ -524,7 +524,7 @@ class ListView(FastObjectListView):
         return self.GetCheckedObjects()
     
     def GetCodesCoches(self):
-        """ Retourne la liste des codes des champs cochés """
+        """ Retourne la liste des codes des champs cochÃ©s """
         listeCodes = []
         for track in self.GetTracksCoches() :
             listeCodes.append(track.code)

@@ -1,7 +1,7 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
-# Application :    Noethys, gestion multi-activités
+# Application :    Noethys, gestion multi-activitÃ©s
 # Site internet :  www.noethys.com
 # Auteur:           Ivan LUCAS
 # Copyright:       (c) 2010-14 Ivan LUCAS
@@ -29,8 +29,8 @@ class Parametres(wx.Panel):
         wx.Panel.__init__(self, parent, id=-1, name="panel_parametres", style=wx.TAB_TRAVERSAL)
         self.parent = parent
         
-        # Période
-        self.staticbox_periode_staticbox = wx.StaticBox(self, -1, _("Période"))
+        # PÃ©riode
+        self.staticbox_periode_staticbox = wx.StaticBox(self, -1, _("PÃ©riode"))
         self.label_du = wx.StaticText(self, -1, "Du")
         self.ctrl_date_debut = CTRL_Saisie_date.Date2(self)
         self.label_au = wx.StaticText(self, -1, _("Au"))
@@ -38,16 +38,16 @@ class Parametres(wx.Panel):
         
         # Affichage
         self.staticbox_affichage_staticbox = wx.StaticBox(self, -1, _("Affichage"))
-        self.ctrl_affichage = wx.Choice(self, -1, choices=[_("Absences injustifiées"), _("Absences justifiées")])
+        self.ctrl_affichage = wx.Choice(self, -1, choices=[_("Absences injustifiÃ©es"), _("Absences justifiÃ©es")])
         self.ctrl_affichage.SetSelection(0) 
         
-        # Activités
-        self.staticbox_activites_staticbox = wx.StaticBox(self, -1, _("Activités"))
+        # ActivitÃ©s
+        self.staticbox_activites_staticbox = wx.StaticBox(self, -1, _("ActivitÃ©s"))
         self.ctrl_activites = CTRL_Selection_activites_groupes.CTRL(self)
         self.ctrl_activites.SetMinSize((-1, 90))
         
         # Boutons afficher
-        self.bouton_afficher = CTRL_Bouton_image.CTRL(self, texte=_("Rafraîchir la liste"), cheminImage="Images/32x32/Actualiser.png")
+        self.bouton_afficher = CTRL_Bouton_image.CTRL(self, texte=_("RafraÃ®chir la liste"), cheminImage="Images/32x32/Actualiser.png")
         self.bouton_afficher.SetMinSize((-1, 50)) 
 
         self.__set_properties()
@@ -56,12 +56,12 @@ class Parametres(wx.Panel):
         self.Bind(wx.EVT_BUTTON, self.OnBoutonAfficher, self.bouton_afficher)
 
     def __set_properties(self):
-        self.bouton_afficher.SetToolTip(wx.ToolTip(_("Cliquez ici pour afficher la liste en fonction des paramètres sélectionnés")))
+        self.bouton_afficher.SetToolTip(wx.ToolTip(_("Cliquez ici pour afficher la liste en fonction des paramÃ¨tres sÃ©lectionnÃ©s")))
 
     def __do_layout(self):
         grid_sizer_base = wx.FlexGridSizer(rows=4, cols=1, vgap=10, hgap=10)
         
-        # Date de référence
+        # Date de rÃ©fÃ©rence
         staticbox_periode = wx.StaticBoxSizer(self.staticbox_periode_staticbox, wx.VERTICAL)
         grid_sizer_periode = wx.FlexGridSizer(rows=2, cols=2, vgap=5, hgap=5)
         grid_sizer_periode.Add(self.label_du, 0, wx.ALIGN_CENTER_VERTICAL, 0)
@@ -76,7 +76,7 @@ class Parametres(wx.Panel):
         staticbox_affichage.Add(self.ctrl_affichage, 1, wx.ALL|wx.EXPAND, 5)
         grid_sizer_base.Add(staticbox_affichage, 1, wx.RIGHT|wx.EXPAND, 5)
 
-        # Activités
+        # ActivitÃ©s
         staticbox_activites = wx.StaticBoxSizer(self.staticbox_activites_staticbox, wx.VERTICAL)
         staticbox_activites.Add(self.ctrl_activites, 1, wx.ALL|wx.EXPAND, 5)
         grid_sizer_base.Add(staticbox_activites, 1, wx.RIGHT|wx.EXPAND, 5)
@@ -90,13 +90,13 @@ class Parametres(wx.Panel):
         grid_sizer_base.AddGrowableCol(0)
     
     def OnBoutonAfficher(self, event):
-        """ Validation des données saisies """
+        """ Validation des donnÃ©es saisies """
         listeParametres = []
         
-        # Vérifie période de référence
+        # VÃ©rifie pÃ©riode de rÃ©fÃ©rence
         date_debut = self.ctrl_date_debut.GetDate()
         if self.ctrl_date_debut.FonctionValiderDate() == False or date_debut == None :
-            dlg = wx.MessageDialog(self, _("La date de début de période ne semble pas valide !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("La date de dÃ©but de pÃ©riode ne semble pas valide !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             self.ctrl_date_debut.SetFocus()
@@ -104,18 +104,18 @@ class Parametres(wx.Panel):
 
         date_fin = self.ctrl_date_fin.GetDate()
         if self.ctrl_date_fin.FonctionValiderDate() == False or date_fin == None :
-            dlg = wx.MessageDialog(self, _("La date de fin de période ne semble pas valide !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("La date de fin de pÃ©riode ne semble pas valide !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             self.ctrl_date_fin.SetFocus()
             return False
         
-        listeParametres.append(_("Période du %s au %s") % (UTILS_Dates.DateDDEnFr(date_debut), UTILS_Dates.DateDDEnFr(date_fin)))
+        listeParametres.append(_("PÃ©riode du %s au %s") % (UTILS_Dates.DateDDEnFr(date_debut), UTILS_Dates.DateDDEnFr(date_fin)))
 
-        # Vérifie les activités sélectionnées
+        # VÃ©rifie les activitÃ©s sÃ©lectionnÃ©es
         listeActivites = self.ctrl_activites.GetActivites()
         if len(listeActivites) == 0 :
-            dlg = wx.MessageDialog(self, _("Vous n'avez sélectionné aucune activité !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Vous n'avez sÃ©lectionnÃ© aucune activitÃ© !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return False
@@ -123,19 +123,19 @@ class Parametres(wx.Panel):
         activites = ", ".join(self.ctrl_activites.GetLabelActivites())
         if activites == "" : 
             activites = _("Aucune")
-        listeParametres.append(_("Activités : %s") % activites)
+        listeParametres.append(_("ActivitÃ©s : %s") % activites)
                 
         # Affichage
         if self.ctrl_affichage.GetSelection() == 0 :
             affichage = "absenti"
-            listeParametres.append(_("Uniquement les absences injustifiées"))
+            listeParametres.append(_("Uniquement les absences injustifiÃ©es"))
         else :
             affichage = "absentj"
-            listeParametres.append(_("Uniquement les absences justifiées"))
+            listeParametres.append(_("Uniquement les absences justifiÃ©es"))
         
         labelParametres = " | ".join(listeParametres)
         
-        # Envoi des données
+        # Envoi des donnÃ©es
         self.parent.MAJ(periode=(date_debut, date_fin), listeActivites=listeActivites, affichage=affichage, labelParametres=labelParametres)
         return True
 
@@ -148,7 +148,7 @@ class Dialog(wx.Dialog):
         wx.Dialog.__init__(self, parent, -1, style=wx.DEFAULT_DIALOG_STYLE|wx.RESIZE_BORDER|wx.MAXIMIZE_BOX|wx.MINIMIZE_BOX)
         self.parent = parent
         
-        intro = _("Vous pouvez ici afficher la liste des absences injustifiées ou justifiées pour la période et les activités souhaitées. Sélectionnez un ou plusieurs groupes d'activités ou certaines activités en particulier avant de cliquer sur le bouton 'Rafraîchir la liste' pour afficher les résultats. Note : La colonne 'Nbre' indique le nombre de dates concernées.")
+        intro = _("Vous pouvez ici afficher la liste des absences injustifiÃ©es ou justifiÃ©es pour la pÃ©riode et les activitÃ©s souhaitÃ©es. SÃ©lectionnez un ou plusieurs groupes d'activitÃ©s ou certaines activitÃ©s en particulier avant de cliquer sur le bouton 'RafraÃ®chir la liste' pour afficher les rÃ©sultats. Note : La colonne 'Nbre' indique le nombre de dates concernÃ©es.")
         titre = _("Liste des absences")
         self.SetTitle(titre)
         self.ctrl_bandeau = CTRL_Bandeau.Bandeau(self, titre=titre, texte=intro, hauteurHtml=30, nomImage="Images/32x32/Absenti.png")
@@ -175,7 +175,7 @@ class Dialog(wx.Dialog):
         
 
     def __set_properties(self):
-        self.bouton_apercu.SetToolTip(wx.ToolTip(_("Cliquez ici pour créer un aperçu de la liste")))
+        self.bouton_apercu.SetToolTip(wx.ToolTip(_("Cliquez ici pour crÃ©er un aperÃ§u de la liste")))
         self.bouton_imprimer.SetToolTip(wx.ToolTip(_("Cliquez ici pour imprimer la liste")))
         self.bouton_aide.SetToolTip(wx.ToolTip(_("Cliquez ici pour obtenir de l'aide")))
         self.bouton_fermer.SetToolTip(wx.ToolTip(_("Cliquez ici pour fermer")))
@@ -186,7 +186,7 @@ class Dialog(wx.Dialog):
         
         grid_sizer_contenu = wx.FlexGridSizer(rows=1, cols=3, vgap=5, hgap=5)
         
-        # Panel des paramètres
+        # Panel des paramÃ¨tres
         grid_sizer_contenu.Add(self.ctrl_parametres, 1, wx.EXPAND, 0)
         
         # Liste + Barre de recherche

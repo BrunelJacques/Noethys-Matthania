@@ -1,7 +1,7 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #-----------------------------------------------------------
-# Application :    Noethys, gestion multi-activités
+# Application :    Noethys, gestion multi-activitÃ©s
 # Site internet :  www.noethys.com
 # Auteur:           Ivan LUCAS
 # Copyright:       (c) 2010-11 Ivan LUCAS
@@ -28,15 +28,15 @@ TEXTE_ACCUEIL = """
 <B><FONT SIZE=4>Branche Matthania de Noethys</B></FONT><BR><BR>
 <FONT SIZE=2>
 <B>Version %s</B><BR><BR>
-<B>Copyright © 2010-%s Ivan LUCAS - Matthania</B><BR>
+<B>Copyright Â© 2010-%s Ivan LUCAS - Matthania</B><BR>
 <BR><BR>
 <U>Remerciements :</U>
 <BR><BR>
-- à Yvan LUCAS concepteur du logiciel original<BR>
-- pour le partage du code et de son expérience de programmation<BR>
-- pour son investissement personnel dans les activités 'jeunesse' via Noethys<BR>
+- Ã  Yvan LUCAS concepteur du logiciel original<BR>
+- pour le partage du code et de son expÃ©rience de programmation<BR>
+- pour son investissement personnel dans les activitÃ©s 'jeunesse' via Noethys<BR>
 - pour la richesse fonctionnelle du produit<BR>
-- pour la reprise de tant de bibliothèques externes différentes<BR>
+- pour la reprise de tant de bibliothÃ¨ques externes diffÃ©rentes<BR>
 - la patience et l'indulgence des utilisateurs de la branche Matthania<BR>
 </FONT>
 """ % (VERSION_LOGICIEL,  anneeActuelle[2:])
@@ -91,7 +91,7 @@ class Dialog(wx.Dialog):
 
     def __set_properties(self):
         self.SetTitle(_("A propos"))
-        self.bouton_ok.SetToolTip(wx.ToolTip(_("Cliquez ici pour fermer cette fenêtre")))
+        self.bouton_ok.SetToolTip(wx.ToolTip(_("Cliquez ici pour fermer cette fenÃªtre")))
         self.SetMinSize((600, 500))
 
     def __do_layout(self):

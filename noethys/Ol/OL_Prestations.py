@@ -1,7 +1,7 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
-# Application :    Noethys, modifié pour supprimer les pièces, appellé par DLG_Famille_prestations
+# Application :    Noethys, modifiÃ© pour supprimer les piÃ¨ces, appellÃ© par DLG_Famille_prestations
 # Site internet :  www.noethys.com
 # Auteur:           Ivan LUCAS, JB
 # Copyright:       (c) 2010-11 Ivan LUCAS, JB
@@ -19,7 +19,7 @@ import copy
 
 from Utils import UTILS_Config
 
-SYMBOLE = UTILS_Config.GetParametre("monnaie_symbole", "¤")
+SYMBOLE = UTILS_Config.GetParametre("monnaie_symbole", "â‚¬")
 from Utils import UTILS_Utilisateurs
 
 from Utils.UTILS_Decimal import FloatToDecimal as FloatToDecimal
@@ -54,7 +54,7 @@ class Track(object):
             if num_facture != None :
                 if type(num_facture) == int :
                     num_facture = str(num_facture)
-                self.label_facture = "n°%s" % num_facture
+                self.label_facture = "nÂ°%s" % num_facture
             else :
                 self.label_facture = ""
         self.IDfamille = donnees["IDfamille"]
@@ -207,25 +207,25 @@ class ListView(ObjectListView):
                 }
             listePrestations.append(dictTemp)
             
-            # Mémorisation des individus
+            # MÃ©morisation des individus
             if IDindividu != None and prenomIndividu != None and (prenomIndividu, IDindividu) not in listeIndividus :
                 listeIndividus.append((prenomIndividu, IDindividu))
             
-            # Mémorisation des activités
+            # MÃ©morisation des activitÃ©s
             if IDactivite != None and nomActivite != None and (nomActivite, IDactivite) not in listeActivites :
                 listeActivites.append((nomActivite, IDactivite))
                 
-            # Mémorisation des factures
-            if IDfacture != None and ("N° %d" % IDfacture, IDfacture) not in listeFactures :
-                listeFactures.append(("N° %d" % IDfacture, IDfacture))
+            # MÃ©morisation des factures
+            if IDfacture != None and ("NÂ° %d" % IDfacture, IDfacture) not in listeFactures :
+                listeFactures.append(("NÂ° %d" % IDfacture, IDfacture))
             
-            # Mémorisation du total des prestations affichées
+            # MÃ©morisation du total des prestations affichÃ©es
             total += montant
         return listePrestations, listeIndividus, listeActivites, listeFactures, total
         #fin GetListePrestations
 
     def GetTracks(self):
-        # Récupération des données
+        # RÃ©cupÃ©ration des donnÃ©es
         listeID = None
         listeDonnees, self.listeIndividus, self.listeActivites, self.listeFactures, self.total = self.GetListePrestations(IDfamille=self.IDfamille) 
     
@@ -272,7 +272,7 @@ class ListView(ObjectListView):
         self.oddRowsBackColor = wx.Colour(255, 255, 255) #"#EEF4FB" # Bleu
         self.evenRowsBackColor = "#F0FBED" # Vert
         
-        # Paramètres ListView
+        # ParamÃ¨tres ListView
         self.useExpansionColumn = True
         
         if self.IDfamille != None :
@@ -288,17 +288,17 @@ class ListView(ObjectListView):
             "case" : ColumnDefn("", "left", 10, "case", typeDonnee="entier"),
             "IDprestation" : ColumnDefn("ID", "left", 50, "IDprestation", typeDonnee="entier"),
             "date" : ColumnDefn(_("Date"), "left", 80, "date", typeDonnee="date", stringConverter=FormateDate),
-            "categorie_prestation" : ColumnDefn(_("Catégorie"), "left", 100, "categorie", typeDonnee="texte"),
+            "categorie_prestation" : ColumnDefn(_("CatÃ©gorie"), "left", 100, "categorie", typeDonnee="texte"),
             "prenom_individu" : ColumnDefn(_("Individu"), "left", 100, "prenomIndividu", typeDonnee="texte"),
             "nom_complet_individu" : ColumnDefn(_("Individu"), "left", 100, "nomCompletIndividu", typeDonnee="texte"),
-            "nom_activite" : ColumnDefn(_("Activité"), "left", 70, "nomAbregeActivite", typeDonnee="texte"),
+            "nom_activite" : ColumnDefn(_("ActivitÃ©"), "left", 70, "nomAbregeActivite", typeDonnee="texte"),
             "label" : ColumnDefn(_("Label"), "left", 280, "label", typeDonnee="texte"),
             "montant" : ColumnDefn(_("Montant"), "right", 65, "montant", typeDonnee="montant", stringConverter=FormateMontant),
-            "regle" : ColumnDefn(_("Réglé"), "right", 75, "montant_ventilation", typeDonnee="montant", stringConverter=FormateMontant, imageGetter=GetImageVentilation),
-            "deductions" : ColumnDefn(_("Déduc."), "right", 55, "montant_deduction", typeDonnee="montant", stringConverter=FormateMontant),
+            "regle" : ColumnDefn(_("RÃ©glÃ©"), "right", 75, "montant_ventilation", typeDonnee="montant", stringConverter=FormateMontant, imageGetter=GetImageVentilation),
+            "deductions" : ColumnDefn(_("DÃ©duc."), "right", 55, "montant_deduction", typeDonnee="montant", stringConverter=FormateMontant),
             "nom_tarif" : ColumnDefn(_("Tarif"), "left", 140, "nomTarif", typeDonnee="texte"),
-            "categorie_tarif" : ColumnDefn(_("Catégorie de tarif"), "left", 100, "nomCategorieTarif", typeDonnee="texte"),
-            "num_facture" : ColumnDefn(_("N° Facture"), "left", 70, "label_facture", typeDonnee="texte"),
+            "categorie_tarif" : ColumnDefn(_("CatÃ©gorie de tarif"), "left", 100, "nomCategorieTarif", typeDonnee="texte"),
+            "num_facture" : ColumnDefn(_("NÂ° Facture"), "left", 70, "label_facture", typeDonnee="texte"),
             "compta" : ColumnDefn(_("Compta"), "right", 70, "compta", typeDonnee="entier")
         }
         
@@ -367,7 +367,7 @@ class ListView(ObjectListView):
             self.selectionTrack = None
         self.InitModel()
         self.InitObjectListView()
-        # Sélection d'un item
+        # SÃ©lection d'un item
         if self.selectionTrack != None :
             self.SelectObject(self.selectionTrack, deselectOthers=True, ensureVisible=True)
         self.selectionID = None
@@ -390,7 +390,7 @@ class ListView(ObjectListView):
         if len(self.Selection()) > 0 :
             ID = self.Selection()[0].IDprestation
         
-        # Création du menu contextuel
+        # CrÃ©ation du menu contextuel
         menuPop = wx.Menu()
 
         # Item Ajouter
@@ -426,8 +426,8 @@ class ListView(ObjectListView):
         menuPop.Append(item)
         self.Bind(wx.EVT_MENU, self.CocheTout, id=70)
 
-        # Item Tout décocher
-        item = wx.MenuItem(menuPop, 80, _("Tout décocher"))
+        # Item Tout dÃ©cocher
+        item = wx.MenuItem(menuPop, 80, _("Tout dÃ©cocher"))
         bmp = wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Decocher.png"), wx.BITMAP_TYPE_PNG)
         item.SetBitmap(bmp)
         menuPop.Append(item)
@@ -436,7 +436,7 @@ class ListView(ObjectListView):
         menuPop.AppendSeparator()
 
         # Item Apercu avant impression
-        item = wx.MenuItem(menuPop, 40, _("Aperçu avant impression"))
+        item = wx.MenuItem(menuPop, 40, _("AperÃ§u avant impression"))
         bmp = wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Apercu.png"), wx.BITMAP_TYPE_PNG)
         item.SetBitmap(bmp)
         menuPop.Append(item)
@@ -503,17 +503,17 @@ class ListView(ObjectListView):
             verbe = "supprimer"
             impossible = "Suppression impossible"
         if track.categorie == "import":
-            dlg = wx.MessageDialog(self, _("Cette prestation est antérieure. Il est donc impossible de la %s."%verbe),
+            dlg = wx.MessageDialog(self, _("Cette prestation est antÃ©rieure. Il est donc impossible de la %s."%verbe),
                                    impossible, wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return
 
-        # Vérifie le transfert en compta
+        # VÃ©rifie le transfert en compta
         if track.compta != None:
             date = GestionInscription.DateIntToString(track.compta, format="%d/%m/%Y")
             dlg = wx.MessageDialog(self, _(
-                "La prestation :\n'%s'\n a été transférée en compta le %s.\n\nVous ne pouvez donc pas la %s !"% (
+                "La prestation :\n'%s'\n a Ã©tÃ© transfÃ©rÃ©e en compta le %s.\n\nVous ne pouvez donc pas la %s !"% (
                                    track.label, date, verbe)), impossible, wx.OK | wx.ICON_INFORMATION)
             dlg.ShowModal()
             dlg.Destroy()
@@ -521,7 +521,7 @@ class ListView(ObjectListView):
 
         if track.noFacture != None:
             dlg = wx.MessageDialog(self, _(
-                "Cette prestation est associée à la facture %d. Il est donc impossible de la %s sans la rétrograder."%(track.noFacture,verbe)),
+                "Cette prestation est associÃ©e Ã  la facture %d. Il est donc impossible de la %s sans la rÃ©trograder."%(track.noFacture,verbe)),
                                    impossible, wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
@@ -529,7 +529,7 @@ class ListView(ObjectListView):
 
         if track.categorie == "consommation":
             dlg = wx.MessageDialog(self, _(
-                "Pour %s la prestation d'une consommation, allez dans Facturation ou gérez l'inscription!"%verbe),
+                "Pour %s la prestation d'une consommation, allez dans Facturation ou gÃ©rez l'inscription!"%verbe),
                                    _("Information"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
@@ -539,7 +539,7 @@ class ListView(ObjectListView):
     def Modifier(self, event):
         if UTILS_Utilisateurs.VerificationDroitsUtilisateurActuel("familles_prestations", "modifier") == False : return
         if len(self.Selection()) == 0 :
-            dlg = wx.MessageDialog(self, _("Vous n'avez sélectionné aucune prestation dans la liste"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Vous n'avez sÃ©lectionnÃ© aucune prestation dans la liste"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return
@@ -558,14 +558,14 @@ class ListView(ObjectListView):
     def Dupliquer(self, event):
         if UTILS_Utilisateurs.VerificationDroitsUtilisateurActuel("familles_prestations", "dupliquer") == False : return
         if len(self.Selection()) == 0 :
-            dlg = wx.MessageDialog(self, _("Vous n'avez sélectionné aucune prestation à dupliquer dans la liste !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Vous n'avez sÃ©lectionnÃ© aucune prestation Ã  dupliquer dans la liste !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return
         IDprestation = self.Selection()[0].IDprestation
         if self.Selection()[0].categorie.lower().startswith("conso"):
-            mess = "A gérer par la facturation\n\n"
-            mess += "Les consommations gérées par les inscriptions ou la famille ne sont pas duplicables"
+            mess = "A gÃ©rer par la facturation\n\n"
+            mess += "Les consommations gÃ©rÃ©es par les inscriptions ou la famille ne sont pas duplicables"
             wx.MessageBox(mess,"Duplication impossible")
             return
         selected = self.Selection()[0]
@@ -575,7 +575,7 @@ class ListView(ObjectListView):
         lstChamps = []
         for descr in dicoDB["prestations"]:
             lstChamps.append(descr[0])
-        # rappelle le prestation pour avoir toute les données dans l'ordre des champs
+        # rappelle le prestation pour avoir toute les donnÃ©es dans l'ordre des champs
         DB = GestionDB.DB()
         req = """SELECT * FROM prestations
         WHERE IDprestation=%d;
@@ -598,14 +598,14 @@ class ListView(ObjectListView):
         # MAJ de l'affichage
         self.MAJ()
         selection = [x for x in self.innerList if x.IDprestation == newID]
-        # Chaîne sur une modif et vérifie un changement
+        # ChaÃ®ne sur une modif et vÃ©rifie un changement
         if len(selection) >=1:
             self.SelectObjects(selection)
             flag = (selection[0].label,selection[0].date)
             self.Modifier(None)
             if flag == (selected.label,selected.date):
                 mess = "Risque de doublon!\n\n"
-                mess += "La duplication n'a pas été suivie d'une modification de date ou d'intitulé."
+                mess += "La duplication n'a pas Ã©tÃ© suivie d'une modification de date ou d'intitulÃ©."
                 wx.MessageBox(mess,"Remarque non bloquante")
         #fin Dupliquer
 
@@ -615,7 +615,7 @@ class ListView(ObjectListView):
             for obj in self.Selection():
                 self.SetCheckState(obj,True)
         if len(self.GetTracksCoches()) == 0 :
-            dlg = wx.MessageDialog(self, _("Vous n'avez sélectionné aucune prestation à supprimer dans la liste !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Vous n'avez sÃ©lectionnÃ© aucune prestation Ã  supprimer dans la liste !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return
@@ -629,9 +629,9 @@ class ListView(ObjectListView):
 
         if len(self.GetTracksCoches()) > 1 :
             # Suppression multiple
-            texte = _("Souhaitez-vous vraiment " + verbe +  " prestations cochées ?")
+            texte = _("Souhaitez-vous vraiment " + verbe +  " prestations cochÃ©es ?")
         else:
-            texte = _("Souhaitez-vous vraiment " + verbe +  " prestation cochée ?")
+            texte = _("Souhaitez-vous vraiment " + verbe +  " prestation cochÃ©e ?")
 
         dlg = wx.MessageDialog(self, texte, _("Suppression"), wx.YES_NO|wx.NO_DEFAULT|wx.CANCEL|wx.ICON_INFORMATION)
         reponse = dlg.ShowModal()
@@ -666,26 +666,26 @@ class ListView(ObjectListView):
                 trackOD.IDprestation =  DB.ReqInsert("prestations", listeDonnees)
                 valide = False
 
-            # Vérifie le transfert en compta
+            # VÃ©rifie le transfert en compta
             if valide == True and track.compta != None :
                 date = GestionInscription.DateIntToString(track.compta,format="%d/%m/%Y")
-                dlg = wx.MessageDialog(self, _("La prestation :\n'%s'\n a été transférée en compta le %s.\n\nVous ne pouvez donc pas la supprimer !") % (track.label, date), _("Suppression impossible"), wx.OK | wx.ICON_INFORMATION)
+                dlg = wx.MessageDialog(self, _("La prestation :\n'%s'\n a Ã©tÃ© transfÃ©rÃ©e en compta le %s.\n\nVous ne pouvez donc pas la supprimer !") % (track.label, date), _("Suppression impossible"), wx.OK | wx.ICON_INFORMATION)
                 dlg.ShowModal()
                 dlg.Destroy()
                 valide = False
 
-            # Vérifie qu'aucune facture n'y est rattachée
+            # VÃ©rifie qu'aucune facture n'y est rattachÃ©e
             if valide == True and track.IDfacture != None :
                 req = """ SELECT * FROM factures WHERE IDfacture = %d ; """ % track.IDfacture
                 DB.ExecuterReq(req,MsgBox = True)
                 retour = DB.ResultatReq()
                 if len(retour) >0:
                     if retour[0][0]!= None:
-                        dlg = wx.MessageDialog(self, _("La prestation n°%d apparaît déjà sur la facture %s.\n\nVous ne pouvez donc pas la supprimer !") % (track.IDprestation, track.label_facture), _("Suppression impossible"), wx.OK | wx.ICON_INFORMATION)
+                        dlg = wx.MessageDialog(self, _("La prestation nÂ°%d apparaÃ®t dÃ©jÃ  sur la facture %s.\n\nVous ne pouvez donc pas la supprimer !") % (track.IDprestation, track.label_facture), _("Suppression impossible"), wx.OK | wx.ICON_INFORMATION)
                         dlg.ShowModal()
                         dlg.Destroy()
                         valide = False
-            # Recherche la piece associée
+            # Recherche la piece associÃ©e
             if valide == True:
                 req = """ SELECT * FROM matPieces WHERE pieIDprestation = %d ; """ % track.IDprestation
                 DB.ExecuterReq(req,MsgBox = True)
@@ -693,7 +693,7 @@ class ListView(ObjectListView):
                 for record in recordset:
                         ret = []
                         fGest = GestionInscription.Forfaits(self)
-                        # Ne gère que les prestations niveau famille
+                        # Ne gÃ¨re que les prestations niveau famille
                         if track.IDactivite == 0:
                             ret = fGest.GetPieceModif999(self,track.IDcompte_payeur,
                                                  None, IDnumPiece = record[0])
@@ -705,11 +705,11 @@ class ListView(ObjectListView):
                                 dictDonnees = piece
                                 suppressible = fGest.PieceModifiable(self,dictDonnees)
                                 if not suppressible :
-                                    GestionDB.MessageBox(self, "Piece associée bloquée, ne peut pas être supprimée!\nElle est consultable et peut faire l'objet d'un avoir")
+                                    GestionDB.MessageBox(self, "Piece associÃ©e bloquÃ©e, ne peut pas Ãªtre supprimÃ©e!\nElle est consultable et peut faire l'objet d'un avoir")
                                     return
                                 fGest.SuppressionPiece(self, dictDonnees)
                             self.MAJ()
-             # Recherche si des consommations y sont attachées
+             # Recherche si des consommations y sont attachÃ©es
             req = """
             SELECT IDconso, date, consommations.etat, consommations.IDunite, unites.nom, 
             consommations.IDindividu, individus.nom, individus.prenom
@@ -747,10 +747,10 @@ class ListView(ObjectListView):
                 else :
                     detail += "".join(lignesConso)
 
-                introduction = _("Attention, la prestation n°%d est rattachée aux %d consommation(s) suivantes :") % (track.IDprestation, len(listeConsommations))
-                conclusion = _("Souhaitez-vous supprimer également ces consommations (conseillé) ?\n\n(Si vous répondez non, les consommations seront conservées dans le calendrier mais seront considérées comme gratuites)")
+                introduction = _("Attention, la prestation nÂ°%d est rattachÃ©e aux %d consommation(s) suivantes :") % (track.IDprestation, len(listeConsommations))
+                conclusion = _("Souhaitez-vous supprimer Ã©galement ces consommations (conseillÃ©) ?\n\n(Si vous rÃ©pondez non, les consommations seront conservÃ©es dans le calendrier mais seront considÃ©rÃ©es comme gratuites)")
 
-                # Demande confirmation pour supprimer les consommations associées
+                # Demande confirmation pour supprimer les consommations associÃ©es
                 if nePlusDemanderConfirmation == False :
                     from Dlg import DLG_Messagebox
                     dlg = DLG_Messagebox.Dialog(self, titre=_("Avertissement"), introduction=introduction, detail=detail, conclusion=conclusion, icone=wx.ICON_EXCLAMATION, boutons=[_("Oui"), _("Oui pour tout"), _("Non"), _("Annuler")], defaut=0)
@@ -761,13 +761,13 @@ class ListView(ObjectListView):
                     
                 if reponse == 0 or reponse == 1 or nePlusDemanderConfirmation == True :
                     if nbreVerrouillees > 0 :
-                        # Annule la procédure d'annulation si des consommations sont déjà pointées sur 'présent' :
-                        dlg = wx.MessageDialog(self, _("La prestation %d est rattachée à %d consommation(s) déjà pointées.\nIl vous est donc impossible de le(s) supprimer !\n\nProcédure de suppression annulée.") % (track.IDprestation, nbreVerrouillees), _("Suppression impossible"), wx.OK | wx.ICON_EXCLAMATION)
+                        # Annule la procÃ©dure d'annulation si des consommations sont dÃ©jÃ  pointÃ©es sur 'prÃ©sent' :
+                        dlg = wx.MessageDialog(self, _("La prestation %d est rattachÃ©e Ã  %d consommation(s) dÃ©jÃ  pointÃ©es.\nIl vous est donc impossible de le(s) supprimer !\n\nProcÃ©dure de suppression annulÃ©e.") % (track.IDprestation, nbreVerrouillees), _("Suppression impossible"), wx.OK | wx.ICON_EXCLAMATION)
                         dlg.ShowModal()
                         dlg.Destroy()
                         valide = False
                     else :
-                        # Suppression des consommations associées
+                        # Suppression des consommations associÃ©es
                         for IDconso in listeIDconso :
                             DB.ReqDEL("consommations", "IDconso", IDconso)
                             
@@ -775,7 +775,7 @@ class ListView(ObjectListView):
                         nePlusDemanderConfirmation = True
 
                 if reponse == 2 :
-                    # Supprime la référence à la prestation des consommations
+                    # Supprime la rÃ©fÃ©rence Ã  la prestation des consommations
                     for IDconso in listeIDconso :
                         listeDonnees = [("IDprestation", None),]
                         DB.ReqMAJ("consommations", listeDonnees, "IDconso", IDconso)
@@ -783,9 +783,9 @@ class ListView(ObjectListView):
                 if reponse == 3 :
                     return
 
-            # Recherche s'il s'agit d'une prestation de frais de gestion pour un règlement
+            # Recherche s'il s'agit d'une prestation de frais de gestion pour un rÃ¨glement
             if valide == True and track.reglement_frais != None :
-                dlg = wx.MessageDialog(self, _("La prestation n°%d est rattachée au règlement n°%d en tant que frais de gestion de règlement.\n\nSouhaitez-vous vraiment supprimer cette prestation ?") % (track.IDprestation, track.reglement_frais), _("Avertissement"), wx.YES_NO|wx.NO_DEFAULT|wx.CANCEL|wx.ICON_QUESTION)
+                dlg = wx.MessageDialog(self, _("La prestation nÂ°%d est rattachÃ©e au rÃ¨glement nÂ°%d en tant que frais de gestion de rÃ¨glement.\n\nSouhaitez-vous vraiment supprimer cette prestation ?") % (track.IDprestation, track.reglement_frais), _("Avertissement"), wx.YES_NO|wx.NO_DEFAULT|wx.CANCEL|wx.ICON_QUESTION)
                 reponse = dlg.ShowModal() 
                 dlg.Destroy()
                 if reponse != wx.ID_YES :
@@ -823,7 +823,7 @@ class ListView(ObjectListView):
     def OuvrirFicheFamille(self, event):
         if UTILS_Utilisateurs.VerificationDroitsUtilisateurActuel("familles_fiche", "consulter") == False : return
         if len(self.Selection()) == 0 :
-            dlg = wx.MessageDialog(self, _("Vous n'avez sélectionné aucune fiche famille à ouvrir !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Vous n'avez sÃ©lectionnÃ© aucune fiche famille Ã  ouvrir !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return
@@ -912,7 +912,7 @@ class MyFrame(wx.Frame):
         elif footer == "outils":
             self.myOlv = ListView(panel, -1, IDfamille=281, style=wx.LC_REPORT|wx.SUNKEN_BORDER)
             self.myOlv.MAJ()
-            #spécifique pour outils de recherche
+            #spÃ©cifique pour outils de recherche
             self.ctrl_recherche = CTRL_Outils(panel, listview=self.myOlv.GetListview(), afficherCocher=True)
             self.ctrl_recherche.SetBackgroundColour((255, 255, 255))
             ###

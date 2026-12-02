@@ -1,7 +1,7 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
-# Application :    Noethys, gestion multi-activités
+# Application :    Noethys, gestion multi-activitÃ©s
 # Site internet :  www.noethys.com
 # Auteur:           Ivan LUCAS
 # Copyright:       (c) 2010-12 Ivan LUCAS
@@ -32,7 +32,7 @@ class CTRL(OwnerDrawnComboBox):
         self.wrap = wrap
         self.selection = None
             
-        # Init du contrôle
+        # Init du contrÃ´le
         listeLabels = []
         for donnee in self.donnees :
             listeLabels.append(donnee["label"])
@@ -80,7 +80,7 @@ class CTRL(OwnerDrawnComboBox):
                 self.DessineItem(dc, r, dictItem)
            
     def DessineItemActif(self, dc, r, dictItem):
-        """ Dessine le contrôle """        
+        """ Dessine le contrÃ´le """        
         self.DessineItem(dc, r, dictItem)
         
     def DessineItem(self, dc, r, dictItem):
@@ -157,7 +157,7 @@ class MyFrame(wx.Frame):
         self.SetSizer(sizer_1)
 
         donnees = [
-            {"image" : wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Loupe.png"), wx.BITMAP_TYPE_ANY), "label" : _("Item 1"), "description" : _("Ceci est la description de l'item 1 qui est vraiment un texte très long qui devrait normalement dépasser.")} ,
+            {"image" : wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Loupe.png"), wx.BITMAP_TYPE_ANY), "label" : _("Item 1"), "description" : _("Ceci est la description de l'item 1 qui est vraiment un texte trÃ¨s long qui devrait normalement dÃ©passer.")} ,
             {"image" : wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Loupe.png"), wx.BITMAP_TYPE_ANY), "label" : _("Item 2"), "description" : _("Ceci est la description de l'item 2")} ,
             {"image" : None, "label" : _("Item 3"), "description" : _("Ceci est la description de l'item 3")} ,
             {"label" : _("Item 4"), "description" : _("Ceci est la description de l'item 4")} ,

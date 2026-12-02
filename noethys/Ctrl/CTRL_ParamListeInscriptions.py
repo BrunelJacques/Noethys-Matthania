@@ -1,7 +1,7 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
-# Application :    évolutions Matthania, modif des colonnes et de l'affichage des activités et gestion des catégories supprimées
+# Application :    Ã©volutions Matthania, modif des colonnes et de l'affichage des activitÃ©s et gestion des catÃ©gories supprimÃ©es
 # Site internet :  www.noethys.com
 # Auteur:           Ivan LUCAS, JB
 # Copyright:       (c) 2010-11 Ivan LUCAS, JB
@@ -132,12 +132,12 @@ DD_SELECT = {
 DLD_CHAMPS ={
     "entete":[
             {"label":_("codeActiv"), "code":"abregeActivite", "champ":"activites.abrege", "typeDonnee":"texte","align":"left", "largeur":75, "stringConverter":None, "actif":True, "afficher":True},
-            {"label":_("débutActiv"), "code":"debutActivite", "champ":"activites.date_debut", "typeDonnee":"date","align":"left", "largeur":75, "stringConverter":"date", "actif":True, "afficher":True},
+            {"label":_("dÃ©butActiv"), "code":"debutActivite", "champ":"activites.date_debut", "typeDonnee":"date","align":"left", "largeur":75, "stringConverter":"date", "actif":True, "afficher":True},
             {"label":_("codeGroupe"), "code":"abregeGroupe", "champ":"groupes.abrege", "typeDonnee":"texte","align":"left", "largeur":75, "stringConverter":None, "actif":True, "afficher":True},
             {"label":_("civil"), "code":"civilite", "champ":None, "typeDonnee":"texte","align":"left", "largeur":40, "stringConverter":None, "actif":True, "afficher":False},
-            {"label":_("civilitéLong"), "code":"civilitelong", "champ":None, "typeDonnee":"texte","align":"left", "largeur":60, "stringConverter":None, "actif":True, "afficher":True},
-            {"label":_("nomPrénom"), "code":"nomPrenom", "champ":None, "typeDonnee":"texte","align":"left", "largeur":135, "stringConverter":None, "actif":True, "afficher":True},
-            {"label":_("âge"), "code":"age", "champ":None, "typeDonnee":"entier","align":"left", "largeur":40, "stringConverter":None, "actif":True, "afficher":True},
+            {"label":_("civilitÃ©Long"), "code":"civilitelong", "champ":None, "typeDonnee":"texte","align":"left", "largeur":60, "stringConverter":None, "actif":True, "afficher":True},
+            {"label":_("nomPrÃ©nom"), "code":"nomPrenom", "champ":None, "typeDonnee":"texte","align":"left", "largeur":135, "stringConverter":None, "actif":True, "afficher":True},
+            {"label":_("Ã¢ge"), "code":"age", "champ":None, "typeDonnee":"entier","align":"left", "largeur":40, "stringConverter":None, "actif":True, "afficher":True},
             {"label":_("dteInscr"), "code":"dateInscription", "champ":"inscriptions.date_inscription", "typeDonnee":"date","align":"left", "largeur":55, "stringConverter":"date", "actif":False, "afficher":False},
             {"label":_("moisInscr"), "code":"anneemois", "champ":None, "typeDonnee":"texte","align":"left", "largeur":55, "stringConverter":None, "actif":True, "afficher":True},
             {"label":_("categorie"), "code":"categorie", "champ":"categories_travail.nom", "typeDonnee":"texte","align":"left", "largeur":95, "stringConverter":None, "actif":True, "afficher":False},
@@ -146,17 +146,17 @@ DLD_CHAMPS ={
             {"label":_("codePostal"), "code":"cp", "champ":None, "typeDonnee":"texte","align":"left", "largeur":55, "stringConverter":None, "actif":True, "afficher":True},
             {"label":_("ville"), "code":"ville", "champ":None, "typeDonnee":"texte","align":"left", "largeur":125, "stringConverter":None, "actif":True, "afficher":True},
             {"label":_("mails"), "code":"mails", "champ":None, "typeDonnee":"texte","align":"left", "largeur":75, "stringConverter":None, "actif":True, "afficher":True},
-            {"label":_("téléphones"), "code":"telephones", "champ":None, "typeDonnee":"texte","align":"left", "largeur":90, "stringConverter":None, "actif":True, "afficher":True},
+            {"label":_("tÃ©lÃ©phones"), "code":"telephones", "champ":None, "typeDonnee":"texte","align":"left", "largeur":90, "stringConverter":None, "actif":True, "afficher":True},
             {"label":_("groupe"), "code":"groupe", "champ":"groupes.nom", "typeDonnee":"texte","align":"left", "largeur":75, "stringConverter":None, "actif":True, "afficher":False},
             {"label":_("IDinscr"), "code":"IDinscription", "champ":"inscriptions.IDinscription", "typeDonnee":"entier","align":"left", "largeur":75, "stringConverter":None, "actif":True, "afficher":False},
             {"label":_("IDact"), "code":"IDactivite", "champ":"inscriptions.IDactivite", "typeDonnee":"entier","align":"left", "largeur":75, "stringConverter":None, "actif":True, "afficher":False},
             {"label":_("IDfam"), "code":"IDfamille", "champ":"inscriptions.IDfamille", "typeDonnee":"entier","align":"left", "largeur":75, "stringConverter":None, "actif":True, "afficher":False},
             {"label":_("IDgroupe"), "code":"IDgroupe", "champ":"inscriptions.IDgroupe", "typeDonnee":"entier","align":"left", "largeur":75, "stringConverter":None, "actif":True, "afficher":False},
             {"label":_("IDindiv"), "code":"IDindividu", "champ":"inscriptions.IDindividu", "typeDonnee":"entier","align":"left", "largeur":50, "stringConverter":None, "actif":True, "afficher":True},
-            {"label":_("IDnationalité"), "code":"IDnationalite", "champ":"individus.IDnationalite", "typeDonnee":"entier","align":"left", "largeur":75, "stringConverter":None, "actif":True, "afficher":False},
+            {"label":_("IDnationalitÃ©"), "code":"IDnationalite", "champ":"individus.IDnationalite", "typeDonnee":"entier","align":"left", "largeur":75, "stringConverter":None, "actif":True, "afficher":False},
             {"label":_("IDtarif"), "code":"IDtarif", "champ":"inscriptions.IDcategorie_tarif", "typeDonnee":"entier","align":"left", "largeur":12, "stringConverter":None, "actif":True, "afficher":False},
             {"label":_("naissance"), "code":"naissance", "champ":"individus.date_naiss", "typeDonnee":"date","align":"left", "largeur":75, "stringConverter":"date", "actif":True, "afficher":False},
-            {"label":_("nomActivité"), "code":"nomActivite", "champ":"activites.nom", "typeDonnee":"texte","align":"left", "largeur":75, "stringConverter":None, "actif":True, "afficher":False},
+            {"label":_("nomActivitÃ©"), "code":"nomActivite", "champ":"activites.nom", "typeDonnee":"texte","align":"left", "largeur":75, "stringConverter":None, "actif":True, "afficher":False},
             {"label":_("noSecu"), "code":"noSecu", "champ":"individus.num_secu", "typeDonnee":"texte","align":"left", "largeur":75, "stringConverter":None, "actif":True, "afficher":True},
             {"label":_("profession"), "code":"profession", "champ":"individus.profession", "typeDonnee":"texte","align":"left", "largeur":75, "stringConverter":None, "actif":True, "afficher":False},
             {"label":_("tarifs"), "code":"tarifs", "champ":"categories_tarifs.nom", "typeDonnee":"texte","align":"left", "largeur":95, "stringConverter":None, "actif":True, "afficher":True},
@@ -192,17 +192,17 @@ DLD_CHAMPS ={
             ],
     "familles":[
             {"label":_("categorieFam"), "code":"categorieFamille", "champ":"categories_F.nom", "typeDonnee":"texte","align":"left", "largeur":95, "stringConverter":None, "actif":True, "afficher":False},
-            {"label":_("civilitéFam"), "code":"civilite_F", "champ":None, "typeDonnee":"texte","align":"left", "largeur":30, "stringConverter":None, "actif":True, "afficher":False},
+            {"label":_("civilitÃ©Fam"), "code":"civilite_F", "champ":None, "typeDonnee":"texte","align":"left", "largeur":30, "stringConverter":None, "actif":True, "afficher":False},
             {"label":_("rueFam"), "code":"rue_F", "champ":None, "typeDonnee":"texte","align":"left", "largeur":135, "stringConverter":None, "actif":True, "afficher":False},
             {"label":_("codePostalFam"), "code":"cp_F", "champ":None, "typeDonnee":"texte","align":"left", "largeur":75, "stringConverter":None, "actif":True, "afficher":False},
             {"label":_("villeFam"), "code":"ville_F", "champ":None, "typeDonnee":"texte","align":"left", "largeur":125, "stringConverter":None, "actif":True, "afficher":False},
-            {"label":_("télsFam"), "code":"telephones_F", "champ":None, "typeDonnee":"texte","align":"left", "largeur":75, "stringConverter":None, "actif":True, "afficher":False},
+            {"label":_("tÃ©lsFam"), "code":"telephones_F", "champ":None, "typeDonnee":"texte","align":"left", "largeur":75, "stringConverter":None, "actif":True, "afficher":False},
 
             {"label":_("mailsFam"), "code":"mails_F", "champ":None, "typeDonnee":"texte","align":"left", "largeur":75, "stringConverter":None, "actif":True, "afficher":False},
             {"label":_("naissanceFam"), "code":"naissanceFamille", "champ":"individus_F.date_naiss", "typeDonnee":"entier","align":"left", "largeur":75, "stringConverter":None, "actif":True, "afficher":False},
-            {"label":_("nationalitéFam"), "code":"nationaliteFamille", "champ":"individus_F.IDnationalite", "typeDonnee":"entier","align":"left", "largeur":75, "stringConverter":None, "actif":True, "afficher":False},
+            {"label":_("nationalitÃ©Fam"), "code":"nationaliteFamille", "champ":"individus_F.IDnationalite", "typeDonnee":"entier","align":"left", "largeur":75, "stringConverter":None, "actif":True, "afficher":False},
             {"label":_("nbreRespFam"), "code":"nbreRespFamille", "champ":"z_titulaires.nbreIndividus", "typeDonnee":"entier","align":"left", "largeur":75, "stringConverter":None, "actif":True, "afficher":False},
-            {"label":_("désignationFam"), "code":"nomPrenom_F", "champ":None, "typeDonnee":"texte","align":"left", "largeur":135, "stringConverter":None, "actif":True, "afficher":False},
+            {"label":_("dÃ©signationFam"), "code":"nomPrenom_F", "champ":None, "typeDonnee":"texte","align":"left", "largeur":135, "stringConverter":None, "actif":True, "afficher":False},
             {"label":_("nosecuFam"), "code":"nosecuFamille", "champ":"individus_F.num_secu", "typeDonnee":"texte","align":"left", "largeur":75, "stringConverter":None, "actif":True, "afficher":False},
             {"label":_("professionFam"), "code":"professionFamille", "champ":"individus_F.profession", "typeDonnee":"texte","align":"left", "largeur":75, "stringConverter":None, "actif":True, "afficher":False},
             ],
@@ -215,11 +215,11 @@ DLD_CHAMPS ={
             {"label":_("soldPrest"), "code":"soldPrest", "champ":None, "typeDonnee":"montant","align":"right", "largeur":75, "stringConverter":"montant", "actif":True, "afficher":False},
             ],
     "consos":[
-            {"label":_("abrégéConso"), "code":"abregeUniteConso", "champ":"unites.abrege", "typeDonnee":"texte","align":"left", "largeur":75, "stringConverter":None, "actif":True, "afficher":False},
+            {"label":_("abrÃ©gÃ©Conso"), "code":"abregeUniteConso", "champ":"unites.abrege", "typeDonnee":"texte","align":"left", "largeur":75, "stringConverter":None, "actif":True, "afficher":False},
             {"label":_("debutConsos"), "code":"debutConsos", "champ":"Min(consommations.Date)", "typeDonnee":"date","align":"left", "largeur":75, "stringConverter":"date", "actif":True, "afficher":False},
             {"label":_("finConsos"), "code":"finConsos", "champ":"Max(consommations.Date) ", "typeDonnee":"date","align":"left", "largeur":75, "stringConverter":"date", "actif":True, "afficher":False},
             {"label":_("nbreConsos"), "code":"nbreConsos", "champ":"Count(consommations.IDconso) ", "typeDonnee":"entier","align":"left", "largeur":75, "stringConverter":None, "actif":True, "afficher":False},
-            {"label":_("nomUnitéConso"), "code":"nomUniteConso", "champ":"unites.nom", "typeDonnee":"texte","align":"left", "largeur":135, "stringConverter":None, "actif":True, "afficher":False},
+            {"label":_("nomUnitÃ©Conso"), "code":"nomUniteConso", "champ":"unites.nom", "typeDonnee":"texte","align":"left", "largeur":135, "stringConverter":None, "actif":True, "afficher":False},
             ],
     "transpAller":[
             {"label":_("arretArr"), "code":"arretArrivee", "champ":"transports_arrets_1TA.nom", "typeDonnee":"texte","align":"left", "largeur":75, "stringConverter":None, "actif":True, "afficher":False},
@@ -333,7 +333,7 @@ class ACheckListBox(wx.CheckListBox):
                     if item == oldItem: new = False
                 if new : newChecked = item
             if new : listNewChecked.append(newChecked)
-        #test décoché
+        #test dÃ©cochÃ©
         for item in oldListeChecked :
             if newListeChecked == [] :
                 newUnChecked = item
@@ -375,10 +375,10 @@ class Hyperlien(Hyperlink.HyperLinkCtrl):
         self.URL = URL
         self.AutoBrowse(False)
 
-        # SetColours(1,2,3 )1'link':à l'ouverture, 2`visited`: survol avant clic, 3`rollover`: après le clic,
+        # SetColours(1,2,3 )1'link':Ã  l'ouverture, 2`visited`: survol avant clic, 3`rollover`: aprÃ¨s le clic,
         self.SetColours("BLUE", "BLUE", "PURPLE")
 
-        # SetUnderlines(1,2,3 ) 1'link':`True` underlined(à l'ouverture),2`visited`:'True` underlined(lors du survol avant clic), 3`rollover`:`True` (trace après le clic),
+        # SetUnderlines(1,2,3 ) 1'link':`True` underlined(Ã  l'ouverture),2`visited`:'True` underlined(lors du survol avant clic), 3`rollover`:`True` (trace aprÃ¨s le clic),
         self.SetUnderlines(False, True, False)
         self.SetBold(False)
         self.EnableRollover(True)
@@ -399,7 +399,7 @@ class CocheToutRien(wx.Panel):
         wx.Panel.__init__(self, parent, id=-1, style=wx.TAB_TRAVERSAL)
         self.hyper_tout = Hyperlien(self, label=_("Cocher"), infobulle=_("Cliquez ici pour tout cocher"),
                                     URL="tout")
-        self.hyper_rien = Hyperlien(self, label=_("Décocher"), infobulle=_("Cliquez ici pour tout décocher"),
+        self.hyper_rien = Hyperlien(self, label=_("DÃ©cocher"), infobulle=_("Cliquez ici pour tout dÃ©cocher"),
                                     URL="rien")
         grid_sizer_cocher = wx.FlexGridSizer(rows=2, cols=1, vgap=5, hgap=5)
         grid_sizer_cocher.Add(self.hyper_tout, 0, wx.TOP, 10)
@@ -415,7 +415,7 @@ class CocheToutRien(wx.Panel):
 class CTRL_Groupes_activites(ACheckListBox):
     def __init__(self, parent):
         ACheckListBox.__init__(self, parent, -1)
-        self.nomCtrl = "Grp d'activité"
+        self.nomCtrl = "Grp d'activitÃ©"
         self.Importation()
 
     def Importation(self):
@@ -429,7 +429,7 @@ class CTRL_Groupes_activites(ACheckListBox):
             table = "inscriptions"
 
         DB = GestionDB.DB()
-        # appel des activités filtrées sur les dates
+        # appel des activitÃ©s filtrÃ©es sur les dates
         req = """
                 SELECT IDactivite
                 FROM %s
@@ -444,7 +444,7 @@ class CTRL_Groupes_activites(ACheckListBox):
         recordset = []
         if len(self.listeActivites) > 0:
             lstAct= str(self.listeActivites)[1:-1]
-            # appel des groupes d'activites représentés dans la liste d'activités
+            # appel des groupes d'activites reprÃ©sentÃ©s dans la liste d'activitÃ©s
             req= """
                     SELECT types_groupes_activites.IDtype_groupe_activite, types_groupes_activites.nom, groupes_activites.IDactivite
                     FROM (activites
@@ -474,7 +474,7 @@ class CTRL_Groupes_activites(ACheckListBox):
 class CTRL_Activites(ACheckListBox):
     def __init__(self, parent):
         ACheckListBox.__init__(self, parent, -1)
-        self.nomCtrl = "Activité"
+        self.nomCtrl = "ActivitÃ©"
 
     def Importation(self):
         DB = GestionDB.DB()
@@ -484,7 +484,7 @@ class CTRL_Activites(ACheckListBox):
         else:
             lstIDact = str(self.listeIDactivites)[1:-1]
 
-        # appel des activites représentés dans la liste des groupes d'activités
+        # appel des activites reprÃ©sentÃ©s dans la liste des groupes d'activitÃ©s
         req= """
                 SELECT activites.IDactivite, activites.nom, groupes.IDgroupe
                 FROM activites 
@@ -522,7 +522,7 @@ class CTRL_Groupes(ACheckListBox):
         else:
             lstID = str(self.listeIDgroupes)[1:-1]
 
-        # appel des groupes représentés dans la liste des activités
+        # appel des groupes reprÃ©sentÃ©s dans la liste des activitÃ©s
         req= """
                 SELECT IDgroupe, abrege, 0
                 FROM groupes
@@ -549,7 +549,7 @@ class CTRL_Groupes(ACheckListBox):
 class CTRL_Categories(ACheckListBox):
     def __init__(self, parent):
         ACheckListBox.__init__(self, parent, -1)
-        self.nomCtrl = "Catégorie"
+        self.nomCtrl = "CatÃ©gorie"
 
     def Importation(self):
         DB = GestionDB.DB()
@@ -559,7 +559,7 @@ class CTRL_Categories(ACheckListBox):
         else:
             lstID = str(self.listeID)[1:-1]
 
-        # appel des catégories représentés dans la liste des activités
+        # appel des catÃ©gories reprÃ©sentÃ©s dans la liste des activitÃ©s
         req= """
                 SELECT IDcategorie_tarif, nom, 0
                 FROM categories_tarifs
@@ -634,7 +634,7 @@ class CTRL_Colonnes(ACheckListBox):
                 self.listeLabels.append(label)
                 if dictTemp["afficher"]:
                     self.listeChecked.append(label)
-        #suppression de champs retirés
+        #suppression de champs retirÃ©s
         for option,dictTemp in self.oldListeChamps:
             if not ((option,dictTemp) in self.listeChamps):
                 label = self.Label(option,dictTemp)
@@ -648,7 +648,7 @@ class CTRL_Colonnes(ACheckListBox):
         # recompose l'affichage de la box
         self.listeDonnees = []
         self.checkUp = True
-        # remontée des précochées en premier
+        # remontÃ©e des prÃ©cochÃ©es en premier
         noChecked = []
         select = None
         for label in self.listeLabels:
@@ -658,7 +658,7 @@ class CTRL_Colonnes(ACheckListBox):
             else:
                 noChecked.append(label)
         if selection == None: selection = select
-        #finalisation selection du dernier champ actif et constitution de la liste de choix et précoche
+        #finalisation selection du dernier champ actif et constitution de la liste de choix et prÃ©coche
         for label in noChecked:
             self.listeDonnees.append(label)
         self.MajBox(cocher = False)
@@ -669,7 +669,7 @@ class CTRL_Colonnes(ACheckListBox):
             else :
                 self.Check(idx, check = False)
             idx += 1
-        # Sélection
+        # SÃ©lection
         if selection != None :
             selectCode = self.listeDonnees.index(selection)
             self.Select(selectCode)
@@ -712,12 +712,12 @@ class CTRL_Colonnes(ACheckListBox):
     def Monter(self):
         index = self.GetSelection() 
         if index == -1 :
-            dlg = wx.MessageDialog(self, _("Vous n'avez sélectionné aucune colonne à déplacer !"), _("Erreur"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Vous n'avez sÃ©lectionnÃ© aucune colonne Ã  dÃ©placer !"), _("Erreur"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return False
         if index == 0 :
-            dlg = wx.MessageDialog(self, _("Cette colonne est déjà la première de la liste !"), _("Erreur"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Cette colonne est dÃ©jÃ  la premiÃ¨re de la liste !"), _("Erreur"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return False
@@ -726,12 +726,12 @@ class CTRL_Colonnes(ACheckListBox):
     def Descendre(self):
         index = self.GetSelection() 
         if index == -1 :
-            dlg = wx.MessageDialog(self, _("Vous n'avez sélectionné aucune colonne à déplacer !"), _("Erreur"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Vous n'avez sÃ©lectionnÃ© aucune colonne Ã  dÃ©placer !"), _("Erreur"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return False
         if index == len(self.listeDonnees)-1 :
-            dlg = wx.MessageDialog(self, _("Cette colonne est déjà la dernière de la liste !"), _("Erreur"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Cette colonne est dÃ©jÃ  la derniÃ¨re de la liste !"), _("Erreur"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return False
@@ -743,7 +743,7 @@ class CTRL_Colonnes(ACheckListBox):
             self.MAJ(code)
             index = self.listeDonnees.index(code)
         code2 = self.listeDonnees[index + sens]
-        # Récupération des colonnes
+        # RÃ©cupÃ©ration des colonnes
         index = 0
         indexCode = 0
         indexCode2 = 0
@@ -755,7 +755,7 @@ class CTRL_Colonnes(ACheckListBox):
                 indexCode2 = index
                 dictCode2 = (option,dictTemp)
             index += 1
-        # Déplacement des colonnes
+        # DÃ©placement des colonnes
         self.listeChamps[indexCode] = dictCode2
         self.listeChamps[indexCode2] = dictCode
         self.listeLabels[indexCode] = self.Label(*dictCode2)
@@ -768,7 +768,7 @@ class CTRL_Colonnes(ACheckListBox):
         self.listeLabels = []
         index = 0
         self.listeChecked = []
-        #priorité et ordre des colonnes remontées
+        #prioritÃ© et ordre des colonnes remontÃ©es
         for colonne in listeColonnes:
             for option,dict in oldLstChamps:
                 if len(colonne.split("(")) > 1:
@@ -808,9 +808,9 @@ class Parametres(wx.Panel):
             self.fromNotebook = False
 
         self.listview = listview
-        self.box_selection_staticbox = wx.StaticBox(self, -1, _("Sélection des lignes"))
+        self.box_selection_staticbox = wx.StaticBox(self, -1, _("SÃ©lection des lignes"))
 
-        # Période
+        # PÃ©riode
         self.label_date_debut = wx.StaticText(self, -1, "Du")
         self.ctrl_date_debut = CTRL_Saisie_date.Date(self)
         self.bouton_date_debut = wx.BitmapButton(self, -1, wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Calendrier.png"), wx.BITMAP_TYPE_ANY))
@@ -823,8 +823,8 @@ class Parametres(wx.Panel):
         self.ctrl_date_debut.SetValue(self.dateDebut)
         self.ctrl_date_fin.SetValue(self.dateFin)
 
-        # Groupes d'activités
-        self.box_groupes_activites_staticbox = wx.StaticBox(self, -1, _("Groupes d'activités"))
+        # Groupes d'activitÃ©s
+        self.box_groupes_activites_staticbox = wx.StaticBox(self, -1, _("Groupes d'activitÃ©s"))
         self.ctrl_groupes_activites = CTRL_Groupes_activites(self)
         self.ctrl_groupes_activites.SetMinSize((50, 50))
         self.ctrl_coche_grpAct = CocheToutRien(self,"grpAct")
@@ -832,8 +832,8 @@ class Parametres(wx.Panel):
         self.ctrl_coche_grp = CocheToutRien(self,"grp")
         self.ctrl_coche_cat = CocheToutRien(self,"cat")
 
-        # Activités
-        self.box_activites_staticbox = wx.StaticBox(self, -1, _("Activités"))
+        # ActivitÃ©s
+        self.box_activites_staticbox = wx.StaticBox(self, -1, _("ActivitÃ©s"))
         self.ctrl_activites = CTRL_Activites(self)
         #self.ctrl_activites.SetMinSize((50, 50))
 
@@ -841,8 +841,8 @@ class Parametres(wx.Panel):
         self.box_groupes_staticbox = wx.StaticBox(self, -1, _("Groupes"))
         self.ctrl_groupes = CTRL_Groupes(self)
         
-        # Catégories
-        self.box_categories_staticbox = wx.StaticBox(self, -1, _("Catégories"))
+        # CatÃ©gories
+        self.box_categories_staticbox = wx.StaticBox(self, -1, _("CatÃ©gories"))
         self.ctrl_categories = CTRL_Categories(self)
 
         self.box_composition_staticbox = wx.StaticBox(self, -1, _("Composition contenu"))
@@ -878,32 +878,32 @@ class Parametres(wx.Panel):
         self.bouton_sauve.Bind(wx.EVT_BUTTON, self.OnBoutonSauve)
 
     def __set_properties(self):
-        self.ctrl_groupes_activites.SetToolTip(_("Cochez des groupes pour présélectionner les activités"))
-        self.ctrl_activites.SetToolTip(_("Cochez les activités des groupes d'activités"))
-        self.ctrl_groupes.SetToolTip(_("Cochez les groupes des activités"))
-        self.ctrl_categories.SetToolTip(_("Cochez les catégories des activités"))
-        self.ctrl_options.SetToolTip(_("Sélectionnez une options"))
-        self.ctrl_colonnes.SetToolTip(_("Cochez les colonnes souhaitées"))
+        self.ctrl_groupes_activites.SetToolTip(_("Cochez des groupes pour prÃ©sÃ©lectionner les activitÃ©s"))
+        self.ctrl_activites.SetToolTip(_("Cochez les activitÃ©s des groupes d'activitÃ©s"))
+        self.ctrl_groupes.SetToolTip(_("Cochez les groupes des activitÃ©s"))
+        self.ctrl_categories.SetToolTip(_("Cochez les catÃ©gories des activitÃ©s"))
+        self.ctrl_options.SetToolTip(_("SÃ©lectionnez une options"))
+        self.ctrl_colonnes.SetToolTip(_("Cochez les colonnes souhaitÃ©es"))
         self.bouton_ok.SetToolTip(_("Cliquez ici pour actualiser la liste"))
         self.bouton_haut.SetToolTip(_("Cliquez ici pour monter la colonne"))
         self.bouton_bas.SetToolTip(_("Cliquez ici pour descendre la colonne"))
-        self.bouton_reinit.SetToolTip(_("Cliquez ici pour restaurer des paramètres"))
-        self.bouton_sauve.SetToolTip(_("Cliquez ici pour mémoriser les paramètres"))
-        self.ctrl_date_debut.SetToolTip(_("Saisissez ici une date de début"))
-        self.bouton_date_debut.SetToolTip(_("Cliquez ici pour saisir une date de début"))
+        self.bouton_reinit.SetToolTip(_("Cliquez ici pour restaurer des paramÃ¨tres"))
+        self.bouton_sauve.SetToolTip(_("Cliquez ici pour mÃ©moriser les paramÃ¨tres"))
+        self.ctrl_date_debut.SetToolTip(_("Saisissez ici une date de dÃ©but"))
+        self.bouton_date_debut.SetToolTip(_("Cliquez ici pour saisir une date de dÃ©but"))
         self.ctrl_date_fin.SetToolTip(_("Saisissez ici une date de fin"))
         self.bouton_date_fin.SetToolTip(_("Cliquez ici pour saisir une date de fin"))
-        self.check_avecConsos.SetToolTip(_("En décochant, le filtre sera sur les dates de création des inscriptions. \nLes devis et inscriptions sans consos seront alors inclus"))
+        self.check_avecConsos.SetToolTip(_("En dÃ©cochant, le filtre sera sur les dates de crÃ©ation des inscriptions. \nLes devis et inscriptions sans consos seront alors inclus"))
         self.ctrl_groupes_activites.MAJ()
 
     def __do_layout(self):
         grid_sizer_base = wx.FlexGridSizer(rows=2, cols=1, vgap=5, hgap=5)
         grid_sizer_contenu = wx.FlexGridSizer(rows=1, cols=2, vgap=5, hgap=5)
-        # Gauche - sélection des lignes
+        # Gauche - sÃ©lection des lignes
         box_selection = wx.StaticBoxSizer(self.box_selection_staticbox, wx.VERTICAL)
         grid_sizer_gauche = wx.FlexGridSizer(rows=6, cols=1, vgap=5, hgap=5)
 
-        # Période
+        # PÃ©riode
         grid_sizer_dates = wx.FlexGridSizer(rows=1, cols=6, vgap=5, hgap=5)
         grid_sizer_dates.Add(self.label_date_debut, 0, wx.ALIGN_RIGHT|wx.ALIGN_CENTER_VERTICAL, 0)
         grid_sizer_dates.Add(self.ctrl_date_debut, 0, wx.ALIGN_CENTER_VERTICAL, 0)
@@ -914,13 +914,13 @@ class Parametres(wx.Panel):
         grid_sizer_gauche.Add(grid_sizer_dates, 1, wx.ALIGN_CENTER_HORIZONTAL, 0)
         grid_sizer_gauche.Add(self.check_avecConsos, 1, wx.LEFT|wx.EXPAND, 40)
 
-        # Groupes d'activité
+        # Groupes d'activitÃ©
         box_grpactiv = wx.StaticBoxSizer(self.box_groupes_activites_staticbox, wx.HORIZONTAL)
         box_grpactiv.Add(self.ctrl_groupes_activites, 1, wx.ALL|wx.EXPAND, 5)
         box_grpactiv.Add(self.ctrl_coche_grpAct, 0, wx.ALL, 0)
         grid_sizer_gauche.Add(box_grpactiv, 1, wx.LEFT|wx.EXPAND, 25)
 
-        # Activité
+        # ActivitÃ©
         box_activite = wx.StaticBoxSizer(self.box_activites_staticbox, wx.HORIZONTAL)
         box_activite.Add(self.ctrl_activites, 1, wx.ALL|wx.EXPAND, 5)
         box_activite.Add(self.ctrl_coche_act, 0, wx.ALL, 0)
@@ -932,7 +932,7 @@ class Parametres(wx.Panel):
         box_groupes.Add(self.ctrl_coche_grp, 0, wx.ALL, 0)
         grid_sizer_gauche.Add(box_groupes, 1, wx.LEFT|wx.EXPAND, 25)
         
-        # Catégories
+        # CatÃ©gories
         box_categories = wx.StaticBoxSizer(self.box_categories_staticbox, wx.HORIZONTAL)
         box_categories.Add(self.ctrl_categories, 1, wx.ALL|wx.EXPAND, 5)
         box_categories.Add(self.ctrl_coche_cat, 0, wx.ALL, 0)
@@ -1048,8 +1048,8 @@ class Parametres(wx.Panel):
         self.ctrl_colonnes.Descendre()
 
     def OnBoutonReinit(self,event):
-        #reprise de param stockés
-        dlg = DLG_GestionParams.Dialog(self,setGet="get",categorie="liste_inscriptions",titre="Reprise d'un paramétrage")
+        #reprise de param stockÃ©s
+        dlg = DLG_GestionParams.Dialog(self,setGet="get",categorie="liste_inscriptions",titre="Reprise d'un paramÃ©trage")
         ret = dlg.ShowModal()
         if ret == wx.ID_OK:
             strDictParams = dlg.GetParam()
@@ -1061,12 +1061,12 @@ class Parametres(wx.Panel):
     def OnBoutonSauve(self,event):
         #sauve les params repris ensuite par reinit
         param = str(self.GetDictParams())
-        dlg = DLG_GestionParams.Dialog(self,setGet="set",paramToSet=param,categorie="liste_inscriptions",titre="Sauvegarde du paramétrage")
+        dlg = DLG_GestionParams.Dialog(self,setGet="set",paramToSet=param,categorie="liste_inscriptions",titre="Sauvegarde du paramÃ©trage")
         dlg.ShowModal()
         dlg.Destroy()
 
     def GetDictParams(self):
-        #récupère l'ensemble des choix dans un dictionnaire
+        #rÃ©cupÃ¨re l'ensemble des choix dans un dictionnaire
         dict={}
         dict["avecConsos"] = self.check_avecConsos.GetValue()
         dict["groupes_activites"]= self.ctrl_groupes_activites.GetListeChecked()
@@ -1093,7 +1093,7 @@ class Parametres(wx.Panel):
         self.ctrl_activites.MAJ()
 
     def OnBoutonActualiser(self, event):
-        # Récupération des paramètres
+        # RÃ©cupÃ©ration des paramÃ¨tres
         listeIDactivites = self.ctrl_activites.GetListeIDchecked()
         listeIDgroupes = self.ctrl_groupes.GetListeIDchecked()
         listeIDcategories = self.ctrl_categories.GetListeIDchecked()
@@ -1106,21 +1106,21 @@ class Parametres(wx.Panel):
             for champ in DLD_CHAMPS[option]:
                 if Label(option,champ) in listeLabelsColonnes:
                     listeColonnes.append(champ["code"])
-        # Vérifications
+        # VÃ©rifications
         if len(listeIDactivites) == 0 :
-            dlg = wx.MessageDialog(self, _("Vous n'avez sélectionné aucune activité !"), _("Erreur"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Vous n'avez sÃ©lectionnÃ© aucune activitÃ© !"), _("Erreur"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return False
 
         if len(listeIDgroupes) == 0 :
-            dlg = wx.MessageDialog(self, _("Vous devez sélectionner au moins un groupe !"), _("Erreur"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Vous devez sÃ©lectionner au moins un groupe !"), _("Erreur"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return False
 
         if len(listeIDcategories) == 0 :
-            dlg = wx.MessageDialog(self, _("Vous devez sélectionner au moins une catégorie !"), _("Erreur"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Vous devez sÃ©lectionner au moins une catÃ©gorie !"), _("Erreur"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return False
@@ -1153,13 +1153,13 @@ class Parametres(wx.Panel):
         listeParametres = []
         
         activites = self.ctrl_activites.GetListeChecked()
-        listeParametres.append(_("Activités : %s") % activites)
+        listeParametres.append(_("ActivitÃ©s : %s") % activites)
 
         groupes = self.ctrl_groupes.GetListeChecked()
         listeParametres.append(_("Groupes : %s") % groupes)
 
         categories = self.ctrl_categories.GetListeChecked()
-        listeParametres.append(_("Catégories : %s") % categories)
+        listeParametres.append(_("CatÃ©gories : %s") % categories)
 
         labelParametres = " | ".join(listeParametres)
         return labelParametres

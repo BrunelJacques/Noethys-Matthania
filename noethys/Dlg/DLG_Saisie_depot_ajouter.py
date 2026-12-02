@@ -1,7 +1,7 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
-# Application :    Noethys, gestion multi-activités
+# Application :    Noethys, gestion multi-activitÃ©s
 # Site internet :  www.noethys.com
 # Auteur:           Ivan LUCAS
 # Copyright:       (c) 2010-11 Ivan LUCAS
@@ -126,7 +126,7 @@ class Dialog(wx.Dialog):
         self.IDcompte = IDcompte
         self.IDmode = IDmode
         self.date = date
-        self.label_intro = wx.StaticText(self, -1, _("Double-cliquez sur un règlement pour l'affecter ou non au dépôt."), style=wx.ALIGN_CENTER)
+        self.label_intro = wx.StaticText(self, -1, _("Double-cliquez sur un rÃ¨glement pour l'affecter ou non au dÃ©pÃ´t."), style=wx.ALIGN_CENTER)
 
 
         self.label_date = wx.StaticText(self, -1, _("Date limite :"))
@@ -148,16 +148,16 @@ class Dialog(wx.Dialog):
             self.ctrl_mode.SetID(self.IDmode)
 
         self.label_tri = wx.StaticText(self, -1, "Tri :")
-        choices = ("NoLigne","ID saisie", "Date", "Mode de règlement", "Numero","Emetteur",
+        choices = ("NoLigne","ID saisie", "Date", "Mode de rÃ¨glement", "Numero","Emetteur",
          "NoFamille","Nom Famille", "Nom de payeur", "Montant",
-         "Compte", "Différé", "Observations")
+         "Compte", "DiffÃ©rÃ©", "Observations")
         self.ctrl_tri = wx.Choice(self, -1, choices = choices)
 
         self.label_ordre = wx.StaticText(self, -1, "Ordre :")
         self.ctrl_ordre = wx.Choice(self, -1, choices = ("Descendant", "Ascendant"))
         
         # Reglements disponibles
-        self.stbDispos = wx.StaticBox(self, -1, _("Règlements disponibles"))
+        self.stbDispos = wx.StaticBox(self, -1, _("RÃ¨glements disponibles"))
         kwd = {"inclus" : False,
                "sortable" : True,
                "style": wx.LC_REPORT|wx.SUNKEN_BORDER|wx.LC_HRULES|wx.LC_VRULES|wx.LB_MULTIPLE}
@@ -172,8 +172,8 @@ class Dialog(wx.Dialog):
         self.bouton_haut = wx.BitmapButton(self, -1, wx.Bitmap(Chemins.GetStaticPath(u"Images/16x16/Fleche_haut_rouge.png"), wx.BITMAP_TYPE_ANY))
         self.bouton_haut_tout = wx.BitmapButton(self, -1, wx.Bitmap(Chemins.GetStaticPath(u"Images/16x16/Fleche_double_haut_rouge.png"), wx.BITMAP_TYPE_ANY))
 
-        # Reglements du dépôt
-        self.stbDepot = wx.StaticBox(self, -1, _("Règlements du dépôt"))
+        # Reglements du dÃ©pÃ´t
+        self.stbDepot = wx.StaticBox(self, -1, _("RÃ¨glements du dÃ©pÃ´t"))
         kwd = {"inclus" : True,
                "style": wx.LC_REPORT|wx.SUNKEN_BORDER|wx.LC_HRULES|wx.LC_VRULES|wx.LB_MULTIPLE,
                "selectionPossible": True
@@ -202,26 +202,26 @@ class Dialog(wx.Dialog):
         self.Bind(wx.EVT_CHOICE, self.OnChoixTri, self.ctrl_tri)
         self.Bind(wx.EVT_CHOICE, self.OnChoixOrdre, self.ctrl_ordre)
 
-        # Initialisation des contrôles
+        # Initialisation des contrÃ´les
         self.OnChoixTri(None)
         self.OnChoixOrdre(None)
         self.MAJListes(tracks=self.tracks)
         self.ctrl_reglements_disponibles.SetFocus()
 
     def __set_properties(self):
-        self.SetTitle(_("Ajouter ou retirer des règlements"))
-        self.ctrl_compte.SetToolTip(wx.ToolTip(_("Sélectionnez un filtre de compte")))
-        self.ctrl_mode.SetToolTip(wx.ToolTip(_("Sélectionnez un filtre de mode de règlement")))
-        self.ctrl_tri.SetToolTip(wx.ToolTip(_("Sélectionnez le critère de tri")))
-        self.ctrl_ordre.SetToolTip(wx.ToolTip(_("Sélectionnez l'ordre de tri")))
-        self.bouton_bas_tout.SetToolTip(wx.ToolTip(_("Cliquez ici pour ajouter tous les règlements dans le dépôt")))
-        self.bouton_bas.SetToolTip(wx.ToolTip(_("Cliquez ici pour ajouter le règlement disponible selectionné dans le dépôt")))
+        self.SetTitle(_("Ajouter ou retirer des rÃ¨glements"))
+        self.ctrl_compte.SetToolTip(wx.ToolTip(_("SÃ©lectionnez un filtre de compte")))
+        self.ctrl_mode.SetToolTip(wx.ToolTip(_("SÃ©lectionnez un filtre de mode de rÃ¨glement")))
+        self.ctrl_tri.SetToolTip(wx.ToolTip(_("SÃ©lectionnez le critÃ¨re de tri")))
+        self.ctrl_ordre.SetToolTip(wx.ToolTip(_("SÃ©lectionnez l'ordre de tri")))
+        self.bouton_bas_tout.SetToolTip(wx.ToolTip(_("Cliquez ici pour ajouter tous les rÃ¨glements dans le dÃ©pÃ´t")))
+        self.bouton_bas.SetToolTip(wx.ToolTip(_("Cliquez ici pour ajouter le rÃ¨glement disponible selectionnÃ© dans le dÃ©pÃ´t")))
         self.bouton_bas_tout.SetMinSize((80, -1))
         self.bouton_bas.SetMinSize((150, -1))
         self.bouton_haut.SetMinSize((150, -1))
         self.bouton_haut_tout.SetMinSize((80, -1))
-        self.bouton_haut.SetToolTip(wx.ToolTip(_("Cliquez ici pour retirer le règlement sélectionné du dépôt")))
-        self.bouton_haut_tout.SetToolTip(wx.ToolTip(_("Cliquez ici pour retirer tous les règlements du dépôt")))
+        self.bouton_haut.SetToolTip(wx.ToolTip(_("Cliquez ici pour retirer le rÃ¨glement sÃ©lectionnÃ© du dÃ©pÃ´t")))
+        self.bouton_haut_tout.SetToolTip(wx.ToolTip(_("Cliquez ici pour retirer tous les rÃ¨glements du dÃ©pÃ´t")))
         self.bouton_aide.SetToolTip(wx.ToolTip(_("Cliquez ici pour obtenir de l'aide")))
         self.bouton_ok.SetToolTip(wx.ToolTip(_("Cliquez ici pour valider")))
         self.bouton_annuler.SetToolTip(wx.ToolTip(_("Cliquez ici pour annuler")))
@@ -236,7 +236,7 @@ class Dialog(wx.Dialog):
         grid_sizer_intro.AddGrowableCol(0)
         grid_sizer_base.Add(grid_sizer_intro, 1, wx.ALL|wx.EXPAND, 10)
         
-        # Règlements disponibles
+        # RÃ¨glements disponibles
         staticbox_reglements_disponibles = wx.StaticBoxSizer(self.stbDispos, wx.VERTICAL)
         grid_sizer_dispo = wx.FlexGridSizer(rows=2, cols=1, vgap=10, hgap=10)
         
@@ -280,7 +280,7 @@ class Dialog(wx.Dialog):
         grid_sizer_commandes.AddGrowableCol(5)
         grid_sizer_base.Add(grid_sizer_commandes, 1, wx.LEFT|wx.RIGHT|wx.EXPAND, 10)
         
-        # Règlements déposés
+        # RÃ¨glements dÃ©posÃ©s
         staticbox_reglements_depot = wx.StaticBoxSizer(self.stbDepot, wx.VERTICAL)
         staticbox_reglements_depot.Add(self.listviewAvecFooter2, 1, wx.ALL|wx.EXPAND, 5)
         grid_sizer_base.Add(staticbox_reglements_depot, 1, wx.LEFT|wx.RIGHT|wx.EXPAND, 10)
@@ -323,19 +323,19 @@ class Dialog(wx.Dialog):
     def MAJListes(self, tracks=None, selectionTrack=None, nextTrack=None):
         if tracks != None :
             self.tracks = tracks
-        # MAJ Liste règlements disponibles
+        # MAJ Liste rÃ¨glements disponibles
         date = self.ctrl_date.GetDate()
         IDcompte = self.ctrl_compte.GetID() 
         IDmode = self.ctrl_mode.GetID() 
         self.ctrl_reglements_disponibles.MAJ(self.tracks, selectionTrack=selectionTrack,
                                              nextTrack=nextTrack, IDcompte=IDcompte,
                                              IDmode=IDmode, date=date)
-        self.stbDispos.SetLabel(self.ctrl_reglements_disponibles.GetLabelListe(_("règlements disponibles")))
-        # MAJ Liste règlements du dépôt
+        self.stbDispos.SetLabel(self.ctrl_reglements_disponibles.GetLabelListe(_("rÃ¨glements disponibles")))
+        # MAJ Liste rÃ¨glements du dÃ©pÃ´t
         self.ctrl_reglements_disponibles.numColonneTri = self.ctrl_tri.GetSelection()
         self.ctrl_reglements_depot.numColonneTri = self.ctrl_ordre.GetSelection()
         self.ctrl_reglements_depot.MAJ(self.tracks, selectionTrack=selectionTrack, nextTrack=nextTrack)
-        self.stbDepot.SetLabel(self.ctrl_reglements_depot.GetLabelListe(_("règlements dans ce dépôt")))
+        self.stbDepot.SetLabel(self.ctrl_reglements_depot.GetLabelListe(_("rÃ¨glements dans ce dÃ©pÃ´t")))
     
     def DeplacerTout(self, inclus=True):
         listeTracks = []
@@ -379,14 +379,14 @@ class Dialog(wx.Dialog):
         self.ctrl_reglements_depot.Deplacer()
 
     def OnBoutonBasTout(self, event): 
-        dlg = wx.MessageDialog(self, _("Souhaitez-vous vraiment ajouter tous les règlements ?"), _("Confirmation"), wx.YES_NO|wx.NO_DEFAULT|wx.CANCEL|wx.ICON_EXCLAMATION)
+        dlg = wx.MessageDialog(self, _("Souhaitez-vous vraiment ajouter tous les rÃ¨glements ?"), _("Confirmation"), wx.YES_NO|wx.NO_DEFAULT|wx.CANCEL|wx.ICON_EXCLAMATION)
         reponse = dlg.ShowModal()
         dlg.Destroy()
         if reponse ==  wx.ID_YES :
             self.DeplacerTout(inclus=True)
 
     def OnBoutonHautTout(self, event):
-        dlg = wx.MessageDialog(self, _("Souhaitez-vous vraiment retirer tous les règlements ?"), _("Confirmation"), wx.YES_NO|wx.NO_DEFAULT|wx.CANCEL|wx.ICON_EXCLAMATION)
+        dlg = wx.MessageDialog(self, _("Souhaitez-vous vraiment retirer tous les rÃ¨glements ?"), _("Confirmation"), wx.YES_NO|wx.NO_DEFAULT|wx.CANCEL|wx.ICON_EXCLAMATION)
         reponse = dlg.ShowModal()
         dlg.Destroy()
         if reponse ==  wx.ID_YES :
@@ -397,21 +397,21 @@ class Dialog(wx.Dialog):
         UTILS_Aide.Aide("Gestiondesdpts")
 
     def OnBoutonOk(self, event): 
-        # Validation des règlements sélectionnés
+        # Validation des rÃ¨glements sÃ©lectionnÃ©s
         tracks_differes = []
         for track in self.tracks :
             if track.inclus == True :
-                # Création d'un label pour ce règlement en cas de message à afficher
-                label = _("Règlement ID%d du %s payé en %s par %s") % (track.IDreglement, DateEngFr(str(track.date)), track.nom_mode, track.nom_payeur)
+                # CrÃ©ation d'un label pour ce rÃ¨glement en cas de message Ã  afficher
+                label = _("RÃ¨glement ID%d du %s payÃ© en %s par %s") % (track.IDreglement, DateEngFr(str(track.date)), track.nom_mode, track.nom_payeur)
                 
-                # Vérifie si pas de règlement en attente
+                # VÃ©rifie si pas de rÃ¨glement en attente
                 if track.encaissement_attente == True :
-                    dlg = wx.MessageDialog(self, _("Vous avez sélectionné le règlement suivant alors qu'il a été saisi avec l'option 'Encaissement en attente' :\n\n> %s\n\nIl vous est donc impossible de l'inclure dans ce dépôt !") % label, _("Règlement en attente"), wx.OK | wx.ICON_ERROR)
+                    dlg = wx.MessageDialog(self, _("Vous avez sÃ©lectionnÃ© le rÃ¨glement suivant alors qu'il a Ã©tÃ© saisi avec l'option 'Encaissement en attente' :\n\n> %s\n\nIl vous est donc impossible de l'inclure dans ce dÃ©pÃ´t !") % label, _("RÃ¨glement en attente"), wx.OK | wx.ICON_ERROR)
                     dlg.ShowModal()
                     dlg.Destroy()
                     return False
                     
-                # Vérifie si règlement différé
+                # VÃ©rifie si rÃ¨glement diffÃ©rÃ©
                 if track.date_differe != None :
                     if track.date_differe > datetime.date.today() :
                         tracks_differes.append(track)
@@ -420,9 +420,9 @@ class Dialog(wx.Dialog):
         if len(tracks_differes) > 0 :
             detail = []
             for track in tracks_differes:
-                detail.append(_("Règlement ID%d du %s payé en %s par %s") % (track.IDreglement, DateEngFr(str(track.date)), track.nom_mode, track.nom_payeur))
-            introduction = _("Vous avez sélectionné des règlements alors qu'ils comportent une date d'encaissement différé supérieure à la date du jour :")
-            conclusion = _("Souhaitez-vous tout de même les inclure dans ce dépôt ?")
+                detail.append(_("RÃ¨glement ID%d du %s payÃ© en %s par %s") % (track.IDreglement, DateEngFr(str(track.date)), track.nom_mode, track.nom_payeur))
+            introduction = _("Vous avez sÃ©lectionnÃ© des rÃ¨glements alors qu'ils comportent une date d'encaissement diffÃ©rÃ© supÃ©rieure Ã  la date du jour :")
+            conclusion = _("Souhaitez-vous tout de mÃªme les inclure dans ce dÃ©pÃ´t ?")
             dlg = DLG_Messagebox.Dialog(self, titre=_("Avertissement"), introduction=introduction, detail=u"\n".join(detail), conclusion=conclusion, icone=wx.ICON_EXCLAMATION, boutons=[_("Oui"), _("Non"), _("Annuler")])
             reponse = dlg.ShowModal()
             dlg.Destroy()

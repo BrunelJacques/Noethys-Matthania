@@ -1,9 +1,9 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
 # Application :    Noethys, Matthania
 # Auteur:           Ivan LUCAS, JB, Jacques Brunel
-# Gestion de la table matTarifs dÈfinissant les affectation des tarifs aux camps
+# Gestion de la table matTarifs d√©finissant les affectation des tarifs aux camps
 #------------------------------------------------------------------------
 
 from Utils.UTILS_Traduction import _
@@ -61,15 +61,15 @@ class ListView(FastObjectListView):
         self.useExpansionColumn = True
         definitionColonnes = [
             ColumnDefn(_("Effectif"), "left", 70, "effectif", typeDonnee="texte"),
-            ColumnDefn(_("ActivitÈ"), "left", 200, "activite", typeDonnee="texte"),
+            ColumnDefn(_("Activit√©"), "left", 200, "activite", typeDonnee="texte"),
             ColumnDefn(_("Groupe"), 'left', 150,"groupe", typeDonnee="texte"),
-            ColumnDefn(_("CatÈgorie"), 'left', 100,"categorie", typeDonnee="texte"),
+            ColumnDefn(_("Cat√©gorie"), 'left', 100,"categorie", typeDonnee="texte"),
             ColumnDefn(_("AbregeGrp"), 'left', 80,"abregeGrp", typeDonnee="texte"),
             ColumnDefn(_("DateFinCamp"), 'left', 80,"dateFin", typeDonnee="texte"),
-            ColumnDefn(_("TarifAffectÈ"), 'left', 100, "tarif", typeDonnee="texte",isSpaceFilling = True),
+            ColumnDefn(_("TarifAffect√©"), 'left', 100, "tarif", typeDonnee="texte",isSpaceFilling = True),
             ]
         self.SetColumns(definitionColonnes)
-        self.SetEmptyListMsg(_("Aucune affectation ‡ dÈfinir"))
+        self.SetEmptyListMsg(_("Aucune affectation √† d√©finir"))
         self.SetEmptyListMsgFont(wx.FFont(11, wx.DEFAULT, faceName="Tekton"))
         self.SetSortColumn(self.columns[0])
         self.CreateCheckStateColumn()
@@ -84,13 +84,13 @@ class ListView(FastObjectListView):
         #fin InitObjectListView
 
     def AppelDonnees(self):
-        """ RÈcupÈration des donnÈes sous forme liste de dictionnaires"""
+        """ R√©cup√©ration des donn√©es sous forme liste de dictionnaires"""
         donnees= []
         DB = GestionDB.DB()
         if hasattr(self.parent,"ctrl_annee"):
             debut = self.parent.ctrl_annee.GetValue()+"-01-01"
         else: debut = "2022-01-01"
-        # constitution de toutes les lignes:  activitÈs-groupes-catTarif dans un dictionnaire
+        # constitution de toutes les lignes:  activit√©s-groupes-catTarif dans un dictionnaire
         req = """
                 SELECT activites.IDactivite, groupes.IDgroupe, categories_tarifs.IDcategorie_tarif, 
                         activites.nom, groupes.nom, categories_tarifs.nom, groupes.abrege, activites.date_fin, "-",
@@ -105,7 +105,7 @@ class ListView(FastObjectListView):
         if retour != "ok" : DB.AfficheErr(self,retour)
         recordset = DB.ResultatReq()
         ddDonnees = {}
-        # Transposition des donnÈes SQL dans le dict avec les noms de champs utilisÈs en track
+        # Transposition des donn√©es SQL dans le dict avec les noms de champs utilis√©s en track
         for item in recordset :
             dDonnees = {}
             i = 0
@@ -115,7 +115,7 @@ class ListView(FastObjectListView):
             cle = item[:3]
             ddDonnees[cle] = dDonnees
 
-        # prÈalimenter les tarifs dÈj‡ affectÈs
+        # pr√©alimenter les tarifs d√©j√† affect√©s
         req = """
                 SELECT activites.IDactivite, groupes.IDgroupe, categories_tarifs.IDcategorie_tarif, 
                         matTarifs.trfCodeTarif, groupes.campeur, categories_tarifs.campeur
@@ -135,7 +135,7 @@ class ListView(FastObjectListView):
             cle = item[:3]
             ddDonnees[cle]["tarif"] = item[3]
 
-        #Transpose les donnÈes de type listes avec clÈs en objets tracks avec attributs pour OLV
+        #Transpose les donn√©es de type listes avec cl√©s en objets tracks avec attributs pour OLV
         listeListeView = []
         for cle, dDonnees in list(ddDonnees.items()):
             track = Track(dDonnees)
@@ -179,7 +179,7 @@ class ListView(FastObjectListView):
         else:
             noSelection = False
             #ID = self.Selection()[0].Code
-        # CrÈation du menu contextuel
+        # Cr√©ation du menu contextuel
         menuPop = wx.Menu()
 
         """
@@ -212,7 +212,7 @@ class ListView(FastObjectListView):
         menuPop.AppendSeparator()
     
         # Item Apercu avant impression
-        item = wx.MenuItem(menuPop, 40, _("AperÁu avant impression"))
+        item = wx.MenuItem(menuPop, 40, _("Aper√ßu avant impression"))
         bmp = wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Apercu.png"), wx.BITMAP_TYPE_PNG)
         item.SetBitmap(bmp)
         menuPop.Append(item)

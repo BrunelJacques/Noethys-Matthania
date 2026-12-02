@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
 # Application :    Noethys, Matthania
 # Site internet :  www.noethys.com
@@ -28,7 +28,7 @@ from Ctrl import CTRL_Bouton_image
 from Utils import UTILS_Utilisateurs
 from Utils import UTILS_Config
 
-SYMBOLE = UTILS_Config.GetParametre("monnaie_symbole", "¤")
+SYMBOLE = UTILS_Config.GetParametre("monnaie_symbole", "â‚¬")
 
 class Hyperlien(Hyperlink.HyperLinkCtrl):
     def __init__(self, parent, id=-1, label="", infobulle="", URL="", listeChoix=[], indexChoixDefaut=None, champFiltre="", labelDefaut="", size=(-1, -1), pos=(0, 0)):
@@ -147,14 +147,14 @@ class Dialog(wx.Dialog):
         self.IDpayeur = IDpayeur
         self.ctrl_bandeau = CTRL_Bandeau.Bandeau(self, titre=self.titre, texte=intro,  hauteurHtml=15, nomImage="Images/22x22/Smiley_nul.png")
 
-        # OL Pièces facturées
+        # OL PiÃ¨ces facturÃ©es
         self.stbFactures = wx.StaticBox(self, -1, _("Factures de l'exercice"))
         self.ctrl_factures = PnlFactures(self.stbFactures,self.IDpayeur)
         self.ctrl_factures.SetMinSize((-1, 80))
         self.ctrl_factures.olv_piecesFiltrees.DB = self.DB
 
         # OL Pieces
-        self.stbPieces = wx.StaticBox(self, -1, _("Pieces non facturées"))
+        self.stbPieces = wx.StaticBox(self, -1, _("Pieces non facturÃ©es"))
         self.listviewAvecFooter = OL_FacturationPieces.ListviewAvecFooter(self.stbPieces, kwargs={"IDpayeur" : IDpayeur,
                                                                                         "factures" : False,
                                                                                         "parent" : self})
@@ -164,11 +164,11 @@ class Dialog(wx.Dialog):
         self.ctrl_recherche = OL_FacturationPieces.CTRL_Outils(self.stbPieces, listview=self.olv_piecesFiltrees, afficherCocher=True)
         self.ctrl_recherche.SetBackgroundColour((255, 255, 255))
 
-        # Commandes boutons à droite Haut
+        # Commandes boutons Ã  droite Haut
         self.bouton_imprimerFact = wx.BitmapButton(self.stbFactures, -1, wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Imprimante.png"), wx.BITMAP_TYPE_ANY))
         self.bouton_mailerFact = wx.BitmapButton(self.stbFactures, -1, wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Emails_exp.png"), wx.BITMAP_TYPE_ANY))
         self.bouton_supprimerFact = wx.BitmapButton(self.stbFactures, -1, wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Supprimer.png"), wx.BITMAP_TYPE_ANY))
-        # Commandes boutons à droite Bas
+        # Commandes boutons Ã  droite Bas
         self.bouton_monter = wx.BitmapButton(self.stbPieces, -1, wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Fleche_haut.png"), wx.BITMAP_TYPE_ANY))
         self.bouton_descendre = wx.BitmapButton(self.stbPieces, -1, wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Fleche_bas.png"), wx.BITMAP_TYPE_ANY))
         self.bouton_supprimer = wx.BitmapButton(self.stbPieces, -1, wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Supprimer.png"), wx.BITMAP_TYPE_ANY))
@@ -204,19 +204,19 @@ class Dialog(wx.Dialog):
         self.Bind(wx.EVT_BUTTON, self.OnBoutonModif, self.bouton_modif)
         self.Bind(wx.EVT_BUTTON, self.OnBoutonAnnuler, self.bouton_annuler)
 
-        # Propriétés
+        # PropriÃ©tÃ©s
         self.bouton_imprimerFact.SetToolTip(_("Cliquez ici pour imprimer les factures"))
         self.bouton_mailerFact.SetToolTip(_("Cliquez ici pour envoyer par mail les factures"))
-        self.bouton_supprimerFact.SetToolTip(_("Cliquez ici pour supprimer la facture selectionnée"))
-        self.bouton_monter.SetToolTip(_("Cliquez ici pour monter la pièce sélectionnée d'un niveau"))
-        self.bouton_descendre.SetToolTip(_("Cliquez ici pour descendre la pièce sélectionnée d'un niveau"))
-        self.bouton_supprimer.SetToolTip(_("Cliquez ici pour supprimer la piece sélectionnée"))
+        self.bouton_supprimerFact.SetToolTip(_("Cliquez ici pour supprimer la facture selectionnÃ©e"))
+        self.bouton_monter.SetToolTip(_("Cliquez ici pour monter la piÃ¨ce sÃ©lectionnÃ©e d'un niveau"))
+        self.bouton_descendre.SetToolTip(_("Cliquez ici pour descendre la piÃ¨ce sÃ©lectionnÃ©e d'un niveau"))
+        self.bouton_supprimer.SetToolTip(_("Cliquez ici pour supprimer la piece sÃ©lectionnÃ©e"))
         self.bouton_imprimerDev.SetToolTip(_("Cliquez ici pour imprimer les devis"))
         self.bouton_mailerDev.SetToolTip(_("Cliquez ici pour envoyer par mail les devis"))
-        self.bouton_ok.SetToolTip(_("Facturer en une seule facture, les pièces devis cochées"))
-        self.bouton_devis.SetToolTip(_("Imprimer toutes les pièces cochées y compris factures"))
-        self.bouton_modif.SetToolTip(_("Modifier la nature des pièces devis cochées"))
-        self.olv_piecesFiltrees.SetToolTip(_("DéCochez les pièces que vous ne voulez pas ensemble"))
+        self.bouton_ok.SetToolTip(_("Facturer en une seule facture, les piÃ¨ces devis cochÃ©es"))
+        self.bouton_devis.SetToolTip(_("Imprimer toutes les piÃ¨ces cochÃ©es y compris factures"))
+        self.bouton_modif.SetToolTip(_("Modifier la nature des piÃ¨ces devis cochÃ©es"))
+        self.olv_piecesFiltrees.SetToolTip(_("DÃ©Cochez les piÃ¨ces que vous ne voulez pas ensemble"))
 
     def __do_layout(self):
         # Layout
@@ -291,7 +291,7 @@ class Dialog(wx.Dialog):
         self.ctrl_factures.olv_piecesFiltrees.EnvoyerEmail(None)
 
     def OnBoutonSupprimerFact(self, event):
-        # Supprime les pièces facturées
+        # Supprime les piÃ¨ces facturÃ©es
         droitModif = UTILS_Utilisateurs.VerificationDroitsUtilisateurActuel("facturation_factures", "creer")
         if droitModif:
             self.ctrl_factures.olv_piecesFiltrees.Supprimer(None)
@@ -364,15 +364,15 @@ class Dialog(wx.Dialog):
         self.olv_piecesFiltrees.EnvoyerEmail(None)
 
     def OnBoutonSupprimer(self, event):
-        # Supprime les pièces non facturées
+        # Supprime les piÃ¨ces non facturÃ©es
         droitModif = UTILS_Utilisateurs.VerificationDroitsUtilisateurActuel("individus_inscriptions", "modifier")
         if droitModif:
             ret = self.olv_piecesFiltrees.Supprimer(None)
             if ret == wx.OK:
                 objects = self.olv_piecesFiltrees.GetObjects()
                 if not self.VerifierFamille(objects):
-                    wx.MessageBox("Il vous faut retourner dans 'Famille' pour réinitialiser les réductions !",
-                                    titre="Après cette suppression")
+                    wx.MessageBox("Il vous faut retourner dans 'Famille' pour rÃ©initialiser les rÃ©ductions !",
+                                    titre="AprÃ¨s cette suppression")
             self.Refresh()
         else:
             GestionDB.MessageBox(self, "Vous ne disposez pas des droits 'individus_inscriptions' 'modifier' !", titre = "Utilisateur Noethys")
@@ -384,11 +384,11 @@ class Dialog(wx.Dialog):
             noSelection = False
             ID = self.olv_piecesFiltrees.GetSelectedObjects()[0].IDnumPiece
                 
-        # Création du menu contextuel
+        # CrÃ©ation du menu contextuel
         menuPop = wx.Menu()
         
         # Item Apercu avant impression
-        item = wx.MenuItem(menuPop, 20, _("Aperçu avant impression"))
+        item = wx.MenuItem(menuPop, 20, _("AperÃ§u avant impression"))
         bmp = wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Apercu.png"), wx.BITMAP_TYPE_PNG)
         item.SetBitmap(bmp)
         menuPop.Append(item)
@@ -411,7 +411,7 @@ class Dialog(wx.Dialog):
         self.olv_piecesFiltrees.Imprimer(None)
 
     def Facturer(self,IDpayeur,objects):
-        # Création d'une facture avec toutes les pièces cochées
+        # CrÃ©ation d'une facture avec toutes les piÃ¨ces cochÃ©es
         lstIDpieces = []
         for obj in objects:
             listeChamps = GestionInscription.StandardiseNomsChamps(self.olv_piecesFiltrees.listeChamps)
@@ -425,10 +425,10 @@ class Dialog(wx.Dialog):
             if not ret:
                 wx.MessageBox("Abandon de la facturation","Echec")
 
-    def OnBoutonOK(self,event): # Facturation des pièces
+    def OnBoutonOK(self,event): # Facturation des piÃ¨ces
         objects = self.olv_piecesFiltrees.GetCheckedObjects()
         if len(objects) == 0:
-            GestionDB.MessageBox(self,"Vous n'avez coché aucune ligne ! ",titre="Continuation impossible")
+            GestionDB.MessageBox(self,"Vous n'avez cochÃ© aucune ligne ! ",titre="Continuation impossible")
             return
         if not self.VerifierFamille(objects):
             return
@@ -438,7 +438,7 @@ class Dialog(wx.Dialog):
         #fin OnBoutonOK
 
     def GetPieceFamille(self,annee):
-        # return liste d'objets track de pièces niveau famille
+        # return liste d'objets track de piÃ¨ces niveau famille
         fGest = GestionInscription.Forfaits(self, DB=self.DB)
         ldPiece = fGest.GetPieceModif999(self,self.IDpayeur,annee)
         return  [OL_FacturationPieces.Track(x) for x in ldPiece]
@@ -451,7 +451,7 @@ class Dialog(wx.Dialog):
         return ok
 
     def VerifierFamille(self,objects):
-        # Recherche de l'année des pièces devant migrer
+        # Recherche de l'annÃ©e des piÃ¨ces devant migrer
         lstActivites = []
         lstAnnees = []
         dictDonnees = {}
@@ -461,7 +461,7 @@ class Dialog(wx.Dialog):
             if track.IDactivite in lstActivites:
                 continue
             IDfamille = track.IDcompte_payeur
-            # Les pieces niveau familles n'ont pas IDactivite, mais IDinscription est l'année
+            # Les pieces niveau familles n'ont pas IDactivite, mais IDinscription est l'annÃ©e
             if not track.IDactivite:
                 dte = datetime.date(track.IDinscription,1,1)
             else:
@@ -486,7 +486,7 @@ class Dialog(wx.Dialog):
             lstAnomalies = dlg.TestReprise()
             if lstAnomalies:
                 ok = False
-                mess = "Anomalies dans la pièce 'Niveau famille'\n\n"
+                mess = "Anomalies dans la piÃ¨ce 'Niveau famille'\n\n"
                 for txt in lstAnomalies:
                     mess += txt +"\n"
                 mess += "\nVoulez vous consulter ou modifier une proposition de correction?"
@@ -495,7 +495,7 @@ class Dialog(wx.Dialog):
                     ret = dlg.ShowModal()
                 if ret in (wx.ID_OK,):
                     ok = True
-                    # Ajout la pièce niveau famille à la liste si elle n'y était pas
+                    # Ajout la piÃ¨ce niveau famille Ã  la liste si elle n'y Ã©tait pas
                     lstPiece999 = self.GetPieceFamille(annee)
                     for piece in lstPiece999:
                         if not self.Is999inObjects(piece,objects):
@@ -505,7 +505,7 @@ class Dialog(wx.Dialog):
                 break
         if dlg:
             dlg.Destroy()
-        # Mise à jour de l'affichage
+        # Mise Ã  jour de l'affichage
         self.MAJ()
         return okfin
 
@@ -516,7 +516,7 @@ class Dialog(wx.Dialog):
         self.Refresh()
 
     def ValidationData(self):
-        """ Return True si les données sont valides et pretes à être sauvegardées """
+        """ Return True si les donnÃ©es sont valides et pretes Ã  Ãªtre sauvegardÃ©es """
         return True
     
     def Sauvegarde(self):

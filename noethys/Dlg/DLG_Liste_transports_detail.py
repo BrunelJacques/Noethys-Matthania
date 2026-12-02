@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
 # Application :    Noethys, Matthania
 # Site internet :  www.noethys.com
@@ -62,7 +62,7 @@ class Panel(wx.Panel):
         self.label_individu = wx.StaticText(self, -1, _("Individu :"))
         self.ctrl_individu = CTRL_Filtre(self, labelDefaut=_("Tous les individus"))
         
-        self.label_depart = wx.StaticText(self, -1, _("Départ :"))
+        self.label_depart = wx.StaticText(self, -1, _("DÃ©part :"))
         self.ctrl_depart_date = CTRL_Filtre(self, labelDefaut=_("Toutes les dates"))
         self.ctrl_futur = wx.CheckBox(self, 1, "Futur ")
         self.ctrl_futur.SetValue(True)
@@ -70,7 +70,7 @@ class Panel(wx.Panel):
         self.label_transport = wx.StaticText(self, -1, _("Transport :"))
         self.ctrl_transport = CTRL_Filtre(self, labelDefaut=_("Tous les transports"))
 
-        self.label_arrivee = wx.StaticText(self, -1, _("Arrivée :"))
+        self.label_arrivee = wx.StaticText(self, -1, _("ArrivÃ©e :"))
         self.ctrl_arrivee_date = CTRL_Filtre(self, labelDefaut=_("Toutes les dates"))
         self.ctrl_arrivee_lieu = CTRL_Filtre(self, labelDefaut=_("Tous les lieux"))
         
@@ -100,19 +100,19 @@ class Panel(wx.Panel):
         self.Bind(wx.EVT_CHECKBOX, self.OnChoixFiltre, self.ctrl_futur)
 
 
-        # Init contrôles
+        # Init contrÃ´les
         self.MAJ() 
         
     def __set_properties(self):
         self.ctrl_individu.SetToolTip(_("Filtrer par individu"))
-        self.ctrl_depart_date.SetToolTip(_("Filtrer par date de départ"))
-        self.ctrl_futur.SetToolTip(_("Décochez pour voir toutes les dates, cochez pour limiter aux dates futures. "))
-        self.ctrl_depart_lieu.SetToolTip(_("Filtrer par lieu de départ"))
-        self.ctrl_arrivee_date.SetToolTip(_("Filtrer par date d'arrivée"))
-        self.ctrl_arrivee_lieu.SetToolTip(_("Filtrer par lieu d'arrivée"))
-        self.bouton_modifier.SetToolTip(_("Modifier le transport sélectionné dans la liste"))
-        self.bouton_supprimer.SetToolTip(_("Supprimer le transport sélectionné dans la liste"))
-        self.bouton_apercu.SetToolTip(_("Afficher un aperçu avant impression de la liste"))
+        self.ctrl_depart_date.SetToolTip(_("Filtrer par date de dÃ©part"))
+        self.ctrl_futur.SetToolTip(_("DÃ©cochez pour voir toutes les dates, cochez pour limiter aux dates futures. "))
+        self.ctrl_depart_lieu.SetToolTip(_("Filtrer par lieu de dÃ©part"))
+        self.ctrl_arrivee_date.SetToolTip(_("Filtrer par date d'arrivÃ©e"))
+        self.ctrl_arrivee_lieu.SetToolTip(_("Filtrer par lieu d'arrivÃ©e"))
+        self.bouton_modifier.SetToolTip(_("Modifier le transport sÃ©lectionnÃ© dans la liste"))
+        self.bouton_supprimer.SetToolTip(_("Supprimer le transport sÃ©lectionnÃ© dans la liste"))
+        self.bouton_apercu.SetToolTip(_("Afficher un aperÃ§u avant impression de la liste"))
         self.bouton_imprimer.SetToolTip(_("Imprimer la liste"))
         self.bouton_export_excel.SetToolTip(_("Exporter la liste au format Excel"))
         self.bouton_export_texte.SetToolTip(_("Exporter la liste au format Texte"))
@@ -226,7 +226,7 @@ class Panel(wx.Panel):
         listeArriveeHeure = sorted(listeArriveeHeure, key=operator.itemgetter(0))
         listeArriveeLieu = sorted(listeArriveeLieu, key=operator.itemgetter(1))
         
-        # MAJ des contrôles
+        # MAJ des contrÃ´les
         self.ctrl_individu.SetDonnees(listeIndividu) 
         self.ctrl_transport.SetDonnees(listeTransport) 
         self.ctrl_depart_date.SetDonnees(listeDepartDate)
@@ -277,8 +277,8 @@ class Dialog(wx.Dialog):
         wx.Dialog.__init__(self, parent, -1, style=wx.DEFAULT_DIALOG_STYLE|wx.RESIZE_BORDER|wx.MAXIMIZE_BOX|wx.MINIMIZE_BOX)
         self.parent = parent
         
-        intro = _("Utilisez les filtres pour afficher les transports souhaités et imprimer ou exportez la liste affichée.")
-        titre = _("DLG_Liste_transports_detail: Liste détaillée des transports ")
+        intro = _("Utilisez les filtres pour afficher les transports souhaitÃ©s et imprimer ou exportez la liste affichÃ©e.")
+        titre = _("DLG_Liste_transports_detail: Liste dÃ©taillÃ©e des transports ")
         self.SetTitle(titre)
         self.ctrl_bandeau = CTRL_Bandeau.Bandeau(self, titre=titre, texte=intro, hauteurHtml=30, nomImage="Images/32x32/Transport.png")
         

@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
 # Application :    Noethys, Matthania
 # Auteur:          Ivan LUCAS, JB
@@ -12,9 +12,9 @@ import time
 import wx
 
 LISTE_JOURS = ("Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi", "Dimanche")
-LISTE_MOIS = ("janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre")
+LISTE_MOIS = ("janvier", "fÃ©vrier", "mars", "avril", "mai", "juin", "juillet", "aoÃ»t", "septembre", "octobre", "novembre", "dÃ©cembre")
 LISTE_JOURS_ABREGES = ("Lun.", "Mar.", "Mer.", "Jeu.", "Ven.", "Sam.", "Dim.")
-LISTE_MOIS_ABREGES = ("janv.", "fév.", "mars", "avril", "mai", "juin", "juil.", "août", "sept.", "oct", "nov.", "déc.")
+LISTE_MOIS_ABREGES = ("janv.", "fÃ©v.", "mars", "avril", "mai", "juin", "juil.", "aoÃ»t", "sept.", "oct", "nov.", "dÃ©c.")
 
 # Conversion date
 def ConvertDateWXenDate(datewx=None):
@@ -68,7 +68,7 @@ def DateDDEnDateEng(datedd):
     return aaaa+'-'+mm+'-'+jj
 
 def DateComplete(dateDD, abrege=True):
-    """ Transforme une date DD en date complète : Ex : lundi 15 janvier 2008 """
+    """ Transforme une date DD en date complÃ¨te : Ex : lundi 15 janvier 2008 """
     if not dateDD : return ""
     if abrege == False :
         listeJours, listeMois = LISTE_JOURS, LISTE_MOIS
@@ -147,7 +147,7 @@ def DatetimeTimeEnStr(heure, separateur="h"):
 
 # Autres fonctions date ou deltatime
 def PeriodeComplete(mois, annee):
-    listeMois = ("Janvier", "Février", "Mars", "Avril", "Mai", "Juin", "Juillet", "Août", "Septembre", "Octobre", "Novembre", "Décembre")
+    listeMois = ("Janvier", "FÃ©vrier", "Mars", "Avril", "Mai", "Juin", "Juillet", "AoÃ»t", "Septembre", "Octobre", "Novembre", "DÃ©cembre")
     periodeComplete = "%s %d" % (listeMois[mois-1], annee)
     return periodeComplete
 
@@ -161,25 +161,25 @@ def CalculeAge(dateReference=None, date_naiss=None):
     return age
 
 def DeltaEnHeures(valeur=datetime.timedelta(0)):
-    """ Convertit une durée timedelta en nombre d'heures"""
+    """ Convertit une durÃ©e timedelta en nombre d'heures"""
     return (valeur.days*24) + (valeur.seconds/3600.0)
 
 def FloatEnDelta(valeur=10.50):
-    """ Convertit une valeur décimale en timedelta """
+    """ Convertit une valeur dÃ©cimale en timedelta """
     return datetime.timedelta(hours=valeur)
 
 def DeltaEnFloat(valeur=datetime.timedelta(0)):
-    """ Convertit une valeur décimale en timedelta """
+    """ Convertit une valeur dÃ©cimale en timedelta """
     return (valeur.days*24) + (valeur.seconds/3600.0)
 
 def SoustractionHeures(heure_max, heure_min):
-    """ Effectue l'opération heure_max - heure_min. Renvoi un timedelta """
+    """ Effectue l'opÃ©ration heure_max - heure_min. Renvoi un timedelta """
     if type(heure_max) != datetime.timedelta : heure_max = datetime.timedelta(hours=heure_max.hour, minutes=heure_max.minute)
     if type(heure_min) != datetime.timedelta : heure_min =  datetime.timedelta(hours=heure_min.hour, minutes=heure_min.minute)
     return heure_max - heure_min
 
 def AdditionHeures(heure1, heure2):
-    """ Effectue l'opération heure_max - heure_min. Renvoi un timedelta """
+    """ Effectue l'opÃ©ration heure_max - heure_min. Renvoi un timedelta """
     if type(heure1) != datetime.timedelta : heure1 = datetime.timedelta(hours=heure1.hour, minutes=heure1.minute)
     if type(heure2) != datetime.timedelta : heure2 =  datetime.timedelta(hours=heure2.hour, minutes=heure2.minute)
     return heure1 + heure2

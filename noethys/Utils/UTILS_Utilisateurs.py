@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
 # Application :    Noethys, Matthania
 # Site internet :  www.noethys.com
@@ -15,7 +15,7 @@ from hashlib import sha256
 import GestionDB
 
 def GetListeUtilisateurs(nomFichier=""):
-    """ Récupère la liste des utilisateurs et de leurs droits """
+    """ RÃ©cupÃ¨re la liste des utilisateurs et de leurs droits """
     if nomFichier:
         DB = GestionDB.DB(nomFichier=nomFichier)
     else:
@@ -88,7 +88,7 @@ def GetListeUtilisateurs(nomFichier=""):
     return listeUtilisateurs
 
 def VerificationDroits(dictUtilisateur=None, categorie="", action="", IDactivite=""):
-    """ Vérifie si un utilisateur peut accéder à une action """
+    """ VÃ©rifie si un utilisateur peut accÃ©der Ã  une action """
     if dictUtilisateur == None or ("droits" in dictUtilisateur) == False :
         return True
     
@@ -140,7 +140,7 @@ def VerificationDroitsUtilisateurActuel(categorie="", action="", IDactivite="", 
     except :
         nomWindow = None
     if nomWindow == "general" : 
-        # Si la frame 'General' est chargée, on y récupère le dict de config
+        # Si la frame 'General' est chargÃ©e, on y rÃ©cupÃ¨re le dict de config
         dictUtilisateur = topWindow.dictUtilisateur
         resultat = VerificationDroits(dictUtilisateur, categorie, action, IDactivite)
         if resultat == False and afficheMessage == True :
@@ -155,7 +155,7 @@ def IsAdmin(afficheMessage=True):
     except :
         nomWindow = None
     if nomWindow == "general" :
-        # Si la frame 'General' est chargée, on y récupère le dict de config
+        # Si la frame 'General' est chargÃ©e, on y rÃ©cupÃ¨re le dict de config
         dictUtilisateur = topWindow.dictUtilisateur
         if dictUtilisateur:
             resultat = dictUtilisateur["profil"] == "administrateur"
@@ -167,8 +167,8 @@ def IsAdmin(afficheMessage=True):
 def AfficheDLGInterdiction():
     import wx.lib.dialogs as dialogs
     image = wx.Bitmap(Chemins.GetStaticPath("Images/32x32/Droits.png"), wx.BITMAP_TYPE_ANY)
-    dlg = dialogs.MultiMessageDialog(None, _("Votre profil utilisateur ne vous permet pas d'accéder à cette fonctionnalité !"),
-                                     caption=_("Accès non autorisé"), style=wx.ICON_ERROR | wx.OK, icon=image,
+    dlg = dialogs.MultiMessageDialog(None, _("Votre profil utilisateur ne vous permet pas d'accÃ©der Ã  cette fonctionnalitÃ© !"),
+                                     caption=_("AccÃ¨s non autorisÃ©"), style=wx.ICON_ERROR | wx.OK, icon=image,
                                      btnLabels={wx.ID_OK : _("Ok")})
     dlg.ShowModal() 
     dlg.Destroy() 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #-----------------------------------------------------------
 # Application :    Noethys Matthania pour saisies montants nuls
 # Site internet :  www.noethys.com
@@ -22,7 +22,7 @@ from Utils.UTILS_Dates import  DateEngEnDateDD, DateComplete
 from Utils.UTILS_Decimal import FloatToDecimal as Ftd
 
 from Utils import UTILS_Config
-SYMBOLE = UTILS_Config.GetParametre("monnaie_symbole", "¤")
+SYMBOLE = UTILS_Config.GetParametre("monnaie_symbole", "â‚¬")
 
 import GestionDB
 from Ctrl import CTRL_Saisie_euros
@@ -39,7 +39,7 @@ COULEUR_TOTAL = (0, 238, 0)
             
 
 def PeriodeComplete(mois, annee):
-    listeMois = (_("Janvier"), _("Février"), _("Mars"), _("Avril"), _("Mai"), _("Juin"), _("Juillet"), _("Août"), _("Septembre"), _("Octobre"), _("Novembre"), _("Décembre"))
+    listeMois = (_("Janvier"), _("FÃ©vrier"), _("Mars"), _("Avril"), _("Mai"), _("Juin"), _("Juillet"), _("AoÃ»t"), _("Septembre"), _("Octobre"), _("Novembre"), _("DÃ©cembre"))
     periodeComplete = "%s %d" % (listeMois[mois-1], annee)
     return periodeComplete
 
@@ -78,12 +78,12 @@ class Ligne_regroupement(object):
         hauteurLigne = 20
         grid.SetRowSize(numLigne, hauteurLigne)
 
-        # Attributs communes à toutes les colonnes
+        # Attributs communes Ã  toutes les colonnes
         for numColonne in range(0, 8) :
             self.grid.SetCellBackgroundColour(self.numLigne, numColonne, COULEUR_FOND_REGROUPEMENT)
             self.grid.SetReadOnly(self.numLigne, numColonne, True)
 
-        # Case à cocher
+        # Case Ã  cocher
         numColonne = 0
         self.grid.SetCellRenderer(self.numLigne, numColonne, gridlib.GridCellBoolRenderer())
 
@@ -101,7 +101,7 @@ class Ligne_regroupement(object):
         font.SetPointSize(8)
         self.grid.SetCellFont(self.numLigne, numColonne, font)
 
-        # Montant déjà ventilé
+        # Montant dÃ©jÃ  ventilÃ©
         numColonne = 6
         self.grid.SetCellRenderer(self.numLigne, numColonne, RendererCaseMontant())
         font = self.grid.GetFont() 
@@ -140,7 +140,7 @@ class Ligne_regroupement(object):
     def SetEtat(self, etat=False, majTotaux=True):
         self.grid.SetCellValue(self.numLigne, 0, str(int(etat)))
 
-        # Coche ou décoche les prestations du groupe
+        # Coche ou dÃ©coche les prestations du groupe
         for ligne in self.listeLignesPrestations :
             ligne.SetEtat(etat, majTotaux=False)
         
@@ -156,7 +156,7 @@ class Ligne_prestation(object):
         self.grid = grid
         self.type_ligne = "prestation"
 
-        # Récupération des données
+        # RÃ©cupÃ©ration des donnÃ©es
         self.IDprestation = donnees["IDprestation"]
         self.IDcompte_payeur = donnees["IDcompte_payeur"]
         self.date = donnees["date"]
@@ -175,13 +175,13 @@ class Ligne_prestation(object):
         self.nomCategorieTarif = donnees["nomCategorieTarif"]
         self.IDfacture = donnees["IDfacture"]
         if self.IDfacture == None or self.IDfacture == "" :
-            self.label_facture = _("Non facturé")
+            self.label_facture = _("Non facturÃ©")
         else:
             num_facture = donnees["num_facture"]
             date_facture = donnees["date_facture"]
             if type(num_facture) == int :
                 num_facture = str(num_facture)
-            self.label_facture = "n°%s" % num_facture
+            self.label_facture = "nÂ°%s" % num_facture
         self.IDfamille = donnees["IDfamille"]
         self.IDindividu = donnees["IDindividu"]
         self.nomIndividu = donnees["nomIndividu"]
@@ -207,7 +207,7 @@ class Ligne_prestation(object):
         hauteurLigne = 25
         self.grid.SetRowSize(numLigne, hauteurLigne)
         
-        # Case à cocher
+        # Case Ã  cocher
         numColonne = 0
         self.grid.SetCellRenderer(self.numLigne, numColonne, gridlib.GridCellBoolRenderer())
         self.grid.SetReadOnly(self.numLigne, numColonne, True)
@@ -237,7 +237,7 @@ class Ligne_prestation(object):
         self.grid.SetCellRenderer(self.numLigne, numColonne, RendererCaseMontant())
         self.grid.SetReadOnly(self.numLigne, numColonne, True)
         
-        # Montant déjà ventilé
+        # Montant dÃ©jÃ  ventilÃ©
         numColonne = 6
         self.grid.SetCellRenderer(self.numLigne, numColonne, RendererCaseMontant())
         self.grid.SetReadOnly(self.numLigne, numColonne, True)
@@ -248,8 +248,8 @@ class Ligne_prestation(object):
         self.grid.SetCellEditor(self.numLigne, numColonne, EditeurMontant(ligne=self))
 
     def MAJ(self, majTotaux=True):
-        """ MAJ les données et l'affichage de la ligne """
-        # MAJ des données
+        """ MAJ les donnÃ©es et l'affichage de la ligne """
+        # MAJ des donnÃ©es
         if type(self.ventilationActuelle) != decimal.Decimal :
             self.ventilationActuelle = Ftd(self.ventilationActuelle)
 
@@ -277,7 +277,7 @@ class Ligne_prestation(object):
         # Montant de la prestation
         self.grid.SetCellValue(self.numLigne, 5, str(self.montant))
 
-        # Montant déjà ventilé
+        # Montant dÃ©jÃ  ventilÃ©
         self.grid.SetCellValue(self.numLigne, 6, str(self.resteAVentiler))
         
         if self.resteAVentiler == 0.0 and self.GetEtat() == True : 
@@ -287,7 +287,7 @@ class Ligne_prestation(object):
         else: 
             self.grid.SetCellBackgroundColour(self.numLigne, 6, COULEUR_PARTIEL)
 
-        # Montant ventilé
+        # Montant ventilÃ©
         self.grid.SetCellValue(self.numLigne, 7, str(self.ventilationActuelle))
         self.grid.SetReadOnly(self.numLigne, 7, not self.GetEtat())
 
@@ -320,7 +320,7 @@ class Ligne_prestation(object):
             # Tout ventiler
             self.ventilationActuelle = montant
         else:
-            # Ventiler uniquement le montant donné
+            # Ventiler uniquement le montant donnÃ©
             self.ventilationActuelle = self.resteAVentiler
             
         self.MAJ(majTotaux) 
@@ -329,7 +329,7 @@ class Ligne_prestation(object):
         etat = not self.GetEtat() 
         montant = None
         
-        # Attribue uniquement du crédit encore disponible
+        # Attribue uniquement du crÃ©dit encore disponible
         if etat == True :
             montant = self.grid.GetCreditAventiler()
             """
@@ -344,7 +344,7 @@ class Ligne_prestation(object):
         # Modifie la ligne
         self.SetEtat(etat, montant)
         
-        # Décoche le groupe si aucune prestation cochée dedans
+        # DÃ©coche le groupe si aucune prestation cochÃ©e dedans
         if etat == False :
             auMoinsUneCochee = False
             for ligne in self.ligneRegroupement.listeLignesPrestations :
@@ -377,7 +377,7 @@ class RendererCaseMontant(gridlib.GridCellRenderer):
         dc.SetFont(attr.GetFont())
         hAlign, vAlign = grid.GetCellAlignment(row, col)
         
-        # Alignement à droite
+        # Alignement Ã  droite
         largeur, hauteur = dc.GetTextExtent(texte)
         x = rect[0] + rect[2] - largeur - 2
         y = int(rect[1] + ((rect[3] - hauteur) / 2.0))
@@ -418,11 +418,11 @@ class EditeurMontant(gridlib.GridCellEditor):
         # Validation du montant saisi
         if self._tc.Validation() == False :
             valeur = None
-        # Vérifie si montant saisi pas supérieur à montant à ventilé
+        # VÃ©rifie si montant saisi pas supÃ©rieur Ã  montant Ã  ventilÃ©
         if valeur != None :
             resteAVentiler = self.ligne.montant - self.ligne.ventilationPassee - Ftd(valeur)
             if resteAVentiler < 0 :
-                dlg = wx.MessageDialog(grid, _("Le montant saisi ne peut pas être supérieur au montant à ventiler !"), _("Erreur"), wx.OK | wx.ICON_ERROR)
+                dlg = wx.MessageDialog(grid, _("Le montant saisi ne peut pas Ãªtre supÃ©rieur au montant Ã  ventiler !"), _("Erreur"), wx.OK | wx.ICON_ERROR)
                 dlg.ShowModal()
                 dlg.Destroy()
                 valeur = None
@@ -478,16 +478,16 @@ class CTRL_Ventilation(gridlib.Grid):
         self.GetGridWindow().Bind(wx.EVT_MOTION, self.OnMouseOver)
     
     def InitGrid(self):
-        """ Création de la grid et importation initiale des données """
+        """ CrÃ©ation de la grid et importation initiale des donnÃ©es """
         listeColonnes = [
             ( _(""), 20),
             ( _("Date"), 175),
             ( _("Individu"), 124),
-            ( _("Intitulé"), 185),
-            ( _("N° Facture"), 75),
+            ( _("IntitulÃ©"), 185),
+            ( _("NÂ° Facture"), 75),
             ( _("Montant"), 65),
             ( _("A ventiler"), 65),
-            ( _("Ventilé"), 65),
+            ( _("VentilÃ©"), 65),
             ]
         
         # Initialisation de la grid
@@ -499,7 +499,7 @@ class CTRL_Ventilation(gridlib.Grid):
         self.DisableDragRowSize()
         self.modeDisable = False
         
-        # Création des colonnes
+        # CrÃ©ation des colonnes
         self.SetColLabelSize(22)
         numColonne = 0
         for label, largeur in listeColonnes :
@@ -507,13 +507,13 @@ class CTRL_Ventilation(gridlib.Grid):
             self.SetColSize(numColonne, largeur)
             numColonne += 1
         
-        # Importation des données
+        # Importation des donnÃ©es
         self.listeLignesPrestations = self.Importation()
         
         # MAJ de l'affichage de la grid
         self.MAJ() 
         
-        # Importation des ventilations existantes du règlement
+        # Importation des ventilations existantes du rÃ¨glement
         for ligne_prestation in self.listeLignesPrestations :
             if ligne_prestation.IDprestation in self.dictVentilation :
                 montant = self.dictVentilation[ligne_prestation.IDprestation]
@@ -526,7 +526,7 @@ class CTRL_Ventilation(gridlib.Grid):
         else:
             IDreglement = self.IDreglement
         
-        # Importation des ventilations de ce règlement
+        # Importation des ventilations de ce rÃ¨glement
         DB = GestionDB.DB()
         req = """SELECT IDventilation, IDprestation, montant
         FROM ventilation
@@ -540,7 +540,7 @@ class CTRL_Ventilation(gridlib.Grid):
             self.dictVentilation[IDprestation] = Ftd(montant)
             self.dictVentilationInitiale[IDprestation] = IDventilation
 
-        # Importation des données
+        # Importation des donnÃ©es
         req = """
         SELECT prestations.IDprestation, prestations.IDcompte_payeur, date, categorie, label, prestations.montant, 
         prestations.IDactivite, activites.nom,
@@ -576,17 +576,17 @@ class CTRL_Ventilation(gridlib.Grid):
             montant = Ftd(montant)
             montantVentilation = Ftd(montantVentilation)
             if num_facture == None : num_facture = 0
-            # Vérif cohérence
+            # VÃ©rif cohÃ©rence
             if (montant >= Ftd(0.0) and Ftd(montantVentilation) > montant) \
                     or (montant < Ftd(0.0) and Ftd(montantVentilation) < montant)\
                     or ((montant * Ftd(montantVentilation)) < 0.0):
                 montant,montantVentilation = self.CorrigeVentilation(IDprestation)
 
-            # Composition des données OLV
+            # Composition des donnÃ©es OLV
             if (montant >= Ftd(0.0) and Ftd(montantVentilation) < montant) \
                     or (montant < Ftd(0.0) and Ftd(montantVentilation) > montant) \
                     or IDprestation in list(self.dictVentilation.keys()) :
-                # On garde cette prestation pour pouvoir affecter le règlement
+                # On garde cette prestation pour pouvoir affecter le rÃ¨glement
                 date = DateEngEnDateDD(date)
                 if IDprestation in self.dictVentilation :
                     montantVentilation = montantVentilation - self.dictVentilation[IDprestation] 
@@ -604,7 +604,7 @@ class CTRL_Ventilation(gridlib.Grid):
 
     def CorrigeVentilation(self,IDprestation):
         DB = GestionDB.DB()
-        # suppression de ventilations orphelines de leur réglement
+        # suppression de ventilations orphelines de leur rÃ©glement
         req = """DELETE ventilation
                 FROM ventilation 
                     LEFT JOIN reglements ON ventilation.IDreglement = reglements.IDreglement
@@ -614,7 +614,7 @@ class CTRL_Ventilation(gridlib.Grid):
         DB.Close()
         DB = GestionDB.DB()
 
-        # appel du détail des ventilations.
+        # appel du dÃ©tail des ventilations.
         req = """SELECT ventilation.IDventilation,ventilation.montant, prestations.montant, reglements.IDreglement
                 FROM (  ventilation 
                         LEFT JOIN reglements ON ventilation.IDreglement = reglements.IDreglement) 
@@ -631,11 +631,11 @@ class CTRL_Ventilation(gridlib.Grid):
         for IDventilation, ventile, montant, IDreglement in listeDonnees:
             montant = Ftd(montant)
             ventile = Ftd(ventile)
-            # suppression de ventilation de signe inversé
+            # suppression de ventilation de signe inversÃ©
             if (montant * ventile) < 0:
                 lstSupprime.append(IDventilation)
                 continue
-            # suppression d'excédent d'affectation
+            # suppression d'excÃ©dent d'affectation
             elif abs(montant) < abs(mttcum + ventile):
                 lstSupprime.append(IDventilation)
                 continue
@@ -668,7 +668,7 @@ class CTRL_Ventilation(gridlib.Grid):
         return
         
     def MAJ(self):
-        """ Met à jour (redessine) tout le contrôle """
+        """ Met Ã  jour (redessine) tout le contrÃ´le """
         self.Freeze()
         if self.GetNumberRows() > 0 : 
             self.DeleteRows(0, self.GetNumberRows())
@@ -709,10 +709,10 @@ class CTRL_Ventilation(gridlib.Grid):
         # Tri des Keys
         listeKeys.sort()
         
-        # Création des lignes
+        # CrÃ©ation des lignes
         self.AppendRows(nbreLignes)
         
-        # Création des branches
+        # CrÃ©ation des branches
         numLigne = 0
         self.dictLignes = {}
         for key in listeKeys :
@@ -736,7 +736,7 @@ class CTRL_Ventilation(gridlib.Grid):
         self.MAJtotaux() 
         
     def MAJtotaux(self):
-        """ Mise à jour de tous les totaux regroupements + barreInfos """
+        """ Mise Ã  jour de tous les totaux regroupements + barreInfos """
         # MAJ de tous les totaux de regroupement
         for key, dictRegroupement in self.dictRegroupements.items() :
             ligne_regroupement = dictRegroupement["ligne_regroupement"]
@@ -757,7 +757,7 @@ class CTRL_Ventilation(gridlib.Grid):
     def SelectionneFacture(self, IDfacture=None):
         # Afficher par facture
         self.SetRegroupement("facture")
-        # Coche les prestations liées à la facture données
+        # Coche les prestations liÃ©es Ã  la facture donnÃ©es
         for key, dictRegroupement in self.dictRegroupements.items():
             if key == IDfacture :
                 ligne_regroupement = dictRegroupement["ligne_regroupement"]
@@ -780,7 +780,7 @@ class CTRL_Ventilation(gridlib.Grid):
         return total
     
     def Sauvegarde(self, IDreglement=None):
-        """ Sauvegarde des données """
+        """ Sauvegarde des donnÃ©es """
         DB = GestionDB.DB()
         
         for ligne in self.listeLignesPrestations :
@@ -839,7 +839,7 @@ class CTRL(wx.Panel):
         
         # Commandes rapides
         self.label_hyperliens_1 = wx.StaticText(self, -1, _("Ventiler "))
-        self.hyper_automatique = Hyperlien(self, label=_("automatiquement"), infobulle=_("Cliquez ici pour ventiler automatiquement le crédit restant"), URL="automatique")
+        self.hyper_automatique = Hyperlien(self, label=_("automatiquement"), infobulle=_("Cliquez ici pour ventiler automatiquement le crÃ©dit restant"), URL="automatique")
         self.label_hyperliens_2 = wx.StaticText(self, -1, " | ")
         self.hyper_tout = Hyperlien(self, label=_("tout"), infobulle=_("Cliquez ici pour tout ventiler"), URL="tout")
         self.label_hyperliens_3 = wx.StaticText(self, -1, " | ")
@@ -854,7 +854,7 @@ class CTRL(wx.Panel):
         self.imgAddition = wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Addition.png"), wx.BITMAP_TYPE_PNG)
         self.ctrl_image = wx.StaticBitmap(self, -1, self.imgAddition)
         
-        self.ctrl_info = wx.StaticText(self, -1, _("Vous pouvez encore ventiler 30.90 ¤"))
+        self.ctrl_info = wx.StaticText(self, -1, _("Vous pouvez encore ventiler 30.90 â‚¬"))
         self.ctrl_info.SetFont(wx.Font(10, wx.SWISS, wx.NORMAL, wx.BOLD))
         
         self.__do_layout()
@@ -926,10 +926,10 @@ class CTRL(wx.Panel):
     def MAJinfos(self, erreur=None):
         self.negatif = False
         if self.montant_reglement < 0.00: self.negatif = True
-        """ Recherche l'état """
+        """ Recherche l'Ã©tat """
         if self.montant_reglement == Ftd(0.0) :
             self.ctrl_image.SetBitmap(self.imgErreur)
-            self.ctrl_info.SetLabel(_("Le montant de ce règlement est Nul !"))
+            self.ctrl_info.SetLabel(_("Le montant de ce rÃ¨glement est Nul !"))
             #return
 
         if erreur == True :
@@ -942,30 +942,30 @@ class CTRL(wx.Panel):
         
         totalRestePrestationsAVentiler = Ftd(self.ctrl_ventilation.GetTotalRestePrestationsAVentiler())
 
-        # Recherche de l'état
+        # Recherche de l'Ã©tat
         if self.negatif == False:
             if creditAVentiler > totalRestePrestationsAVentiler :
                 creditAVentiler = totalRestePrestationsAVentiler
             if creditAVentiler == Ftd(0.0) :
                 self.validation = "ok"
-                label = _("Ventilation complète !")
+                label = _("Ventilation complÃ¨te !")
             elif creditAVentiler > Ftd(0.0) :
                 self.validation = "addition"
-                label = _("Reste à ventiler %.2f %s !") % (creditAVentiler, SYMBOLE)
+                label = _("Reste Ã  ventiler %.2f %s !") % (creditAVentiler, SYMBOLE)
             elif creditAVentiler < Ftd(0.0) :
                 self.validation = "trop"
                 label = _("Ventilation de %.2f %s en trop !") % (-creditAVentiler, SYMBOLE)
         else:
-            #cas d'un montant négatif
+            #cas d'un montant nÃ©gatif
             if creditAVentiler == Ftd(0.0) :
                 self.validation = "ok"
-                label = _("Ventilation complète !")
+                label = _("Ventilation complÃ¨te !")
             elif creditAVentiler > Ftd(0.0) :
                 self.validation = "addition"
                 label = _("Ventilation de %.2f %s en trop !") % (-creditAVentiler, SYMBOLE)
             elif creditAVentiler < Ftd(0.0) :
                 self.validation = "trop"
-                label = _("Reste à ventiler %.2f %s !") % (creditAVentiler, SYMBOLE)
+                label = _("Reste Ã  ventiler %.2f %s !") % (creditAVentiler, SYMBOLE)
         # Affiche l'image
         if self.validation == "ok" : self.ctrl_image.SetBitmap(self.imgOk)
         if self.validation == "addition" : self.ctrl_image.SetBitmap(self.imgAddition)
@@ -985,21 +985,21 @@ class CTRL(wx.Panel):
             if creditAVentiler > totalRestePrestationsAVentiler :
                 creditAVentiler = totalRestePrestationsAVentiler
             if creditAVentiler > Ftd(0.0) :
-                dlg = wx.MessageDialog(self, _("Vous devez encore ventiler %.2f %s.\n\nEtes-vous sûr de quand même vouloir valider et fermer ?") % (creditAVentiler, SYMBOLE), _("Confirmation"), wx.YES_NO|wx.NO_DEFAULT|wx.CANCEL|wx.ICON_EXCLAMATION)
-                if self.negatif: dlg = wx.MessageDialog(self, _("Vous avez ventilé %.2f %s en trop !\n\nEtes-vous sûr de quand même vouloir valider et fermer ?") % (creditAVentiler, SYMBOLE), _("Confirmation"), wx.YES_NO|wx.NO_DEFAULT|wx.CANCEL|wx.ICON_EXCLAMATION)
+                dlg = wx.MessageDialog(self, _("Vous devez encore ventiler %.2f %s.\n\nEtes-vous sÃ»r de quand mÃªme vouloir valider et fermer ?") % (creditAVentiler, SYMBOLE), _("Confirmation"), wx.YES_NO|wx.NO_DEFAULT|wx.CANCEL|wx.ICON_EXCLAMATION)
+                if self.negatif: dlg = wx.MessageDialog(self, _("Vous avez ventilÃ© %.2f %s en trop !\n\nEtes-vous sÃ»r de quand mÃªme vouloir valider et fermer ?") % (creditAVentiler, SYMBOLE), _("Confirmation"), wx.YES_NO|wx.NO_DEFAULT|wx.CANCEL|wx.ICON_EXCLAMATION)
                 reponse = dlg.ShowModal()
                 dlg.Destroy()
                 if reponse !=  wx.ID_YES :
                     return False
         if self.validation == "trop" :
-            dlg = wx.MessageDialog(self, _("Vous avez ventilé %.2f %s en trop !\n\nEtes-vous sûr de quand même vouloir valider et fermer ?") % (creditAVentiler, SYMBOLE), _("Confirmation"), wx.YES_NO|wx.NO_DEFAULT|wx.CANCEL|wx.ICON_EXCLAMATION)
-            if self.negatif : dlg = wx.MessageDialog(self, _("Vous devez encore ventiler %.2f %s.\n\nEtes-vous sûr de quand même vouloir valider et fermer ?") % (creditAVentiler, SYMBOLE), _("Confirmation"), wx.YES_NO|wx.NO_DEFAULT|wx.CANCEL|wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Vous avez ventilÃ© %.2f %s en trop !\n\nEtes-vous sÃ»r de quand mÃªme vouloir valider et fermer ?") % (creditAVentiler, SYMBOLE), _("Confirmation"), wx.YES_NO|wx.NO_DEFAULT|wx.CANCEL|wx.ICON_EXCLAMATION)
+            if self.negatif : dlg = wx.MessageDialog(self, _("Vous devez encore ventiler %.2f %s.\n\nEtes-vous sÃ»r de quand mÃªme vouloir valider et fermer ?") % (creditAVentiler, SYMBOLE), _("Confirmation"), wx.YES_NO|wx.NO_DEFAULT|wx.CANCEL|wx.ICON_EXCLAMATION)
             reponse = dlg.ShowModal()
             dlg.Destroy()
             if reponse !=  wx.ID_YES :
                 return False
         if self.validation == "erreur" :
-            dlg = wx.MessageDialog(self, _("La ventilation n'est pas valide. Veuillez la vérifier..."), _("Erreur de saisie"), wx.OK | wx.ICON_ERROR)
+            dlg = wx.MessageDialog(self, _("La ventilation n'est pas valide. Veuillez la vÃ©rifier..."), _("Erreur de saisie"), wx.OK | wx.ICON_ERROR)
             dlg.ShowModal()
             dlg.Destroy()
             return False
@@ -1024,8 +1024,8 @@ class CTRL(wx.Panel):
         self.hyper_automatique.UpdateLink()
 
     def VentilationAuto(self):
-        """ Procédure de ventilation automatique """
-        # Traitement par pointage des prestations négatives
+        """ ProcÃ©dure de ventilation automatique """
+        # Traitement par pointage des prestations nÃ©gatives
         presenceNegatif = False
         for ligne in self.ctrl_ventilation.listeLignesPrestations :
             aVentiler = Ftd(ligne.resteAVentiler)
@@ -1034,14 +1034,14 @@ class CTRL(wx.Panel):
                 montant = aVentiler + ligne.ventilationActuelle
                 ligne.SetEtat(etat=True, montant=montant, majTotaux=False)
         if presenceNegatif:
-                dlg = wx.MessageDialog(None, _("Présence de prestations aux valeurs négatives !\n\nLa ventilation automatique affecte prioritairement tous les montants négatifs !"), _("Information"), wx.OK | wx.ICON_INFORMATION)
+                dlg = wx.MessageDialog(None, _("PrÃ©sence de prestations aux valeurs nÃ©gatives !\n\nLa ventilation automatique affecte prioritairement tous les montants nÃ©gatifs !"), _("Information"), wx.OK | wx.ICON_INFORMATION)
                 dlg.ShowModal()
                 dlg.Destroy()
         # Ventilation automatique
         totalVentilation = Ftd(self.ctrl_ventilation.GetTotalVentile())
         resteVentilation = self.montant_reglement - totalVentilation
         if resteVentilation <= Ftd(0.0) and self.montant_reglement != Ftd(0.0):
-            dlg = wx.MessageDialog(self, _("Vous avez déjà ventilé tout le crédit disponible !"), _("Erreur"), wx.OK | wx.ICON_ERROR)
+            dlg = wx.MessageDialog(self, _("Vous avez dÃ©jÃ  ventilÃ© tout le crÃ©dit disponible !"), _("Erreur"), wx.OK | wx.ICON_ERROR)
             dlg.ShowModal()
             dlg.Destroy()
             return False

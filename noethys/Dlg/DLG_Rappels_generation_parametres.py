@@ -1,7 +1,7 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
-# Application :    Noethys, Matthania approche des paramétres par sélection des dûs clients globaux
+# Application :    Noethys, Matthania approche des paramÃ©tres par sÃ©lection des dÃ»s clients globaux
 # Site internet :  www.noethys.com
 # Auteur:           Ivan LUCAS, JB, Jacques BRUNEL
 # Copyright:       (c) 2010-13 Ivan LUCAS, JB
@@ -140,7 +140,7 @@ class Panel(wx.Panel):
         self.parent = parent
 
         # Textes
-        self.box_rappels_staticbox = wx.StaticBox(self, -1, _("Page 1 - Liste des impayés : clients avec dû"))
+        self.box_rappels_staticbox = wx.StaticBox(self, -1, _("Page 1 - Liste des impayÃ©s : clients avec dÃ»"))
 
         # Rappels disponibles
         #self.ctrl_rappels = CTRL_Liste_rappels.CTRL(self)
@@ -175,12 +175,12 @@ class Panel(wx.Panel):
         # Validation de la saisie
         nbreCoches = len(self.panel_rappels.GetTracksCoches())
         if nbreCoches == 0 :
-            dlg = wx.MessageDialog(self, _("Vous n'avez sélectionné aucune famille à relancer !"), _("Erreur"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Vous n'avez sÃ©lectionnÃ© aucune famille Ã  relancer !"), _("Erreur"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return False
 
-        # Envoi des rappels générées (selectionnés seulement pas encore générés)
+        # Envoi des rappels gÃ©nÃ©rÃ©es (selectionnÃ©s seulement pas encore gÃ©nÃ©rÃ©s)
         date_emission = datetime.date.today()
         listeIDfamilles = []
         tracks = self.panel_rappels.ctrl_rappels.ctrl_rappels.GetTracksCoches()

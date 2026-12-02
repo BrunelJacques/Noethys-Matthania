@@ -1,11 +1,11 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
 # Application :    Noethys, Matthania
 # Auteur:          Ivan LUCAS, JB, Jacques Brunel
 # Licence:         Licence GNU GPL
-# Gestion de la validation de la pièce liée à l'inscription
-# Adapté à partir de DLG_SaisieArticles
+# Gestion de la validation de la piÃ¨ce liÃ©e Ã  l'inscription
+# AdaptÃ© Ã  partir de DLG_SaisieArticles
 #------------------------------------------------------------------------
 
 from Utils.UTILS_Traduction import _
@@ -19,11 +19,11 @@ from Ctrl import CTRL_Bandeau
 
 
 def ValideSaisie(tracks,testSejour=True):
-    #contrôle le sens des lignes de facturation quand forcé
+    #contrÃ´le le sens des lignes de facturation quand forcÃ©
     ret = True
     for track in tracks:
         if track.montantCalcul * track.montant < 0.0:
-            dlg = wx.MessageDialog(None, _("Un montant forcé n'a pas le signe habituel! \n\nConfirmez-vous le sens du montant de l'article %s" % track.codeArticle), "Avertissement", wx.YES_NO |wx.NO_DEFAULT|wx.CANCEL| wx.ICON_INFORMATION)
+            dlg = wx.MessageDialog(None, _("Un montant forcÃ© n'a pas le signe habituel! \n\nConfirmez-vous le sens du montant de l'article %s" % track.codeArticle), "Avertissement", wx.YES_NO |wx.NO_DEFAULT|wx.CANCEL| wx.ICON_INFORMATION)
             rep = dlg.ShowModal()
             if rep != wx.ID_YES :
                 ret = False
@@ -32,35 +32,35 @@ def ValideSaisie(tracks,testSejour=True):
                 break
     if not ret : return ret
     if testSejour :
-        # Vérif de la présence d'un article séjour.
+        # VÃ©rif de la prÃ©sence d'un article sÃ©jour.
         ret = False
         for track in tracks:
             if track.typeLigne == "Sejour":
                 ret = True
         if not ret :
-            dlg = wx.MessageDialog(None, _("Pas de séjour dans cette pièce !\n\nElle ne pourra faire l'objet de réduction séjour.\nConfirmez-vous ?"), "Avertissement", wx.YES_NO |wx.NO_DEFAULT|wx.CANCEL| wx.ICON_INFORMATION)
+            dlg = wx.MessageDialog(None, _("Pas de sÃ©jour dans cette piÃ¨ce !\n\nElle ne pourra faire l'objet de rÃ©duction sÃ©jour.\nConfirmez-vous ?"), "Avertissement", wx.YES_NO |wx.NO_DEFAULT|wx.CANCEL| wx.ICON_INFORMATION)
             rep = dlg.ShowModal()
             if rep == wx.ID_YES : ret = True
             dlg.Destroy()
     return ret
 
 def DoubleLigne(tracks,IDinscription, db, IDnumPiece=None, IDfamille=None):
-    # censure la présence de doublon dans les libellés de lignes
+    # censure la prÃ©sence de doublon dans les libellÃ©s de lignes
     valide = True
-    #Cas de création de pièce inutile de rechercher des doublons
+    #Cas de crÃ©ation de piÃ¨ce inutile de rechercher des doublons
     if not IDinscription:
         return valide
     lstLibelles = [x.libelle for x in tracks]
-    # test sur les lignes présentes dans la piece encours
+    # test sur les lignes prÃ©sentes dans la piece encours
     for x in tracks:
         if lstLibelles.count(x.libelle) >1:
             mess = "Ligne '%s' en double\n\n" % x.libelle
-            mess += "%d lignes ont un même libellé\n" % (lstLibelles.count(x.libelle))
-            mess += "Précisez les libellés si vous souhaites conserver les lignes..."
+            mess += "%d lignes ont un mÃªme libellÃ©\n" % (lstLibelles.count(x.libelle))
+            mess += "PrÃ©cisez les libellÃ©s si vous souhaites conserver les lignes..."
             wx.MessageBox(mess, "Modifiez une ligne", wx.ICON_INFORMATION)
             valide = False
             return valide
-    # test sur les pièces existantes
+    # test sur les piÃ¨ces existantes
     recordset = []
     if len(lstLibelles) > 0:
         conditionPiece = ""
@@ -86,7 +86,7 @@ def DoubleLigne(tracks,IDinscription, db, IDnumPiece=None, IDfamille=None):
         db.ExecuterReq(req,MsgBox = "DLG_ChoixTypePiece.WarnDblLigne")
         recordset = db.ResultatReq()
     if len(recordset) > 0:
-        # test la présence antérieure de même ligne
+        # test la prÃ©sence antÃ©rieure de mÃªme ligne
         for IDactivite, nomActivite, codeArticle, libelle, mtt, nbre in recordset:
             for track in tracks:
                 if (track.libelle != libelle) or track.codeArticle != codeArticle:
@@ -95,11 +95,11 @@ def DoubleLigne(tracks,IDinscription, db, IDnumPiece=None, IDfamille=None):
                 if round(montant,2) == 0.0:
                     continue
                 if not nomActivite:
-                    nomActivite = str(IDactivite) # peut être l'année pour famille
+                    nomActivite = str(IDactivite) # peut Ãªtre l'annÃ©e pour famille
                 mess = "Ligne '%s' en double\n\n"% libelle
-                mess += "L'activité '%s' a %d lignes avec un même libellé\n"% (nomActivite,nbre)
-                mess += "article '%s' pour un prix total de %8.2f¤ est déjà présent!\n"% (codeArticle,montant)
-                mess += "Précisez les libellés si vous souhaites conserver les lignes..."
+                mess += "L'activitÃ© '%s' a %d lignes avec un mÃªme libellÃ©\n"% (nomActivite,nbre)
+                mess += "article '%s' pour un prix total de %8.2fâ‚¬ est dÃ©jÃ  prÃ©sent!\n"% (codeArticle,montant)
+                mess += "PrÃ©cisez les libellÃ©s si vous souhaites conserver les lignes..."
                 wx.MessageBox(mess, "Modifiez une ligne", wx.ICON_INFORMATION)
                 valide = False
     return valide
@@ -109,15 +109,15 @@ class Dialog(wx.Dialog):
     def __init__(self, parent, mode):
         wx.Dialog.__init__(self, parent, -1, style=wx.DEFAULT_DIALOG_STYLE|wx.RESIZE_BORDER|wx.MAXIMIZE_BOX|wx.MINIMIZE_BOX)
         self.parent = parent
-        self.titre = ("Gestion de l'état de la pièce")
-        intro = ("L'état de la pièce conditionne l'étape dans le processus de l'inscription")
+        self.titre = ("Gestion de l'Ã©tat de la piÃ¨ce")
+        intro = ("L'Ã©tat de la piÃ¨ce conditionne l'Ã©tape dans le processus de l'inscription")
         self.SetTitle("DLG_ChoixTypePiece")
         self.ctrl_bandeau = CTRL_Bandeau.Bandeau(self, titre=self.titre, texte=intro,  hauteurHtml=15, nomImage="Images/22x22/Smiley_nul.png")
         self.liste_naturePiece = copy.deepcopy(GestionArticle.LISTEnaturesPieces)
-        self.stbCaracter = wx.StaticBox(self, -1, _("Choix de l'état de la pièce"))
+        self.stbCaracter = wx.StaticBox(self, -1, _("Choix de l'Ã©tat de la piÃ¨ce"))
         self.stbBoutons= wx.StaticBox(self, -1, )
 
-        #Elements gérés
+        #Elements gÃ©rÃ©s
         self.liste_codesNaturesPiece = [str((a)) for a,b,c in self.liste_naturePiece]
         self.liste_commentNaturesPiece = [c for a,b,c in self.liste_naturePiece]
         self.resultsOlv = FastObjectListView(self.stbCaracter)
@@ -188,14 +188,14 @@ class Dialog(wx.Dialog):
         return
 
     def OnBoutonOk(self, event):
-        # Vérification des données saisies
+        # VÃ©rification des donnÃ©es saisies
         textCode = self.ctrl_nature.GetValue()
         if textCode == "Choisir" :
-            dlg = wx.MessageDialog(self, _("Vous devez obligatoirement choisir l'état de cette pièce !"), _("Erreur"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Vous devez obligatoirement choisir l'Ã©tat de cette piÃ¨ce !"), _("Erreur"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return
-        # Fermeture de la fenêtre
+        # Fermeture de la fenÃªtre
         self.EndModal(wx.ID_OK)
 
 if __name__ == "__main__":

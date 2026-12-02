@@ -1,7 +1,7 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
-# Application :    Noethys, dérive de OL_Prestations pour détail des lignes de facturation
+# Application :    Noethys, dÃ©rive de OL_Prestations pour dÃ©tail des lignes de facturation
 # Site internet :  www.noethys.com
 # Auteur:           Ivan LUCAS, JB
 # Copyright:       (c) 2010-11 Ivan LUCAS, JB
@@ -18,7 +18,7 @@ import copy
 
 from Utils import UTILS_Config
 
-SYMBOLE = UTILS_Config.GetParametre("monnaie_symbole", "¤")
+SYMBOLE = UTILS_Config.GetParametre("monnaie_symbole", "â‚¬")
 from Utils import UTILS_Utilisateurs
 
 from Utils.UTILS_Decimal import FloatToDecimal as FloatToDecimal
@@ -67,7 +67,7 @@ class Track(object):
             if num_facture != None :
                 if type(num_facture) == int :
                     num_facture = str(num_facture)
-                self.label_facture = "n°%s" % num_facture
+                self.label_facture = "nÂ°%s" % num_facture
             else :
                 self.label_facture = ""
         self.IDfamille = donnees["IDfamille"]
@@ -199,7 +199,7 @@ class ListView(GroupListView):
             for IDprestation, montantVentilation in listeVentilation :
                 dictVentilation[IDprestation] = montantVentilation
 
-            #Recherche du détail des lignes prestations dans les pièces
+            #Recherche du dÃ©tail des lignes prestations dans les piÃ¨ces
             req = """
             SELECT matPieces.pieIDprestation, matPiecesLignes.ligIDnumLigne, matPieces.pieDateCreation, matPieces.pieNature, matPieces.pieIDfamille,
                     individus.nom, individus.prenom, activites.abrege, matPlanComptable.pctLibelle, matArticles.artLibelle, matPiecesLignes.ligMontant,
@@ -221,7 +221,7 @@ class ListView(GroupListView):
         numLigne = 0
         IDprestationOld = 0
         if self.dictFiltres['options']['avecDetail']:
-            # composition de la liste à partir du détail
+            # composition de la liste Ã  partir du dÃ©tail
             #   pieIDprestation,IDnumLigne,DateCreation,Nature, IDfamille,  nom,  prenom, pctLibelle, artLibelle, Montant, NoFacture, prixTranspAller, prixTranspRetour
             for IDprestation,IDnumLigne, date, categorie, IDfamille, nomIndividu, prenomIndividu,nomAbregeActivite,nomCategorieTarif,label,montant_detail,num_facture, prixTranspAller, prixTranspRetour in listeDetail :
                 if IDprestation != IDprestationOld:
@@ -282,7 +282,7 @@ class ListView(GroupListView):
         # fin GetListePrestations
 
     def GetTracks(self):
-        # Récupération des données prestations
+        # RÃ©cupÃ©ration des donnÃ©es prestations
         listeID = None
         listeDonnees = self.GetListePrestations()
 
@@ -335,7 +335,7 @@ class ListView(GroupListView):
         self.oddRowsBackColor = wx.Colour(255, 255, 255) #"#EEF4FB" # Bleu
         self.evenRowsBackColor = "#F0FBED" # Vert
         
-        # Paramètres ListView
+        # ParamÃ¨tres ListView
         self.useExpansionColumn = True
         
         if self.IDfamille != None :
@@ -346,18 +346,18 @@ class ListView(GroupListView):
         dictColonnes = {
             "IDprestation" : ColumnDefn("", "left", 0, "IDprestation", typeDonnee="entier"),
             "date" : ColumnDefn(_("Date"), "left", 80, "date", typeDonnee="date", stringConverter=FormateDate),
-            "categorie_prestation" : ColumnDefn(_("Catégorie"), "left", 70, "categorie", typeDonnee="texte"),
+            "categorie_prestation" : ColumnDefn(_("CatÃ©gorie"), "left", 70, "categorie", typeDonnee="texte"),
             "IDfamille" : ColumnDefn("Fam", "right", 50, "IDfamille", typeDonnee="entier"),
             "prenom_individu" : ColumnDefn(_("Prenom"), "left", 75, "prenomIndividu", typeDonnee="texte"),
             "nom_complet_individu" : ColumnDefn(_("Nom "), "left", 150, "nomCompletIndividu", typeDonnee="texte"),
-            "nom_activite" : ColumnDefn(_("Activité"), "left", 70, "nomAbregeActivite", typeDonnee="texte"),
+            "nom_activite" : ColumnDefn(_("ActivitÃ©"), "left", 70, "nomAbregeActivite", typeDonnee="texte"),
             "label" : ColumnDefn(_("Label"), "left", 155, "label", typeDonnee="texte"),
             "montant" : ColumnDefn(_("Montant"), "right", 65, "montant", typeDonnee="montant", stringConverter=FormateMontant),
-            "regle" : ColumnDefn(_("Réglé"), "right", 72, "montant_ventilation", typeDonnee="montant", stringConverter=FormateMontant, imageGetter=GetImageVentilation),
-            "detail" : ColumnDefn(_("Détail"), "right", 55, "montant_detail", typeDonnee="montant", stringConverter=FormateDetail),
+            "regle" : ColumnDefn(_("RÃ©glÃ©"), "right", 72, "montant_ventilation", typeDonnee="montant", stringConverter=FormateMontant, imageGetter=GetImageVentilation),
+            "detail" : ColumnDefn(_("DÃ©tail"), "right", 55, "montant_detail", typeDonnee="montant", stringConverter=FormateDetail),
             "nom_tarif" : ColumnDefn(_("Tarif"), "left", 140, "nomTarif", typeDonnee="texte"),
             "categorie_tarif" : ColumnDefn(_("Type de ligne"), "left", 100, "nomCategorieTarif", typeDonnee="texte"),
-            "num_facture" : ColumnDefn(_("N° Facture"), "left", 70, "label_facture", typeDonnee="texte"),
+            "num_facture" : ColumnDefn(_("NÂ° Facture"), "left", 70, "label_facture", typeDonnee="texte"),
         }
         
         self.SetColumns([dictColonnes[code] for code in listeColonnes])
@@ -392,7 +392,7 @@ class ListView(GroupListView):
             self.selectionTrack = None
         self.donnees = self.GetTracks()
         self.InitObjectListView()
-        # Sélection d'un item
+        # SÃ©lection d'un item
         if self.selectionTrack != None :
             self.SelectObject(self.selectionTrack, deselectOthers=True, ensureVisible=True)
         self.selectionID = None
@@ -415,7 +415,7 @@ class ListView(GroupListView):
         if len(self.Selection()) > 0 :
             ID = self.Selection()[0].IDprestation
         
-        # Création du menu contextuel
+        # CrÃ©ation du menu contextuel
         menuPop = wx.Menu()
 
         # Item Tout cocher
@@ -425,8 +425,8 @@ class ListView(GroupListView):
         menuPop.Append(item)
         self.Bind(wx.EVT_MENU, self.CocheTout, id=70)
 
-        # Item Tout décocher
-        item = wx.MenuItem(menuPop, 80, _("Tout décocher"))
+        # Item Tout dÃ©cocher
+        item = wx.MenuItem(menuPop, 80, _("Tout dÃ©cocher"))
         bmp = wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Decocher.png"), wx.BITMAP_TYPE_PNG)
         item.SetBitmap(bmp)
         menuPop.Append(item)
@@ -435,7 +435,7 @@ class ListView(GroupListView):
         menuPop.AppendSeparator()
 
         # Item Apercu avant impression
-        item = wx.MenuItem(menuPop, 40, _("Aperçu avant impression"))
+        item = wx.MenuItem(menuPop, 40, _("AperÃ§u avant impression"))
         bmp = wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Apercu.png"), wx.BITMAP_TYPE_PNG)
         item.SetBitmap(bmp)
         menuPop.Append(item)
@@ -505,7 +505,7 @@ class ListView(GroupListView):
     def OuvrirFicheFamille(self, event):
         if UTILS_Utilisateurs.VerificationDroitsUtilisateurActuel("familles_fiche", "consulter") == False : return
         if len(self.Selection()) == 0 :
-            dlg = wx.MessageDialog(self, _("Vous n'avez sélectionné aucune fiche famille à ouvrir !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Vous n'avez sÃ©lectionnÃ© aucune fiche famille Ã  ouvrir !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return

@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
 # Application :    Noethys, Matthania
 # Site internet :  www.noethys.com
@@ -19,8 +19,8 @@ from Ctrl import CTRL_Image_mode
 from Dlg import DLG_Saisie_reglement
 
 LISTE_METHODES_ARRONDI = [
-    (_("Arrondi au centime supérieur"), "centimesup"),
-    (_("Arrondi au centime inférieur"), "centimeinf"),
+    (_("Arrondi au centime supÃ©rieur"), "centimesup"),
+    (_("Arrondi au centime infÃ©rieur"), "centimeinf"),
     ]
 
 class Dialog(wx.Dialog):
@@ -29,8 +29,8 @@ class Dialog(wx.Dialog):
         self.parent = parent
         self.IDmode = IDmode
         
-        # Généralités
-        self.staticbox_generalites_staticbox = wx.StaticBox(self, -1, _("Généralites"))
+        # GÃ©nÃ©ralitÃ©s
+        self.staticbox_generalites_staticbox = wx.StaticBox(self, -1, _("GÃ©nÃ©ralites"))
         self.label_label = wx.StaticText(self, -1, _("Nom :"))
         self.ctrl_label = wx.TextCtrl(self, -1, "")
         self.label_image = wx.StaticText(self, -1, _("Image :"))
@@ -38,24 +38,24 @@ class Dialog(wx.Dialog):
         self.bouton_ajouter_image = wx.BitmapButton(self, -1, wx.Bitmap(Chemins.GetStaticPath(u"Images/16x16/Ajouter.png"), wx.BITMAP_TYPE_ANY))
         self.bouton_supprimer_image = wx.BitmapButton(self, -1, wx.Bitmap(Chemins.GetStaticPath(u"Images/16x16/Supprimer.png"), wx.BITMAP_TYPE_ANY))
         self.label_type_comptable = wx.StaticText(self, -1, _("Type compta:"))
-        self.ctrl_type_comptable= wx.Choice(self, -1, choices=[_("Regroupé par dépôt lors du transfert"),
-                                                               _("Regroupé par emetteur dans le dépôt"),
-                                                               _("Détail règlements, date du dépôt"),
-                                                               _("Détail règlements, date du règlement")])
+        self.ctrl_type_comptable= wx.Choice(self, -1, choices=[_("RegroupÃ© par dÃ©pÃ´t lors du transfert"),
+                                                               _("RegroupÃ© par emetteur dans le dÃ©pÃ´t"),
+                                                               _("DÃ©tail rÃ¨glements, date du dÃ©pÃ´t"),
+                                                               _("DÃ©tail rÃ¨glements, date du rÃ¨glement")])
         self.label_code_comptable = wx.StaticText(self, -1, _("Compta :"))
         self.ctrl_code_comptable = wx.TextCtrl(self, -1, "")
 
-        self.label_banque = wx.StaticText(self, -1, _("Dépôt sur :"))
+        self.label_banque = wx.StaticText(self, -1, _("DÃ©pÃ´t sur :"))
         self.ctrl_banque = DLG_Saisie_reglement.CTRL_Compte(self)
         # Options
         self.staticbox_options_staticbox = wx.StaticBox(self, -1, _("Options"))
         
-        # Numero de pièce
-        self.label_numero = wx.StaticText(self, -1, _("N° Pièce :"))
+        # Numero de piÃ¨ce
+        self.label_numero = wx.StaticText(self, -1, _("NÂ° PiÃ¨ce :"))
         self.radio_numero_aucun = wx.RadioButton(self, -1, _("Aucun"), style=wx.RB_GROUP)
         self.radio_numero_alpha = wx.RadioButton(self, -1, _("Alphanumerique"))
-        self.radio_numero_numerique = wx.RadioButton(self, -1, _("Numérique"))
-        self.ctrl_check_caract = wx.CheckBox(self, -1, _("Nbre caractères max :"))
+        self.radio_numero_numerique = wx.RadioButton(self, -1, _("NumÃ©rique"))
+        self.ctrl_check_caract = wx.CheckBox(self, -1, _("Nbre caractÃ¨res max :"))
         self.ctrl_nbre_caract = wx.SpinCtrl(self, -1, "", min=0, max=100)
         
         # Frais de gestion
@@ -103,11 +103,11 @@ class Dialog(wx.Dialog):
         # Importation
         if self.IDmode != None :
             self.Importation()
-            self.SetTitle(_("Modification d'un mode de règlement"))
+            self.SetTitle(_("Modification d'un mode de rÃ¨glement"))
         else:
-            self.SetTitle(_("Création d'un mode de règlement"))
+            self.SetTitle(_("CrÃ©ation d'un mode de rÃ¨glement"))
             
-        # Initialisation des contrôles
+        # Initialisation des contrÃ´les
         self.OnRadioNumero(None)
         self.OnRadioFrais(None)
         self.OnTypeCompta(None)
@@ -121,26 +121,26 @@ class Dialog(wx.Dialog):
         self.ctrl_frais_fixe.SetMinSize((50, -1))
         self.ctrl_nbre_caract.SetMinSize((50, -1))
         self.ctrl_frais_prorata.SetMinSize((50, -1))
-        self.ctrl_label.SetToolTip(wx.ToolTip(_("Saisissez ici le nom du mode de règlement")))
-        self.bouton_ajouter_image.SetToolTip(wx.ToolTip(_("Cliquez ici pour importer une image pour ce mode de règlement")))
+        self.ctrl_label.SetToolTip(wx.ToolTip(_("Saisissez ici le nom du mode de rÃ¨glement")))
+        self.bouton_ajouter_image.SetToolTip(wx.ToolTip(_("Cliquez ici pour importer une image pour ce mode de rÃ¨glement")))
         self.bouton_supprimer_image.SetToolTip(wx.ToolTip(_("Cliquez ici pour supprimer l'image active")))
-        self.radio_numero_aucun.SetToolTip(wx.ToolTip(_("Cochez ici si le règlement de nécessite aucun numéro de pièce")))
-        self.radio_numero_alpha.SetToolTip(wx.ToolTip(_("Cochez ici si le numéro peut contenir des lettres et des chiffres")))
-        self.radio_numero_numerique.SetToolTip(wx.ToolTip(_("Cochez ici si le numéro ne peut contenir que des chiffres")))
-        self.ctrl_check_caract.SetToolTip(wx.ToolTip(_("Cochez cette case si le numéro a un nombre maximal de chiffres")))
-        self.ctrl_nbre_caract.SetToolTip(wx.ToolTip(_("Saisissez ici le nombre de chiffres du numéro")))
-        self.radio_frais_aucun.SetToolTip(wx.ToolTip(_("Cochez ici si aucun frais de gestion n'est applicable pour ce mode de règlement")))
+        self.radio_numero_aucun.SetToolTip(wx.ToolTip(_("Cochez ici si le rÃ¨glement de nÃ©cessite aucun numÃ©ro de piÃ¨ce")))
+        self.radio_numero_alpha.SetToolTip(wx.ToolTip(_("Cochez ici si le numÃ©ro peut contenir des lettres et des chiffres")))
+        self.radio_numero_numerique.SetToolTip(wx.ToolTip(_("Cochez ici si le numÃ©ro ne peut contenir que des chiffres")))
+        self.ctrl_check_caract.SetToolTip(wx.ToolTip(_("Cochez cette case si le numÃ©ro a un nombre maximal de chiffres")))
+        self.ctrl_nbre_caract.SetToolTip(wx.ToolTip(_("Saisissez ici le nombre de chiffres du numÃ©ro")))
+        self.radio_frais_aucun.SetToolTip(wx.ToolTip(_("Cochez ici si aucun frais de gestion n'est applicable pour ce mode de rÃ¨glement")))
         self.radio_frais_libre.SetToolTip(wx.ToolTip(_("Cochez ici si des frais de gestion d'un montant variable est applicable")))
         self.radio_frais_fixe.SetToolTip(wx.ToolTip(_("Cochez ici si des frais d'un montant fixe sont applicables")))
         self.ctrl_frais_fixe.SetToolTip(wx.ToolTip(_("Saisissez le montant fixe des frais de gestion")))
         self.radio_frais_prorata.SetToolTip(wx.ToolTip(_("Cochez ici si des frais de gestion d'un montant au prorata est applicable")))
-        self.ctrl_frais_prorata.SetToolTip(wx.ToolTip(_("Saisissez ici le pourcentage du montant du règlement")))
-        self.ctrl_frais_arrondi.SetToolTip(wx.ToolTip(_("Selectionnez une méthode de calcul de l'arrondi")))
-        self.ctrl_frais_label.SetToolTip(wx.ToolTip(_("Vous avez ici la possibilité de modifier le label de la prestation qui sera créée pour les frais de gestion")))
-        self.ctrl_type_comptable.SetToolTip(_("'Le type de traitement comptable détermine le niveau de détail transféré en compta,"+
-                                                    "\nil est rétroactif sur les saisies des règlements, conditionne les prochains transferts."))
-        self.ctrl_code_comptable.SetToolTip(_("Code comptable pour ce mode de règlement (ignoré si un dépôt facultatif a été fait) ."))
-        self.ctrl_banque.SetToolTip(_("Banque de dépôt du règlement qui sera proposée par défaut, sera modifiable en saisie de règlements"))
+        self.ctrl_frais_prorata.SetToolTip(wx.ToolTip(_("Saisissez ici le pourcentage du montant du rÃ¨glement")))
+        self.ctrl_frais_arrondi.SetToolTip(wx.ToolTip(_("Selectionnez une mÃ©thode de calcul de l'arrondi")))
+        self.ctrl_frais_label.SetToolTip(wx.ToolTip(_("Vous avez ici la possibilitÃ© de modifier le label de la prestation qui sera crÃ©Ã©e pour les frais de gestion")))
+        self.ctrl_type_comptable.SetToolTip(_("'Le type de traitement comptable dÃ©termine le niveau de dÃ©tail transfÃ©rÃ© en compta,"+
+                                                    "\nil est rÃ©troactif sur les saisies des rÃ¨glements, conditionne les prochains transferts."))
+        self.ctrl_code_comptable.SetToolTip(_("Code comptable pour ce mode de rÃ¨glement (ignorÃ© si un dÃ©pÃ´t facultatif a Ã©tÃ© fait) ."))
+        self.ctrl_banque.SetToolTip(_("Banque de dÃ©pÃ´t du rÃ¨glement qui sera proposÃ©e par dÃ©faut, sera modifiable en saisie de rÃ¨glements"))
         self.bouton_aide.SetToolTip(wx.ToolTip(_("Cliquez ici pour obtenir de l'aide")))
         self.bouton_ok.SetToolTip(wx.ToolTip(_("Cliquez ici pour valider la saisie")))
         self.bouton_annuler.SetToolTip(wx.ToolTip(_("Cliquez ici pour annuler la saisie")))
@@ -317,7 +317,7 @@ class Dialog(wx.Dialog):
             self.ctrl_code_comptable.Enable(True)
 
     def OnBoutonOk(self, event):
-        # Récupération et vérification des données saisies
+        # RÃ©cupÃ©ration et vÃ©rification des donnÃ©es saisies
         label = self.ctrl_label.GetValue()
         if label == None :
             dlg = wx.MessageDialog(self, _("Vous devez obligatoirement saisir un label !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
@@ -326,7 +326,7 @@ class Dialog(wx.Dialog):
             self.ctrl_label.SetFocus()
             return
         
-        # Numéro de pièce
+        # NumÃ©ro de piÃ¨ce
         numero_piece = None
         nbre_chiffres = None
         if self.radio_numero_alpha.GetValue() == True :
@@ -336,7 +336,7 @@ class Dialog(wx.Dialog):
             if self.ctrl_check_caract.GetValue() == True :
                 nbre_chiffres = self.ctrl_nbre_caract.GetValue()
                 if nbre_chiffres == 0 :
-                    dlg = wx.MessageDialog(self, _("Vous avez sélectionné l'option 'Nbre limité de caractères' sans saisir de chiffre !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
+                    dlg = wx.MessageDialog(self, _("Vous avez sÃ©lectionnÃ© l'option 'Nbre limitÃ© de caractÃ¨res' sans saisir de chiffre !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
                     dlg.ShowModal()
                     dlg.Destroy()
                     self.ctrl_nbre_caract.SetFocus()
@@ -392,10 +392,10 @@ class Dialog(wx.Dialog):
         elif self.ctrl_type_comptable.GetSelection() == 1  :
             type_comptable = "bancaf"
         elif self.ctrl_type_comptable.GetSelection() == 2:
-            #détail par règlement avec date du dépôt
+            #dÃ©tail par rÃ¨glement avec date du dÃ©pÃ´t
             type_comptable = "regdep"
         elif self.ctrl_type_comptable.GetSelection() == 3:
-            #détail par règlement avec date du règlement
+            #dÃ©tail par rÃ¨glement avec date du rÃ¨glement
             type_comptable = "regreg"
         else: wx.MessageBox("Choix inconnu en DLG_Saisie_mode_reglement")
         code_comptable = self.ctrl_code_comptable.GetValue()
@@ -427,11 +427,11 @@ class Dialog(wx.Dialog):
         self.ctrl_image.IDkey = self.IDmode
         self.ctrl_image.Sauvegarder() 
         
-        # Fermeture de la fenêtre
+        # Fermeture de la fenÃªtre
         self.EndModal(wx.ID_OK)
         
     def Importation(self):
-        """ Importation des données """
+        """ Importation des donnÃ©es """
         DB = GestionDB.DB()
         req = """SELECT label, image, numero_piece, nbre_chiffres, frais_gestion, 
                 frais_montant, frais_pourcentage, frais_arrondi, frais_label, 
@@ -452,7 +452,7 @@ class Dialog(wx.Dialog):
         
         # Image
         
-        # Numéro de pièce
+        # NumÃ©ro de piÃ¨ce
         if numero_piece == "ALPHA" :
             self.radio_numero_alpha.SetValue(True)
         if numero_piece == "NUM" :

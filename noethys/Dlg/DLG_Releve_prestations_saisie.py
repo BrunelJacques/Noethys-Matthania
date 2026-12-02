@@ -1,7 +1,7 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
-# Application :    Noethys, gestion multi-activités
+# Application :    Noethys, gestion multi-activitÃ©s
 # Site internet :  www.noethys.com
 # Auteur:           Ivan LUCAS
 # Copyright:       (c) 2010-12 Ivan LUCAS
@@ -20,7 +20,7 @@ from Ctrl import CTRL_Saisie_date
 from Utils.UTILS_Dates import DateEngEnDateDD, DateEngFr
 
 
-LISTE_MOIS = (_("Janvier"), _("Février"), _("Mars"), _("Avril"), _("Mai"), _("Juin"), _("Juillet"), _("Août"), _("Septembre"), _("Octobre"), _("Novembre"), _("Décembre"))
+LISTE_MOIS = (_("Janvier"), _("FÃ©vrier"), _("Mars"), _("Avril"), _("Mai"), _("Juin"), _("Juillet"), _("AoÃ»t"), _("Septembre"), _("Octobre"), _("Novembre"), _("DÃ©cembre"))
 
 
 def PeriodeComplete(mois, annee):
@@ -42,14 +42,14 @@ class Dialog(wx.Dialog):
         
         # Options
         self.stbOptions = wx.StaticBox(self, -1, _("Options"))
-        self.check_impayes = wx.CheckBox(self.stbOptions, -1, _("Uniquement les impayés"))
-        self.check_conso = wx.CheckBox(self.stbOptions, -1, _("Détailler les consommations"))
+        self.check_impayes = wx.CheckBox(self.stbOptions, -1, _("Uniquement les impayÃ©s"))
+        self.check_conso = wx.CheckBox(self.stbOptions, -1, _("DÃ©tailler les consommations"))
         self.check_regroupement = wx.CheckBox(self.stbOptions, -1, _("Regrouper par"))
-        self.ctrl_regroupement_date = wx.Choice(self.stbOptions, -1, choices=["Date", _("Mois"), _("Année")])
+        self.ctrl_regroupement_date = wx.Choice(self.stbOptions, -1, choices=["Date", _("Mois"), _("AnnÃ©e")])
         
-        # Période
-        self.stbPeriode = wx.StaticBox(self, -1, _("Période"))
-        self.radio_tout = wx.RadioButton(self.stbPeriode, -1, _("Toutes les périodes"), style=wx.RB_GROUP)
+        # PÃ©riode
+        self.stbPeriode = wx.StaticBox(self, -1, _("PÃ©riode"))
+        self.radio_tout = wx.RadioButton(self.stbPeriode, -1, _("Toutes les pÃ©riodes"), style=wx.RB_GROUP)
         self.radio_dates = wx.RadioButton(self.stbPeriode, -1, "Du")
         self.ctrl_date_debut = CTRL_Saisie_date.Date2(self.stbPeriode)
         self.label_au = wx.StaticText(self.stbPeriode, -1, _("au"))
@@ -59,12 +59,12 @@ class Dialog(wx.Dialog):
         self.radio_jusquau = wx.RadioButton(self.stbPeriode, -1, _("Jusqu'au"))
         self.ctrl_date_jusquau = CTRL_Saisie_date.Date2(self.stbPeriode)
         self.radio_mois = wx.RadioButton(self.stbPeriode, -1, _("Mois de"))
-        self.ctrl_mois = wx.Choice(self.stbPeriode, -1, choices=[_("Janvier"), _("Février"), _("Mars"), _("Avril"), _("Mai"), _("Juin"), _("Juillet"), _("Août"), _("Septembre"), _("Octobre"), _("Novembre"), _("Décembre")])
+        self.ctrl_mois = wx.Choice(self.stbPeriode, -1, choices=[_("Janvier"), _("FÃ©vrier"), _("Mars"), _("Avril"), _("Mai"), _("Juin"), _("Juillet"), _("AoÃ»t"), _("Septembre"), _("Octobre"), _("Novembre"), _("DÃ©cembre")])
         self.ctrl_mois_annee = wx.SpinCtrl(self.stbPeriode, -1, str(datetime.date.today().year), min=1900, max=2099)
-        self.radio_annee = wx.RadioButton(self.stbPeriode, -1, _("Année"))
+        self.radio_annee = wx.RadioButton(self.stbPeriode, -1, _("AnnÃ©e"))
         self.ctrl_annee = wx.SpinCtrl(self.stbPeriode, -1, "2012", min=1900, max=2099)
         self.radio_vacances = wx.RadioButton(self.stbPeriode, -1, _("Vacances de"))
-        self.ctrl_vacances = wx.Choice(self.stbPeriode, -1, choices=[_("Février"), _("Pâques"), _("Eté"), _("Toussaint"), _("Noël")])
+        self.ctrl_vacances = wx.Choice(self.stbPeriode, -1, choices=[_("FÃ©vrier"), _("PÃ¢ques"), _("EtÃ©"), _("Toussaint"), _("NoÃ«l")])
         self.ctrl_vacances_annee = wx.SpinCtrl(self.stbPeriode, -1, "2012", min=1900, max=2099)
         
         # Boutons
@@ -89,19 +89,19 @@ class Dialog(wx.Dialog):
         self.Bind(wx.EVT_BUTTON, self.OnBoutonOk, self.bouton_ok)
         self.Bind(wx.EVT_BUTTON, self.OnBoutonAnnuler, self.bouton_annuler)
         
-        # Init Contrôles
+        # Init ContrÃ´les
         self.dictVacances = self.GetListeVacances() 
         self.OnRadioType(None)
         self.OnRadioPeriode(None)
 
     def __set_properties(self):
-        self.SetTitle(_("Saisie d'une période"))
-        self.radio_type_prestations.SetToolTip(wx.ToolTip(_("Sélectionnez le type de données à afficher")))
-        self.radio_type_factures.SetToolTip(wx.ToolTip(_("Sélectionnez le type de données à afficher")))
-        self.check_impayes.SetToolTip(wx.ToolTip(_("Uniquement les impayés")))
+        self.SetTitle(_("Saisie d'une pÃ©riode"))
+        self.radio_type_prestations.SetToolTip(wx.ToolTip(_("SÃ©lectionnez le type de donnÃ©es Ã  afficher")))
+        self.radio_type_factures.SetToolTip(wx.ToolTip(_("SÃ©lectionnez le type de donnÃ©es Ã  afficher")))
+        self.check_impayes.SetToolTip(wx.ToolTip(_("Uniquement les impayÃ©s")))
         self.check_regroupement.SetToolTip(wx.ToolTip(_("Regroupement des prestations")))
         self.ctrl_regroupement_date.SetSelection(0)
-        self.check_conso.SetToolTip(wx.ToolTip(_("Détailler les consommations")))
+        self.check_conso.SetToolTip(wx.ToolTip(_("DÃ©tailler les consommations")))
         self.ctrl_mois.SetSelection(0)
         self.ctrl_mois_annee.SetMinSize((60, -1))
         self.ctrl_annee.SetMinSize((60, -1))
@@ -228,7 +228,7 @@ class Dialog(wx.Dialog):
         else:
             self.ctrl_mois.Enable(False)
             self.ctrl_mois_annee.Enable(False)
-        # Année
+        # AnnÃ©e
         if self.radio_annee.GetValue() == True :
             self.ctrl_annee.Enable(True)
         else:
@@ -246,7 +246,7 @@ class Dialog(wx.Dialog):
         UTILS_Aide.Aide("Editerunrelevdesprestations")
 
     def OnBoutonAnnuler(self, event): 
-        # Fermeture de la fenêtre
+        # Fermeture de la fenÃªtre
         self.EndModal(wx.ID_CANCEL)
 
     def GetListeVacances(self):
@@ -292,11 +292,11 @@ class Dialog(wx.Dialog):
         date_debut = None
         date_fin = None
 
-        # Toutes les périodes
+        # Toutes les pÃ©riodes
         if self.radio_tout.GetValue() == True :
             date_debut = datetime.date(1900, 1, 1)
             date_fin = datetime.date(2999, 1, 1)
-            parametres = {"code":"tout", "date_debut":date_debut, "date_fin":date_fin, "label":_("Toutes les périodes")}
+            parametres = {"code":"tout", "date_debut":date_debut, "date_fin":date_fin, "label":_("Toutes les pÃ©riodes")}
 
         # Dates
         if self.radio_dates.GetValue() == True :
@@ -324,12 +324,12 @@ class Dialog(wx.Dialog):
             date_fin = datetime.date(annee, mois, calendar.monthrange(annee, mois)[1])
             parametres = {"code":"mois", "mois":mois, "annee":annee, "date_debut":date_debut, "date_fin":date_fin, "label":_("Mois de %s %d") % (LISTE_MOIS[mois-1], annee) }
             
-        # Année
+        # AnnÃ©e
         if self.radio_annee.GetValue() == True :
             annee = self.ctrl_annee.GetValue()
             date_debut = datetime.date(annee, 1, 1)
             date_fin = datetime.date(annee, 12, 31)
-            parametres = {"code":"annee", "annee":annee, "date_debut":date_debut, "date_fin":date_fin, "label":_("Année %d") % annee }
+            parametres = {"code":"annee", "annee":annee, "date_debut":date_debut, "date_fin":date_fin, "label":_("AnnÃ©e %d") % annee }
             
         # Vacances
         if self.radio_vacances.GetValue() == True :
@@ -347,7 +347,7 @@ class Dialog(wx.Dialog):
         self.OnRadioType(None)
 
     def SetOptions(self, dictOptions={}):
-        # Impayés
+        # ImpayÃ©s
         if "impayes" in dictOptions :
             self.check_impayes.SetValue(dictOptions["impayes"])
         # Regroupement
@@ -361,7 +361,7 @@ class Dialog(wx.Dialog):
             elif dictOptions["regroupement"] == "annee" :
                 self.ctrl_regroupement_date.SetSelection(2)
                 self.check_regroupement.SetValue(True) 
-        # Détail consommations
+        # DÃ©tail consommations
         if "conso" in dictOptions :
             self.check_conso.SetValue(dictOptions["conso"])
 
@@ -394,7 +394,7 @@ class Dialog(wx.Dialog):
             self.ctrl_mois.SetSelection(parametres["mois"]-1)
             self.ctrl_mois_annee.SetValue(parametres["annee"])
 
-        # Année
+        # AnnÃ©e
         if code == "annee" :
             self.radio_annee.SetValue(True)
             self.ctrl_annee.SetValue(parametres["annee"])
@@ -420,15 +420,15 @@ class Dialog(wx.Dialog):
         self.SetOptions(dictParametres["options"])
         
     def OnBoutonOk(self, event): 
-        # Validation de la période
+        # Validation de la pÃ©riode
         parametres = self.GetPeriode() 
         if parametres["date_debut"] == None or parametres["date_fin"] == None :
-            dlg = wx.MessageDialog(self, _("La période sélectionnée ne semble pas valide !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("La pÃ©riode sÃ©lectionnÃ©e ne semble pas valide !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return
 
-        # Fermeture de la fenêtre
+        # Fermeture de la fenÃªtre
         self.EndModal(wx.ID_OK)
 
 

@@ -1,10 +1,10 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
 # Application :    Noethys, Matthania
 # Auteur:          Ivan LUCAS, JB, Jacques Brunel
 # Licence:         Licence GNU GPL
-# Gestion d'un enregistrement Compte définissant le regroupement dans le plan comptable
+# Gestion d'un enregistrement Compte dÃ©finissant le regroupement dans le plan comptable
 #------------------------------------------------------------------------
 
 from Utils.UTILS_Traduction import _
@@ -20,15 +20,15 @@ class Dialog(wx.Dialog):
         self.mode = mode
         self.parent = parent
         self.titre = ("Gestion d'un Compte")
-        intro = ("Définit le regroupement des lignes dans la compta")
+        intro = ("DÃ©finit le regroupement des lignes dans la compta")
         self.SetTitle("DLG_SaisiePlanComptable")
         self.ctrl_bandeau = CTRL_Bandeau.Bandeau(self, titre=self.titre, texte=intro,  hauteurHtml=15, nomImage="Images/22x22/Smiley_nul.png")
 
         self.staticbox_nom = wx.StaticBox(self, -1, _("Identifiant du Compte"))
-        self.staticbox_caracter = wx.StaticBox(self, -1, _("Caractéristiques du Compte"))
+        self.staticbox_caracter = wx.StaticBox(self, -1, _("CaractÃ©ristiques du Compte"))
         self.staticbox_boutons = wx.StaticBox(self, -1, )
 
-        #Elements gérés
+        #Elements gÃ©rÃ©s
         self.label_code = wx.StaticText(self, -1, "Code : ")
         self.ctrl_code = wx.TextCtrl(self, -1, "",size=(100, 20))
         self.label_libelle = wx.StaticText(self, -1, "Libelle : ")
@@ -52,8 +52,8 @@ class Dialog(wx.Dialog):
             self.label_code.Freeze()
             self.ctrl_code.Freeze()
         self.ctrl_code.SetToolTip(_("16carMaxi - Saisissez ici un code de Compte qui permettra de l'appeler directement. "))
-        self.ctrl_libelle.SetToolTip(_("128carMax - Saisissez ici une déscription du Compte dans sa nature comptable"))
-        self.ctrl_compta.SetToolTip(_("8carMax - Saisissez ici le numéro de compte du plan comptable"))
+        self.ctrl_libelle.SetToolTip(_("128carMax - Saisissez ici une dÃ©scription du Compte dans sa nature comptable"))
+        self.ctrl_compta.SetToolTip(_("8carMax - Saisissez ici le numÃ©ro de compte du plan comptable"))
         self.bouton_aide.SetToolTip(_("Cliquez ici pour obtenir de l'aide"))
         self.bouton_ok.SetToolTip(_("Cliquez ici pour valider et fermer"))
         self.bouton_annuler.SetToolTip(_("Cliquez ici pour annuler et fermer"))
@@ -102,14 +102,14 @@ class Dialog(wx.Dialog):
         UTILS_Aide.Aide("Comptes")
 
     def OnBoutonOk(self, event):
-        # Vérification des données saisies
+        # VÃ©rification des donnÃ©es saisies
         textCode = self.ctrl_code.GetValue()
         try:
             textCode = str(textCode)
             if textCode == "":
-                message = "Vous devez obligatoirement donner un code à ce Compte_ !"
+                message = "Vous devez obligatoirement donner un code Ã  ce Compte_ !"
         except:
-            message = "Un code compte ne doit pas avoir de caractère spécial ou un accent_ !"
+            message = "Un code compte ne doit pas avoir de caractÃ¨re spÃ©cial ou un accent_ !"
             textCode = ""
         if textCode == "" :
             dlg = wx.MessageDialog(self, _(message), _("Erreur"), wx.OK | wx.ICON_EXCLAMATION)
@@ -117,7 +117,7 @@ class Dialog(wx.Dialog):
             dlg.Destroy()
             self.ctrl_code.SetFocus()
             return
-        # Fermeture de la fenêtre
+        # Fermeture de la fenÃªtre
         self.EndModal(wx.ID_OK)
 
     def OnCtrlCode(self,event) :

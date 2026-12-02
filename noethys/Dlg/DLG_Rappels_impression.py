@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
 # Application :    Noethys branche Matthania
 # Site internet :  www.noethys.com
@@ -26,7 +26,7 @@ class Dialog(wx.Dialog):
                            style=wx.DEFAULT_DIALOG_STYLE|wx.RESIZE_BORDER|wx.MAXIMIZE_BOX|wx.MINIMIZE_BOX,
                            name="DLG_Rappels_impression")
         # Bandeau
-        intro = _("Cochez les lettres de rappel à imprimer puis cliquez sur le bouton 'Aperçu' pour visualiser le ou les documents dans votre lecteur PDF.")
+        intro = _("Cochez les lettres de rappel Ã  imprimer puis cliquez sur le bouton 'AperÃ§u' pour visualiser le ou les documents dans votre lecteur PDF.")
         titre = _("DLG_Rappels_impression lettres de rappel")
         self.SetTitle(titre)
         self.ctrl_bandeau = CTRL_Bandeau.Bandeau(self, titre=titre, texte=intro, hauteurHtml=30, cheminImage=Chemins.GetStaticPath("Images/32x32/Imprimante.png"))
@@ -45,7 +45,7 @@ class Dialog(wx.Dialog):
         
         # Boutons
         self.bouton_aide = CTRL_Bouton_image.CTRL(self, texte=_("Aide"), cheminImage=Chemins.GetStaticPath("Images/32x32/Aide.png"))
-        self.bouton_ok = CTRL_Bouton_image.CTRL(self, texte=_("Aperçu"), cheminImage=Chemins.GetStaticPath("Images/32x32/Apercu.png"))
+        self.bouton_ok = CTRL_Bouton_image.CTRL(self, texte=_("AperÃ§u"), cheminImage=Chemins.GetStaticPath("Images/32x32/Apercu.png"))
         self.bouton_annuler = CTRL_Bouton_image.CTRL(self, texte=_("Fermer"), cheminImage=Chemins.GetStaticPath("Images/32x32/Fermer.png"))
 
         self.__set_properties()
@@ -56,7 +56,7 @@ class Dialog(wx.Dialog):
         self.Bind(wx.EVT_BUTTON, self.OnBoutonApercu, self.bouton_ok)
         self.Bind(wx.EVT_BUTTON, self.OnBoutonAnnuler, self.bouton_annuler)
         
-        # Init Contrôles
+        # Init ContrÃ´les
         self.CTRL_Liste_rappels.MAJ()
 
     def __set_properties(self):
@@ -104,11 +104,11 @@ class Dialog(wx.Dialog):
         self.EndModal(wx.ID_CANCEL)
 
     def OnBoutonApercu(self, event): 
-        """ Aperçu PDF des lettres de rappel """
-        # Validation des données saisies
+        """ AperÃ§u PDF des lettres de rappel """
+        # Validation des donnÃ©es saisies
         tracks = self.CTRL_Liste_rappels.GetTracksCoches() 
         if len(tracks) == 0 : 
-            dlg = wx.MessageDialog(self, _("Vous n'avez sélectionné aucune lettre de rappel à imprimer !"), _("Erreur"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Vous n'avez sÃ©lectionnÃ© aucune lettre de rappel Ã  imprimer !"), _("Erreur"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return
@@ -119,12 +119,12 @@ class Dialog(wx.Dialog):
             listeIDrappel.append(track.IDrappel)
             lstIDfamilles.append(track.IDfamille)
         
-        # Récupération des options
+        # RÃ©cupÃ©ration des options
         dictOptions = self.ctrl_options.GetOptions()
         if dictOptions == False :
             return False
 
-        # Impression des factures sélectionnées
+        # Impression des factures sÃ©lectionnÃ©es
         facturation = UTILS_Rappels.Facturation(lstIDfamilles=lstIDfamilles)
         facturation.Impression(afficherDoc=True, dictOptions=dictOptions, repertoire=dictOptions["repertoire"])
 

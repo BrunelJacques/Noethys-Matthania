@@ -1,7 +1,7 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
-# Application :    Noethys, gestion multi-activités
+# Application :    Noethys, gestion multi-activitÃ©s
 # Site internet :  www.noethys.com
 # Auteur:           Ivan LUCAS
 # Copyright:       (c) 2010-19 Ivan LUCAS
@@ -31,13 +31,13 @@ import wx.lib.agw.hyperlink as Hyperlink
 import wx.propgrid as wxpg
 from Ctrl import CTRL_Propertygrid
 from Utils import UTILS_Config
-SYMBOLE = UTILS_Config.GetParametre("monnaie_symbole", "¤")
+SYMBOLE = UTILS_Config.GetParametre("monnaie_symbole", "â‚¬")
 from Utils.UTILS_Decimal import FloatToDecimal as FloatToDecimal
 
 
 
 def Supprime_accent(texte):
-    liste = [ (u"é", "e"), (u"è", "e"), (u"ê", "e"), (u"ë", "e"), (u"à", "a"), (u"û", "u"), (u"ô", "o"), (u"ç", "c"), (u"î", "i"), (u"ï", "i"),]
+    liste = [ (u"Ã©", "e"), (u"Ã¨", "e"), (u"Ãª", "e"), (u"Ã«", "e"), (u"Ã ", "a"), (u"Ã»", "u"), (u"Ã´", "o"), (u"Ã§", "c"), (u"Ã®", "i"), (u"Ã¯", "i"),]
     for a, b in liste :
         texte = texte.replace(a, b)
         texte = texte.replace(a.upper(), b.upper())
@@ -56,17 +56,17 @@ class CTRL_Parametres(CTRL_Propertygrid.CTRL):
         self.Bind(wxpg.EVT_PG_CHANGED, self.OnPropGridChange)
 
     def Remplissage(self):
-        # Généralités
-        self.Append(wxpg.PropertyCategory(_("Généralités")))
+        # GÃ©nÃ©ralitÃ©s
+        self.Append(wxpg.PropertyCategory(_("GÃ©nÃ©ralitÃ©s")))
 
-        propriete = CTRL_Propertygrid.Propriete_choix(label=_("Format"), name="format", liste_choix=[("prive", _("Secteur privé")), ("public_dft", _("Secteur public DFT"))], valeur="prive")
+        propriete = CTRL_Propertygrid.Propriete_choix(label=_("Format"), name="format", liste_choix=[("prive", _("Secteur privÃ©")), ("public_dft", _("Secteur public DFT"))], valeur="prive")
         propriete.SetEditor("EditeurChoix")
-        propriete.SetHelpString(_("Sélectionnez le format"))
+        propriete.SetHelpString(_("SÃ©lectionnez le format"))
         propriete.SetAttribute("obligatoire", True)
         self.Append(propriete)
 
-        propriete = wxpg.EnumProperty(label=_("Compte à créditer"), name="IDcompte")
-        propriete.SetHelpString(_("Sélectionnez le compte bancaire à créditer dans le cadre du règlement automatique"))
+        propriete = wxpg.EnumProperty(label=_("Compte Ã  crÃ©diter"), name="IDcompte")
+        propriete.SetHelpString(_("SÃ©lectionnez le compte bancaire Ã  crÃ©diter dans le cadre du rÃ¨glement automatique"))
         propriete.SetEditor("EditeurComboBoxAvecBoutons")
         self.Append(propriete)
         self.MAJ_comptes()
@@ -75,39 +75,39 @@ class CTRL_Parametres(CTRL_Propertygrid.CTRL):
         self.Append(wxpg.PropertyCategory(_("Secteur public")))
 
         propriete = wxpg.EnumProperty(label=_("Perception"), name="perception")
-        propriete.SetHelpString(_("Sélectionnez une perception (uniquement pour le secteur public)"))
+        propriete.SetHelpString(_("SÃ©lectionnez une perception (uniquement pour le secteur public)"))
         propriete.SetEditor("EditeurComboBoxAvecBoutons")
         self.Append(propriete)
         self.MAJ_perceptions()
 
-        propriete = wxpg.StringProperty(label=_("Motif du prélèvement"), name="motif", value=u"")
-        propriete.SetHelpString(_("Saisissez le motif du prélèvement. Ex : 'Garderie Novembre 2019' (uniquement pour le secteur public)"))
+        propriete = wxpg.StringProperty(label=_("Motif du prÃ©lÃ¨vement"), name="motif", value=u"")
+        propriete.SetHelpString(_("Saisissez le motif du prÃ©lÃ¨vement. Ex : 'Garderie Novembre 2019' (uniquement pour le secteur public)"))
         self.Append(propriete)
 
         propriete = wxpg.StringProperty(label=_("Identifiant de service"), name="identifiant_service", value=u"")
-        propriete.SetHelpString(_("Saisissez l'identifiant de service (uniquement pour compte DFT). Exemple : TGDFT027 (numéro de département sur 3 chiffres)"))
+        propriete.SetHelpString(_("Saisissez l'identifiant de service (uniquement pour compte DFT). Exemple : TGDFT027 (numÃ©ro de dÃ©partement sur 3 chiffres)"))
         self.Append(propriete)
 
         propriete = wxpg.StringProperty(label=_("Codique DDFiP"), name="poste_comptable", value=u"")
-        propriete.SetHelpString(_("Saisissez le codique de la DDFiP de rattachement sur 6 caractères (uniquement pour compte DFT). Exemple : 027000"))
+        propriete.SetHelpString(_("Saisissez le codique de la DDFiP de rattachement sur 6 caractÃ¨res (uniquement pour compte DFT). Exemple : 027000"))
         self.Append(propriete)
 
-        propriete = wxpg.IntProperty(label=_("Numéro de séquence dans la journée"), name="numero_sequence", value=1)
+        propriete = wxpg.IntProperty(label=_("NumÃ©ro de sÃ©quence dans la journÃ©e"), name="numero_sequence", value=1)
         propriete.SetEditor("SpinCtrl")
-        propriete.SetHelpString(_("Numéro de séquence du fichier dans une même journée. Exemple: 1 = premier fichier de la journée"))
+        propriete.SetHelpString(_("NumÃ©ro de sÃ©quence du fichier dans une mÃªme journÃ©e. Exemple: 1 = premier fichier de la journÃ©e"))
         propriete.SetAttribute("Min", 1)
         self.Append(propriete)
 
-        # Règlement auto
-        self.Append(wxpg.PropertyCategory(_("Règlement automatique")))
+        # RÃ¨glement auto
+        self.Append(wxpg.PropertyCategory(_("RÃ¨glement automatique")))
 
-        propriete = wxpg.BoolProperty(label=_("Régler automatiquement"), name="reglement_auto", value=False)
-        propriete.SetHelpString(_("Cochez cette case si vous souhaitez que Noethys enregistre un règlement dans Noethys pour chaque prélèvement valide"))
+        propriete = wxpg.BoolProperty(label=_("RÃ©gler automatiquement"), name="reglement_auto", value=False)
+        propriete.SetHelpString(_("Cochez cette case si vous souhaitez que Noethys enregistre un rÃ¨glement dans Noethys pour chaque prÃ©lÃ¨vement valide"))
         propriete.SetAttribute("UseCheckbox", True)
         self.Append(propriete)
 
-        propriete = wxpg.EnumProperty(label=_("Mode de règlement"), name="IDmode")
-        propriete.SetHelpString(_("Sélectionnez le mode de règlement à utiliser dans le cadre du règlement automatique"))
+        propriete = wxpg.EnumProperty(label=_("Mode de rÃ¨glement"), name="IDmode")
+        propriete.SetHelpString(_("SÃ©lectionnez le mode de rÃ¨glement Ã  utiliser dans le cadre du rÃ¨glement automatique"))
         propriete.SetEditor("EditeurComboBoxAvecBoutons")
         self.Append(propriete)
         self.MAJ_modes()
@@ -117,13 +117,13 @@ class CTRL_Parametres(CTRL_Propertygrid.CTRL):
 
         propriete = CTRL_Propertygrid.Propriete_choix(label=_("Encodage"), name="encodage", liste_choix=[("utf-8", _("utf-8")), ('cp1252', _('cp1252'))], valeur="utf-8")
         propriete.SetEditor("EditeurChoix")
-        propriete.SetHelpString(_("Sélectionnez l'encodage du fichier"))
+        propriete.SetHelpString(_("SÃ©lectionnez l'encodage du fichier"))
         propriete.SetAttribute("obligatoire", True)
         self.Append(propriete)
 
 
     def Importation(self):
-        """ Importation des données """
+        """ Importation des donnÃ©es """
         pass
 
     def MAJ_comptes(self):
@@ -317,8 +317,8 @@ class Dialog(wx.Dialog):
         self.IDlot = IDlot 
         self.typePrelevement = typePrelevement
         
-        # Généralités
-        self.box_generalites_staticbox = wx.StaticBox(self, -1, _("Caractéristiques"))
+        # GÃ©nÃ©ralitÃ©s
+        self.box_generalites_staticbox = wx.StaticBox(self, -1, _("CaractÃ©ristiques"))
         
         self.label_nom = wx.StaticText(self, -1, _("Nom du lot :"))
         self.ctrl_nom = wx.TextCtrl(self, -1, "")
@@ -327,18 +327,18 @@ class Dialog(wx.Dialog):
         self.ctrl_observations = wx.TextCtrl(self, -1, "", style=wx.TE_MULTILINE)
         self.ctrl_observations.SetMinSize((-1, 50))
 
-        self.label_date = wx.StaticText(self, -1, _("Date du prélèv. :"))
+        self.label_date = wx.StaticText(self, -1, _("Date du prÃ©lÃ¨v. :"))
         self.ctrl_date = CTRL_Saisie_date.Date2(self)
         self.ctrl_date.SetDate(datetime.date.today())
         self.label_verrouillage = wx.StaticText(self, -1, _("Verrouillage :"))
         self.ctrl_verrouillage = wx.CheckBox(self, -1, "")
 
-        # Paramètres
-        self.box_parametres_staticbox = wx.StaticBox(self, -1, _("Paramètres"))
+        # ParamÃ¨tres
+        self.box_parametres_staticbox = wx.StaticBox(self, -1, _("ParamÃ¨tres"))
         self.ctrl_parametres = CTRL_Parametres(self, IDlot=self.IDlot)
 
-        # Prélèvements
-        self.box_prelevements_staticbox = wx.StaticBox(self, -1, _("Prélèvements"))
+        # PrÃ©lÃ¨vements
+        self.box_prelevements_staticbox = wx.StaticBox(self, -1, _("PrÃ©lÃ¨vements"))
         
         if self.typePrelevement == "sepa" :
             MODULE = OL_Prelevements_sepa
@@ -356,29 +356,29 @@ class Dialog(wx.Dialog):
         self.bouton_imprimer = wx.BitmapButton(self, -1, wx.Bitmap(Chemins.GetStaticPath(u"Images/16x16/Imprimante.png"), wx.BITMAP_TYPE_ANY))
         
         
-        self.label_actions = wx.StaticText(self, -1, _("Actions sur prélèvements cochés :"))
+        self.label_actions = wx.StaticText(self, -1, _("Actions sur prÃ©lÃ¨vements cochÃ©s :"))
 
-        self.hyper_etat_attente = Hyperlien(self, label=_("Attente"), infobulle=_("Cliquez ici pour mettre en attente les prélèvements cochés"), URL="etat_attente")
+        self.hyper_etat_attente = Hyperlien(self, label=_("Attente"), infobulle=_("Cliquez ici pour mettre en attente les prÃ©lÃ¨vements cochÃ©s"), URL="etat_attente")
         self.label_separation_1 = wx.StaticText(self, -1, "|")
-        self.hyper_etat_valide = Hyperlien(self, label=_("Valide"), infobulle=_("Cliquez ici pour valider les prélèvements cochés"), URL="etat_valide")
+        self.hyper_etat_valide = Hyperlien(self, label=_("Valide"), infobulle=_("Cliquez ici pour valider les prÃ©lÃ¨vements cochÃ©s"), URL="etat_valide")
         self.label_separation_2 = wx.StaticText(self, -1, "|")
-        self.hyper_etat_refus = Hyperlien(self, label=_("Refus"), infobulle=_("Cliquez ici pour refuser les prélèvements cochés"), URL="etat_refus")
+        self.hyper_etat_refus = Hyperlien(self, label=_("Refus"), infobulle=_("Cliquez ici pour refuser les prÃ©lÃ¨vements cochÃ©s"), URL="etat_refus")
 
-        self.hyper_reglements_tout = Hyperlien(self, label=_("Régler"), infobulle=_("Cliquez ici pour régler les prélèvements cochés"), URL="reglements_tout")
+        self.hyper_reglements_tout = Hyperlien(self, label=_("RÃ©gler"), infobulle=_("Cliquez ici pour rÃ©gler les prÃ©lÃ¨vements cochÃ©s"), URL="reglements_tout")
         self.label_separation_3 = wx.StaticText(self, -1, "|")
-        self.hyper_reglements_rien = Hyperlien(self, label=_("Ne pas régler"), infobulle=_("Cliquez ici pour ne pas régler les prélèvements cochés"), URL="reglements_rien")
+        self.hyper_reglements_rien = Hyperlien(self, label=_("Ne pas rÃ©gler"), infobulle=_("Cliquez ici pour ne pas rÃ©gler les prÃ©lÃ¨vements cochÃ©s"), URL="reglements_rien")
 
 
-        self.hyper_selection_tout = Hyperlien(self, label=_("Tout cocher"), infobulle=_("Cliquez ici pour tout cocher la sélection"), URL="selection_tout")
+        self.hyper_selection_tout = Hyperlien(self, label=_("Tout cocher"), infobulle=_("Cliquez ici pour tout cocher la sÃ©lection"), URL="selection_tout")
         self.label_separation_4 = wx.StaticText(self, -1, "|")
-        self.hyper_selection_rien = Hyperlien(self, label=_("Tout décocher"), infobulle=_("Cliquez ici pour tout décocher la sélection"), URL="selection_rien")
+        self.hyper_selection_rien = Hyperlien(self, label=_("Tout dÃ©cocher"), infobulle=_("Cliquez ici pour tout dÃ©cocher la sÃ©lection"), URL="selection_rien")
 
         self.ctrl_totaux = CTRL_Infos(self, hauteur=40, couleurFond="#F0FBED" , style=wx.html.HW_NO_SELECTION | wx.html.HW_SCROLLBAR_NEVER | wx.SUNKEN_BORDER)
 
         # Boutons
         self.bouton_aide = CTRL_Bouton_image.CTRL(self, texte=_("Aide"), cheminImage="Images/32x32/Aide.png")
-        self.bouton_fichier_national = CTRL_Bouton_image.CTRL(self, texte=_("Générer un fichier AFB-CFONB"), cheminImage="Images/32x32/Disk.png")
-        self.bouton_fichier_SEPA = CTRL_Bouton_image.CTRL(self, texte=_("Générer un fichier SEPA"), cheminImage="Images/32x32/Disk.png")
+        self.bouton_fichier_national = CTRL_Bouton_image.CTRL(self, texte=_("GÃ©nÃ©rer un fichier AFB-CFONB"), cheminImage="Images/32x32/Disk.png")
+        self.bouton_fichier_SEPA = CTRL_Bouton_image.CTRL(self, texte=_("GÃ©nÃ©rer un fichier SEPA"), cheminImage="Images/32x32/Disk.png")
         self.bouton_ok = CTRL_Bouton_image.CTRL(self, texte=_("Ok"), cheminImage="Images/32x32/Valider.png")
         self.bouton_annuler = CTRL_Bouton_image.CTRL(self, texte=_("Annuler"), cheminImage="Images/32x32/Annuler.png")
 
@@ -399,10 +399,10 @@ class Dialog(wx.Dialog):
         self.Bind(wx.EVT_BUTTON, self.OnBoutonOk, self.bouton_ok)
         self.Bind(wx.EVT_BUTTON, self.OnBoutonAnnuler, self.bouton_annuler)
 
-        # Init contrôles
+        # Init contrÃ´les
         self.Importation()
 
-        # Définit le reglement_auto
+        # DÃ©finit le reglement_auto
         parametres = self.ctrl_parametres.GetParametres()
         self.ctrl_prelevements.reglement_auto = bool(parametres["reglement_auto"])
         
@@ -412,22 +412,22 @@ class Dialog(wx.Dialog):
 
     def __set_properties(self):
         if self.typePrelevement == "sepa" :
-            self.SetTitle(_("Saisie d'un lot de prélèvements - format SEPA"))
+            self.SetTitle(_("Saisie d'un lot de prÃ©lÃ¨vements - format SEPA"))
         else :
-            self.SetTitle(_("Saisie d'un lot de prélèvements - format National"))
+            self.SetTitle(_("Saisie d'un lot de prÃ©lÃ¨vements - format National"))
         self.ctrl_nom.SetToolTip(wx.ToolTip(_("Saisissez un nom pour ce lot (Ex : 'Janvier 2013', etc...)")))
-        self.ctrl_date.SetToolTip(wx.ToolTip(_("Saisissez la date prévue du prélèvement")))
-        self.ctrl_verrouillage.SetToolTip(wx.ToolTip(_("Cochez cette case pour verrouiller le lot lorsqu'il a été communiqué à la banque")))
-        self.ctrl_observations.SetToolTip(wx.ToolTip(_("Saisissez ici des observations sur ce lot de prélèvements")))
-        self.bouton_ajouter.SetToolTip(wx.ToolTip(_("Cliquez ici pour ajouter un prélèvement")))
-        self.bouton_modifier.SetToolTip(wx.ToolTip(_("Cliquez ici pour modifier le prélèvement sélectionné dans la liste")))
-        self.bouton_supprimer.SetToolTip(wx.ToolTip(_("Cliquez ici pour retirer le prélèvement sélectionné dans la liste")))
-        self.bouton_apercu.SetToolTip(wx.ToolTip(_("Cliquez ici pour afficher un aperçu avant impression de la liste des prélèvements")))
-        self.bouton_imprimer.SetToolTip(wx.ToolTip(_("Cliquez ici pour imprimer la liste des prélèvements de ce lot")))
+        self.ctrl_date.SetToolTip(wx.ToolTip(_("Saisissez la date prÃ©vue du prÃ©lÃ¨vement")))
+        self.ctrl_verrouillage.SetToolTip(wx.ToolTip(_("Cochez cette case pour verrouiller le lot lorsqu'il a Ã©tÃ© communiquÃ© Ã  la banque")))
+        self.ctrl_observations.SetToolTip(wx.ToolTip(_("Saisissez ici des observations sur ce lot de prÃ©lÃ¨vements")))
+        self.bouton_ajouter.SetToolTip(wx.ToolTip(_("Cliquez ici pour ajouter un prÃ©lÃ¨vement")))
+        self.bouton_modifier.SetToolTip(wx.ToolTip(_("Cliquez ici pour modifier le prÃ©lÃ¨vement sÃ©lectionnÃ© dans la liste")))
+        self.bouton_supprimer.SetToolTip(wx.ToolTip(_("Cliquez ici pour retirer le prÃ©lÃ¨vement sÃ©lectionnÃ© dans la liste")))
+        self.bouton_apercu.SetToolTip(wx.ToolTip(_("Cliquez ici pour afficher un aperÃ§u avant impression de la liste des prÃ©lÃ¨vements")))
+        self.bouton_imprimer.SetToolTip(wx.ToolTip(_("Cliquez ici pour imprimer la liste des prÃ©lÃ¨vements de ce lot")))
         self.bouton_aide.SetToolTip(wx.ToolTip(_("Cliquez ici pour obtenir de l'aide")))
-        self.bouton_fichier_national.SetToolTip(wx.ToolTip(_("Cliquez ici pour générer un fichier normalisé AFB-CFONB destiné à votre banque")))
-        self.bouton_fichier_SEPA.SetToolTip(wx.ToolTip(_("Cliquez ici pour générer un fichier normalisé SEPA destiné à votre banque")))
-        self.bouton_ok.SetToolTip(wx.ToolTip(_("Cliquez ici pour valider les données")))
+        self.bouton_fichier_national.SetToolTip(wx.ToolTip(_("Cliquez ici pour gÃ©nÃ©rer un fichier normalisÃ© AFB-CFONB destinÃ© Ã  votre banque")))
+        self.bouton_fichier_SEPA.SetToolTip(wx.ToolTip(_("Cliquez ici pour gÃ©nÃ©rer un fichier normalisÃ© SEPA destinÃ© Ã  votre banque")))
+        self.bouton_ok.SetToolTip(wx.ToolTip(_("Cliquez ici pour valider les donnÃ©es")))
         self.bouton_annuler.SetToolTip(wx.ToolTip(_("Cliquez ici pour annuler")))
         self.SetMinSize((900, 780))
 
@@ -436,7 +436,7 @@ class Dialog(wx.Dialog):
                 
         grid_sizer_haut = wx.FlexGridSizer(rows=1, cols=2, vgap=10, hgap=10)
         
-        # Généralités
+        # GÃ©nÃ©ralitÃ©s
         box_generalites = wx.StaticBoxSizer(self.box_generalites_staticbox, wx.VERTICAL)
         
         grid_sizer_generalites = wx.FlexGridSizer(rows=5, cols=2, vgap=5, hgap=5)
@@ -453,7 +453,7 @@ class Dialog(wx.Dialog):
         grid_sizer_generalites.AddGrowableRow(2)        
         grid_sizer_haut.Add(box_generalites, 1, wx.EXPAND, 0)
         
-        # Paramètres
+        # ParamÃ¨tres
         box_parametres = wx.StaticBoxSizer(self.box_parametres_staticbox, wx.VERTICAL)
         box_parametres.Add(self.ctrl_parametres, 1, wx.ALL | wx.EXPAND, 10)
         grid_sizer_haut.Add(box_parametres, 1, wx.EXPAND, 0)
@@ -461,7 +461,7 @@ class Dialog(wx.Dialog):
         grid_sizer_haut.AddGrowableCol(1)
         grid_sizer_base.Add(grid_sizer_haut, 1, wx.LEFT|wx.RIGHT|wx.TOP|wx.EXPAND, 10)
         
-        # Prélèvements
+        # PrÃ©lÃ¨vements
         box_prelevements = wx.StaticBoxSizer(self.box_prelevements_staticbox, wx.VERTICAL)
         grid_sizer_prelevements = wx.FlexGridSizer(rows=4, cols=2, vgap=5, hgap=5)
         grid_sizer_prelevements.Add(self.ctrl_prelevements, 1, wx.EXPAND, 0)
@@ -543,7 +543,7 @@ class Dialog(wx.Dialog):
     def OnBoutonAjouter(self, event): 
 ##        self.ctrl_prelevements.Saisie_factures()
         
-        # Création du menu contextuel
+        # CrÃ©ation du menu contextuel
         menuPop = UTILS_Adaptations.Menu()
 
         item = wx.MenuItem(menuPop, 20, _("Ajouter une ou plusieurs factures"))
@@ -551,7 +551,7 @@ class Dialog(wx.Dialog):
         menuPop.AppendItem(item)
         self.Bind(wx.EVT_MENU, self.ctrl_prelevements.Saisie_factures, id=20)
 
-        item = wx.MenuItem(menuPop, 10, _("Ajouter un prélèvement manuel"))
+        item = wx.MenuItem(menuPop, 10, _("Ajouter un prÃ©lÃ¨vement manuel"))
         item.SetBitmap(wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Ajouter.png"), wx.BITMAP_TYPE_PNG))
         menuPop.AppendItem(item)
         self.Bind(wx.EVT_MENU, self.ctrl_prelevements.Saisie_manuelle, id=10)
@@ -579,8 +579,8 @@ class Dialog(wx.Dialog):
         self.EndModal(wx.ID_CANCEL)
 
     def OnBoutonFichierNational(self, event):
-        """ Génération d'un fichier normalisé format NATIONAL """
-        # Validation des données
+        """ GÃ©nÃ©ration d'un fichier normalisÃ© format NATIONAL """
+        # Validation des donnÃ©es
         if self.ValidationDonnees() == False :
             return
 
@@ -609,7 +609,7 @@ class Dialog(wx.Dialog):
         ligne = UTILS_Prelevements.GetLigneEmetteur(dictDonnees)
         listeLignes.append(ligne)
 
-        # Lignes des prélèvements
+        # Lignes des prÃ©lÃ¨vements
         index = 0
         total = 0
         for track in self.ctrl_prelevements.GetObjects() :
@@ -644,14 +644,14 @@ class Dialog(wx.Dialog):
         # Finalisation du texte
         texte = "".join(listeLignes)
 
-        # Demande à l'utilisateur le nom de fichier et le répertoire de destination
+        # Demande Ã  l'utilisateur le nom de fichier et le rÃ©pertoire de destination
         nomFichier = "Prelevements.txt"
         wildcard = "Fichier texte (*.txt)|*.txt|" \
                         "All files (*.*)|*.*"
         sp = wx.StandardPaths.Get()
         cheminDefaut = sp.GetDocumentsDir()
         dlg = wx.FileDialog(
-            None, message = _("Veuillez sélectionner le répertoire de destination et le nom du fichier"), defaultDir=cheminDefaut,
+            None, message = _("Veuillez sÃ©lectionner le rÃ©pertoire de destination et le nom du fichier"), defaultDir=cheminDefaut,
             defaultFile = nomFichier,
             wildcard = wildcard,
             style = wx.FD_SAVE
@@ -664,22 +664,22 @@ class Dialog(wx.Dialog):
             dlg.Destroy()
             return
 
-        # Le fichier de destination existe déjà :
+        # Le fichier de destination existe dÃ©jÃ  :
         if os.path.isfile(cheminFichier) == True :
-            dlg = wx.MessageDialog(None, _("Un fichier portant ce nom existe déjà. \n\nVoulez-vous le remplacer ?"), "Attention !", wx.YES_NO | wx.NO_DEFAULT | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(None, _("Un fichier portant ce nom existe dÃ©jÃ . \n\nVoulez-vous le remplacer ?"), "Attention !", wx.YES_NO | wx.NO_DEFAULT | wx.ICON_EXCLAMATION)
             if dlg.ShowModal() == wx.ID_NO :
                 return False
                 dlg.Destroy()
             else:
                 dlg.Destroy()
 
-        # Création du fichier texte
+        # CrÃ©ation du fichier texte
         f = open(cheminFichier, "w")
         f.write(texte.encode('cp1252'))
         f.close()
 
-        # Confirmation de création du fichier et demande d'ouverture directe
-        txtMessage = _("Le fichier a été créé avec succès.\n\nSouhaitez-vous l'ouvrir dès maintenant ?")
+        # Confirmation de crÃ©ation du fichier et demande d'ouverture directe
+        txtMessage = _("Le fichier a Ã©tÃ© crÃ©Ã© avec succÃ¨s.\n\nSouhaitez-vous l'ouvrir dÃ¨s maintenant ?")
         dlgConfirm = wx.MessageDialog(None, txtMessage, _("Confirmation"), wx.YES_NO|wx.NO_DEFAULT|wx.ICON_QUESTION)
         reponse = dlgConfirm.ShowModal()
         dlgConfirm.Destroy()
@@ -689,16 +689,16 @@ class Dialog(wx.Dialog):
             FonctionsPerso.LanceFichierExterne(cheminFichier)
 
     def OnBoutonFichierSEPA(self, event): 
-        """ Génération d'un fichier normalisé format SEPA """
-        # Validation des données
+        """ GÃ©nÃ©ration d'un fichier normalisÃ© format SEPA """
+        # Validation des donnÃ©es
         if self.ValidationDonnees() == False :
             return
 
-        # Récupération des infos sur la remise
+        # RÃ©cupÃ©ration des infos sur la remise
         remise_nom = Supprime_accent(self.ctrl_nom.GetValue())
         paiement_date = self.ctrl_date.GetDate() 
 
-        # Récupération des infos sur l'organisme
+        # RÃ©cupÃ©ration des infos sur l'organisme
         DB = GestionDB.DB()
         req = """SELECT rue, cp, ville, num_siret
         FROM organisateur
@@ -708,7 +708,7 @@ class Dialog(wx.Dialog):
         DB.Close() 
         creancier_rue, creancier_cp, creancier_ville, creancier_siret = listeDonnees[0]
 
-        # Récupération des infos sur le compte créditeur
+        # RÃ©cupÃ©ration des infos sur le compte crÃ©diteur
         parametres = self.ctrl_parametres.GetParametres()
         IDcompte = parametres["IDcompte"]
         motif = parametres["motif"]
@@ -721,19 +721,19 @@ class Dialog(wx.Dialog):
         dft_iban = dictCompte["dft_iban"]
         perception = self.ctrl_parametres.dictPerceptions.get(parametres["perception"], None)
         
-        # Création des lots
+        # CrÃ©ation des lots
         listeSequences = ["OOFF", "FRST", "RCUR", "FNAL"]        
         
-        # Récupération des transactions à effectuer
+        # RÃ©cupÃ©ration des transactions Ã  effectuer
         montantTotal = FloatToDecimal(0.0)
         nbreTotal = 0
         listeAnomalies = []
         listeLots = []
         
-        # Vérifie que seul les tracks filtrés sont souhaités
+        # VÃ©rifie que seul les tracks filtrÃ©s sont souhaitÃ©s
         tracks = self.ctrl_prelevements.GetFilteredObjects()
         if len(self.ctrl_prelevements.GetObjects()) != len(tracks) :
-            txtMessage = "Souhaitez-vous vraiment prendre uniquement compte les lignes filtrées (%d/%d lignes) ?\n\nSi vous répondez Non, toutes les lignes seront intégrées dans le fichier." % (len(tracks), len(self.ctrl_prelevements.GetObjects()))
+            txtMessage = "Souhaitez-vous vraiment prendre uniquement compte les lignes filtrÃ©es (%d/%d lignes) ?\n\nSi vous rÃ©pondez Non, toutes les lignes seront intÃ©grÃ©es dans le fichier." % (len(tracks), len(self.ctrl_prelevements.GetObjects()))
             dlgConfirm = wx.MessageDialog(None, txtMessage, _("Confirmation"), wx.YES_NO|wx.CANCEL|wx.NO_DEFAULT|wx.ICON_QUESTION)
             reponse = dlgConfirm.ShowModal()
             dlgConfirm.Destroy()
@@ -751,10 +751,10 @@ class Dialog(wx.Dialog):
                     
                     montant = FloatToDecimal(track.montant)
                     
-                    if track.prelevement_reference_mandat in ("", None) : listeAnomalies.append(_("%s : Référence Unique du Mandat manquant") % track.titulaires)
+                    if track.prelevement_reference_mandat in ("", None) : listeAnomalies.append(_("%s : RÃ©fÃ©rence Unique du Mandat manquant") % track.titulaires)
                     if track.prelevement_date_mandat in ("", None) : listeAnomalies.append(_("%s : Date du Mandat manquante") % track.titulaires)
-                    if track.prelevement_iban in ("", None) : listeAnomalies.append(_("%s : Numéro IBAN du compte bancaire manquant") % track.titulaires)
-                    if track.prelevement_bic in ("", None) : listeAnomalies.append(_("%s : Numéro BIC du compte bancaire manquant") % track.titulaires)
+                    if track.prelevement_iban in ("", None) : listeAnomalies.append(_("%s : NumÃ©ro IBAN du compte bancaire manquant") % track.titulaires)
+                    if track.prelevement_bic in ("", None) : listeAnomalies.append(_("%s : NumÃ©ro BIC du compte bancaire manquant") % track.titulaires)
                     if track.titulaire in ("", None) : listeAnomalies.append(_("%s : Nom du titulaire du compte bancaire manquant") % track.titulaires)
 
                     dictTransaction = {
@@ -771,7 +771,7 @@ class Dialog(wx.Dialog):
                     lot_montant += montant
                     nbreTotal += 1
             
-            # Mémorisation du lot
+            # MÃ©morisation du lot
             if len(listeTransactions) > 0 :
                 
                 dictLot = {
@@ -791,7 +791,7 @@ class Dialog(wx.Dialog):
                 
                 listeLots.append(dictLot)
 
-        # Création du nom du fichier
+        # CrÃ©ation du nom du fichier
         if parametres["format"] == "public_dft":
             today = datetime.date.today()
             quantieme = (today - datetime.date(today.year, 1, 1)).days + 1
@@ -801,14 +801,14 @@ class Dialog(wx.Dialog):
 
         # Affiche anomalies
         if len(listeAnomalies) > 0 :
-            intro = _("Le fichier SEPA ne peut être généré en raison des anomalies suivantes :")
+            intro = _("Le fichier SEPA ne peut Ãªtre gÃ©nÃ©rÃ© en raison des anomalies suivantes :")
             detail = "\n".join(listeAnomalies)
-            dlg = DLG_Messagebox.Dialog(self, titre=_("Génération impossible"), introduction=intro, detail=detail, icone=wx.ICON_ERROR, boutons=[_("Ok"), ], defaut=0)
+            dlg = DLG_Messagebox.Dialog(self, titre=_("GÃ©nÃ©ration impossible"), introduction=intro, detail=detail, icone=wx.ICON_ERROR, boutons=[_("Ok"), ], defaut=0)
             dlg.ShowModal()
             dlg.Destroy() 
             return
             
-        # Mémorisation de tous les données
+        # MÃ©morisation de tous les donnÃ©es
         dictDonnees = {
             "remise_nom" : remise_nom,
             "nom_fichier" : nom_fichier,
@@ -830,7 +830,7 @@ class Dialog(wx.Dialog):
             "lots" : listeLots,
             }
         
-        # Génération du fichier XML
+        # GÃ©nÃ©ration du fichier XML
         doc = UTILS_Prelevements.GetXMLSepa(dictDonnees)
         xml = doc.toprettyxml(encoding=parametres["encodage"].upper())
 
@@ -838,21 +838,21 @@ class Dialog(wx.Dialog):
         valide = UTILS_Prelevements.ValidationXSD(xml)
         if valide != True :
             liste_erreurs = valide
-            dlg = DLG_Messagebox.Dialog(self, titre=_("Validation XSD"), introduction=_("Les %d anomalies suivantes ont été détectées :") % len(liste_erreurs),
-                                        detail=u"\n".join(liste_erreurs), conclusion=_("Le fichier ne semble pas valide. Souhaitez-vous continuer quand même ?"),
+            dlg = DLG_Messagebox.Dialog(self, titre=_("Validation XSD"), introduction=_("Les %d anomalies suivantes ont Ã©tÃ© dÃ©tectÃ©es :") % len(liste_erreurs),
+                                        detail=u"\n".join(liste_erreurs), conclusion=_("Le fichier ne semble pas valide. Souhaitez-vous continuer quand mÃªme ?"),
                                         icone=wx.ICON_EXCLAMATION, boutons=[_("Oui"), _("Non"), _("Annuler")])
             reponse = dlg.ShowModal()
             dlg.Destroy()
             if reponse in (1, 2):
                 return False
 
-        # Demande à l'utilisateur le nom de fichier et le répertoire de destination
+        # Demande Ã  l'utilisateur le nom de fichier et le rÃ©pertoire de destination
         nomFichier = "%s.xml" % nom_fichier
         wildcard = "Fichier XML (*.xml)|*.xml| All files (*.*)|*.*"
         sp = wx.StandardPaths.Get()
         cheminDefaut = sp.GetDocumentsDir()
         dlg = wx.FileDialog(
-            None, message = _("Veuillez sélectionner le répertoire de destination et le nom du fichier"), defaultDir=cheminDefaut,
+            None, message = _("Veuillez sÃ©lectionner le rÃ©pertoire de destination et le nom du fichier"), defaultDir=cheminDefaut,
             defaultFile = nomFichier, 
             wildcard = wildcard, 
             style = wx.FD_SAVE
@@ -865,16 +865,16 @@ class Dialog(wx.Dialog):
             dlg.Destroy()
             return
         
-        # Le fichier de destination existe déjà :
+        # Le fichier de destination existe dÃ©jÃ  :
         if os.path.isfile(cheminFichier) == True :
-            dlg = wx.MessageDialog(None, _("Un fichier portant ce nom existe déjà.\n\nVoulez-vous le remplacer ?"), "Attention !", wx.YES_NO | wx.NO_DEFAULT | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(None, _("Un fichier portant ce nom existe dÃ©jÃ .\n\nVoulez-vous le remplacer ?"), "Attention !", wx.YES_NO | wx.NO_DEFAULT | wx.ICON_EXCLAMATION)
             if dlg.ShowModal() == wx.ID_NO :
                 dlg.Destroy()
                 return False
             else:
                 dlg.Destroy()
 
-        # Création du fichier texte
+        # CrÃ©ation du fichier texte
         flag = "wb"
         f = open(cheminFichier, flag)
         try:
@@ -882,14 +882,14 @@ class Dialog(wx.Dialog):
         finally:
             f.close()
 
-        # Mémorisation dans historique
+        # MÃ©morisation dans historique
         UTILS_Historique.InsertActions([{
             "IDcategorie" : 35, 
-            "action" : _("Génération du fichier XML SEPA '%s'") % remise_nom,
+            "action" : _("GÃ©nÃ©ration du fichier XML SEPA '%s'") % remise_nom,
             },])
 
-        # Confirmation de création du fichier et demande d'ouverture directe
-        txtMessage = _("Le fichier SEPA a été créé avec succès.\n\nSouhaitez-vous visualiser son contenu maintenant ?")
+        # Confirmation de crÃ©ation du fichier et demande d'ouverture directe
+        txtMessage = _("Le fichier SEPA a Ã©tÃ© crÃ©Ã© avec succÃ¨s.\n\nSouhaitez-vous visualiser son contenu maintenant ?")
         dlgConfirm = wx.MessageDialog(None, txtMessage, _("Confirmation"), wx.YES_NO|wx.NO_DEFAULT|wx.ICON_QUESTION)
         reponse = dlgConfirm.ShowModal()
         dlgConfirm.Destroy()
@@ -900,17 +900,17 @@ class Dialog(wx.Dialog):
         
 
     def GetLabelParametres(self):
-        """ Renvoie les paramètres pour impression """
+        """ Renvoie les paramÃ¨tres pour impression """
         nom = self.ctrl_nom.GetValue()
         if self.ctrl_date.GetDate() != None :
             date = UTILS_Dates.DateEngFr(str(self.ctrl_date.GetDate()))
-        texte = _("Prélèvement : '%s' (%s)") % (nom, date)
+        texte = _("PrÃ©lÃ¨vement : '%s' (%s)") % (nom, date)
         return texte
     
     def Importation(self):
-        """ Importation des données """
+        """ Importation des donnÃ©es """
         if self.IDlot == None :
-            # Données du dernier lot
+            # DonnÃ©es du dernier lot
             DB = GestionDB.DB()
             req = """SELECT nom, date, verrouillage, IDcompte, observations, IDmode, reglement_auto, format, encodage, IDperception, motif, identifiant_service, poste_comptable
             FROM lots_prelevements
@@ -940,13 +940,13 @@ class Dialog(wx.Dialog):
                 return
             nom, date, verrouillage, IDcompte, observations, IDmode, reglement_auto, format_lot, encodage, IDperception, motif, identifiant_service, poste_comptable = listeDonnees[0]
         
-        # Attribution des données aux contrôles
+        # Attribution des donnÃ©es aux contrÃ´les
         self.ctrl_nom.SetValue(nom)
         self.ctrl_date.SetDate(date)
         self.ctrl_verrouillage.SetValue(verrouillage)
         self.ctrl_observations.SetValue(observations)
 
-        # Valeurs par défaut
+        # Valeurs par dÃ©faut
         if not format_lot:
             format_lot = "prive"
         if not encodage:
@@ -969,10 +969,10 @@ class Dialog(wx.Dialog):
 
 
     def ValidationDonnees(self):
-        """ Vérifie que les données saisies sont exactes """
+        """ VÃ©rifie que les donnÃ©es saisies sont exactes """
         parametres = self.ctrl_parametres.GetParametres()
 
-        # Généralités
+        # GÃ©nÃ©ralitÃ©s
         nom = self.ctrl_nom.GetValue()
         if nom == "" :
             dlg = wx.MessageDialog(self, _("Vous devez obligatoirement saisir un nom de lot (Ex : 'Janvier 2013'...) !"), _("Erreur"), wx.OK | wx.ICON_EXCLAMATION)
@@ -983,13 +983,13 @@ class Dialog(wx.Dialog):
  
         for caract in nom :
             if caract in ("_",) :
-                dlg = wx.MessageDialog(self, _("Le caractère '%s' n'est pas autorisé dans le nom du lot de prélèvements !") % caract, _("Erreur"), wx.OK | wx.ICON_EXCLAMATION)
+                dlg = wx.MessageDialog(self, _("Le caractÃ¨re '%s' n'est pas autorisÃ© dans le nom du lot de prÃ©lÃ¨vements !") % caract, _("Erreur"), wx.OK | wx.ICON_EXCLAMATION)
                 dlg.ShowModal()
                 dlg.Destroy()
                 self.ctrl_nom.SetFocus() 
                 return False
        
-        # Vérifie que le nom n'est pas déjà attribué
+        # VÃ©rifie que le nom n'est pas dÃ©jÃ  attribuÃ©
         if self.IDlot == None :
             IDlotTemp = 0
         else :
@@ -1002,7 +1002,7 @@ class Dialog(wx.Dialog):
         listeDonnees = DB.ResultatReq()
         DB.Close()
         if len(listeDonnees) > 0 :
-            dlg = wx.MessageDialog(self, _("Ce nom de lot a déjà été attribué à un autre lot de prélèvements.\n\nChaque lot doit avoir un nom unique. Changez le nom."), _("Erreur"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Ce nom de lot a dÃ©jÃ  Ã©tÃ© attribuÃ© Ã  un autre lot de prÃ©lÃ¨vements.\n\nChaque lot doit avoir un nom unique. Changez le nom."), _("Erreur"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             self.ctrl_nom.SetFocus() 
@@ -1010,7 +1010,7 @@ class Dialog(wx.Dialog):
 
         date = self.ctrl_date.GetDate()
         if date == None :
-            dlg = wx.MessageDialog(self, _("Vous devez obligatoirement saisir une date de prélèvement !"), _("Erreur"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Vous devez obligatoirement saisir une date de prÃ©lÃ¨vement !"), _("Erreur"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             self.ctrl_date.SetFocus() 
@@ -1022,10 +1022,10 @@ class Dialog(wx.Dialog):
         else :
             verrouillage = 0
         
-        # Vérification du compte créditeur
+        # VÃ©rification du compte crÃ©diteur
         IDcompte = parametres["IDcompte"]
         if IDcompte == None :
-            dlg = wx.MessageDialog(self, _("Vous devez obligatoirement sélectionner un compte à créditer !"), _("Erreur"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Vous devez obligatoirement sÃ©lectionner un compte Ã  crÃ©diter !"), _("Erreur"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return False
@@ -1045,7 +1045,7 @@ class Dialog(wx.Dialog):
         dft_iban = dictCompte["dft_iban"]
 
         if raison == "" or raison == None :
-            dlg = wx.MessageDialog(self, _("Vous n'avez pas renseigné la raison sociale du compte créditeur !\n\nModifiez les paramètres du compte bancaire."), _("Erreur"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Vous n'avez pas renseignÃ© la raison sociale du compte crÃ©diteur !\n\nModifiez les paramÃ¨tres du compte bancaire."), _("Erreur"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return False
@@ -1053,19 +1053,19 @@ class Dialog(wx.Dialog):
         if self.typePrelevement == "sepa" :
 
             if iban == "" or iban == None :
-                dlg = wx.MessageDialog(self, _("Vous n'avez pas renseigné le IBAN du compte créditeur !\n\nModifiez les paramètres du compte bancaire."), _("Erreur"), wx.OK | wx.ICON_EXCLAMATION)
+                dlg = wx.MessageDialog(self, _("Vous n'avez pas renseignÃ© le IBAN du compte crÃ©diteur !\n\nModifiez les paramÃ¨tres du compte bancaire."), _("Erreur"), wx.OK | wx.ICON_EXCLAMATION)
                 dlg.ShowModal()
                 dlg.Destroy()
                 return False
             
             if bic == "" or bic == None :
-                dlg = wx.MessageDialog(self, _("Vous n'avez pas renseigné le BIC du compte créditeur !\n\nModifiez les paramètres du compte bancaire."), _("Erreur"), wx.OK | wx.ICON_EXCLAMATION)
+                dlg = wx.MessageDialog(self, _("Vous n'avez pas renseignÃ© le BIC du compte crÃ©diteur !\n\nModifiez les paramÃ¨tres du compte bancaire."), _("Erreur"), wx.OK | wx.ICON_EXCLAMATION)
                 dlg.ShowModal()
                 dlg.Destroy()
                 return False
             
             if code_ics == "" or code_ics == None :
-                dlg = wx.MessageDialog(self, _("Vous n'avez pas renseigné le ICS du compte créditeur !\n\nModifiez les paramètres du compte bancaire."), _("Erreur"), wx.OK | wx.ICON_EXCLAMATION)
+                dlg = wx.MessageDialog(self, _("Vous n'avez pas renseignÃ© le ICS du compte crÃ©diteur !\n\nModifiez les paramÃ¨tres du compte bancaire."), _("Erreur"), wx.OK | wx.ICON_EXCLAMATION)
                 dlg.ShowModal()
                 dlg.Destroy()
                 return False
@@ -1073,25 +1073,25 @@ class Dialog(wx.Dialog):
         if self.typePrelevement == "national" :
 
             if numero == "" or numero == None :
-                dlg = wx.MessageDialog(self, _("Vous n'avez pas renseigné le numéro du compte créditeur !\n\nModifiez les paramètres du compte bancaire."), _("Erreur"), wx.OK | wx.ICON_EXCLAMATION)
+                dlg = wx.MessageDialog(self, _("Vous n'avez pas renseignÃ© le numÃ©ro du compte crÃ©diteur !\n\nModifiez les paramÃ¨tres du compte bancaire."), _("Erreur"), wx.OK | wx.ICON_EXCLAMATION)
                 dlg.ShowModal()
                 dlg.Destroy()
                 return False
 
             if code_etab == "" or code_etab == None :
-                dlg = wx.MessageDialog(self, _("Vous n'avez pas renseigné le code Etablissement créditeur !\n\nModifiez les paramètres du compte bancaire."), _("Erreur"), wx.OK | wx.ICON_EXCLAMATION)
+                dlg = wx.MessageDialog(self, _("Vous n'avez pas renseignÃ© le code Etablissement crÃ©diteur !\n\nModifiez les paramÃ¨tres du compte bancaire."), _("Erreur"), wx.OK | wx.ICON_EXCLAMATION)
                 dlg.ShowModal()
                 dlg.Destroy()
                 return False
 
             if code_guichet == "" or code_guichet == None :
-                dlg = wx.MessageDialog(self, _("Vous n'avez pas renseigné le code Guichet du compte créditeur !\n\nModifiez les paramètres du compte bancaire."), _("Erreur"), wx.OK | wx.ICON_EXCLAMATION)
+                dlg = wx.MessageDialog(self, _("Vous n'avez pas renseignÃ© le code Guichet du compte crÃ©diteur !\n\nModifiez les paramÃ¨tres du compte bancaire."), _("Erreur"), wx.OK | wx.ICON_EXCLAMATION)
                 dlg.ShowModal()
                 dlg.Destroy()
                 return False
 
             if code_nne == "" or code_nne == None :
-                dlg = wx.MessageDialog(self, _("Vous n'avez pas renseigné le code NNE du compte créditeur !\n\nModifiez les paramètres du compte bancaire."), _("Erreur"), wx.OK | wx.ICON_EXCLAMATION)
+                dlg = wx.MessageDialog(self, _("Vous n'avez pas renseignÃ© le code NNE du compte crÃ©diteur !\n\nModifiez les paramÃ¨tres du compte bancaire."), _("Erreur"), wx.OK | wx.ICON_EXCLAMATION)
                 dlg.ShowModal()
                 dlg.Destroy()
                 return False
@@ -1100,37 +1100,37 @@ class Dialog(wx.Dialog):
         if type_remise == "public_dft":
 
             if not dft_titulaire:
-                dlg = wx.MessageDialog(self, _("Vous n'avez pas renseigné le nom du titulaire du compte DFT !\n\nModifiez les paramètres du compte bancaire."), _("Erreur"), wx.OK | wx.ICON_EXCLAMATION)
+                dlg = wx.MessageDialog(self, _("Vous n'avez pas renseignÃ© le nom du titulaire du compte DFT !\n\nModifiez les paramÃ¨tres du compte bancaire."), _("Erreur"), wx.OK | wx.ICON_EXCLAMATION)
                 dlg.ShowModal()
                 dlg.Destroy()
                 return False
 
             if not dft_iban:
-                dlg = wx.MessageDialog(self, _("Vous n'avez pas renseigné le nom du titulaire du compte DFT !\n\nModifiez les paramètres du compte bancaire."), _("Erreur"), wx.OK | wx.ICON_EXCLAMATION)
+                dlg = wx.MessageDialog(self, _("Vous n'avez pas renseignÃ© le nom du titulaire du compte DFT !\n\nModifiez les paramÃ¨tres du compte bancaire."), _("Erreur"), wx.OK | wx.ICON_EXCLAMATION)
                 dlg.ShowModal()
                 dlg.Destroy()
                 return False
 
             if not parametres["motif"]:
-                dlg = wx.MessageDialog(self, _("Vous n'avez pas renseigné le motif du prélèvement !\n\nModifiez les paramètres du lot."), _("Erreur"), wx.OK | wx.ICON_EXCLAMATION)
+                dlg = wx.MessageDialog(self, _("Vous n'avez pas renseignÃ© le motif du prÃ©lÃ¨vement !\n\nModifiez les paramÃ¨tres du lot."), _("Erreur"), wx.OK | wx.ICON_EXCLAMATION)
                 dlg.ShowModal()
                 dlg.Destroy()
                 return False
 
             if not parametres["perception"]:
-                dlg = wx.MessageDialog(self, _("Vous n'avez pas sélectionné de perception.\n\nModifiez les paramètres du lot."), _("Erreur"), wx.OK | wx.ICON_EXCLAMATION)
+                dlg = wx.MessageDialog(self, _("Vous n'avez pas sÃ©lectionnÃ© de perception.\n\nModifiez les paramÃ¨tres du lot."), _("Erreur"), wx.OK | wx.ICON_EXCLAMATION)
                 dlg.ShowModal()
                 dlg.Destroy()
                 return False
 
             if not parametres["identifiant_service"] or parametres["identifiant_service"] == "":
-                dlg = wx.MessageDialog(self, _("Vous devez renseigner l'identifiant de service dans le cadre Paramètres."), _("Erreur"), wx.OK | wx.ICON_EXCLAMATION)
+                dlg = wx.MessageDialog(self, _("Vous devez renseigner l'identifiant de service dans le cadre ParamÃ¨tres."), _("Erreur"), wx.OK | wx.ICON_EXCLAMATION)
                 dlg.ShowModal()
                 dlg.Destroy()
                 return False
 
             if not parametres["poste_comptable"] or len(parametres["poste_comptable"]) != 6:
-                dlg = wx.MessageDialog(self, _("Vous devez saisir un codique DFiP valide (sur 6 caractères) dans le cadre Paramètres."), _("Erreur"), wx.OK | wx.ICON_EXCLAMATION)
+                dlg = wx.MessageDialog(self, _("Vous devez saisir un codique DFiP valide (sur 6 caractÃ¨res) dans le cadre ParamÃ¨tres."), _("Erreur"), wx.OK | wx.ICON_EXCLAMATION)
                 dlg.ShowModal()
                 dlg.Destroy()
                 return False
@@ -1139,24 +1139,24 @@ class Dialog(wx.Dialog):
         IDmode = parametres["IDmode"]
         reglement_auto = int(parametres["reglement_auto"])
 
-        # Vérification des prélèvements
+        # VÃ©rification des prÃ©lÃ¨vements
         listeErreurs = []
         listeTemp1 = []
         for track in self.ctrl_prelevements.GetObjects() :
             
-            # Vérifie qu'un OOFF ou un FRST n'est pas attribué 2 fois à un seul mandat
+            # VÃ©rifie qu'un OOFF ou un FRST n'est pas attribuÃ© 2 fois Ã  un seul mandat
             if self.typePrelevement == "sepa" :
                 if track.sequence in ("OOFF", "FRST") :
                     key = (track.IDmandat, track.sequence)
                     if key in listeTemp1 :
                         if track.sequence == "OOFF" :
-                            listeErreurs.append(_("- Prélèvement '%s' de %s : Le mandat '%s' de type ponctuel a déjà été utilisé une fois !") % (track.libelle, track.titulaires, track.prelevement_reference_mandat))
+                            listeErreurs.append(_("- PrÃ©lÃ¨vement '%s' de %s : Le mandat '%s' de type ponctuel a dÃ©jÃ  Ã©tÃ© utilisÃ© une fois !") % (track.libelle, track.titulaires, track.prelevement_reference_mandat))
                         if track.sequence == "FRST" : 
-                            listeErreurs.append(_("- Prélèvement '%s' de %s : Mandat '%s' déjà initialisé. La séquence doit être définie sur 'RCUR' !") % (track.libelle, track.titulaires, track.prelevement_reference_mandat))
+                            listeErreurs.append(_("- PrÃ©lÃ¨vement '%s' de %s : Mandat '%s' dÃ©jÃ  initialisÃ©. La sÃ©quence doit Ãªtre dÃ©finie sur 'RCUR' !") % (track.libelle, track.titulaires, track.prelevement_reference_mandat))
                     listeTemp1.append(key)
             
         if len(listeErreurs) > 0 :
-            message1 = _("Le lot de prélèvements ne peut être validé en raison des erreurs suivantes :")
+            message1 = _("Le lot de prÃ©lÃ¨vements ne peut Ãªtre validÃ© en raison des erreurs suivantes :")
             detail = "\n".join(listeErreurs)
             dlg = DLG_Messagebox.Dialog(self, titre=_("Erreur"), introduction=message1, detail=detail, icone=wx.ICON_EXCLAMATION, boutons=[_("Ok"), ], defaut=0)
             dlg.ShowModal()
@@ -1167,18 +1167,18 @@ class Dialog(wx.Dialog):
     
     
     def OnBoutonOk(self, event): 
-        # Validation des données
+        # Validation des donnÃ©es
         if self.ValidationDonnees() == False :
             return
 
         if self.ctrl_verrouillage.GetValue() == False :
-            dlg = wx.MessageDialog(self, _("Pour clôturer le traitement d'un lot de prélèvements, vous devez valider ou refuser les prélèvements puis verrouiller le lot.\n\nSouhaitez-vous le faire maintenant ?!"), _("Information"), wx.YES_NO|wx.CANCEL|wx.NO_DEFAULT|wx.ICON_INFORMATION)
+            dlg = wx.MessageDialog(self, _("Pour clÃ´turer le traitement d'un lot de prÃ©lÃ¨vements, vous devez valider ou refuser les prÃ©lÃ¨vements puis verrouiller le lot.\n\nSouhaitez-vous le faire maintenant ?!"), _("Information"), wx.YES_NO|wx.CANCEL|wx.NO_DEFAULT|wx.ICON_INFORMATION)
             reponse = dlg.ShowModal()
             dlg.Destroy()
             if reponse != wx.ID_NO :
                 return
 
-        # Récupération des données
+        # RÃ©cupÃ©ration des donnÃ©es
         parametres = self.ctrl_parametres.GetParametres()
         nom = self.ctrl_nom.GetValue()
         date = self.ctrl_date.GetDate()
@@ -1212,7 +1212,7 @@ class Dialog(wx.Dialog):
             DB.ReqMAJ("lots_prelevements", listeDonnees, "IDlot", self.IDlot)
         DB.Close() 
         
-        # Sauvegarde des prélèvements du lot
+        # Sauvegarde des prÃ©lÃ¨vements du lot
         self.ctrl_prelevements.Sauvegarde(IDlot=self.IDlot, datePrelevement=date, IDcompte=parametres["IDcompte"], IDmode=parametres["IDmode"])
         
         # Fermeture
@@ -1233,10 +1233,10 @@ class Dialog(wx.Dialog):
         tracksFactures = ctrl_factures.GetTracksCoches()
         self.ctrl_prelevements.AjoutFactures(tracksFactures)
 
-        # Coche tous les prélèvements
+        # Coche tous les prÃ©lÃ¨vements
         self.ctrl_prelevements.CocheTout()
 
-        # Ferme ctrl_factures (utilise CallAfter pour éviter bug)
+        # Ferme ctrl_factures (utilise CallAfter pour Ã©viter bug)
         wx.CallAfter(self.FermeAssistant, ctrl_factures)
 
     def FermeAssistant(self, ctrl_factures=None):

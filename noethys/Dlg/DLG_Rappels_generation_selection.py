@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
 # Application :    Noethys branche Matthania
 # Site internet :  www.noethys.com
@@ -57,7 +57,7 @@ class Panel(wx.Panel):
 
         # Textes
         self.box_textes_staticbox = wx.StaticBox(self, -1, _("Textes de rappels"))
-        self.box_rappels_staticbox = wx.StaticBox(self, -1, _("Lettres de rappel à générer"))
+        self.box_rappels_staticbox = wx.StaticBox(self, -1, _("Lettres de rappel Ã  gÃ©nÃ©rer"))
 
         self.ctrl_textes = OL_Textes_rappels.ListView(self, id=-1, name="OL_textes_rappels", style=wx.LC_REPORT|wx.SUNKEN_BORDER|wx.LC_SINGLE_SEL|wx.LC_HRULES|wx.LC_VRULES)
         self.ctrl_textes.SetMinSize((-1, 90))
@@ -68,13 +68,13 @@ class Panel(wx.Panel):
         self.bouton_supprimer_texte = wx.BitmapButton(self, -1, wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Supprimer.png"), wx.BITMAP_TYPE_ANY))
 
         # Rappels disponibles
-        self.box_rappels_staticbox = wx.StaticBox(self, -1, _("Liste des impayés : clients avec dû"))
+        self.box_rappels_staticbox = wx.StaticBox(self, -1, _("Liste des impayÃ©s : clients avec dÃ»"))
         self.ctrl_rappels = CTRL_Rappels_generation_selection.CTRL(self)
         self.bouton_apercu = wx.BitmapButton(self, -1, wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Apercu.png"), wx.BITMAP_TYPE_ANY))
 
         self.hyper_select_tout = Hyperlien(self, label=_("Tout cocher"), infobulle=_("Cliquez ici pour tout cocher"), URL="tout")
         self.label_separation = wx.StaticText(self, -1, "|")
-        self.hyper_selection_rien = Hyperlien(self, label=_("Tout décocher"), infobulle=_("Cliquez ici pour tout décocher"), URL="rien")
+        self.hyper_selection_rien = Hyperlien(self, label=_("Tout dÃ©cocher"), infobulle=_("Cliquez ici pour tout dÃ©cocher"), URL="rien")
 
         self.__set_properties()
         self.__do_layout()
@@ -85,10 +85,10 @@ class Panel(wx.Panel):
         self.Bind(wx.EVT_BUTTON, self.OnSupprimerTexte, self.bouton_supprimer_texte)
 
     def __set_properties(self):
-        self.bouton_apercu.SetToolTip(_("Cliquez ici pour créer un aperçu PDF de la lettre de rappel sélectionnée"))
+        self.bouton_apercu.SetToolTip(_("Cliquez ici pour crÃ©er un aperÃ§u PDF de la lettre de rappel sÃ©lectionnÃ©e"))
         self.bouton_ajouter_texte.SetToolTip(_("Cliquez ici pour ajouter un texte de rappel"))
-        self.bouton_modifier_texte.SetToolTip(_("Cliquez ici pour modifier le texte sélectionné dans la liste"))
-        self.bouton_supprimer_texte.SetToolTip(_("Cliquez ici pour supprimer le texte sélectionné dans la liste"))
+        self.bouton_modifier_texte.SetToolTip(_("Cliquez ici pour modifier le texte sÃ©lectionnÃ© dans la liste"))
+        self.bouton_supprimer_texte.SetToolTip(_("Cliquez ici pour supprimer le texte sÃ©lectionnÃ© dans la liste"))
 
     def __do_layout(self):
         grid_sizer_base = wx.FlexGridSizer(rows=2, cols=1, vgap=10, hgap=10)
@@ -155,7 +155,7 @@ class Panel(wx.Panel):
         # Validation de la saisie
         nbreCoches = len(self.ctrl_rappels.GetCoches())
         if nbreCoches == 0 :
-            dlg = wx.MessageDialog(self, _("Vous n'avez sélectionné aucune lettre de rappel à générer !"), _("Erreur"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Vous n'avez sÃ©lectionnÃ© aucune lettre de rappel Ã  gÃ©nÃ©rer !"), _("Erreur"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return False
@@ -166,21 +166,21 @@ class Panel(wx.Panel):
 
         # Demande de confirmation
         if nbreCoches == 1 :
-            texte = _("Confirmez-vous la génération de 1 lettre de rappel ?")
+            texte = _("Confirmez-vous la gÃ©nÃ©ration de 1 lettre de rappel ?")
         else :
-            texte = _("Confirmez-vous la génération de %d rappels ?") % nbreCoches
+            texte = _("Confirmez-vous la gÃ©nÃ©ration de %d rappels ?") % nbreCoches
         dlg = wx.MessageDialog(self, texte, _("Confirmation"), wx.YES_NO|wx.YES_DEFAULT|wx.CANCEL|wx.ICON_QUESTION)
         reponse = dlg.ShowModal() 
         dlg.Destroy()
         if reponse != wx.ID_YES :
             return False
 
-        # Génération des rappels
+        # GÃ©nÃ©ration des rappels
         listeRappelsGenerees = self.SauvegardeRappels() 
         if listeRappelsGenerees == False :
             return False
         
-        # Envoi des rappels générées
+        # Envoi des rappels gÃ©nÃ©rÃ©es
         self.parent.listeRappelsGenerees = listeRappelsGenerees
         
         return True
@@ -194,10 +194,10 @@ class Panel(wx.Panel):
 
     def SauvegardeRappels(self):
         """ Sauvegarde des rappels """
-        dlgAttente = PBI.PyBusyInfo(_("Génération des rappels en cours..."), parent=None, title=_("Veuillez patienter..."), icon=wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Logo.png"), wx.BITMAP_TYPE_ANY))
+        dlgAttente = PBI.PyBusyInfo(_("GÃ©nÃ©ration des rappels en cours..."), parent=None, title=_("Veuillez patienter..."), icon=wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Logo.png"), wx.BITMAP_TYPE_ANY))
         wx.Yield() 
 
-        # Recherche numéro de facture suivant
+        # Recherche numÃ©ro de facture suivant
         DB = GestionDB.DB()
         req = """SELECT MAX(numero) FROM rappels;""" 
         DB.ExecuterReq(req,MsgBox="ExecuterReq")
@@ -208,17 +208,17 @@ class Panel(wx.Panel):
         else:
             numero = listeDonnees[0][0] + 1
         
-        # Récupère Utilisateur en cours
+        # RÃ©cupÃ¨re Utilisateur en cours
         IDutilisateur = UTILS_Identification.GetIDutilisateur()
         
-        # Génération des rappels
+        # GÃ©nÃ©ration des rappels
         listeRappelsGenerees = []
 
         lstIDfamilles = self.parent.dictParametres["listeIDfamilles"]
-        # Fusion des mots-clés
+        # Fusion des mots-clÃ©s
         facturation = UTILS_Rappels.Facturation(lstIDfamilles)
 
-        # Tri par ordre alphabétique de la liste
+        # Tri par ordre alphabÃ©tique de la liste
         listeComptes = []
         listeAnomalies = []
         lstIDfamilles = []
@@ -237,10 +237,10 @@ class Panel(wx.Panel):
                     listeComptes.append((dictCompte["nomSansCivilite"], IDcompte_payeur, dictCompte))
         listeComptes.sort()
 
-        # Il reste des textes non attribués :
+        # Il reste des textes non attribuÃ©s :
         if len(listeAnomalies) > 0  :
             del dlgAttente
-            dlg = wx.MessageDialog(self, _("Il reste %d lettre(s) pour lesquelles vous n'avez pas attribué de texte !") % len(listeAnomalies), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Il reste %d lettre(s) pour lesquelles vous n'avez pas attribuÃ© de texte !") % len(listeAnomalies), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return False
@@ -252,9 +252,9 @@ class Panel(wx.Panel):
             index = 0
             for nomTitulaires, IDcompte_payeur, dictCompte in listeComptes :
 
-                self.EcritStatusbar(_("Génération de la lettre de rappel %d sur %d...") % (index+1, len(listeComptes)))
+                self.EcritStatusbar(_("GÃ©nÃ©ration de la lettre de rappel %d sur %d...") % (index+1, len(listeComptes)))
                 
-                # Liste des activités
+                # Liste des activitÃ©s
                 texteActivites = ""
                 for IDactivite in self.parent.dictParametres["listeActivites"] :
                     texteActivites += "%d;" % IDactivite
@@ -289,7 +289,7 @@ class Panel(wx.Panel):
             DB.Close() 
             del dlgAttente
             traceback.print_exc(file=sys.stdout)
-            dlg = wx.MessageDialog(self, _("Désolé, le problème suivant a été rencontré : \n\n%s") % err, _("Erreur"), wx.OK | wx.ICON_ERROR)
+            dlg = wx.MessageDialog(self, _("DÃ©solÃ©, le problÃ¨me suivant a Ã©tÃ© rencontrÃ© : \n\n%s") % err, _("Erreur"), wx.OK | wx.ICON_ERROR)
             dlg.ShowModal()
             dlg.Destroy()
             self.EcritStatusbar("")

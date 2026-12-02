@@ -1,30 +1,30 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #-----------------------------------------------------------
-# Application :    Noethys, gestion multi-activités
+# Application :    Noethys, gestion multi-activitÃ©s
 # Site internet :  www.noethys.com
 # Auteur:           JB
 # Licence:         Licence GNU GPL
 #-----------------------------------------------------------
 
-# Types de prestations dans champ catégorie des prestations
+# Types de prestations dans champ catÃ©gorie des prestations
 
 import wx
 import GestionDB
 
 TYPES_PRESTATIONS = [
         # ( IDtypePrestation, label ),
-        ("","_____ Saisir le type ou flécher _____"),
-        ("don", "Don à l'association"),
+        ("","_____ Saisir le type ou flÃ©cher _____"),
+        ("don", "Don Ã  l'association"),
         ("donsscerfa", "Don sans Cerfa"),
-        ("debour", "Frais ou débour dû par client"),
+        ("debour", "Frais ou dÃ©bour dÃ» par client"),
         ("autre", "Paiement autre client (ou autres cas)"),
-        ("consommation", "Prestation issue de pièce liée à une inscription"),
-        ("consoavoir", "Prestation de pièce annulée par un avoir"),
+        ("consommation", "Prestation issue de piÃ¨ce liÃ©e Ã  une inscription"),
+        ("consoavoir", "Prestation de piÃ¨ce annulÃ©e par un avoir"),
         ]
 
 def GetLstTypesPrest(consos=True, dons=True, autres=True):
-    # retourne deux listes pour un choix à l'écran
+    # retourne deux listes pour un choix Ã  l'Ã©cran
     lstIDtypes, lstLibTypes = [], []
     for IDtypePrestation, libTypePrestation in TYPES_PRESTATIONS :
         if not consos and IDtypePrestation.startswith("conso"):
@@ -39,7 +39,7 @@ def GetLstTypesPrest(consos=True, dons=True, autres=True):
     return lstIDtypes, lstLibTypes
 
 def GetLstComptes(DB):
-    # retourne la liste de tuples de matPlanComptable triée sur le libellé
+    # retourne la liste de tuples de matPlanComptable triÃ©e sur le libellÃ©
     req = """
         SELECT pctCodeComptable, pctLibelle, pctCompte
         FROM matPlanComptable; 

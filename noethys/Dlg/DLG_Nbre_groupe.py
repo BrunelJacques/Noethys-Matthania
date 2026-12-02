@@ -1,9 +1,9 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #-----------------------------------------------------------
 # Application :    Noethys branche Matthania
 # Site internet :  www.noethys.com
-# Auteur:           Ivan LUCAS, JB adapté aux groupes par Jacques BRUNEL
+# Auteur:           Ivan LUCAS, JB adaptÃ© aux groupes par Jacques BRUNEL
 # Copyright:       (c) 2010-12 Ivan LUCAS, JB
 # Licence:         Licence GNU GPL
 #-----------------------------------------------------------
@@ -58,7 +58,7 @@ class Renderer_gauge(object):
             texte = _("%d campeurs") % self.nbreCampeurs
 
         if self.nbreResas > 0 :
-                texte += _(" + %d réserv.") % self.nbreResas
+                texte += _(" + %d rÃ©serv.") % self.nbreResas
 
         if self.nbreDevis > 0 :
                 texte += _(" + %d devis") % self.nbreDevis
@@ -157,8 +157,8 @@ class CTRL(ULC.UltimateListCtrl):
         # self.couleurFond = wx.SystemSettings.GetColour(wx.SYS_COLOUR_FRAMEBK)
         self.SetBackgroundColour(self.couleurFond)
 
-        # Création des colonnes
-        self.InsertColumn(0, _("Activité"), width=50, format=ULC.ULC_FORMAT_LEFT)
+        # CrÃ©ation des colonnes
+        self.InsertColumn(0, _("ActivitÃ©"), width=50, format=ULC.ULC_FORMAT_LEFT)
         self.InsertColumn(1, _("Nom du groupe"), width=200, format=ULC.ULC_FORMAT_RIGHT)
         self.InsertColumn(2, _("Nbre inscrits"), width=200, format=ULC.ULC_FORMAT_CENTRE)
 
@@ -176,7 +176,7 @@ class CTRL(ULC.UltimateListCtrl):
     def MAJ(self, forcerActualisation=False):
         condition = ""
         
-        # Recherche des paramètres
+        # Recherche des paramÃ¨tres
         activites = UTILS_Config.GetParametre("nbre_campeurs_parametre_activites", defaut=None)
         if activites and ("###" in activites ):
             label, activites = activites.split("###")
@@ -208,7 +208,7 @@ class CTRL(ULC.UltimateListCtrl):
         # Seuil d'alerte
         self.seuil_alerte = UTILS_Config.GetParametre("nbre_campeurs_parametre_alerte", 15)
 
-        # Recherche des données
+        # Recherche des donnÃ©es
         DB = GestionDB.DB()
         # IDgroupe,nomAct,comptaAct,abregeGrp,nomGrp,nbreMaxi,ageMini,ageMaxi,nature,campeur,nbreInscrits
         req = """
@@ -265,11 +265,11 @@ class CTRL(ULC.UltimateListCtrl):
                     txRemplis = 101.0
             else:
                 txRemplis = round(100 * float(nbreInscritsCamp) / float(dictGrp["nbrePlacesDispo"]) ,2)
-            # pour différencier les exequos sans places dispos, ajout de décimale sur nbre d'inscrits
+            # pour diffÃ©rencier les exequos sans places dispos, ajout de dÃ©cimale sur nbre d'inscrits
             txRemplis += float(dictGrp["nbreInscrits"]) / 100
             dictGrp["txRemplis"] = txRemplis
 
-        # ------------------ Dictionnaire de données -----------------------------
+        # ------------------ Dictionnaire de donnÃ©es -----------------------------
         for IDgroupe,nomAct,comptaAct,nomGrp,abregeGrp,nbreMaxi,ageMini,ageMaxi,nature,campeur,nbreInscrits in listeDonnees :
             if nature in ("AVO",):
                 continue
@@ -284,7 +284,7 @@ class CTRL(ULC.UltimateListCtrl):
             if campeur == None : campeur = 1
             if comptaAct == None: comptaAct = ""
             if nomGrp == None : nomGrp = _("Sans nom !")
-            # normalisation préfixe compte analytique en début de nom
+            # normalisation prÃ©fixe compte analytique en dÃ©but de nom
             if comptaAct == nomAct[:len(comptaAct)]:
                 nomAct = nomAct[len(comptaAct):].strip()
             nomAct = ("%s %s"%(comptaAct,nomAct))[:22]
@@ -321,7 +321,7 @@ class CTRL(ULC.UltimateListCtrl):
             return item[0]
 
         if champTrie == 99:
-            # calcul des clés de tri sur taux de remplis
+            # calcul des clÃ©s de tri sur taux de remplis
             ltCles = []
             for key, dictGroupe in dictGroupesTemp.items():
                 tpl = (dictGroupe["txRemplis"],key)
@@ -338,19 +338,19 @@ class CTRL(ULC.UltimateListCtrl):
             dictGroupe = dictGroupesTemp[key]
             if not dictGroupe in listeGroupesTemp:
                 listeGroupesTemp.append(dictGroupe)
-        # Pour éviter l'actualisation de l'affichage si aucune modification des données
+        # Pour Ã©viter l'actualisation de l'affichage si aucune modification des donnÃ©es
         if self.listeGroupes != listeGroupesTemp or forcerActualisation == True :
             self.listeGroupes = listeGroupesTemp
         else :
             return
         
-        # MAJ du contrôle
+        # MAJ du contrÃ´le
         self.DeleteAllItems() 
         
         self.dictRenderers = {}
         index = 0
         for dictGroupe in self.listeGroupes :
-            # Colonne Activité
+            # Colonne ActivitÃ©
             label = " " + dictGroupe["nomAct"]
             self.InsertStringItem(index,label )
             # Colonne Groupe
@@ -376,7 +376,7 @@ class CTRL(ULC.UltimateListCtrl):
         self.SetColumnWidth(1, wx.LIST_AUTOSIZE)
         self.SetColumnWidth(2, ULC.ULC_AUTOSIZE_FILL)
         
-        # Actualiser l'affichage pour éviter bug de positionnement
+        # Actualiser l'affichage pour Ã©viter bug de positionnement
         try :
             self.DoLayout() 
         except :
@@ -394,9 +394,9 @@ class Panel(wx.Panel):
         
         # Commandes
         self.bouton_parametres = wx.BitmapButton(self, -1, wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Mecanisme.png"), wx.BITMAP_TYPE_PNG))
-        self.bouton_parametres.SetToolTip(_("Cliquez ici pour modifier les paramètres d'affichage"))
+        self.bouton_parametres.SetToolTip(_("Cliquez ici pour modifier les paramÃ¨tres d'affichage"))
         self.bouton_outils = wx.BitmapButton(self, -1, wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Outils.png"), wx.BITMAP_TYPE_PNG))
-        self.bouton_outils.SetToolTip(_("Cliquez ici pour accéder aux outils"))
+        self.bouton_outils.SetToolTip(_("Cliquez ici pour accÃ©der aux outils"))
 
         self.__do_layout()
         
@@ -428,7 +428,7 @@ class Panel(wx.Panel):
             self.ctrl_inscriptions.MAJ(forcerActualisation=True) 
         
     def OnBoutonOutils(self, event):
-        # Création du menu contextuel
+        # CrÃ©ation du menu contextuel
         menuPop = wx.Menu()
 
         # Item Actualiser

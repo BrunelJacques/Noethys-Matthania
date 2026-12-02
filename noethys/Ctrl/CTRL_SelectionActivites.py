@@ -1,14 +1,14 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
-# Application :    évolutions Matthania, selection des activités en vue de listes
+# Application :    Ã©volutions Matthania, selection des activitÃ©s en vue de listes
 # Site internet :  www.noethys.com
 # Auteur:           Ivan LUCAS, JB
 # Copyright:       (c) 2010-11 Ivan LUCAS, JB
 # Licence:         Licence GNU GPL
 #------------------------------------------------------------------------
 
-# Version à factoriser avec CTRL_SelectionActivitesModal conçu adaptable par classe ADAPT
+# Version Ã  factoriser avec CTRL_SelectionActivitesModal conÃ§u adaptable par classe ADAPT
 
 import wx
 import Chemins
@@ -31,7 +31,7 @@ def DateEngSQL(textDate):
     return text
 
 def ConditionDateSql(self):
-    # toutes les activités de la période du parent seront appelées
+    # toutes les activitÃ©s de la pÃ©riode du parent seront appelÃ©es
     condDates = ""
     if hasattr(self,"parent"):
         if hasattr(self.parent,"ctrl_date_debut"):
@@ -42,7 +42,7 @@ def ConditionDateSql(self):
     return condDates
 
 def GetStaticBox(self):
-    return wx.StaticBox(self, -1, "Activités se terminant dans la période")
+    return wx.StaticBox(self, -1, "ActivitÃ©s se terminant dans la pÃ©riode")
 
 class ACheckListBox(wx.CheckListBox):
     def __init__(self, parent, *args, **kwargs):
@@ -58,7 +58,7 @@ class ACheckListBox(wx.CheckListBox):
         self.Bind(wx.EVT_CHECKLISTBOX, self.OnCheck)
 
     def MajCheck(self):
-        # Coche les lignes selon l'historique actualisé par Modified
+        # Coche les lignes selon l'historique actualisÃ© par Modified
         self.Clear()
         for item in self.listeDonnees :
             self.Append(item)
@@ -77,7 +77,7 @@ class ACheckListBox(wx.CheckListBox):
         self.MajCheck()
 
     def StockDonnees(self,recordset,nomlien="lstIDlien"):
-        # Met à jour le dictionnaire de données après une requête d'importation
+        # Met Ã  jour le dictionnaire de donnÃ©es aprÃ¨s une requÃªte d'importation
         self.dictDonnees = {}
         self.listeDonnees = []
         for ID, nom, IDlien in recordset:
@@ -96,7 +96,7 @@ class ACheckListBox(wx.CheckListBox):
                     self.listeDonnees.append(nom)
 
     def GetListeIDlienChecked(self,nomlien="lstIDlien"):
-        # Harmonise les coches entre des boites liées, suite à une modification dans une liée.
+        # Harmonise les coches entre des boites liÃ©es, suite Ã  une modification dans une liÃ©e.
         listeIDchecked = []
         for nom  in self.GetListeChecked():
             if nom in self.dictDonnees:
@@ -155,7 +155,7 @@ class ACheckListBox(wx.CheckListBox):
         return newListeChecked
 
     def GetNewChecked(self, oldListeChecked, oldListeUnChecked):
-        # Met à jour les anciennes listes de coches suite à une modification
+        # Met Ã  jour les anciennes listes de coches suite Ã  une modification
         newListeChecked = self.GetCheckedStrings()
         listeStrings = self.GetStrings()
         listNewChecked = []
@@ -192,10 +192,10 @@ class Hyperlien(Hyperlink.HyperLinkCtrl):
         self.URL = URL
         self.AutoBrowse(False)
 
-        # SetColours(1,2,3 )1'link':à l'ouverture, 2`visited`: survol avant clic, 3`rollover`: après le clic,
+        # SetColours(1,2,3 )1'link':Ã  l'ouverture, 2`visited`: survol avant clic, 3`rollover`: aprÃ¨s le clic,
         self.SetColours("BLUE", "BLUE", "PURPLE")
 
-        # SetUnderlines(1,2,3 ) 1'link':`True` underlined(à l'ouverture),2`visited`:'True` underlined(lors du survol avant clic), 3`rollover`:`True` (trace après le clic),
+        # SetUnderlines(1,2,3 ) 1'link':`True` underlined(Ã  l'ouverture),2`visited`:'True` underlined(lors du survol avant clic), 3`rollover`:`True` (trace aprÃ¨s le clic),
         self.SetUnderlines(False, True, False)
         self.SetBold(False)
         self.EnableRollover(True)
@@ -219,7 +219,7 @@ class CocheToutRien(wx.Panel):
         wx.Panel.__init__(self, parent, id=-1, style=wx.TAB_TRAVERSAL)
         self.hyper_tout = Hyperlien(self, label="Cocher", infobulle="Cliquez ici pour tout cocher",
                                     URL="tout")
-        self.hyper_rien = Hyperlien(self, label="Décocher", infobulle="Cliquez ici pour tout décocher",
+        self.hyper_rien = Hyperlien(self, label="DÃ©cocher", infobulle="Cliquez ici pour tout dÃ©cocher",
                                     URL="rien")
         grid_sizer_cocher = wx.FlexGridSizer(rows=2, cols=1, vgap=5, hgap=5)
         grid_sizer_cocher.Add(self.hyper_tout, 0, wx.TOP, 10)
@@ -235,13 +235,13 @@ class CocheToutRien(wx.Panel):
 class CTRL_Groupes_activites(ACheckListBox):
     def __init__(self, parent):
         ACheckListBox.__init__(self, parent, -1)
-        self.nomCtrl = "Grp d'activité"
+        self.nomCtrl = "Grp d'activitÃ©"
         #self.Importation()
 
     def Importation(self):
         condDates = ConditionDateSql(self)
         table = "activites"
-        # appel des activités filtrées sur les dates
+        # appel des activitÃ©s filtrÃ©es sur les dates
         req = """
                 SELECT IDactivite
                 FROM %s
@@ -259,7 +259,7 @@ class CTRL_Groupes_activites(ACheckListBox):
                 lstAct= str(self.listeActivites)[1:-1]
                 conditionWhere = "WHERE activites.IDactivite In ( %s )"%lstAct
         else: conditionWhere = ""
-        # appel des groupes d'activites représentés dans la liste d'activités
+        # appel des groupes d'activites reprÃ©sentÃ©s dans la liste d'activitÃ©s
         req= """
                 SELECT types_groupes_activites.IDtype_groupe_activite, types_groupes_activites.nom, groupes_activites.IDactivite
                 FROM (activites
@@ -280,7 +280,7 @@ class CTRL_Groupes_activites(ACheckListBox):
         self.parent.ctrl_activites.Modified()
 
     def CocheActivites(self,liste):
-        # Coche les groupes d'activités dont une activité au moins est cochée
+        # Coche les groupes d'activitÃ©s dont une activitÃ© au moins est cochÃ©e
         for key,donnee in self.dictDonnees.items():
             index = self.listeDonnees.index(key)
             check = False
@@ -294,11 +294,11 @@ class CTRL_Groupes_activites(ACheckListBox):
 class CTRL_Activites(ACheckListBox):
     def __init__(self, parent):
         ACheckListBox.__init__(self, parent, -1)
-        self.nomCtrl = "Activité"
+        self.nomCtrl = "ActivitÃ©"
 
     def Importation(self):
         DB = GestionDB.DB()
-        # Appel des activités correspondant aux groupes d'activités cochés
+        # Appel des activitÃ©s correspondant aux groupes d'activitÃ©s cochÃ©s
         self.listeID = self.parent.ctrl_groupes_activites.GetListeIDlienChecked(nomlien="lstIDchild")
         if len(self.listeID) == 0:
             condDates = ConditionDateSql(self)
@@ -306,7 +306,7 @@ class CTRL_Activites(ACheckListBox):
             lstIDact = str(self.listeID)[1:-1]
             condDates = "activites.IDactivite IN ( %s )"%lstIDact
 
-        # appel des activites représentés dans la liste des groupes d'activités
+        # appel des activites reprÃ©sentÃ©s dans la liste des groupes d'activitÃ©s
         req= """
                 SELECT activites.IDactivite, activites.nom, groupes.IDgroupe
                 FROM activites 
@@ -323,16 +323,16 @@ class CTRL_Activites(ACheckListBox):
     def Modified(self):
         self.listeChecked, self.listeUnChecked = self.GetNewChecked(self.listeChecked,self.listeUnChecked)
 
-# Panel pour le choix des groupes et activités------------------------------------------
+# Panel pour le choix des groupes et activitÃ©s------------------------------------------
 class CTRL(wx.Panel):
-    # Panel gérant les dates de limite des activités et leur sélection par les groupes d'activité
+    # Panel gÃ©rant les dates de limite des activitÃ©s et leur sÃ©lection par les groupes d'activitÃ©
     def __init__(self, parent, listview=None):
         wx.Panel.__init__(self, parent, id=-1, name="CTRL_SelectionActivites", style=wx.TAB_TRAVERSAL)
         self.parent = parent
         self.listview = listview
         self.stbSelect = GetStaticBox(self)
 
-        # Période
+        # PÃ©riode
         self.label_date_debut = wx.StaticText(self.stbSelect, -1, "Du")
         self.ctrl_date_debut = CTRL_Saisie_date.Date(self)
         self.bouton_date_debut = wx.BitmapButton(self.stbSelect, -1, wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Calendrier.png"), wx.BITMAP_TYPE_ANY))
@@ -345,14 +345,14 @@ class CTRL(wx.Panel):
         if self.dateFin:
             self.ctrl_date_fin.SetValue(self.dateFin)
 
-        # Groupes d'activités
-        self.stbGrpActx = wx.StaticBox(self, -1, "Groupes d'activités")
+        # Groupes d'activitÃ©s
+        self.stbGrpActx = wx.StaticBox(self, -1, "Groupes d'activitÃ©s")
         self.ctrl_groupes_activites = CTRL_Groupes_activites(self.stbGrpActx)
         self.ctrl_groupes_activites.SetMinSize((50, 50))
         self.ctrl_coche_grpAct = CocheToutRien(self.stbGrpActx, "grpAct")
 
-        # Activités
-        self.stbActivites = wx.StaticBox(self, -1, "Activités")
+        # ActivitÃ©s
+        self.stbActivites = wx.StaticBox(self, -1, "ActivitÃ©s")
         self.ctrl_activites = CTRL_Activites(self.stbActivites)
         self.ctrl_activites.SetMinSize((50, 50))
         self.ctrl_coche_act = CocheToutRien(self.stbActivites, "act")
@@ -364,10 +364,10 @@ class CTRL(wx.Panel):
         self.Bind(wx.EVT_BUTTON, self.OnBoutonDateFin, self.bouton_date_fin)
 
     def __set_properties(self):
-        self.ctrl_groupes_activites.SetToolTip("Cochez des groupes pour présélectionner les activités")
-        self.ctrl_activites.SetToolTip("Cochez les activités des groupes d'activités")
-        self.ctrl_date_debut.SetToolTip("Saisissez ici une date de début")
-        self.bouton_date_debut.SetToolTip("Cliquez ici pour saisir une date de début")
+        self.ctrl_groupes_activites.SetToolTip("Cochez des groupes pour prÃ©sÃ©lectionner les activitÃ©s")
+        self.ctrl_activites.SetToolTip("Cochez les activitÃ©s des groupes d'activitÃ©s")
+        self.ctrl_date_debut.SetToolTip("Saisissez ici une date de dÃ©but")
+        self.bouton_date_debut.SetToolTip("Cliquez ici pour saisir une date de dÃ©but")
         self.ctrl_date_fin.SetToolTip("Saisissez ici une date de fin")
         self.bouton_date_fin.SetToolTip("Cliquez ici pour saisir une date de fin")
         self.ctrl_groupes_activites.MAJ()
@@ -375,11 +375,11 @@ class CTRL(wx.Panel):
 
     def __do_layout(self):
         grid_sizer_base = wx.FlexGridSizer(rows=2, cols=1, vgap=0, hgap=5)
-        # Gauche - sélection des lignes
+        # Gauche - sÃ©lection des lignes
         box_selection = wx.StaticBoxSizer(self.stbSelect, wx.VERTICAL)
         grid_sizer_gauche = wx.FlexGridSizer(rows=6, cols=1, vgap=5, hgap=5)
 
-        # Période
+        # PÃ©riode
         grid_sizer_dates = wx.FlexGridSizer(rows=1, cols=6, vgap=5, hgap=5)
         grid_sizer_dates.Add(self.label_date_debut, 0, wx.ALIGN_RIGHT | wx.ALIGN_CENTER_VERTICAL, 0)
         grid_sizer_dates.Add(self.ctrl_date_debut, 0, wx.ALIGN_CENTER_VERTICAL, 0)
@@ -389,13 +389,13 @@ class CTRL(wx.Panel):
         grid_sizer_dates.Add(self.bouton_date_fin, 0, 0, 0)
         grid_sizer_gauche.Add(grid_sizer_dates, 1, wx.ALIGN_CENTER_HORIZONTAL, 0)
 
-        # Groupes d'activité
+        # Groupes d'activitÃ©
         box_grpactiv = wx.StaticBoxSizer(self.stbGrpActx, wx.HORIZONTAL)
         box_grpactiv.Add(self.ctrl_groupes_activites, 1, wx.ALL | wx.EXPAND, 5)
         box_grpactiv.Add(self.ctrl_coche_grpAct, 0, wx.ALL, 0)
         grid_sizer_gauche.Add(box_grpactiv, 1, wx.LEFT | wx.EXPAND, 25)
 
-        # Activité
+        # ActivitÃ©
         box_activite = wx.StaticBoxSizer(self.stbActivites, wx.HORIZONTAL)
         box_activite.Add(self.ctrl_activites, 1, wx.ALL | wx.EXPAND, 5)
         box_activite.Add(self.ctrl_coche_act, 0, wx.ALL, 0)
@@ -446,7 +446,7 @@ class CTRL(wx.Panel):
         if len(dates) > 20:
             self.dateDebut,self.dateFin = dates.split(";")
         else:
-            # appel des dates des activités de la liste
+            # appel des dates des activitÃ©s de la liste
             if not lstIDactivites or lstIDactivites == []:
                 return self.GetExercice()
             req = """
@@ -470,11 +470,11 @@ class CTRL(wx.Panel):
             self.ctrl_groupes_activites.MAJ()
             self.ctrl_activites.MAJ()
 
-    # fonctions appelées par le parent
+    # fonctions appelÃ©es par le parent
     def Validation(self):
-        """ Vérifie que des données ont été sélectionnées """
+        """ VÃ©rifie que des donnÃ©es ont Ã©tÃ© sÃ©lectionnÃ©es """
         if  len(self.GetActivites()) == 0:
-            dlg = wx.MessageDialog(self, "Vous n'avez sélectionné aucune activité !", "Erreur de saisie",
+            dlg = wx.MessageDialog(self, "Vous n'avez sÃ©lectionnÃ© aucune activitÃ© !", "Erreur de saisie",
                                    wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
@@ -488,7 +488,7 @@ class CTRL(wx.Panel):
         return (self.ctrl_date_debut.GetDate(),self.ctrl_date_fin.GetDate())
 
     def SetValeurs(self, lstIDactivites=[]):
-        # Initialisation lancée après reprise de valeurs enregistrées
+        # Initialisation lancÃ©e aprÃ¨s reprise de valeurs enregistrÃ©es
         self.ctrl_groupes_activites.MAJ()
         self.ctrl_groupes_activites.CocheActivites(lstIDactivites)
         self.ctrl_activites.MAJ()
@@ -504,11 +504,11 @@ class DLG_SelectionActivites(wx.Dialog):
         wx.Dialog.__init__(self, parent, -1, style=style)
         self.parent = parent
         self.periode = kwd.pop('periode',None)
-        title = kwd.pop('title', "MultiChoix activité")
+        title = kwd.pop('title', "MultiChoix activitÃ©")
         self.SetTitle(title)
         self.SetMinSize(minSize)
 
-        # Panel période, groupes d'activités, activités
+        # Panel pÃ©riode, groupes d'activitÃ©s, activitÃ©s
         self.ctrl = CTRL(self,)
         self.bouton_ok = CTRL_Bouton_image.CTRL(self, texte="Valider",
                                                 cheminImage=Chemins.GetStaticPath("Images/32x32/Valider.png"))
@@ -577,7 +577,7 @@ class CTRL_ChoixActivites(wx.Panel):
         self.periode = periode
 
     def OnActivate(self,evt):
-        dlgAttente = PBI.PyBusyInfo("Recherche des activités...",
+        dlgAttente = PBI.PyBusyInfo("Recherche des activitÃ©s...",
                                     parent=None, title="Veuillez patienter...",
                                     icon=wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Logo.png"), wx.BITMAP_TYPE_ANY))
         wx.Yield()

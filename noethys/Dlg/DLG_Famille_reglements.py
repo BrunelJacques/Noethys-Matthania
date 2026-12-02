@@ -1,9 +1,9 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
 # Application :    Noethys, Matthania
 # Site internet :  www.noethys.com
-# Auteur:           Ivan LUCAS, JB, Jacques Brunel Ajout Duplication de règlements
+# Auteur:           Ivan LUCAS, JB, Jacques Brunel Ajout Duplication de rÃ¨glements
 # Copyright:       (c) 2010-11 Ivan LUCAS, JB
 # Licence:         Licence GNU GPL
 #------------------------------------------------------------------------
@@ -54,7 +54,7 @@ class CTRL_Prelevement(wx.Panel):
         self.image_nonvalide = wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Interdit2.png"), wx.BITMAP_TYPE_ANY)
 
         self.ctrl_image = wx.StaticBitmap(self, -1, self.image_nonvalide)
-        self.hyper_prelevement = Hyperlien(self, label=_("Prélèvement automatique"), infobulle=_("Cliquez ici pour activer le prélèvement automatique et saisir les coordonnées bancaires de la famille"), URL="prelevement")
+        self.hyper_prelevement = Hyperlien(self, label=_("PrÃ©lÃ¨vement automatique"), infobulle=_("Cliquez ici pour activer le prÃ©lÃ¨vement automatique et saisir les coordonnÃ©es bancaires de la famille"), URL="prelevement")
 
         grid_sizer_base = wx.FlexGridSizer(rows=1, cols=2, vgap=5, hgap=5)
         grid_sizer_base.Add(self.ctrl_image, 1, wx.ALIGN_CENTER_VERTICAL, 0)
@@ -97,7 +97,7 @@ class CTRL_Recu(wx.Panel):
         self.image_nonvalide = wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Interdit2.png"), wx.BITMAP_TYPE_ANY)
 
         self.ctrl_image = wx.StaticBitmap(self, -1, self.image_nonvalide)
-        self.hyper_prelevement = Hyperlien(self, label=_("Reçus par Email"), infobulle=_("Cliquez ici pour activer l'envoi automatique par email des reçus de règlements"), URL="recu")
+        self.hyper_prelevement = Hyperlien(self, label=_("ReÃ§us par Email"), infobulle=_("Cliquez ici pour activer l'envoi automatique par email des reÃ§us de rÃ¨glements"), URL="recu")
 
         grid_sizer_base = wx.FlexGridSizer(rows=1, cols=2, vgap=5, hgap=5)
         grid_sizer_base.Add(self.ctrl_image, 1, wx.ALIGN_CENTER_VERTICAL, 0)
@@ -109,8 +109,8 @@ class CTRL_Recu(wx.Panel):
     def OnClic(self):
         if UTILS_Utilisateurs.VerificationDroitsUtilisateurActuel("familles_recu_email", "modifier") == False : return
         from Dlg import DLG_Selection_email
-        intro = _("Sélectionnez ici l'adresse Email à laquelle envoyer les reçus de règlements. Noethys proposera ainsi juste après la saisie d'un règlement l'envoi du reçu correspondant.")
-        titre = _("Activation de l'envoi des reçus par Email")
+        intro = _("SÃ©lectionnez ici l'adresse Email Ã  laquelle envoyer les reÃ§us de rÃ¨glements. Noethys proposera ainsi juste aprÃ¨s la saisie d'un rÃ¨glement l'envoi du reÃ§u correspondant.")
+        titre = _("Activation de l'envoi des reÃ§us par Email")
         dlg = DLG_Selection_email.Dialog(self, IDfamille=self.IDfamille, champ="email_recus", intro=intro, titre=titre)
         dlg.ShowModal() 
         dlg.Destroy()
@@ -140,8 +140,8 @@ class CTRL_Depot(wx.Panel):
         self.image_nonvalide = wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Interdit2.png"), wx.BITMAP_TYPE_ANY)
 
         self.ctrl_image = wx.StaticBitmap(self, -1, self.image_nonvalide)
-        self.hyper_prelevement = Hyperlien(self, label=_("Avis de dépôt par Email"),
-                                           infobulle=_("Cliquez ici pour activer l'envoi automatique par email des avis de dépôt des règlements"),
+        self.hyper_prelevement = Hyperlien(self, label=_("Avis de dÃ©pÃ´t par Email"),
+                                           infobulle=_("Cliquez ici pour activer l'envoi automatique par email des avis de dÃ©pÃ´t des rÃ¨glements"),
                                            URL="depot")
 
         grid_sizer_base = wx.FlexGridSizer(rows=1, cols=2, vgap=5, hgap=5)
@@ -154,8 +154,8 @@ class CTRL_Depot(wx.Panel):
     def OnClic(self):
         if UTILS_Utilisateurs.VerificationDroitsUtilisateurActuel("familles_depot_email", "modifier") == False : return
         from Dlg import DLG_Selection_email
-        intro = _("Sélectionnez ici l'adresse Email à laquelle envoyer les avis de dépôt des règlements. Noethys enverra ainsi un avis de dépôt après la validation d'un dépôt de règlements.")
-        titre = _("Activation de l'envoi des avis de dépôt par Email")
+        intro = _("SÃ©lectionnez ici l'adresse Email Ã  laquelle envoyer les avis de dÃ©pÃ´t des rÃ¨glements. Noethys enverra ainsi un avis de dÃ©pÃ´t aprÃ¨s la validation d'un dÃ©pÃ´t de rÃ¨glements.")
+        titre = _("Activation de l'envoi des avis de dÃ©pÃ´t par Email")
         dlg = DLG_Selection_email.Dialog(self, IDfamille=self.IDfamille, champ="email_depots", intro=intro, titre=titre)
         dlg.ShowModal() 
         dlg.Destroy()
@@ -183,7 +183,7 @@ class Panel(wx.Panel):
         self.IDfamille = IDfamille
         self.IDcompte_payeur = None
         
-        self.staticbox_reglements = wx.StaticBox(self, -1, _("Règlements"))
+        self.staticbox_reglements = wx.StaticBox(self, -1, _("RÃ¨glements"))
         
         # OL Prestations
         self.listviewAvecFooter = OL_Reglements.ListviewAvecFooter(self, kwargs={}) 
@@ -214,14 +214,14 @@ class Panel(wx.Panel):
         self.Bind(wx.EVT_BUTTON, self.OnBoutonVentilationAuto, self.bouton_ventilationAuto)
         self.Bind(wx.EVT_BUTTON, self.ImpressionRecu, self.bouton_email)
 
-        # Propriétés
-        self.bouton_ajouter.SetToolTip(_("Cliquez ici pour saisir un règlement"))
-        self.bouton_modifier.SetToolTip(_("Cliquez ici pour modifier le règlement sélectionné"))
-        self.bouton_supprimer.SetToolTip(_("Cliquez ici pour supprimer le règlement sélectionné"))
-        self.bouton_dupliquer.SetToolTip(_("Dupliquer le règlement sélectionné"))
+        # PropriÃ©tÃ©s
+        self.bouton_ajouter.SetToolTip(_("Cliquez ici pour saisir un rÃ¨glement"))
+        self.bouton_modifier.SetToolTip(_("Cliquez ici pour modifier le rÃ¨glement sÃ©lectionnÃ©"))
+        self.bouton_supprimer.SetToolTip(_("Cliquez ici pour supprimer le rÃ¨glement sÃ©lectionnÃ©"))
+        self.bouton_dupliquer.SetToolTip(_("Dupliquer le rÃ¨glement sÃ©lectionnÃ©"))
         self.bouton_imprimer.SetToolTip(_("Voir ou Imprimer la liste"))
         self.bouton_ventilationAuto.SetToolTip(_("Ventilations !"))
-        self.bouton_email.SetToolTip(wx.ToolTip("Imrimer ou envoyer par Mail un reçu PDF du règlement sélectionné"))
+        self.bouton_email.SetToolTip(wx.ToolTip("Imrimer ou envoyer par Mail un reÃ§u PDF du rÃ¨glement sÃ©lectionnÃ©"))
 
 
         # Layout
@@ -285,11 +285,11 @@ class Panel(wx.Panel):
             noSelection = False
             ID = self.ctrl_reglements.Selection()[0].IDreglement
                 
-        # Création du menu contextuel
+        # CrÃ©ation du menu contextuel
         menuPop = wx.Menu()
         
         # Item Recu 
-        item = wx.MenuItem(menuPop, 10, _("Editer un reçu (PDF)"))
+        item = wx.MenuItem(menuPop, 10, _("Editer un reÃ§u (PDF)"))
         bmp = wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Apercu.png"), wx.BITMAP_TYPE_PNG)
         item.SetBitmap(bmp)
         menuPop.Append(item)
@@ -299,7 +299,7 @@ class Panel(wx.Panel):
         menuPop.AppendSeparator()
         
         # Item Apercu avant impression
-        item = wx.MenuItem(menuPop, 20, _("Aperçu avant impression"))
+        item = wx.MenuItem(menuPop, 20, _("AperÃ§u avant impression"))
         bmp = wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Apercu.png"), wx.BITMAP_TYPE_PNG)
         item.SetBitmap(bmp)
         menuPop.Append(item)
@@ -337,21 +337,21 @@ class Panel(wx.Panel):
         else:
             noSelection = False
 
-        # Création du menu contextuel
+        # CrÃ©ation du menu contextuel
         menuPop = wx.Menu()
         
-        item = wx.MenuItem(menuPop, 201, _("Ventiler automatiquement le règlement sélectionné"))
+        item = wx.MenuItem(menuPop, 201, _("Ventiler automatiquement le rÃ¨glement sÃ©lectionnÃ©"))
         item.SetBitmap(wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Magique.png"), wx.BITMAP_TYPE_PNG))
         menuPop.Append(item)
         self.Bind(wx.EVT_MENU, self.ctrl_reglements.VentilationAuto, id=201)
         if noSelection == True : item.Enable(False)
 
-        item = wx.MenuItem(menuPop, 202, _("Ventiler automatiquement tous les règlements"))
+        item = wx.MenuItem(menuPop, 202, _("Ventiler automatiquement tous les rÃ¨glements"))
         item.SetBitmap(wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Magique.png"), wx.BITMAP_TYPE_PNG))
         menuPop.Append(item)
         self.Bind(wx.EVT_MENU, self.ctrl_reglements.VentilationAuto, id=202)
 
-        item = wx.MenuItem(menuPop, 203, _("Voir la ventilation des règlements"))
+        item = wx.MenuItem(menuPop, 203, _("Voir la ventilation des rÃ¨glements"))
         item.SetBitmap(wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Magique.png"), wx.BITMAP_TYPE_PNG))
         menuPop.Append(item)
         self.Bind(wx.EVT_MENU, self.AppelLettrage, id=203)
@@ -381,7 +381,7 @@ class Panel(wx.Panel):
             if len(listeDonnees) > 0:
                 self.IDcompte_payeur = listeDonnees[0][0]
                 self.ctrl_reglements.SetIDcompte_payeur(self.IDcompte_payeur)
-        # MAJ des contrôles
+        # MAJ des contrÃ´les
         self.ctrl_reglements.MAJ() 
         self.ctrl_prelevement.MAJ() 
         self.ctrl_recu.MAJ() 
@@ -389,7 +389,7 @@ class Panel(wx.Panel):
         self.Refresh()
                 
     def ValidationData(self):
-        """ Return True si les données sont valides et pretes à être sauvegardées """
+        """ Return True si les donnÃ©es sont valides et pretes Ã  Ãªtre sauvegardÃ©es """
         return True
     
     def Sauvegarde(self):

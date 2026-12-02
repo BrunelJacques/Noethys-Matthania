@@ -1,8 +1,8 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
 # Application :    Noethys branche Matthania
-# Module : Propositions de mots clés modifiées selon UTILS_Facturation
+# Module : Propositions de mots clÃ©s modifiÃ©es selon UTILS_Facturation
 # Auteur:           Ivan LUCAS, JB
 # Copyright:       (c) 2010-12 Ivan LUCAS, JB
 # Licence:         Licence GNU GPL
@@ -23,25 +23,25 @@ from Utils import UTILS_Identification
 
 CATEGORIES = [
     ("saisie_libre", _("Saisie libre")),
-    ("releve_prestations", _("Relevé des prestations")),
-    ("reglement", _("Règlement")),
-    ("recu_reglement", _("Reçu de règlement")),
-    ("recu_don_oeuvres", _("Reçu de don aux oeuvres")),
+    ("releve_prestations", _("RelevÃ© des prestations")),
+    ("reglement", _("RÃ¨glement")),
+    ("recu_reglement", _("ReÃ§u de rÃ¨glement")),
+    ("recu_don_oeuvres", _("ReÃ§u de don aux oeuvres")),
     ("facture", _("Facture")),
     ("rappel", _("Rappel")),
-    ("attestation_presence", _("Attestation de présence")),
+    ("attestation_presence", _("Attestation de prÃ©sence")),
     ("attestation_fiscale", _("Attestation fiscale")),
-    ("reservations", _("Liste des réservations")),
+    ("reservations", _("Liste des rÃ©servations")),
     ("cotisation", _("Cotisation")),
-    ("rappel_pieces_manquantes", _("Rappel pièces manquantes")),
-    ("portail", _("Rappel des données du compte internet")),
+    ("rappel_pieces_manquantes", _("Rappel piÃ¨ces manquantes")),
+    ("portail", _("Rappel des donnÃ©es du compte internet")),
     ("portail_demande_inscription", _("Portail - Demande d'une inscription")),
-    ("portail_demande_reservation", _("Portail - Demande d'une réservation")),
+    ("portail_demande_reservation", _("Portail - Demande d'une rÃ©servation")),
     ("portail_demande_renseignement", _("Portail - Demande de modification d'un renseignement")),
     ("portail_demande_facture", _("Portail - Demande d'une facture")),
-    ("portail_demande_recu_reglement", _("Portail - Demande d'un reçu de règlement")),
+    ("portail_demande_recu_reglement", _("Portail - Demande d'un reÃ§u de rÃ¨glement")),
     ("portail_demande_location", _("Portail - Demande d'une location")),
-    ("portail_demande_piece", _("Portail - Demande de saisie d'une pièce")),
+    ("portail_demande_piece", _("Portail - Demande de saisie d'une piÃ¨ce")),
     ("location", _("Location")),
     ("location_demande", _("Demande de location")),
     ("commande_repas", _("Commande de repas")),
@@ -52,7 +52,7 @@ CATEGORIES = [
 MOTSCLES_STANDARDS = [
                 ( "{UTILISATEUR_NOM_COMPLET}", _("Nom complet de l'utilisateur") ),
                 ( "{UTILISATEUR_NOM}", _("Nom de famille de l'utilisateur") ),
-                ( "{UTILISATEUR_PRENOM}", _("Prénom de l'utilisateur") ),
+                ( "{UTILISATEUR_PRENOM}", _("PrÃ©nom de l'utilisateur") ),
                 ( "{DATE_COURTE}", _("Date du jour courte") ),
                 ( "{DATE_LONGUE}", _("Date du jour longue") ),
                 ]
@@ -63,86 +63,86 @@ MOTSCLES = {
                 ],
     
     "releve_prestations" : [
-                ( "{DATE_EDITION_RELEVE}", _("Date de l'édition du relevé") ),
-                ( "{RESTE_DU}", _("Reste dû indiqué par le relevé") ),
+                ( "{DATE_EDITION_RELEVE}", _("Date de l'Ã©dition du relevÃ©") ),
+                ( "{RESTE_DU}", _("Reste dÃ» indiquÃ© par le relevÃ©") ),
                 ],
 
     "reglement" : [
-                ( "{ID_REGLEMENT}", _("ID du règlement") ),
-                ( "{DATE_REGLEMENT}", _("Date du règlement") ),
-                ( "{MODE_REGLEMENT}", _("Mode de règlement") ),
-                ( "{NOM_EMETTEUR}", _("Nom de l'émetteur") ),
-                ( "{NUM_PIECE}", _("Numéro de la pièce") ),
-                ( "{MONTANT_REGLEMENT}", _("Montant du règlement") ),
+                ( "{ID_REGLEMENT}", _("ID du rÃ¨glement") ),
+                ( "{DATE_REGLEMENT}", _("Date du rÃ¨glement") ),
+                ( "{MODE_REGLEMENT}", _("Mode de rÃ¨glement") ),
+                ( "{NOM_EMETTEUR}", _("Nom de l'Ã©metteur") ),
+                ( "{NUM_PIECE}", _("NumÃ©ro de la piÃ¨ce") ),
+                ( "{MONTANT_REGLEMENT}", _("Montant du rÃ¨glement") ),
                 ( "{NOM_PAYEUR}", _("Nom du payeur") ),
-                ( "{NUM_QUITTANCIER}", _("Numéro de quittancier") ),
-                ( "{DATE_SAISIE}", _("Date de saisie du règlement") ),
-                ( "{DATE_DIFFERE}", _("Date d'encaissement différé") ),
+                ( "{NUM_QUITTANCIER}", _("NumÃ©ro de quittancier") ),
+                ( "{DATE_SAISIE}", _("Date de saisie du rÃ¨glement") ),
+                ( "{DATE_DIFFERE}", _("Date d'encaissement diffÃ©rÃ©") ),
                 ],
 
     "recu_reglement" : [
-                ( "{DATE_EDITION_RECU}", _("Date d'édition du reçu") ),
-                ( "{NUMERO_RECU}", _("Numéro du reçu") ),
-                ( "{ID_REGLEMENT}", _("ID du règlement") ),
-                ( "{DATE_REGLEMENT}", _("Date du règlement") ),
-                ( "{MODE_REGLEMENT}", _("Mode de règlement") ),
-                ( "{NOM_EMETTEUR}", _("Nom de l'émetteur") ),
-                ( "{NUM_PIECE}", _("Numéro de la pièce") ),
-                ( "{MONTANT_REGLEMENT}", _("Montant du règlement") ),
+                ( "{DATE_EDITION_RECU}", _("Date d'Ã©dition du reÃ§u") ),
+                ( "{NUMERO_RECU}", _("NumÃ©ro du reÃ§u") ),
+                ( "{ID_REGLEMENT}", _("ID du rÃ¨glement") ),
+                ( "{DATE_REGLEMENT}", _("Date du rÃ¨glement") ),
+                ( "{MODE_REGLEMENT}", _("Mode de rÃ¨glement") ),
+                ( "{NOM_EMETTEUR}", _("Nom de l'Ã©metteur") ),
+                ( "{NUM_PIECE}", _("NumÃ©ro de la piÃ¨ce") ),
+                ( "{MONTANT_REGLEMENT}", _("Montant du rÃ¨glement") ),
                 ( "{NOM_PAYEUR}", _("Nom du payeur") ),
-                ( "{NUM_QUITTANCIER}", _("Numéro de quittancier") ),
-                ( "{DATE_SAISIE}", _("Date de saisie du règlement") ),
-                ("{DATE_DIFFERE}", _("Date d'encaissement différé")),
+                ( "{NUM_QUITTANCIER}", _("NumÃ©ro de quittancier") ),
+                ( "{DATE_SAISIE}", _("Date de saisie du rÃ¨glement") ),
+                ("{DATE_DIFFERE}", _("Date d'encaissement diffÃ©rÃ©")),
                 ],
 
     "recu_don_oeuvres" : [
-                ( "{DATE_EDITION}", _("Date d'édition du reçu") ),
-                ( "{NUMERO_RECU}", _("Numéro du reçu") ),
+                ( "{DATE_EDITION}", _("Date d'Ã©dition du reÃ§u") ),
+                ( "{NUMERO_RECU}", _("NumÃ©ro du reÃ§u") ),
                 ( "{NOM_DONATEUR}", _("Nom du donateur") ),
                 ( "{ADRESSE_DONATEUR}", _("Adresse du donateur") ),
-                ( "{DATE_REGLEMENT}", _("Date du règlement") ),
-                ( "{MODE_REGLEMENT}", _("Mode du règlement") ),
+                ( "{DATE_REGLEMENT}", _("Date du rÃ¨glement") ),
+                ( "{MODE_REGLEMENT}", _("Mode du rÃ¨glement") ),
                 ( "{MONTANT_CHIFFRES}", _("Montant en chiffres") ),
                 ( "{MONTANT_LETTRES}", _("Montant en lettres") ),
                 ],
 
     "facture" : [
-                ( "{NATURE}", _("Nature de la pièce(s)") ),
-                ( "{NUM_FACTURE}", _("Numéro si pièce FAC,AVO") ),
-                ( "{TEXTE_NUMERO}", _("Numéro pièce avec préfixe") ),
+                ( "{NATURE}", _("Nature de la piÃ¨ce(s)") ),
+                ( "{NUM_FACTURE}", _("NumÃ©ro si piÃ¨ce FAC,AVO") ),
+                ( "{TEXTE_NUMERO}", _("NumÃ©ro piÃ¨ce avec prÃ©fixe") ),
                 ( "{DATE_EDITION}", _("Date FACTURE de la facture") ),
                 ( "{DATE_EDITION_LONG}", _("Date FACTURE, le mois en lettre") ),
-                ( "{DATE_DEBUT}", _("Date de début de facturation") ),
+                ( "{DATE_DEBUT}", _("Date de dÃ©but de facturation") ),
                 ( "{DATE_FIN}", _("Date de fin de facturation") ),
-                ( "{DATE_ECHEANCE}", _("Date d'échance") ),
-                ( "{LIB_MONTANT}", _("Libellé pour qualifier le montant") ),
+                ( "{DATE_ECHEANCE}", _("Date d'Ã©chance") ),
+                ( "{LIB_MONTANT}", _("LibellÃ© pour qualifier le montant") ),
                 ( "{MONTANT}", _("Montant de la facture") ),
-                ( "{VENTILATION}", _("Règlements affectés") ),
-                ( "{LIB_SOLDE}", _("Facture acquittée") ),
-                ( "{SOLDE}", _("Reste dû sur la facture") ),
-                ( "{LIB_REPORTS}","Reports de l'antérieur"),
+                ( "{VENTILATION}", _("RÃ¨glements affectÃ©s") ),
+                ( "{LIB_SOLDE}", _("Facture acquittÃ©e") ),
+                ( "{SOLDE}", _("Reste dÃ» sur la facture") ),
+                ( "{LIB_REPORTS}","Reports de l'antÃ©rieur"),
                 ( "{TOTAL_REPORTS}","Montant report "),
-                ( "{LIB_SOLDE_DU}","Total solde dû"),
-                ( "{SOLDE_DU}", "Solde dû global"),
+                ( "{LIB_SOLDE_DU}","Total solde dÃ»"),
+                ( "{SOLDE_DU}", "Solde dÃ» global"),
                 ( "{SOLDE_LETTRES}","Solde en lettres"),
     ],
 
     "rappel" : [
-                ( "{DATE_EDITION_RAPPEL}", _("Date d'édition de la lettre de rappel") ),
-                ( "{NUMERO_RAPPEL}", _("Numéro de le lattre de rappel") ),
-                ( "{DATE_MIN}", _("Date de début des impayés") ),
-                ( "{DATE_MAX}", _("Date de fin des impayés") ),
-                ( "{DATE_REFERENCE}", _("Date de référence") ),
+                ( "{DATE_EDITION_RAPPEL}", _("Date d'Ã©dition de la lettre de rappel") ),
+                ( "{NUMERO_RAPPEL}", _("NumÃ©ro de le lattre de rappel") ),
+                ( "{DATE_MIN}", _("Date de dÃ©but des impayÃ©s") ),
+                ( "{DATE_MAX}", _("Date de fin des impayÃ©s") ),
+                ( "{DATE_REFERENCE}", _("Date de rÃ©fÃ©rence") ),
                 ( "{SOLDE_CHIFFRES}", _("Solde du rappel en chiffres") ),
                 ( "{SOLDE_LETTRES}", _("Solde du rappel en lettres") ),
                 ],
 
     "attestation_presence" : [
-                ( "{DATE_EDITION_ATTESTATION}", _("Date d'édition de l'attestation") ),
-                ( "{NUMERO_ATTESTATION}", _("Numéro de l'attestation") ),
-                ( "{DATE_DEBUT}", _("Date de début de la période") ),
-                ( "{DATE_FIN}", _("Date de fin de la période") ),
-                ( "{INDIVIDUS_CONCERNES}", _("Liste des individus concernés") ),
+                ( "{DATE_EDITION_ATTESTATION}", _("Date d'Ã©dition de l'attestation") ),
+                ( "{NUMERO_ATTESTATION}", _("NumÃ©ro de l'attestation") ),
+                ( "{DATE_DEBUT}", _("Date de dÃ©but de la pÃ©riode") ),
+                ( "{DATE_FIN}", _("Date de fin de la pÃ©riode") ),
+                ( "{INDIVIDUS_CONCERNES}", _("Liste des individus concernÃ©s") ),
                 ( "{SOLDE}", _("Solde de l'attestation") ),
                 ],
 
@@ -151,41 +151,41 @@ MOTSCLES = {
                 ],
 
     "mandat_sepa" : [
-                ( "{REFERENCE_UNIQUE_MANDAT}", _("RUM (Référence Unique du Mandat)") ),
+                ( "{REFERENCE_UNIQUE_MANDAT}", _("RUM (RÃ©fÃ©rence Unique du Mandat)") ),
                 ( "{DATE_SIGNATURE}", _("Date de signature du mandat") ),
                 ],
 
     "cotisation" : [
-                ( "{NUMERO_CARTE}", _("Numéro de la carte") ),
-                ( "{DATE_DEBUT}", _("Date de début de validité de la cotisation") ),
-                ( "{DATE_FIN}", _("Date de fin de validité de la cotisation") ),
+                ( "{NUMERO_CARTE}", _("NumÃ©ro de la carte") ),
+                ( "{DATE_DEBUT}", _("Date de dÃ©but de validitÃ© de la cotisation") ),
+                ( "{DATE_FIN}", _("Date de fin de validitÃ© de la cotisation") ),
                 ( "{NOM_TYPE_COTISATION}", _("Nom du type de cotisation") ),
-                ( "{NOM_UNITE_COTISATION}", _("Nom de l'unité de cotisation") ),
-                ( "{NOM_COTISATION}", _("Nom de la cotisation (type + unité)") ),
-                ( "{DATE_CREATION_CARTE}", _("Date de création de la carte") ),
-                ( "{MONTANT_FACTURE}", _("Montant facturé") ),
-                ( "{MONTANT_REGLE}", _("Montant réglé") ),
+                ( "{NOM_UNITE_COTISATION}", _("Nom de l'unitÃ© de cotisation") ),
+                ( "{NOM_COTISATION}", _("Nom de la cotisation (type + unitÃ©)") ),
+                ( "{DATE_CREATION_CARTE}", _("Date de crÃ©ation de la carte") ),
+                ( "{MONTANT_FACTURE}", _("Montant facturÃ©") ),
+                ( "{MONTANT_REGLE}", _("Montant rÃ©glÃ©") ),
                 ( "{SOLDE_ACTUEL}", _("Solde actuel") ),
-                ( "{ACTIVITES}", _("Activités associées") ),
+                ( "{ACTIVITES}", _("ActivitÃ©s associÃ©es") ),
                 ( "{NOTES}", _("Notes") ),
                 ],
 
     "attestation_fiscale" : [
-                ("{DATE_EDITION_COURT}", _("Date d'édition court")),
-                ("{DATE_EDITION_LONG}", _("Date d'édition long")),
-                ("{DATE_DEBUT}", _("Date de début de la période")),
-                ("{DATE_FIN}", _("Date de fin de la période")),
-                ("{MONTANT_FACTURE}", _("Montant total facturé")),
-                ("{MONTANT_REGLE}", _("Montant réglé")),
-                ("{MONTANT_IMPAYE}", _("Montant impayé")),
-                ("{MONTANT_FACTURE_LETTRES}", _("Montant total facturé en lettres")),
-                ("{MONTANT_REGLE_LETTRES}", _("Montant réglé en lettres")),
-                ("{MONTANT_IMPAYE_LETTRES}", _("Montant impayé en lettres")),
+                ("{DATE_EDITION_COURT}", _("Date d'Ã©dition court")),
+                ("{DATE_EDITION_LONG}", _("Date d'Ã©dition long")),
+                ("{DATE_DEBUT}", _("Date de dÃ©but de la pÃ©riode")),
+                ("{DATE_FIN}", _("Date de fin de la pÃ©riode")),
+                ("{MONTANT_FACTURE}", _("Montant total facturÃ©")),
+                ("{MONTANT_REGLE}", _("Montant rÃ©glÃ©")),
+                ("{MONTANT_IMPAYE}", _("Montant impayÃ©")),
+                ("{MONTANT_FACTURE_LETTRES}", _("Montant total facturÃ© en lettres")),
+                ("{MONTANT_REGLE_LETTRES}", _("Montant rÃ©glÃ© en lettres")),
+                ("{MONTANT_IMPAYE_LETTRES}", _("Montant impayÃ© en lettres")),
                 ],
 
     "rappel_pieces_manquantes" : [
                 ("{NOM_FAMILLE}", _("Nom de la famille")),
-                ("{LISTE_PIECES_MANQUANTES}", _("Liste des pièces manquantes")),
+                ("{LISTE_PIECES_MANQUANTES}", _("Liste des piÃ¨ces manquantes")),
                 ],
 
     "portail" : [
@@ -199,7 +199,7 @@ MOTSCLES = {
                 ( "{DEMANDE_DESCRIPTION}", _("Description de la demande") ),
                 ( "{DEMANDE_COMMENTAIRE}", _("Commentaire de la demande") ),
                 ( "{DEMANDE_TRAITEMENT_DATE}", _("Date de traitement") ),
-                ( "{DEMANDE_REPONSE}", _("Réponse à la demande") ),
+                ( "{DEMANDE_REPONSE}", _("RÃ©ponse Ã  la demande") ),
                 ],
 
     "portail_demande_renseignement": [
@@ -207,7 +207,7 @@ MOTSCLES = {
         ("{DEMANDE_DESCRIPTION}", _("Description de la demande")),
         ("{DEMANDE_COMMENTAIRE}", _("Commentaire de la demande")),
         ("{DEMANDE_TRAITEMENT_DATE}", _("Date de traitement")),
-        ("{DEMANDE_REPONSE}", _("Réponse à la demande")),
+        ("{DEMANDE_REPONSE}", _("RÃ©ponse Ã  la demande")),
     ],
 
     "portail_demande_location": [
@@ -215,7 +215,7 @@ MOTSCLES = {
         ("{DEMANDE_DESCRIPTION}", _("Description de la demande")),
         ("{DEMANDE_COMMENTAIRE}", _("Commentaire de la demande")),
         ("{DEMANDE_TRAITEMENT_DATE}", _("Date de traitement")),
-        ("{DEMANDE_REPONSE}", _("Réponse à la demande")),
+        ("{DEMANDE_REPONSE}", _("RÃ©ponse Ã  la demande")),
     ],
 
     "portail_demande_piece": [
@@ -223,7 +223,7 @@ MOTSCLES = {
         ("{DEMANDE_DESCRIPTION}", _("Description de la demande")),
         ("{DEMANDE_COMMENTAIRE}", _("Commentaire de la demande")),
         ("{DEMANDE_TRAITEMENT_DATE}", _("Date de traitement")),
-        ("{DEMANDE_REPONSE}", _("Réponse à la demande")),
+        ("{DEMANDE_REPONSE}", _("RÃ©ponse Ã  la demande")),
     ],
 
     "portail_demande_reservation" : [
@@ -231,13 +231,13 @@ MOTSCLES = {
                 ( "{DEMANDE_DESCRIPTION}", _("Description de la demande") ),
                 ( "{DEMANDE_COMMENTAIRE}", _("Commentaire de la demande") ),
                 ( "{DEMANDE_TRAITEMENT_DATE}", _("Date de traitement") ),
-                ( "{DEMANDE_REPONSE}", _("Réponse à la demande") ),
-                ( "{PERIODE_NOM}", _("Nom de la période") ),
-                ( "{PERIODE_DATE_DEBUT}", _("Date de début de la période") ),
-                ( "{PERIODE_DATE_FIN}", _("Date de fin de la période") ),
-                ( "{TOTAL}", _("Total des prestations de la période") ),
-                ( "{REGLE}", _("Total déjà réglé pour la période") ),
-                ( "{SOLDE}", _("Solde de la période") ),
+                ( "{DEMANDE_REPONSE}", _("RÃ©ponse Ã  la demande") ),
+                ( "{PERIODE_NOM}", _("Nom de la pÃ©riode") ),
+                ( "{PERIODE_DATE_DEBUT}", _("Date de dÃ©but de la pÃ©riode") ),
+                ( "{PERIODE_DATE_FIN}", _("Date de fin de la pÃ©riode") ),
+                ( "{TOTAL}", _("Total des prestations de la pÃ©riode") ),
+                ( "{REGLE}", _("Total dÃ©jÃ  rÃ©glÃ© pour la pÃ©riode") ),
+                ( "{SOLDE}", _("Solde de la pÃ©riode") ),
                 ],
 
     "portail_demande_facture" : [
@@ -245,7 +245,7 @@ MOTSCLES = {
                 ( "{DEMANDE_DESCRIPTION}", _("Description de la demande") ),
                 ( "{DEMANDE_COMMENTAIRE}", _("Commentaire de la demande") ),
                 ( "{DEMANDE_TRAITEMENT_DATE}", _("Date de traitement") ),
-                ( "{DEMANDE_REPONSE}", _("Réponse à la demande") ),
+                ( "{DEMANDE_REPONSE}", _("RÃ©ponse Ã  la demande") ),
                 ],
 
     "portail_demande_recu_reglement" : [
@@ -253,18 +253,18 @@ MOTSCLES = {
                 ( "{DEMANDE_DESCRIPTION}", _("Description de la demande") ),
                 ( "{DEMANDE_COMMENTAIRE}", _("Commentaire de la demande") ),
                 ( "{DEMANDE_TRAITEMENT_DATE}", _("Date de traitement") ),
-                ( "{DEMANDE_REPONSE}", _("Réponse à la demande") ),
+                ( "{DEMANDE_REPONSE}", _("RÃ©ponse Ã  la demande") ),
                 ],
 
     "location": [
                 ("{IDLOCATION}", _("ID de la location")),
                 ("{IDPRODUIT}", _("ID du produit")),
-                ("{DATE_DEBUT}", _("Date de début")),
+                ("{DATE_DEBUT}", _("Date de dÃ©but")),
                 ("{DATE_FIN}", _("Date de fin")),
-                ("{HEURE_DEBUT}", _("Heure de début")),
+                ("{HEURE_DEBUT}", _("Heure de dÃ©but")),
                 ("{HEURE_FIN}", _("Heure de fin")),
                 ("{NOM_PRODUIT}", _("Nom du produit")),
-                ("{NOM_CATEGORIE}", _("Nom de la catégorie")),
+                ("{NOM_CATEGORIE}", _("Nom de la catÃ©gorie")),
                 ("{NOTES}", _("Observations")),
                 ],
 
@@ -272,37 +272,37 @@ MOTSCLES = {
                 ("{IDDEMANDE}", _("ID de la demande")),
                 ("{DATE}", _("Date de la demande")),
                 ("{HEURE}", _("Heure de la demande")),
-                ("{CATEGORIES}", _("Catégories demandées")),
-                ("{PRODUITS}", _("Produits demandés")),
+                ("{CATEGORIES}", _("CatÃ©gories demandÃ©es")),
+                ("{PRODUITS}", _("Produits demandÃ©s")),
                 ("{NOTES}", _("Observations")),
                 ],
 
     "commande_repas": [
                 ("{NOM_COMMANDE}", _("Nom de la commande")),
-                ("{DATE_DEBUT}", _("Date de début de la période")),
-                ("{DATE_FIN}", _("Date de fin de la période")),
+                ("{DATE_DEBUT}", _("Date de dÃ©but de la pÃ©riode")),
+                ("{DATE_FIN}", _("Date de fin de la pÃ©riode")),
                 ],
 
     "inscription": [
                 ("{IDINSCRIPTION}", _("ID de l'inscription")),
                 ("{DATE_INSCRIPTION}", _("Date de l'inscription")),
                 ("{EST_PARTI}", _("L'individu est parti")),
-                ("{ACTIVITE_NOM_LONG}", _("Nom de l'activité long")),
-                ("{ACTIVITE_NOM_COURT}", _("Nom de l'activité abrégé")),
+                ("{ACTIVITE_NOM_LONG}", _("Nom de l'activitÃ© long")),
+                ("{ACTIVITE_NOM_COURT}", _("Nom de l'activitÃ© abrÃ©gÃ©")),
                 ("{GROUPE_NOM_LONG}", _("Nom du groupe long")),
-                ("{GROUPE_NOM_COURT}", _("Nom du groupe abrégé")),
-                ("{NOM_CATEGORIE_TARIF}", _("Nom de la catégorie de tarif")),
+                ("{GROUPE_NOM_COURT}", _("Nom du groupe abrÃ©gÃ©")),
+                ("{NOM_CATEGORIE_TARIF}", _("Nom de la catÃ©gorie de tarif")),
                 ("{INDIVIDU_NOM}", _("Nom de famille de l'individu")),
-                ("{INDIVIDU_PRENOM}", _("Prénom de l'individu")),
+                ("{INDIVIDU_PRENOM}", _("PrÃ©nom de l'individu")),
                 ("{INDIVIDU_DATE_NAISS}", _("Date de naissance de l'individu")),
                 ],
 
     "devis": [
-        ("{DATE_EDITION_DEVIS}", _("Date d'édition du devis")),
-        ("{NUMERO_DEVIS}", _("Numéro du devis")),
-        ("{DATE_DEBUT}", _("Date de début de la période")),
-        ("{DATE_FIN}", _("Date de fin de la période")),
-        ("{INDIVIDUS_CONCERNES}", _("Liste des individus concernés")),
+        ("{DATE_EDITION_DEVIS}", _("Date d'Ã©dition du devis")),
+        ("{NUMERO_DEVIS}", _("NumÃ©ro du devis")),
+        ("{DATE_DEBUT}", _("Date de dÃ©but de la pÃ©riode")),
+        ("{DATE_FIN}", _("Date de fin de la pÃ©riode")),
+        ("{INDIVIDUS_CONCERNES}", _("Liste des individus concernÃ©s")),
         ("{SOLDE}", _("Solde du devis")),
         ],
 
@@ -325,9 +325,9 @@ def GetChampsStandards(dictUtilisateur=None):
         dictTemp["{UTILISATEUR_NOM}"] = dictUtilisateur["nom"]
         dictTemp["{UTILISATEUR_PRENOM}"] = dictUtilisateur["prenom"]
     else:
-        dictTemp["{UTILISATEUR_NOM_COMPLET}"] ="Bénévole de l'ASSOCIATION"
+        dictTemp["{UTILISATEUR_NOM_COMPLET}"] ="BÃ©nÃ©vole de l'ASSOCIATION"
         dictTemp["{UTILISATEUR_NOM}"] = "ASSOCIATION"
-        dictTemp["{UTILISATEUR_PRENOM}"] = "Bénévole"
+        dictTemp["{UTILISATEUR_PRENOM}"] = "BÃ©nÃ©vole"
 
     # Dates
     dictTemp["{DATE_COURTE}"] = DateEngFr(str(datetime.date.today()))
@@ -386,7 +386,7 @@ class Hyperlien_inserer_modele(Hyperlien):
         self.editeur = editeur
 
     def OnLeftLink(self, event):
-        # Récupération des modèles
+        # RÃ©cupÃ©ration des modÃ¨les
         DB = GestionDB.DB()
         req = """SELECT IDmodele, categorie, nom, description, objet, texte_xml, IDadresse, defaut
         FROM modeles_emails
@@ -395,7 +395,7 @@ class Hyperlien_inserer_modele(Hyperlien):
         DB.ExecuterReq(req,MsgBox="ExecuterReq")
         listeDonnees = DB.ResultatReq()
         DB.Close()
-        # Création du menu contextuel
+        # CrÃ©ation du menu contextuel
         menuPop = UTILS_Adaptations.Menu()
         id = 10000
         for IDmodele, categorie, nom, description, objet, texte_xml, IDadresse, defaut in self.listeMotscles :
@@ -426,9 +426,9 @@ def DateEngFr(textDate):
     return text
 
 def DateComplete(dateDD):
-    """ Transforme une date DD en date complète : Ex : lundi 15 janvier 2008 """
+    """ Transforme une date DD en date complÃ¨te : Ex : lundi 15 janvier 2008 """
     listeJours = (_("Lundi"), _("Mardi"), _("Mercredi"), _("Jeudi"), _("Vendredi"), _("Samedi"), _("Dimanche"))
-    listeMois = (_("janvier"), _("février"), _("mars"), _("avril"), _("mai"), _("juin"), _("juillet"), _("août"), _("septembre"), _("octobre"), _("novembre"), _("décembre"))
+    listeMois = (_("janvier"), _("fÃ©vrier"), _("mars"), _("avril"), _("mai"), _("juin"), _("juillet"), _("aoÃ»t"), _("septembre"), _("octobre"), _("novembre"), _("dÃ©cembre"))
     dateComplete = listeJours[dateDD.weekday()] + " " + str(dateDD.day) + " " + listeMois[dateDD.month-1] + " " + str(dateDD.year)
     return dateComplete
 
@@ -443,7 +443,7 @@ class CTRL_Expediteur(wx.Choice):
         selectionActuelle = self.GetID() 
         self.listeAdresses = []
         self.dictAdresses = {}
-        # Récupération des données
+        # RÃ©cupÃ©ration des donnÃ©es
         DB = GestionDB.DB()        
         req = """SELECT IDadresse, adresse, nom_adresse, motdepasse, smtp, port, defaut, connexionAuthentifiee, startTLS, utilisateur, moteur, parametres
         FROM adresses_mail ORDER BY adresse; """
@@ -493,13 +493,13 @@ class Panel_Expediteur(wx.Panel):
     def __init__(self, parent, size=(-1, -1)):
         wx.Panel.__init__(self, parent, id=-1, size=size, style=wx.TAB_TRAVERSAL)
         
-        # Contrôles
+        # ContrÃ´les
         self.ctrl_exp = CTRL_Expediteur(self)
         self.bouton_exp = self.bouton_exp = wx.BitmapButton(self, -1, wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Mecanisme.png"), wx.BITMAP_TYPE_ANY))
         
-        # Propriétés
-        self.ctrl_exp.SetToolTip(wx.ToolTip(_("Sélectionnez l'adresse d'expéditeur")))
-        self.bouton_exp.SetToolTip(wx.ToolTip(_("Cliquez ici pour accéder à la gestion des adresses d'expédition")))
+        # PropriÃ©tÃ©s
+        self.ctrl_exp.SetToolTip(wx.ToolTip(_("SÃ©lectionnez l'adresse d'expÃ©diteur")))
+        self.bouton_exp.SetToolTip(wx.ToolTip(_("Cliquez ici pour accÃ©der Ã  la gestion des adresses d'expÃ©dition")))
         
         # Layout
         grid_sizer = wx.FlexGridSizer(rows=1, cols=2, vgap=5, hgap=5)
@@ -571,23 +571,23 @@ class BarreOutils1(wx.ToolBar):
         ID_GOMME = wx.Window.NewControlId()
 
         AddTool(self, ID_SAUVEGARDER, "Images/Teamword/sauvegarder.png", label=_("Sauvegarder le texte"), handler=self.parent.OnFileSave)
-        AddTool(self, ID_OUVRIR, "Images/Teamword/ouvrir.png", label=_("Ouvrir un texte sauvegardé"), handler=self.parent.OnFileOpen)
+        AddTool(self, ID_OUVRIR, "Images/Teamword/ouvrir.png", label=_("Ouvrir un texte sauvegardÃ©"), handler=self.parent.OnFileOpen)
         self.AddSeparator()
         AddTool(self, ID_IMPRIMER, "Images/Teamword/imprimer.png", label=_("Imprimer ce texte"), handler=self.parent.OnPrint)
-        AddTool(self, ID_APERCU, "Images/Teamword/Apercu.png", label=_("Aperçu avant impression de ce texte"), handler=self.parent.OnPreview)
+        AddTool(self, ID_APERCU, "Images/Teamword/Apercu.png", label=_("AperÃ§u avant impression de ce texte"), handler=self.parent.OnPreview)
         self.AddSeparator()
-        AddTool(self, ID_ALIGNER_GAUCHE, "Images/Teamword/aligner_gauche.png", kind=wx.ITEM_CHECK, label=_("Aligner à gauche"), handler=self.parent.OnAlignLeft, updateUI=self.parent.OnUpdateAlignLeft)
+        AddTool(self, ID_ALIGNER_GAUCHE, "Images/Teamword/aligner_gauche.png", kind=wx.ITEM_CHECK, label=_("Aligner Ã  gauche"), handler=self.parent.OnAlignLeft, updateUI=self.parent.OnUpdateAlignLeft)
         AddTool(self, ID_ALIGNER_CENTRE, "Images/Teamword/aligner_centre.png", kind=wx.ITEM_CHECK, label=_("Centrer"), handler=self.parent.OnAlignCenter, updateUI=self.parent.OnUpdateAlignCenter)
-        AddTool(self, ID_ALIGNER_DROIT, "Images/Teamword/aligner_droit.png", kind=wx.ITEM_CHECK, label=_("Aligner à droite"), handler=self.parent.OnAlignRight, updateUI=self.parent.OnUpdateAlignRight)
+        AddTool(self, ID_ALIGNER_DROIT, "Images/Teamword/aligner_droit.png", kind=wx.ITEM_CHECK, label=_("Aligner Ã  droite"), handler=self.parent.OnAlignRight, updateUI=self.parent.OnUpdateAlignRight)
         self.AddSeparator()
         AddTool(self, ID_GRAS, "Images/Teamword/gras.png", kind=wx.ITEM_CHECK, label=_("Gras"), handler=self.parent.OnBold, updateUI=self.parent.OnUpdateBold)
         AddTool(self, ID_ITALIQUE, "Images/Teamword/italique.png", kind=wx.ITEM_CHECK, label=_("Italique"), handler=self.parent.OnItalic, updateUI=self.parent.OnUpdateItalic)
-        AddTool(self, ID_SOULIGNE, "Images/Teamword/souligne.png", kind=wx.ITEM_CHECK, label=_("Souligné"), handler=self.parent.OnUnderline, updateUI=self.parent.OnUpdateUnderline)
+        AddTool(self, ID_SOULIGNE, "Images/Teamword/souligne.png", kind=wx.ITEM_CHECK, label=_("SoulignÃ©"), handler=self.parent.OnUnderline, updateUI=self.parent.OnUpdateUnderline)
         self.AddSeparator()
         AddTool(self, ID_COULEUR_POLICE, "Images/Teamword/police_couleur.png", label=_("Couleur de la police"), handler=self.parent.OnColour)
         self.AddSeparator()
         AddTool(self, wx.ID_UNDO, "Images/Teamword/annuler.png", label=_("Annuler"), handler=self.parent.ForwardEvent, updateUI=self.parent.ForwardEvent)
-        AddTool(self, wx.ID_REDO, "Images/Teamword/repeter.png", label=_("Répéter"), handler=self.parent.ForwardEvent, updateUI=self.parent.ForwardEvent)
+        AddTool(self, wx.ID_REDO, "Images/Teamword/repeter.png", label=_("RÃ©pÃ©ter"), handler=self.parent.ForwardEvent, updateUI=self.parent.ForwardEvent)
         self.AddSeparator()
         AddTool(self, ID_GOMME, "Images/16x16/Gomme.png", label=_("Effacer tout le texte"), handler=self.parent.OnGomme)
 
@@ -625,8 +625,8 @@ class BarreOutils2(wx.ToolBar):
         AddTool(self, ID_INTER_DOUBLE, "Images/Teamword/interligne_double.png", label=_("Interligne double"), handler=self.parent.OnLineSpacingDouble)
         
         self.AddSeparator()
-        AddTool(self, ID_URL, "Images/Teamword/url.png", label=_("Insérer une url"), handler=self.parent.OnInsererURL)
-        AddTool(self, ID_IMAGE, "Images/Teamword/importer_image.png", label=_("Insérer une image"), handler=self.parent.OnImporterImage)
+        AddTool(self, ID_URL, "Images/Teamword/url.png", label=_("InsÃ©rer une url"), handler=self.parent.OnInsererURL)
+        AddTool(self, ID_IMAGE, "Images/Teamword/importer_image.png", label=_("InsÃ©rer une image"), handler=self.parent.OnImporterImage)
 
         self.SetToolBitmapSize((16, 16))
         self.Realize()
@@ -667,7 +667,7 @@ class CTRL(wx.Panel):
         wx.Panel.__init__(self, parent, id=-1,size=size,style=wx.TAB_TRAVERSAL,
                           name="CTRL_Editeur_email.CTRL")
         
-        # Contrôles
+        # ContrÃ´les
         self.barre_outils1 = BarreOutils1(self)
         self.barre_outils2 = BarreOutils2(self)
         self.AddRTCHandlers()
@@ -687,7 +687,7 @@ class CTRL(wx.Panel):
     def OnFileOpen(self, evt):
         """ Ouvrir un texte """
         wildcard, types = rt.RichTextBuffer.GetExtWildcard(save=False)
-        dlg = wx.FileDialog(self, _("Choisissez un fichier à ouvrir"), wildcard=wildcard, style=wx.FD_OPEN)
+        dlg = wx.FileDialog(self, _("Choisissez un fichier Ã  ouvrir"), wildcard=wildcard, style=wx.FD_OPEN)
         dlg.SetFilterIndex(2)
         if dlg.ShowModal() == wx.ID_OK:
             path = dlg.GetPath()
@@ -828,7 +828,7 @@ class CTRL(wx.Panel):
 
     def OnFont(self, evt):
         if not self.ctrl_editeur.HasSelection():
-            dlg = wx.MessageDialog(self, _("Vous devez d'abord sélectionner un texte."), _("Police"), wx.OK | wx.ICON_INFORMATION)
+            dlg = wx.MessageDialog(self, _("Vous devez d'abord sÃ©lectionner un texte."), _("Police"), wx.OK | wx.ICON_INFORMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return
@@ -924,17 +924,17 @@ class CTRL(wx.Panel):
         self.ctrl_editeur.EndStyle()
 
     def OnImporterImage(self, event):
-        # Sélection d'une image
+        # SÃ©lection d'une image
         self.repCourant = os.getcwd()
         wildcard = "Toutes les images|*.jpg;*.png;*.gif|" \
                         "Images JPEG (*.jpg)|*.jpg|"     \
                         "Images PNG (*.png)|*.png|"     \
                         "Images GIF (*.gif)|*.gif|"     \
                         "Tous les fichiers (*.*)|*.*"
-        # Récupération du chemin des documents
+        # RÃ©cupÃ©ration du chemin des documents
         sp = wx.StandardPaths.Get()
         cheminDefaut = sp.GetDocumentsDir()
-        # Ouverture de la fenêtre de dialogue
+        # Ouverture de la fenÃªtre de dialogue
         dlg = wx.FileDialog(
             self, message=_("Choisissez une image"),
             defaultDir=cheminDefaut, 
@@ -959,7 +959,7 @@ class CTRL(wx.Panel):
 ##        else:
 ##            dlg.Destroy()
 ##            return 
-        # Insère l'image dans l'éditeur
+        # InsÃ¨re l'image dans l'Ã©diteur
         if nomFichierLong.lower().endswith(".jpg") : typeBMP = wx.BITMAP_TYPE_JPEG
         elif nomFichierLong.lower().endswith(".png") : typeBMP = wx.BITMAP_TYPE_PNG
         elif nomFichierLong.lower().endswith(".gif") : typeBMP = wx.BITMAP_TYPE_GIF
@@ -994,7 +994,7 @@ class CTRL(wx.Panel):
         buffer = editeurTemp.GetBuffer()
         return buffer
 
-    # fourni une nouvelle version du buffer façon MAJ_Apercu()
+    # fourni une nouvelle version du buffer faÃ§on MAJ_Apercu()
     def GetBuffer(self):
         textXml = self.GetXML()
         text = textXml.decode('UTF-8')
@@ -1022,7 +1022,7 @@ class CTRL(wx.Panel):
             return
 
         from Utils import UTILS_Printer
-        pfrm = UTILS_Printer.FramePreview(self, "Aperçu avant impression", preview)
+        pfrm = UTILS_Printer.FramePreview(self, "AperÃ§u avant impression", preview)
         pfrm.SetPosition(self.GetPosition())
         pfrm.SetSize(self.GetSize())
         pfrm.Show(True)
@@ -1068,14 +1068,14 @@ class CTRL(wx.Panel):
 
         preview = wx.PrintPreview(printout1, printout2, wx.PrintDialogData())
         if preview.IsOk():
-            frame = wx.PreviewFrame(preview, self, "Aperçu avant impression")
+            frame = wx.PreviewFrame(preview, self, "AperÃ§u avant impression")
             frame.Initialize()
             frame.Show()
         else:
-            wx.MessageBox("Impossible d'afficher l'aperçu", "Erreur", wx.ICON_ERROR)
+            wx.MessageBox("Impossible d'afficher l'aperÃ§u", "Erreur", wx.ICON_ERROR)
 
     def GetHTML(self, imagesIncluses=True, base64=False):
-        # Récupération de la source HTML
+        # RÃ©cupÃ©ration de la source HTML
         handler = rt.RichTextHTMLHandler()
         if imagesIncluses == True :
             if base64 == True :
@@ -1095,7 +1095,7 @@ class CTRL(wx.Panel):
         return source, listeImages, handler
 
     def GetHTML_base64(self):
-        # Récupération de la source HTML
+        # RÃ©cupÃ©ration de la source HTML
         handler = rt.RichTextHTMLHandler()
         handler.SetFlags(rt.RICHTEXT_HANDLER_SAVE_IMAGES_TO_BASE64)
         handler.SetFontSizeMapping([7, 9, 11, 12, 14, 22, 100])
@@ -1124,7 +1124,7 @@ class CTRL(wx.Panel):
         self.ctrl_editeur.SetXML(texteXml)
         
     def EcritTexte(self, texte=""):
-        """ Ecrit un texte à l'emplacement du focus """
+        """ Ecrit un texte Ã  l'emplacement du focus """
         self.ctrl_editeur.WriteText(texte)
         self.ctrl_editeur.SetFocus()
 

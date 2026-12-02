@@ -1,11 +1,11 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
 # Application :    Noethys, Matthania
 # Auteur:          Ivan LUCAS, JB, Jacques Brunel
 # Licence:         Licence GNU GPL
-# Gestion des compléemnts transports cotisation et réductions famille
-# Adapté à partir de DLG_Saisie_transport.Dialog
+# Gestion des complÃ©emnts transports cotisation et rÃ©ductions famille
+# AdaptÃ© Ã  partir de DLG_Saisie_transport.Dialog
 #------------------------------------------------------------------------
 
 from Utils.UTILS_Traduction import _
@@ -31,7 +31,7 @@ def Nz(valeur):
 class DlgTransports(wx.Dialog):
     def __init__(self, dictDonnees,modeVirtuel = False):
         wx.Dialog.__init__(self, None, -1, style=wx.DEFAULT_DIALOG_STYLE|wx.RESIZE_BORDER|wx.MAXIMIZE_BOX|wx.MINIMIZE_BOX)
-        self.titre = ("Gestion des compléments à l'inscription : Transports puis cotisation/réductions")
+        self.titre = ("Gestion des complÃ©ments Ã  l'inscription : Transports puis cotisation/rÃ©ductions")
         self.SetTitle("DLG_InscriptionComplements")
         self.modeVirtuel = modeVirtuel
         droitCreation = UTILS_Utilisateurs.VerificationDroitsUtilisateurActuel("individus_inscriptions", "creer")
@@ -47,7 +47,7 @@ class DlgTransports(wx.Dialog):
         self.retourDepartDate = None
         self.retourArriveeDate = None
 
-        ligneInfo = "Activité: " + dictDonnees["nom_activite"] + " | Groupe: " + dictDonnees["nom_groupe"]+ " | Tarif: " + dictDonnees["nom_categorie_tarif"]
+        ligneInfo = "ActivitÃ©: " + dictDonnees["nom_activite"] + " | Groupe: " + dictDonnees["nom_groupe"]+ " | Tarif: " + dictDonnees["nom_categorie_tarif"]
         soustitreFenetre = "Campeur : " + dictDonnees["nom_individu"] + " | Famille : " + dictDonnees["nom_famille"]
         self.ctrl_bandeau = CTRL_Bandeau.Bandeau(self, titre=ligneInfo, texte=soustitreFenetre, hauteurHtml=10,nomImage="Images/22x22/Smiley_nul.png")
 
@@ -99,7 +99,7 @@ class DlgTransports(wx.Dialog):
         self.prixTranspAller = 0.0
         self.prixTranspRetour = 0.0
 
-        #recherche des dates d'activité pour alimenter les dates de transport
+        #recherche des dates d'activitÃ© pour alimenter les dates de transport
         IDactivite = self.dictDonnees["IDactivite"]
         IDgroupe = self.dictDonnees["IDgroupe"]
         self.date_debut_activite = GestionArticle.DebutOuvertures(DB,IDactivite,IDgroupe)
@@ -116,7 +116,7 @@ class DlgTransports(wx.Dialog):
             self.dictDonnees["IDtranspRetour"] = None
             self.dictDonnees["prixTranspRetour"] = 0.0
         if not self.modeVirtuel:
-            #Vérif double transport
+            #VÃ©rif double transport
             IDactivite = self.dictDonnees["IDactivite"]
             IDindividu = self.dictDonnees["IDindividu"]
             IDnumPiece = self.dictDonnees["IDnumPiece"]
@@ -141,9 +141,9 @@ class DlgTransports(wx.Dialog):
                     if prixTranspRetour != None :
                         prix += prixTranspRetour
             if nbre != 0 or prix != 0.00:
-                GestionDB.Messages().Box(titre = "Non Bloquant !",message = "Cet individu est déjà inscrit à %d transports pour cette activité pour un montant de %d ¤\n tenez en compte dans la nouvelle saisie ils s'ajouteront"%(nbre,prix))
+                GestionDB.Messages().Box(titre = "Non Bloquant !",message = "Cet individu est dÃ©jÃ  inscrit Ã  %d transports pour cette activitÃ© pour un montant de %d â‚¬\n tenez en compte dans la nouvelle saisie ils s'ajouteront"%(nbre,prix))
 
-            # Récup d'un éventuel transport perdu
+            # RÃ©cup d'un Ã©ventuel transport perdu
             req = """
                 SELECT transports.IDtransport
                 FROM (transports 
@@ -161,10 +161,10 @@ class DlgTransports(wx.Dialog):
                     if not self.dictDonnees[cle]:
                         self.dictDonnees[cle] = 0
                 if not (self.dictDonnees["IDtranspAller"] > 0):
-                    mess += "Un transport orphelin d'une inscription vient d'être rattaché à l'aller, vérifiez si c'est juste"
+                    mess += "Un transport orphelin d'une inscription vient d'Ãªtre rattachÃ© Ã  l'aller, vÃ©rifiez si c'est juste"
                     self.dictDonnees["IDtranspAller"] = recordset[0][0]
                 if not (self.dictDonnees["IDtranspRetour"] > 0):
-                    mess += "\nUn transport orphelin d'une inscription vient d'être rattaché au retour, vérifiez si c'est juste"
+                    mess += "\nUn transport orphelin d'une inscription vient d'Ãªtre rattachÃ© au retour, vÃ©rifiez si c'est juste"
                     self.dictDonnees["IDtranspRetour"] = recordset[0][0]
                 if mess == "":
                     mess = "Il y a des transports orphelins d'une inscription pour cet individu\n"
@@ -210,11 +210,11 @@ class DlgTransports(wx.Dialog):
         allerDepartDate = dicAller["depart_date"]
         dicRetour = self.ctrl_saisie_retour.GetDictDonnees()
         retourDepartDate = dicRetour["depart_date"]
-        #vérif de cohérence de date
+        #vÃ©rif de cohÃ©rence de date
         if allerDepartDate and self.date_debut_activite != DateEngEnDateDD(allerDepartDate) :
-            text1 = "Changer la date du transport pour correspondre à l'activité"
-            text2 = "Conserver une arrivée le %s pour une activité commençant le %s" %(allerDepartDate,self.date_debut_activite)
-            rep = GestionDB.Messages().Choix(listeTuples=[(1,text1),(2,text2),], titre = ("Les dates de transports ne correspondent pas à l'activité"), intro = "Choix nécessaire")
+            text1 = "Changer la date du transport pour correspondre Ã  l'activitÃ©"
+            text2 = "Conserver une arrivÃ©e le %s pour une activitÃ© commenÃ§ant le %s" %(allerDepartDate,self.date_debut_activite)
+            rep = GestionDB.Messages().Choix(listeTuples=[(1,text1),(2,text2),], titre = ("Les dates de transports ne correspondent pas Ã  l'activitÃ©"), intro = "Choix nÃ©cessaire")
             if rep[0] == 1 :
                 dicAller["depart_date"] = self.date_debut_activite
                 dicRetour["depart_date"] = self.date_fin_activite
@@ -224,13 +224,13 @@ class DlgTransports(wx.Dialog):
                 listeDonnees = [("depart_date",self.date_fin_activite),
                                 ("arrivee_date",self.date_fin_activite)]
                 self.ctrl_saisie_retour.RemplitChamps(listeDonnees)
-        #vérif de cohérence de date
+        #vÃ©rif de cohÃ©rence de date
         if retourDepartDate and self.date_fin_activite != DateEngEnDateDD(retourDepartDate) :
-            GestionDB.Messages().Box("Vérif nécessaire",message = "La date retour n'est pas la fin de l'activité!")
+            GestionDB.Messages().Box("VÃ©rif nÃ©cessaire",message = "La date retour n'est pas la fin de l'activitÃ©!")
 
     def __set_properties(self):
         self.bouton_aide.SetToolTip(_("Cliquez ici pour obtenir de l'aide"))
-        self.bouton_swap.SetToolTip(_("Cliquez ici pour répliquer l'aller sur le retour"))
+        self.bouton_swap.SetToolTip(_("Cliquez ici pour rÃ©pliquer l'aller sur le retour"))
         self.bouton_ok.SetToolTip(_("Cliquez ici pour valider"))
         self.bouton_annuler.SetToolTip(_("Cliquez ici pour annuler"))
         self.SetMinSize((850, 750))
@@ -323,7 +323,7 @@ class DlgTransports(wx.Dialog):
         return dict
 
     def OnBoutonOk(self, event):
-        # Validation des données
+        # Validation des donnÃ©es
         if self.Validation() == False :
             return
         # Fermeture sans sauvegarde
@@ -354,7 +354,7 @@ class DlgTransports(wx.Dialog):
         else:
             resultatRetour = self.ctrl_saisie_retour.Sauvegarde(mode="unique", )
 
-        # vérif au passage de la présence d'anomalies
+        # vÃ©rif au passage de la prÃ©sence d'anomalies
         req = "DELETE FROM transports WHERE IDindividu IS NULL ;"
         DB.ExecuterReq(req,commit=True,MsgBox="Purge transports null")
         DB.Close()
@@ -363,14 +363,14 @@ class DlgTransports(wx.Dialog):
             return
         else:
             msg = GestionDB.Messages()
-            msg.Box(message = "Problème avec l'enregistrement des transports !")
+            msg.Box(message = "ProblÃ¨me avec l'enregistrement des transports !")
             self.EndModal(wx.ID_CANCEL)
 
     def OnBoutonAnnuler(self, event):
         if self.Validation() == False :
-            mess = "L'anomalie reste en l'état\n\n"
+            mess = "L'anomalie reste en l'Ã©tat\n\n"
             mess += "Il vous faudra corriger l'erreur sur transport puis valider votre saisie"
-            wx.MessageBox(mess,"Incohérence",style=wx.ICON_ERROR)
+            wx.MessageBox(mess,"IncohÃ©rence",style=wx.ICON_ERROR)
         self.EndModal(wx.ID_CANCEL)
 
     def CompleteDictDonnees(self, dictDonnees):
@@ -397,16 +397,16 @@ class DlgTransports(wx.Dialog):
         noAller = self.ctrl_saisie_aller.categorie == "noTransport"
         noRetour = self.ctrl_saisie_retour.categorie == "noTransport"
         if dd["prixTranspAller"] > 0.0 and noAller:
-            wx.MessageBox("Facturer un aller, sans le définir est impossible!")
+            wx.MessageBox("Facturer un aller, sans le dÃ©finir est impossible!")
             resultat = False
         if dd["prixTranspRetour"] > 0.0 and noRetour:
-            wx.MessageBox("Facturer un retour, sans le définir est impossible!")
+            wx.MessageBox("Facturer un retour, sans le dÃ©finir est impossible!")
             resultat = False
 
         if noAller and self.IDtranspAller > 0:
-            wx.MessageBox("La trace d'un ancien aller disparaîtra par la validation")
+            wx.MessageBox("La trace d'un ancien aller disparaÃ®tra par la validation")
         if noRetour and self.IDtranspRetour > 0:
-            wx.MessageBox("La trace d'un ancien retour disparaîtra par la validation")
+            wx.MessageBox("La trace d'un ancien retour disparaÃ®tra par la validation")
         return resultat
 
 if __name__ == "__main__":

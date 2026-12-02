@@ -1,7 +1,7 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
-# Application :    Noethys, gestion multi-activités
+# Application :    Noethys, gestion multi-activitÃ©s
 # Site internet :  www.noethys.com
 # Auteur:           Ivan LUCAS
 # Copyright:       (c) 2010-15 Ivan LUCAS
@@ -148,12 +148,12 @@ def ModifieFichiers():
         ("""wx.BitmapButton(self, wx.ID_CANCEL, wx.Bitmap(Chemins.GetStaticPath("Images/BoutonsImages/Fermer_L72.png"), wx.BITMAP_TYPE_ANY))""", """CTRL_Bouton_image.CTRL(self, id=wx.ID_CANCEL, texte=_("Fermer"), cheminImage="Images/32x32/Fermer.png")"""),
         
         ("""wx.BitmapButton(self, -1, wx.Bitmap(Chemins.GetStaticPath("Images/BoutonsImages/Imprimer_L72.png"), wx.BITMAP_TYPE_ANY))""", """CTRL_Bouton_image.CTRL(self, texte=_("Imprimer"), cheminImage="Images/32x32/Imprimante.png")"""),
-        ("""wx.BitmapButton(self, -1, wx.Bitmap(Chemins.GetStaticPath("Images/BoutonsImages/Apercu_L72.png"), wx.BITMAP_TYPE_ANY))""", """CTRL_Bouton_image.CTRL(self, texte=_("Aperçu"), cheminImage="Images/32x32/Apercu.png")"""),        
+        ("""wx.BitmapButton(self, -1, wx.Bitmap(Chemins.GetStaticPath("Images/BoutonsImages/Apercu_L72.png"), wx.BITMAP_TYPE_ANY))""", """CTRL_Bouton_image.CTRL(self, texte=_("AperÃ§u"), cheminImage="Images/32x32/Apercu.png")"""),        
         
         ("""wx.BitmapButton(self, -1, wx.Bitmap(Chemins.GetStaticPath("Images/BoutonsImages/Envoyer_par_email.png"), wx.BITMAP_TYPE_ANY))""", """CTRL_Bouton_image.CTRL(self, texte=_("Envoyer par Email"), cheminImage="Images/32x32/Emails_exp.png")"""),        
         ("""wx.BitmapButton(self, -1, wx.Bitmap(Chemins.GetStaticPath("Images/BoutonsImages/Envoyer_mail.png"), wx.BITMAP_TYPE_ANY))""", """CTRL_Bouton_image.CTRL(self, texte=_("Envoyer l'Email"), cheminImage="Images/32x32/Emails_exp.png")"""),        
         
-        ("""wx.BitmapButton(self, -1, wx.Bitmap(Chemins.GetStaticPath("Images/BoutonsImages/Rafraichir_liste.png"), wx.BITMAP_TYPE_ANY))""", """CTRL_Bouton_image.CTRL(self, texte=_("Rafraîchir la liste"), cheminImage="Images/32x32/Actualiser.png")"""),        
+        ("""wx.BitmapButton(self, -1, wx.Bitmap(Chemins.GetStaticPath("Images/BoutonsImages/Rafraichir_liste.png"), wx.BITMAP_TYPE_ANY))""", """CTRL_Bouton_image.CTRL(self, texte=_("RafraÃ®chir la liste"), cheminImage="Images/32x32/Actualiser.png")"""),        
         
         ("""wx.BitmapButton(self, -1, wx.Bitmap(Chemins.GetStaticPath("Images/BoutonsImages/Options_L72.png"), wx.BITMAP_TYPE_ANY))""", """CTRL_Bouton_image.CTRL(self, texte=_("Options"), cheminImage="Images/32x32/Configuration.png")"""),        
         ("""wx.BitmapButton(self, -1, wx.Bitmap(Chemins.GetStaticPath("Images/BoutonsImages/Options.png"), wx.BITMAP_TYPE_ANY))""", """CTRL_Bouton_image.CTRL(self, texte=_("Options"), cheminImage="Images/32x32/Configuration2.png")"""),        
@@ -199,7 +199,7 @@ def ModifieFichiers():
 ##                    listeLignes.append("import CTRL_Bouton_image\n")
 ##                    dirty = True
                 
-            # Clôture des fichiers
+            # ClÃ´ture des fichiers
             fichier.close()
             
             # Ecriture du nouveau fichier

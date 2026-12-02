@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
 # Application :    Noethys branche Matthania
 # Site internet :  www.noethys.com
@@ -27,7 +27,7 @@ class CTRL_profil_perso(CTRL_Profil.CTRL):
         self.dlg = dlg
 
     def Envoyer_parametres(self, dictParametres={}):
-        """ Envoi des paramètres du profil sélectionné à la fenêtre """
+        """ Envoi des paramÃ¨tres du profil sÃ©lectionnÃ© Ã  la fenÃªtre """
         listeFiltres = []
         if dictParametres != None :
             for index, dictFiltreStr in dictParametres.items() :
@@ -36,16 +36,16 @@ class CTRL_profil_perso(CTRL_Profil.CTRL):
         self.dlg.SetDonnees(listeFiltres)
 
     def Recevoir_parametres(self):
-        """ Récupération des paramètres pour la sauvegarde du profil """
+        """ RÃ©cupÃ©ration des paramÃ¨tres pour la sauvegarde du profil """
         listeFiltres = self.dlg.GetDonnees()
         dictParametres = {}
         index = 0
         for dictFiltre in listeFiltres :
             dictParametres["filtre%d" % index] = str(dictFiltre)
             index += 1
-        # Vide le profil des éventuels précédents paramètres
+        # Vide le profil des Ã©ventuels prÃ©cÃ©dents paramÃ¨tres
         self.ViderProfil()
-        # Puis enregistre les nouveaux paramètres du profil
+        # Puis enregistre les nouveaux paramÃ¨tres du profil
         self.Enregistrer(dictParametres)
 
 
@@ -60,7 +60,7 @@ class Dialog(wx.Dialog):
         self.filtrerAndNotOr = True
         if self.parent and hasattr(self.parent,'filtrerAndNotOr'):
             self.filtrerAndNotOr = self.parent.filtrerAndNotOr
-        intro = _("Cliquez sur le bouton Ajouter situé à droite de la liste pour saisir de nouveaux filtres. Si le profil de configuration est disponible, utilisez-le pour mémoriser vos filtres préférés.")
+        intro = _("Cliquez sur le bouton Ajouter situÃ© Ã  droite de la liste pour saisir de nouveaux filtres. Si le profil de configuration est disponible, utilisez-le pour mÃ©moriser vos filtres prÃ©fÃ©rÃ©s.")
         titre = _("Filtrer")
         self.SetTitle(titre)
         self.ctrl_bandeau = CTRL_Bandeau.Bandeau(self, titre=titre, texte=intro, hauteurHtml=30, nomImage="Images/32x32/Filtre.png")
@@ -105,11 +105,11 @@ class Dialog(wx.Dialog):
 
     def __set_properties(self):
         self.bouton_ajouter.SetToolTip(wx.ToolTip(_("Cliquez ici pour ajouter un filtre")))
-        self.bouton_modifier.SetToolTip(wx.ToolTip(_("Cliquez ici pour modifier le filtre sélectionné dans la liste")))
-        self.bouton_supprimer.SetToolTip(wx.ToolTip(_("Cliquez ici pour supprimer le filtre sélectionné dans la liste")))
+        self.bouton_modifier.SetToolTip(wx.ToolTip(_("Cliquez ici pour modifier le filtre sÃ©lectionnÃ© dans la liste")))
+        self.bouton_supprimer.SetToolTip(wx.ToolTip(_("Cliquez ici pour supprimer le filtre sÃ©lectionnÃ© dans la liste")))
         self.bouton_tout_supprimer.SetToolTip(wx.ToolTip(_("Cliquez ici pour supprimer TOUS les filtres de cette liste")))
         self.bouton_aide.SetToolTip(wx.ToolTip(_("Cliquez ici pour obtenir de l'aide")))
-        self.check_filtrer.SetToolTip(wx.ToolTip("Avec la case cochée, les filtres s'associent par 'et', sinon par 'ou'"))
+        self.check_filtrer.SetToolTip(wx.ToolTip("Avec la case cochÃ©e, les filtres s'associent par 'et', sinon par 'ou'"))
         self.bouton_ok.SetToolTip(wx.ToolTip(_("Cliquez ici pour valider")))
         self.bouton_fermer.SetToolTip(wx.ToolTip(_("Cliquez ici pour fermer")))
         self.SetMinSize((600, 430))
@@ -173,7 +173,7 @@ class Dialog(wx.Dialog):
         UTILS_Aide.Aide("")
 
     def OnBoutonOk(self, event):
-        # Fermeture de la fenêtre
+        # Fermeture de la fenÃªtre
         self.EndModal(wx.ID_OK)
 
     def OnFiltrer(self,event):

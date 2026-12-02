@@ -1,7 +1,7 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
-# Application :    Noethys, gestion multi-activités
+# Application :    Noethys, gestion multi-activitÃ©s
 # Site internet :  www.noethys.com
 # Auteur:           Ivan LUCAS
 # Copyright:       (c) 2010-11 Ivan LUCAS
@@ -38,7 +38,7 @@ class Track(object):
     
 class ListView(FastObjectListView):
     def __init__(self, *args, **kwds):
-        # Récupération des paramètres perso
+        # RÃ©cupÃ©ration des paramÃ¨tres perso
         self.IDprestation = kwds.pop("IDprestation", None)
         self.selectionID = None
         self.selectionTrack = None
@@ -64,9 +64,9 @@ class ListView(FastObjectListView):
         self.donnees = self.GetTracks()
 
     def GetTracks(self):
-        """ Récupération des données """
+        """ RÃ©cupÃ©ration des donnÃ©es """
         listeID = None
-        # Recherche si des consommations y sont attachées
+        # Recherche si des consommations y sont attachÃ©es
         DB = GestionDB.DB()
         req = """
         SELECT IDconso, date, consommations.IDactivite, activites.nom, consommations.etat, consommations.IDunite, 
@@ -116,8 +116,8 @@ class ListView(FastObjectListView):
             ColumnDefn(_("IDconso"), "left", 0, "IDconso", typeDonnee="entier"),
             ColumnDefn(_("Date"), 'left', 150, "date", typeDonnee="date", stringConverter=FormateDate),
             ColumnDefn(_("Individu"), "left", 130, "individu", typeDonnee="texte"),
-            ColumnDefn(_("Activité"), "left", 120, "nomActivite", typeDonnee="texte"),
-            ColumnDefn(_("Unité"), "left", 120, "nomUnite", typeDonnee="texte"),
+            ColumnDefn(_("ActivitÃ©"), "left", 120, "nomActivite", typeDonnee="texte"),
+            ColumnDefn(_("UnitÃ©"), "left", 120, "nomUnite", typeDonnee="texte"),
             ]
         
         self.SetColumns(liste_Colonnes)
@@ -141,7 +141,7 @@ class ListView(FastObjectListView):
             self.selectionTrack = None
         self.InitModel()
         self.InitObjectListView()
-        # Sélection d'un item
+        # SÃ©lection d'un item
         if self.selectionTrack != None :
             self.SelectObject(self.selectionTrack, deselectOthers=True, ensureVisible=True)
         self.selectionID = None
@@ -152,7 +152,7 @@ class ListView(FastObjectListView):
 
     def OnContextMenu(self, event):
         """Ouverture du menu contextuel """                
-        # Création du menu contextuel
+        # CrÃ©ation du menu contextuel
         menuPop = UTILS_Adaptations.Menu()
 
 ##        # Item Modifier
@@ -182,7 +182,7 @@ class ListView(FastObjectListView):
 ##                
 ##        menuPop.AppendSeparator()
     
-        # Génération automatique des fonctions standards
+        # GÃ©nÃ©ration automatique des fonctions standards
         self.GenerationContextMenu(menuPop, titre=_("Liste des consommations"))
 
         self.PopupMenu(menuPop)
@@ -216,7 +216,7 @@ class ListView(FastObjectListView):
 
     def Modifier(self, event):
         if len(self.Selection()) == 0 :
-            dlg = wx.MessageDialog(self, _("Vous n'avez sélectionné aucun médecin dans la liste"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Vous n'avez sÃ©lectionnÃ© aucun mÃ©decin dans la liste"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return
@@ -255,11 +255,11 @@ class ListView(FastObjectListView):
 
     def Supprimer(self, event):
         if len(self.Selection()) == 0 :
-            dlg = wx.MessageDialog(self, _("Vous n'avez sélectionné aucun médecin dans la liste"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Vous n'avez sÃ©lectionnÃ© aucun mÃ©decin dans la liste"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return
-        dlg = wx.MessageDialog(self, _("Souhaitez-vous vraiment supprimer ce médecin ?"), _("Suppression"), wx.YES_NO|wx.NO_DEFAULT|wx.CANCEL|wx.ICON_INFORMATION)
+        dlg = wx.MessageDialog(self, _("Souhaitez-vous vraiment supprimer ce mÃ©decin ?"), _("Suppression"), wx.YES_NO|wx.NO_DEFAULT|wx.CANCEL|wx.ICON_INFORMATION)
         if dlg.ShowModal() == wx.ID_YES :
             IDmedecin = self.Selection()[0].IDmedecin
             DB = GestionDB.DB()
@@ -278,7 +278,7 @@ class BarreRecherche(wx.SearchCtrl):
         self.parent = parent
         self.rechercheEnCours = False
         
-        self.SetDescriptiveText(_("Rechercher un médecin..."))
+        self.SetDescriptiveText(_("Rechercher un mÃ©decin..."))
         self.ShowSearchButton(True)
         
         self.listView = self.parent.ctrl_listview

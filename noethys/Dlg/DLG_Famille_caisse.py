@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
 # Application :    Noethys branche Matthania
 # Site internet :  www.noethys.com
@@ -102,7 +102,7 @@ class CTRL_Caisse(wx.Choice):
 class CTRL_Allocataire(wx.CheckBox):
     def __init__(self, parent):
         wx.CheckBox.__init__(self, parent, -1,style=wx.CHK_3STATE|wx.CHK_ALLOW_3RD_STATE_FOR_USER)
-        # dans Noethys il s'agissait de saisir le titulaire bénéficiaire des allocations, remplacé par simple coche
+        # dans Noethys il s'agissait de saisir le titulaire bÃ©nÃ©ficiaire des allocations, remplacÃ© par simple coche
         self.parent = parent
 
     def SetValue(self, value):
@@ -130,20 +130,20 @@ class Panel(wx.Panel):
         self.ctrl_caisse = CTRL_Caisse(self.stbCaisse)
         self.ctrl_caisse.SetMinSize((120, -1))
         self.bouton_caisses = wx.BitmapButton(self.stbCaisse, -1, wx.Bitmap(Chemins.GetStaticPath(u"Images/16x16/Mecanisme.png"), wx.BITMAP_TYPE_ANY))
-        self.label_numero = wx.StaticText(self, -1, _("N° allocataire :"))
+        self.label_numero = wx.StaticText(self, -1, _("NÂ° allocataire :"))
         self.ctrl_numero = wx.TextCtrl(self, -1, "")
-        self.label_allocataire = wx.StaticText(self.stbCaisse, -1, _("Bénéficiaire AVE :"))
+        self.label_allocataire = wx.StaticText(self.stbCaisse, -1, _("BÃ©nÃ©ficiaire AVE :"))
         self.ctrl_allocataire = CTRL_Allocataire(self.stbCaisse)
 
         # Aides
-        self.stbAides = wx.StaticBox(self, -1, _("Aides journalières"))
+        self.stbAides = wx.StaticBox(self, -1, _("Aides journaliÃ¨res"))
         self.ctrl_aides = OL_Aides.ListView(self.stbAides, id=-1, IDfamille=self.IDfamille, name="OL_aides", style=wx.LC_REPORT|wx.SUNKEN_BORDER|wx.LC_SINGLE_SEL|wx.LC_HRULES|wx.LC_VRULES)
         self.ctrl_aides.SetMinSize((20, 20)) 
         self.bouton_ajouter = wx.BitmapButton(self.stbAides, -1, wx.Bitmap(Chemins.GetStaticPath(u"Images/16x16/Ajouter.png"), wx.BITMAP_TYPE_ANY))
         self.bouton_modifier = wx.BitmapButton(self.stbAides, -1, wx.Bitmap(Chemins.GetStaticPath(u"Images/16x16/Modifier.png"), wx.BITMAP_TYPE_ANY))
         self.bouton_supprimer = wx.BitmapButton(self.stbAides, -1, wx.Bitmap(Chemins.GetStaticPath(u"Images/16x16/Supprimer.png"), wx.BITMAP_TYPE_ANY))
         
-        self.hyper_liste = Hyperlien(self.stbAides, label=_("Afficher la liste des déductions"), infobulle=_("Cliquez ici pour afficher la liste des déductions"), URL="")
+        self.hyper_liste = Hyperlien(self.stbAides, label=_("Afficher la liste des dÃ©ductions"), infobulle=_("Cliquez ici pour afficher la liste des dÃ©ductions"), URL="")
         
         self.__set_properties()
         self.__do_layout()
@@ -154,19 +154,19 @@ class Panel(wx.Panel):
         self.Bind(wx.EVT_BUTTON, self.OnBoutonModifier, self.bouton_modifier)
         self.Bind(wx.EVT_BUTTON, self.OnBoutonSupprimer, self.bouton_supprimer)
         
-        # Init contrôles
+        # Init contrÃ´les
         self.OnChoixCaisse(None) 
         
 
     def __set_properties(self):
-        self.ctrl_caisse.SetToolTip(_("Sélectionnez une caisse"))
-        self.bouton_caisses.SetToolTip(_("Cliquez ici pour accéder à la gestion des caisses"))
-        self.ctrl_numero.SetToolTip(_("Saisissez le numéro d'allocataire"))
+        self.ctrl_caisse.SetToolTip(_("SÃ©lectionnez une caisse"))
+        self.bouton_caisses.SetToolTip(_("Cliquez ici pour accÃ©der Ã  la gestion des caisses"))
+        self.ctrl_numero.SetToolTip(_("Saisissez le numÃ©ro d'allocataire"))
         self.label_allocataire.SetToolTip(_("Cochez si la famille est susceptible d'avoir des aides vacances"))
         self.ctrl_allocataire.SetToolTip(_("Cochez si la famille est susceptible d'avoir des aides vacances"))
-        self.bouton_ajouter.SetToolTip(_("Cliquez ici pour ajouter une aide journalière"))
-        self.bouton_modifier.SetToolTip(_("Cliquez ici pour modifier l'aide sélectionnée dans la liste"))
-        self.bouton_supprimer.SetToolTip(_("Cliquez ici pour supprimer l'aide sélectionnée dans la liste"))
+        self.bouton_ajouter.SetToolTip(_("Cliquez ici pour ajouter une aide journaliÃ¨re"))
+        self.bouton_modifier.SetToolTip(_("Cliquez ici pour modifier l'aide sÃ©lectionnÃ©e dans la liste"))
+        self.bouton_supprimer.SetToolTip(_("Cliquez ici pour supprimer l'aide sÃ©lectionnÃ©e dans la liste"))
 
     def __do_layout(self):
         grid_sizer_base = wx.FlexGridSizer(rows=2, cols=1, vgap=5, hgap=5)
@@ -249,9 +249,9 @@ class Panel(wx.Panel):
         """ MAJ integrale du controle avec MAJ des donnees """
         # MAJ Caisse
         if self.majEffectuee == False :
-            # MAJ des contrôles de choix
+            # MAJ des contrÃ´les de choix
             self.ctrl_caisse.MAJ() 
-            # Importation des données de la famille
+            # Importation des donnÃ©es de la famille
             db = GestionDB.DB()
             req = """SELECT IDcaisse, num_allocataire, aides_vacances
             FROM familles
@@ -267,7 +267,7 @@ class Panel(wx.Panel):
             self.ctrl_allocataire.SetValue(allocataire)
             self.OnChoixCaisse(None) 
         else :
-            # MAJ contrôles Allocataire titulaire
+            # MAJ contrÃ´les Allocataire titulaire
             allocataire = self.ctrl_allocataire.GetValue()
             self.ctrl_allocataire.SetValue(allocataire)
 
@@ -285,7 +285,7 @@ class Panel(wx.Panel):
         self.majEffectuee = True
                 
     def ValidationData(self):
-        """ Return True si les données sont valides et pretes à être sauvegardées """
+        """ Return True si les donnÃ©es sont valides et pretes Ã  Ãªtre sauvegardÃ©es """
         return True
     
     def Sauvegarde(self):

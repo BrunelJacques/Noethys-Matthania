@@ -1,10 +1,10 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
 # Application :    Noethys, Matthania
 # Auteur:          Jacques BRUNEL
 # Licence:         Licence GNU GPL
-# Lanceur d'outils de synthèse pour tableaux de bord via export excel
+# Lanceur d'outils de synthÃ¨se pour tableaux de bord via export excel
 #------------------------------------------------------------------------
 
 import wx, datetime
@@ -20,11 +20,11 @@ from Utils import UTILS_Dates
 from FonctionsPerso import Supprime_accent
 from Utils.UTILS_Export   import ExportExcel
 
-# paramètrage des colonnes selon les applications
+# paramÃ¨trage des colonnes selon les applications
 def GetColumnsRplActivites():
     return [
         ('Code', 'left', 50, 'cle'),
-        ('Activité', 'left', 250, 'nom'),
+        ('ActivitÃ©', 'left', 250, 'nom'),
     ]
 
 def GetColumnsRplEffectifs():
@@ -36,8 +36,8 @@ def GetColumnsRplEffectifs():
 
 def GetColumnsRplDonnees():
     """
-    A générer:
-    Camp,Nom_camp,Début,Fin,An,CleGroupe,Nom_groupe,Filles,Garçons,Animatrices,Animateurs,Ncampeurs,NAnims,Ninscrits,
+    A gÃ©nÃ©rer:
+    Camp,Nom_camp,DÃ©but,Fin,An,CleGroupe,Nom_groupe,Filles,GarÃ§ons,Animatrices,Animateurs,Ncampeurs,NAnims,Ninscrits,
     N1inscritsEq,N1inscritsFin,N1campeursEq,N1au,N2inscritsEq,N2inscritsFin,N2campeursEq,N2au,SsAcompte,
     N1campeursFin,N2campeursFin
 
@@ -46,15 +46,15 @@ def GetColumnsRplDonnees():
     champs anterieur = N1inscritsEq,N1campeursFin, N1au ... N2
     """
     return [
-        ('Activité', 'left', 50, 'cptActivite'),# le dernier champ n'est pas utilisé, mais 4 items nécessaires
-        ('NomActivité', 'left', 250, 'nomActivite'),
-        ('Début', 'left', 80, 'dteDeb'),
+        ('ActivitÃ©', 'left', 50, 'cptActivite'),# le dernier champ n'est pas utilisÃ©, mais 4 items nÃ©cessaires
+        ('NomActivitÃ©', 'left', 250, 'nomActivite'),
+        ('DÃ©but', 'left', 80, 'dteDeb'),
         ('Fin', 'left', 80, 'dteFin'),
         ('An', 'left', 50, 'annee'),
         ('CleGroupe', 'left', 250, 'cleGrp'),
         ('NomGroupe', 'left', 250, 'nomGroupe'),
         ('Filles', 'right', 50, 'filles'),
-        ('Garçons', 'right', 50, 'garcons'),
+        ('GarÃ§ons', 'right', 50, 'garcons'),
         ('Animatrices', 'right', 50, 'animsF'),
         ('Animateurs', 'right', 50, 'animsG'),
         ('Ncampeurs', 'right', 50, 'Ncampeurs'),
@@ -109,18 +109,18 @@ class Remplissage(object):
         return self.dDates
 
     def MajParams(self,DB,**kwd):
-        # met à jour les paramètre de la classe
+        # met Ã  jour les paramÃ¨tre de la classe
         lstIDactivites = kwd.get('lstIDactivites',None)
         dteEquiv = kwd.get('dteEquiv',None)
         if not dteEquiv:
             dteEquiv = datetime.date.today()
-        # met à jour en self les activités retenues
+        # met Ã  jour en self les activitÃ©s retenues
         self.lstIDactivites = lstIDactivites
-        # met à jour en self du dictionnaire contenenant toutes les dates
+        # met Ã  jour en self du dictionnaire contenenant toutes les dates
         self.MajDates(DB,dteEquiv)
 
     def NomSansPrefixeNum(self,nom):
-        # enlève les préfixes numériques
+        # enlÃ¨ve les prÃ©fixes numÃ©riques
         ix = 0
         for car in nom:
             if car in ('0123456789'):
@@ -141,7 +141,7 @@ class Remplissage(object):
         lstMotsNom = nom.split(' ')
         lstMotsNew = new.split(' ')
         lstCommuns = []
-        # repère les mots communs aux deux noms
+        # repÃ¨re les mots communs aux deux noms
         for mot in lstMotsNew:
             if mot == '': continue
             if mot in lstMotsNom:
@@ -157,7 +157,7 @@ class Remplissage(object):
         return nom.strip()
 
     def FusionDates(self,dateOld,dateNew,borne='fin'):
-        # élargissement d'un période entre date début et fin
+        # Ã©largissement d'un pÃ©riode entre date dÃ©but et fin
         if not dateOld and not dateNew:
             return None
         if not dateOld and dateNew:
@@ -174,7 +174,7 @@ class Remplissage(object):
             else: return dateNew
 
     def GetCleGrp(self,codeAct,nomAct,nomGrp,ordre):
-        if not codeAct: # activité sans code on prend son nom comme code
+        if not codeAct: # activitÃ© sans code on prend son nom comme code
             codeAct = Supprime_accent(nomAct)
         nomSimple = self.NomSansPrefixeNum(nomGrp)
         if ordre == None: ordre = 5
@@ -183,12 +183,12 @@ class Remplissage(object):
         return cleGrp
 
     def RechercheAcomptes(self,DB,donnees,dddGroupesFamillesInscriptions):
-        # calcule le champ ssAcomptes dans donnees à partir du détail dddGroupesFamillesInscriptions
+        # calcule le champ ssAcomptes dans donnees Ã  partir du dÃ©tail dddGroupesFamillesInscriptions
         lstIDfamilles = [] # lstIDfamilles servira de filtre de recherche du sql
         lstIDinscriptions = [] # pour recherche des ventilations
-        minDateCreation = '9999' # servira de borne à minima pour alleger les requêtes
+        minDateCreation = '9999' # servira de borne Ã  minima pour alleger les requÃªtes
         dictDatesInscriptions = {}
-        # génération des listes et dictionnaires
+        # gÃ©nÃ©ration des listes et dictionnaires
         for IDgroupe,ddFamillesInscriptions in dddGroupesFamillesInscriptions.items():            
             for IDfamille,dInscriptions in ddFamillesInscriptions.items():
                 if not IDfamille in lstIDfamilles:
@@ -204,7 +204,7 @@ class Remplissage(object):
                     else:
                         dictDatesInscriptions[IDfamille] = self.FusionDates(dictDatesInscriptions[IDfamille],
                                                                             dInscr['dteInscription'],'debut')
-        # recherche des acomptes inscriptions par la ventilation de règlements
+        # recherche des acomptes inscriptions par la ventilation de rÃ¨glements
         req = """
             SELECT matPieces.pieIDgroupe, matPieces.pieIDfamille, matPieces.pieIDinscription, 
                 Sum(ventilation.montant), groupes.ordre, groupes.nom, activites.code_comptable,activites.nom
@@ -225,7 +225,7 @@ class Remplissage(object):
                 dddGroupesFamillesInscriptions[cleGrp][IDfamille][IDinscription]['acompte']=1
 
         def ImputationAcompte(ID):
-            # Toutes les inscriptions de la famille sont acomptéees
+            # Toutes les inscriptions de la famille sont acomptÃ©ees
             for IDgroupe,ddFamillesInscriptions in dddGroupesFamillesInscriptions.items():
                 if ID not in ddFamillesInscriptions:
                     continue
@@ -262,7 +262,7 @@ class Remplissage(object):
             if solde > 50:
                 ImputationAcompte(IDfamille)
 
-        # MAJ si présence de règlementsLibres (non ventilés)
+        # MAJ si prÃ©sence de rÃ¨glementsLibres (non ventilÃ©s)
         condFamille = 'reglements.IDcompte_payeur IN ( %s )'%(str(lstIDfamilles)[1:-1])
         req = """
             SELECT reglements.IDcompte_payeur, reglements.date_saisie, 
@@ -307,9 +307,9 @@ class Remplissage(object):
                     if mttLibre < 50:
                         break
 
-        # Traitement de modification de chaque groupe dans données, déroule tous les groupes
+        # Traitement de modification de chaque groupe dans donnÃ©es, dÃ©roule tous les groupes
         for key, dictDonnees in donnees.items():
-            # recherche des acomptes ventilés
+            # recherche des acomptes ventilÃ©s
             nbInscrits = 0
             nbCampeurs = 0
             nbAcomptes = 0
@@ -326,7 +326,7 @@ class Remplissage(object):
             dictDonnees['ssAcompte'] = nbCampeurs - nbAcomptes
 
     def GetEffectifs(self,DB):
-        # appel de tous les codes analytiques activités-groupes et leur paramètre effectif maxi
+        # appel de tous les codes analytiques activitÃ©s-groupes et leur paramÃ¨tre effectif maxi
         lstChamps = ['cptActivite', 'nomActivite', 'dteDeb', 'dteFin', 'abregeGrp', 'nomGroupe','ordre', 'nbre_inscrits_max']
 
         dictEffectifs = {}
@@ -351,7 +351,7 @@ class Remplissage(object):
             ;"""%(condActivite,condAnnee)
         ret = DB.ExecuterReq(req,MsgBox='DLG_Tableau_bord.GetEffectifs')
         recordset = DB.ResultatReq()
-        # constitution du squelette du dictionnaire des groupes concernés
+        # constitution du squelette du dictionnaire des groupes concernÃ©s
         for record in recordset:
             codeAct = record[0]
             ixAct = lstChamps.index('nomActivite')
@@ -361,7 +361,7 @@ class Remplissage(object):
             ixOrdre = lstChamps.index('ordre')
             ordre = record[ixOrdre]
             cleGrp = self.GetCleGrp(codeAct,nomAct,nomGrp,ordre)
-            # alimente les activités
+            # alimente les activitÃ©s
             nomActivite = str(codeAct) + ' ' + self.NomSansPrefixeNum(record[lstChamps.index('nomActivite')])
             if not codeAct in dictActivites:
                 dictActivites[codeAct] = nomActivite
@@ -370,14 +370,14 @@ class Remplissage(object):
 
             # alimente les effectifs par groupe
             if not cleGrp in dictEffectifs:
-                # clé créée
+                # clÃ© crÃ©Ã©e
                 dictEffectifs[cleGrp] = {}
                 for ix in range(len(lstChamps)):
                     dictEffectifs[cleGrp][lstChamps[ix]] = record[ix]
             else:
                 # cas d'un doublon
                 for ix in range(len(lstChamps)):
-                    # cumul des effectifs qui sont numériques, concaténation des str différent
+                    # cumul des effectifs qui sont numÃ©riques, concatÃ©nation des str diffÃ©rent
                     if isinstance(record[ix],(int,float)):
                         if not dictEffectifs[cleGrp][lstChamps[ix]]:
                             dictEffectifs[cleGrp][lstChamps[ix]] = 0
@@ -385,7 +385,7 @@ class Remplissage(object):
                     elif (not record[ix]) or dictEffectifs[cleGrp][lstChamps[ix]] == record[ix]:
                         continue
                     elif lstChamps[ix][:3] in ('dte','dat'):
-                        # le cumul des dates consiste en un élargissement de période
+                        # le cumul des dates consiste en un Ã©largissement de pÃ©riode
                         if 'fin' in lstChamps[ix].lower():
                             borne = 'fin'
                         else: borne = 'debut'
@@ -404,9 +404,9 @@ class Remplissage(object):
         return dictEffectifs, dictActivites
 
     def GetDonneesNN(self,DB, dteDebut,dteFin,dteLimite):
-        # Recherche de données simplifiée pour années antérieures
+        # Recherche de donnÃ©es simplifiÃ©e pour annÃ©es antÃ©rieures
         dictDonnees = {}
-        # appel de toutes les inscriptions de l'exercice jusqu'à la date equiv, groupées par activité
+        # appel de toutes les inscriptions de l'exercice jusqu'Ã  la date equiv, groupÃ©es par activitÃ©
         lstChamps = ['cptActivite','campeur','inscrits','dateMax']
         condAnnee = "activites.date_debut BETWEEN '%s' AND '%s'"%(dteDebut,dteFin)
         condAnnee += "AND matPieces.pieDateCreation <='%s'"%(dteLimite)
@@ -430,7 +430,7 @@ class Remplissage(object):
         recordset = DB.ResultatReq()
         for codeAct, campeur, inscrits, dateMax in recordset:
             if not inscrits: inscrits = 0
-            # alimente les activités
+            # alimente les activitÃ©s
             if not codeAct in dictDonnees:
                 dictDonnees[codeAct] = {'inscrits':0,'campeurs':0,'au':None}
             dictDonnees[codeAct]['inscrits'] += inscrits
@@ -440,9 +440,9 @@ class Remplissage(object):
         return dictDonnees
 
     def GetDonnees(self,DB):
-        # trame de départ commune aux effectifs par groupe
+        # trame de dÃ©part commune aux effectifs par groupe
         dictEffectif, dictActivites = self.GetEffectifs(DB)
-        # appel des dictionnaires années antérieures
+        # appel des dictionnaires annÃ©es antÃ©rieures
         exDeb = self.dDates['debExN1']
         exFin = self.dDates['finExN1']
         dDon_equivN1 = self.GetDonneesNN(DB,exDeb,exFin,self.dDates['equivN1'])
@@ -455,7 +455,7 @@ class Remplissage(object):
         dictDonnees = {}
         dddGroupesFamillesInscriptions = {}
         
-        # appel de toutes les inscriptions de l'exercice jusqu'à la date equiv        
+        # appel de toutes les inscriptions de l'exercice jusqu'Ã  la date equiv        
         lstChamps = ['cptActivite','nomActivite','nomGroupe', 'IDcivilite',
                      'campeur','nomTarif','ordre','IDgroupe',
                      'IDfamille','IDinscription','dteInscription']
@@ -486,7 +486,7 @@ class Remplissage(object):
 			;"""%(condAnnee, condActivite)
         ret = DB.ExecuterReq(req,MsgBox='DLG_Tableau_bord.GetDonnees')
         recordset = DB.ResultatReq()
-        # complétion du squelette constitué par les effectifs et génération de dddGroupesFamillesInscriptions
+        # complÃ©tion du squelette constituÃ© par les effectifs et gÃ©nÃ©ration de dddGroupesFamillesInscriptions
         for record in recordset:
             codeAct = record[0]
             ixAct = lstChamps.index('nomActivite')
@@ -497,17 +497,17 @@ class Remplissage(object):
             ordre = record[ixOrdre]
             cleGrp = self.GetCleGrp(codeAct,nomAct,nomGrp,ordre)
 
-            # autant de passage que de categories_tarifs ou types_civilités détaillés par le sql
+            # autant de passage que de categories_tarifs ou types_civilitÃ©s dÃ©taillÃ©s par le sql
             if not cleGrp in dictDonnees:
-                # premier item sur cette clé
+                # premier item sur cette clÃ©
                 if not cleGrp in dictEffectif:
-                    # clé normalement crée via les effectifs
+                    # clÃ© normalement crÃ©e via les effectifs
                     raise Exception('Cf itineraire, cle normalement creee par les effectifs')
     
-                # reprend le dic des données du groupe déjà dans les effectifs
+                # reprend le dic des donnÃ©es du groupe dÃ©jÃ  dans les effectifs
                 dictDonnees[cleGrp] = dictEffectif[cleGrp]
 
-                # reprend les champs des années antérieures
+                # reprend les champs des annÃ©es antÃ©rieures
                 lstCles = []
                 for dDon,periode,an in ((dDon_equivN1,'Eq','N1'),(dDon_exerciceN1,'Fin','N1'),
                                         (dDon_equivN2,'Eq','N2'),(dDon_exerciceN2,'Fin','N2')):
@@ -516,11 +516,11 @@ class Remplissage(object):
                     if codeAct in dDon:
                         dictDonnees[cleGrp][champInscrits] = int(dDon[codeAct]['inscrits'])
                         dictDonnees[cleGrp][champCampeurs] = int(dDon[codeAct]['campeurs'])
-                        # champ de la date 'dteN1au' 'dteN2au pour le cas de date équivalente
+                        # champ de la date 'dteN1au' 'dteN2au pour le cas de date Ã©quivalente
                         if periode == 'Eq':
                             dictDonnees[cleGrp]['dte%sau'%an] = dDon[codeAct]['au']
     
-                # préparation d'un dictionnaire qui va updater l'existant dans dictDonnees venant d'effectifs et antérieur
+                # prÃ©paration d'un dictionnaire qui va updater l'existant dans dictDonnees venant d'effectifs et antÃ©rieur
                 dictTemp = {'filles': 0,'gars': 0,
                             'animsF': 0,'animsG': 0,
                             'Ncampeurs': 0,'Nanims': 0,'Nautres': 0,'Ninscrits': 0,
@@ -528,10 +528,10 @@ class Remplissage(object):
                 dictDonnees[cleGrp].update((dictTemp))
             dictDon = dictDonnees[cleGrp]
  
-            # calculs clé unique 'IDinscription'
+            # calculs clÃ© unique 'IDinscription'
             cptActivite,nomActivite,nomGrp, IDcivilite,campeur,nomTarif,ordre,IDgroupe,IDfamille,IDinscription,dteInscription = record
 
-            # génération dddGroupesFamillesInscriptions
+            # gÃ©nÃ©ration dddGroupesFamillesInscriptions
             if not cleGrp in dddGroupesFamillesInscriptions:
                 dddGroupesFamillesInscriptions[cleGrp] = {}
             ddFamillesInscriptions = dddGroupesFamillesInscriptions[cleGrp]
@@ -541,7 +541,7 @@ class Remplissage(object):
             
             dInscriptions[IDinscription] = {'acompte':0,'dteInscription':dteInscription, 'campeur':0}
 
-            # complétion de dictDonnees
+            # complÃ©tion de dictDonnees
             dictDon['IDgroupe'] = IDgroupe
             dictDon['Ninscrits'] += 1
 
@@ -558,7 +558,7 @@ class Remplissage(object):
                 dictDon['Nautres'] += 1
 
             else:
-                # éauipiers, bénévoles anims etc, tous ce qui n'entre pas dans les effectifs sans être enfant
+                # Ã©auipiers, bÃ©nÃ©voles anims etc, tous ce qui n'entre pas dans les effectifs sans Ãªtre enfant
                 dictDon['Nanims'] += 1
                 if IDcivilite in (2,3,5):
                     dictDon['animsF'] += 1
@@ -567,25 +567,25 @@ class Remplissage(object):
         return dictDonnees, dddGroupesFamillesInscriptions
 
     def TbrActivites(self,DB,lstIDactivites=None,dteEquiv=None):
-        dlgAttente = PBI.PyBusyInfo('Recherche des données...', parent=None, title='Veuillez patienter...',
+        dlgAttente = PBI.PyBusyInfo('Recherche des donnÃ©es...', parent=None, title='Veuillez patienter...',
                                     icon=wx.Bitmap(Chemins.GetStaticPath('Images/16x16/Logo.png'), wx.BITMAP_TYPE_ANY))
         wx.Yield()        # export (code noms) des activites
         self.MajParams(DB,lstIDactivites=lstIDactivites)
         effectifs, activites = self.GetEffectifs(DB)
 
-        # Appel des données: reprise des seuls champs souhaités pour l'export
+        # Appel des donnÃ©es: reprise des seuls champs souhaitÃ©s pour l'export
         llActivites = []
         for cle in sorted(activites.keys()):
             llActivites.append([cle,activites[cle]])
-        lstColonnes = ['Clé']
+        lstColonnes = ['ClÃ©']
         del dlgAttente
-        # Export des données formatées selon les colonnes
+        # Export des donnÃ©es formatÃ©es selon les colonnes
         ExportExcel(listview=None,listeColonnes=GetColumnsRplActivites(),listeValeurs=llActivites)
         return
 
     def TbrDonnees(self,DB,lstIDactivites=None,dteEquiv=None):
-        # Export des données de remplisage détaillées
-        dlgAttente = PBI.PyBusyInfo('Recherche des données...',
+        # Export des donnÃ©es de remplisage dÃ©taillÃ©es
+        dlgAttente = PBI.PyBusyInfo('Recherche des donnÃ©es...',
                             parent=None, title='Veuillez patienter...',
                             icon=wx.Bitmap(Chemins.GetStaticPath('Images/16x16/Logo.png'),
                                            wx.BITMAP_TYPE_ANY))
@@ -596,7 +596,7 @@ class Remplissage(object):
         if len(list(dddGroupesFamillesInscriptions.keys())) >0:
             self.RechercheAcomptes(DB,donnees,dddGroupesFamillesInscriptions)
 
-        # Appel des données: reprise des seuls champs souhaités pour l'export
+        # Appel des donnÃ©es: reprise des seuls champs souhaitÃ©s pour l'export
         llDonnees = []
         lstChamps = ['cptActivite','nomActivite','dteDeb', 'dteFin','annee','cleGrp','nomGroupe',
                     'filles','gars','animsF','animsG','Ncampeurs','Nanims','Ninscrits',
@@ -609,14 +609,14 @@ class Remplissage(object):
             for champ in lstChamps:
                 if champ in donnees[cleGrp]:
                     if champ[:3] == 'dte':
-                        # transforme les dates Ansi en date française
+                        # transforme les dates Ansi en date franÃ§aise
                         donnees[cleGrp][champ] = UTILS_Dates.DateEngFr(donnees[cleGrp][champ])
                     lLigne.append(donnees[cleGrp][champ])
                 else: lLigne.append(None)
             llDonnees.append(lLigne)
 
         del dlgAttente
-        # Export des données formatées selon les colonnes
+        # Export des donnÃ©es formatÃ©es selon les colonnes
         ExportExcel(listview=None,listeColonnes=GetColumnsRplDonnees(),listeValeurs=llDonnees)
         return
 
@@ -631,25 +631,25 @@ class Dialog(wx.Dialog):
             raise Exception('Interrompu par absence de base de donnees')
 
 
-        intro = ("Ici une sélection d'exports standards vers la bureautique.")
+        intro = ("Ici une sÃ©lection d'exports standards vers la bureautique.")
         titre = ('Exports pour tableaux de bord')
         self.ctrl_bandeau = CTRL_Bandeau.Bandeau(self, titre=titre, texte=intro,  hauteurHtml=15,
                                                  nomImage=Chemins.GetStaticPath('Images/22x22/Smiley_nul.png'))
 
-        # Sélection des Activités
-        self.staticBoxSelection = wx.StaticBox(self, wx.ID_ANY, 'Paramètres')
+        # SÃ©lection des ActivitÃ©s
+        self.staticBoxSelection = wx.StaticBox(self, wx.ID_ANY, 'ParamÃ¨tres')
         self.ctrl_activites = CTRL_SelectionActivites.CTRL(self)
         self.label_dateEquiv = wx.StaticText(self, -1, "Date d'analyse: ")
         self.ctrl_dateEquiv = CTRL_Saisie_date.Date2(self)
 
         self.staticBoxRemplissage = wx.StaticBox(self, -1, 'Suivi du remplissage de camps')
-        messTbrDonnees = 'Données : détail des inscriptions'
+        messTbrDonnees = 'DonnÃ©es : dÃ©tail des inscriptions'
         self.btn_tbrDonnees = CTRL_Bouton_image.CTRL(self, id=-1, texte= messTbrDonnees,
                                                      cheminImage=Chemins.GetStaticPath("Images/32x32/Calendrier.png"))
         #messTbrEffectifs = u'EffectifsMax : effectifs par groupes'
         #self.btn_tbrEffectifs = CTRL_Bouton_image.CTRL(self, id=-1, texte= messTbrEffectifs,
         #                                             cheminImage=Chemins.GetStaticPath("Images/32x32/Activite.png"))
-        messTbrActivites = 'Activites : activites présentes'
+        messTbrActivites = 'Activites : activites prÃ©sentes'
         self.btn_tbrActivites = CTRL_Bouton_image.CTRL(self, id=-1, texte= messTbrActivites,
                                                        cheminImage=Chemins.GetStaticPath("Images/32x32/Activite.png"))
 
@@ -730,7 +730,7 @@ class Dialog(wx.Dialog):
         self.lstIDactivites = self.ctrl_activites.GetActivites()
         self.dateEquiv = self.ctrl_dateEquiv.GetDate()
 
-        # Mémorisation des activités
+        # MÃ©morisation des activitÃ©s
         lstIDactivitetemp = self.ctrl_activites.GetActivites()
         lstIDactivite = []
         for ID in lstIDactivitetemp :
@@ -752,7 +752,7 @@ class Dialog(wx.Dialog):
             del rpl
 
     def Importation(self):
-        # Activités et dates
+        # ActivitÃ©s et dates
         activites = UTILS_Config.GetParametre('tableau_bord_activites', defaut=None)
         if activites != None and activites != '':
             lstIDactivite = []

@@ -1,7 +1,7 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
-# Application :    Noethys, gestion multi-activités
+# Application :    Noethys, gestion multi-activitÃ©s
 # Site internet :  www.noethys.com
 # Auteur:           Ivan LUCAS
 # Copyright:       (c) 2010-14 Ivan LUCAS
@@ -9,7 +9,7 @@
 #------------------------------------------------------------------------
 
 # dans l'original Noethys sous Ubuntu remplacer LABEL_AS_NAME par StringProperty pour fonctionner.
-# Dans Noethys-Matthania j'ai supprimé la compatibilité python2 donc pas de LABEL_AS_NAME
+# Dans Noethys-Matthania j'ai supprimÃ© la compatibilitÃ© python2 donc pas de LABEL_AS_NAME
 
 import Chemins
 from Utils.UTILS_Traduction import _
@@ -28,7 +28,7 @@ from wx.propgrid import PGEditor as Editor
 from wx.propgrid import PGProperty as Property
 from wx.propgrid import ArrayStringProperty as ArrayStringProperty
 
-# ---- Différents éditeurs personnalisés pour des types particuliers -------------------
+# ---- DiffÃ©rents Ã©diteurs personnalisÃ©s pour des types particuliers -------------------
 
 class EditeurChoix(ChoiceEditor):
     def __init__(self):
@@ -59,7 +59,7 @@ class EditeurComboBoxAvecBoutons(ChoiceEditor):
             wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Mecanisme.png"),
                       wx.BITMAP_TYPE_PNG))
         buttons.GetButton(0).SetToolTip(
-            wx.ToolTip(_("Cliquez ici pour accéder à la gestion des paramètres")))
+            wx.ToolTip(_("Cliquez ici pour accÃ©der Ã  la gestion des paramÃ¨tres")))
 
         # Create the 'primary' editor control (textctrl in this case)
         wnd = super(EditeurComboBoxAvecBoutons, self).CreateControls(propGrid, property,
@@ -208,10 +208,10 @@ class EditeurDate(Editor):
     def OnFocus(self, property, ctrl):
         ctrl.SetFocus()
 
-# --- Quelques redéfinitions de propriétés préfixe zz quand problème phoenix --------
+# --- Quelques redÃ©finitions de propriÃ©tÃ©s prÃ©fixe zz quand problÃ¨me phoenix --------
 
 class Propriete_liste(ArrayStringProperty):
-    """ Propriété Multichoix """
+    """ PropriÃ©tÃ© Multichoix """
 
     def __init__(self, label, name="", type_donnees=int, liste_selections=[]):
         self.type_donnees = type_donnees
@@ -223,7 +223,7 @@ class Propriete_liste(ArrayStringProperty):
         # Set default delimiter
         self.SetAttribute("Delimiter", ',')
 
-        # Importation des sélections
+        # Importation des sÃ©lections
         self.SetValue(self.liste_selections)
 
     def GetEditor(self):
@@ -310,7 +310,7 @@ class Propriete_choix(Property):
 
 
 class Propriete_multichoix(ArrayStringProperty):
-    """ Propriété Multichoix """
+    """ PropriÃ©tÃ© Multichoix """
     def __init__(self, label, liste_choix=[], liste_selections=[]):
         self.liste_choix = liste_choix
         self.liste_selections = liste_selections
@@ -321,7 +321,7 @@ class Propriete_multichoix(ArrayStringProperty):
         # Set default delimiter
         self.SetAttribute("Delimiter", ',')
 
-        # Importation des sélections
+        # Importation des sÃ©lections
         self.SetValue(self.liste_selections)
 
     def GetEditor(self):
@@ -375,7 +375,7 @@ class Propriete_multichoix(ArrayStringProperty):
 
     def OnEvent(self, propgrid, primaryEditor, event):
         if event.GetEventType() == wx.wxEVT_COMMAND_BUTTON_CLICKED:
-            dlg = wx.MultiChoiceDialog(propgrid, _("Cochez les éléments à sélectionner :"), _("Sélection"), [x[1] for x in self.liste_choix])
+            dlg = wx.MultiChoiceDialog(propgrid, _("Cochez les Ã©lÃ©ments Ã  sÃ©lectionner :"), _("SÃ©lection"), [x[1] for x in self.liste_choix])
             liste_index = []
             index = 0
             for id, valeur in self.liste_choix :
@@ -395,14 +395,14 @@ class Propriete_multichoix(ArrayStringProperty):
             return retval
         return False
 
-# ---- Implémentation de la grille PropertyGrid ------------------------------------------
+# ---- ImplÃ©mentation de la grille PropertyGrid ------------------------------------------
 
 class CTRL(wxpg.PropertyGrid) :
     def __init__(self, parent, style=wxpg.PG_SPLITTER_AUTO_CENTER):
         wxpg.PropertyGrid.__init__(self, parent, -1, style=style)
         self.parent = parent
         
-        # Définition des éditeurs personnalisés
+        # DÃ©finition des Ã©diteurs personnalisÃ©s
         if not getattr(sys, '_PropGridEditorsRegistered', False):
             self.RegisterEditor(EditeurComboBoxAvecBoutons)
             self.RegisterEditor(EditeurHeure)
@@ -419,10 +419,10 @@ class CTRL(wxpg.PropertyGrid) :
 
         self.Bind( wxpg.EVT_PG_CHANGED, self.OnPropGridChange )
         
-        # Remplissage du contrôle
+        # Remplissage du contrÃ´le
         self.Remplissage() 
         
-        # Mémorisation des valeurs par défaut
+        # MÃ©morisation des valeurs par dÃ©faut
         self.dictValeursDefaut = self.GetPropertyValues()
         
         # Importation des valeurs
@@ -434,14 +434,14 @@ class CTRL(wxpg.PropertyGrid) :
     def Reinitialisation(self, afficher_dlg=True):
         # Demande confirmation
         if afficher_dlg == True :
-            mess = "Souhaitez-vous vraiment réinitialiser tous les paramètres ?"
-            dlg = wx.MessageDialog(None,mess, "Paramètres par défaut", wx.YES_NO|wx.NO_DEFAULT|wx.CANCEL|wx.ICON_QUESTION)
+            mess = "Souhaitez-vous vraiment rÃ©initialiser tous les paramÃ¨tres ?"
+            dlg = wx.MessageDialog(None,mess, "ParamÃ¨tres par dÃ©faut", wx.YES_NO|wx.NO_DEFAULT|wx.CANCEL|wx.ICON_QUESTION)
             reponse = dlg.ShowModal()
             dlg.Destroy()
             if reponse != wx.ID_YES :
                 return False
 
-        # Réinitialisation
+        # RÃ©initialisation
         for nom, valeur in self.dictValeursDefaut.items() :
             propriete = self.GetPropertyByName(nom)
             if self.GetPropertyAttribute(propriete, "reinitialisation_interdite") != True :
@@ -450,13 +450,13 @@ class CTRL(wxpg.PropertyGrid) :
     def GetParametres(self):
         return copy.deepcopy(self.GetPropertyValues())
 
-# ---- Boutons habituellement ajoutés à droite de la grille par le grand parent ----------
+# ---- Boutons habituellement ajoutÃ©s Ã  droite de la grille par le grand parent ----------
 
 class Bouton_reinit(wx.BitmapButton):
     def __init__(self, parent, ctrl_parametres=None):
         wx.BitmapButton.__init__(self, parent, -1, wx.Bitmap(Chemins.GetStaticPath(u"Images/16x16/Actualiser.png"), wx.BITMAP_TYPE_ANY))
         self.ctrl_parametres = ctrl_parametres
-        self.SetToolTip(wx.ToolTip(_("Cliquez ici pour réinitialiser tous les paramètres")))
+        self.SetToolTip(wx.ToolTip(_("Cliquez ici pour rÃ©initialiser tous les paramÃ¨tres")))
         self.Bind(wx.EVT_BUTTON, self.OnBouton)
     
     def OnBouton(self, event):
@@ -466,7 +466,7 @@ class Bouton_sauve(wx.BitmapButton):
     def __init__(self, parent, ctrl_parametres=None):
         wx.BitmapButton.__init__(self, parent, -1, wx.Bitmap(Chemins.GetStaticPath(u"Images/16x16/Sauvegarder.png"), wx.BITMAP_TYPE_ANY))
         self.ctrl_parametres = ctrl_parametres
-        self.SetToolTip(wx.ToolTip(_("Cliquez ici pour mémoriser tous les paramètres")))
+        self.SetToolTip(wx.ToolTip(_("Cliquez ici pour mÃ©moriser tous les paramÃ¨tres")))
         self.Bind(wx.EVT_BUTTON, self.OnBouton)
     
     def OnBouton(self, event):
@@ -483,11 +483,11 @@ class CTRL_TEST(CTRL) :
     
     def Remplissage(self):
 
-        # Catégorie
+        # CatÃ©gorie
         self.Append( wxpg.PropertyCategory(_("Tests")) )
 
-        propriete = wxpg.EnumProperty(label=_("Modèle de document"), name="IDmodele", value=0)
-        propriete.SetHelpString(_("Sélectionnez le modèle de document à utiliser"))
+        propriete = wxpg.EnumProperty(label=_("ModÃ¨le de document"), name="IDmodele", value=0)
+        propriete.SetHelpString(_("SÃ©lectionnez le modÃ¨le de document Ã  utiliser"))
         propriete.SetEditor("EditeurComboBoxAvecBoutons")
         propriete.SetAttribute("obligatoire", True)
         self.Append(propriete)
@@ -495,7 +495,7 @@ class CTRL_TEST(CTRL) :
 
         # CTRL Heure
         propriete = wxpg.StringProperty(label=_("Heure"), name="heure")
-        propriete.SetHelpString(_("Sélectionnez une heure"))
+        propriete.SetHelpString(_("SÃ©lectionnez une heure"))
         propriete.SetEditor("EditeurHeure")
         self.Append(propriete)
 
@@ -503,33 +503,33 @@ class CTRL_TEST(CTRL) :
         dte = UTILS_Dates.DateDDEnFr(datetime.date.today())
         propriete = wxpg.StringProperty(label="Date", name="date",
                                         value=dte)
-        propriete.SetHelpString(_("Sélectionnez une date"))
+        propriete.SetHelpString(_("SÃ©lectionnez une date"))
         propriete.SetEditor("EditeurDate")
         self.Append(propriete)
 
-        # Catégorie 
-        self.Append( wxpg.PropertyCategory(_("Mémorisation")) )
+        # CatÃ©gorie 
+        self.Append( wxpg.PropertyCategory(_("MÃ©morisation")) )
         
-        # Mémorisation des paramètres
-        propriete = wxpg.EnumProperty(label=_("Mémoriser les paramètres"),
+        # MÃ©morisation des paramÃ¨tres
+        propriete = wxpg.EnumProperty(label=_("MÃ©moriser les paramÃ¨tres"),
                                       name="memoriser_parametres",
                                       labels=[_("Non"), _("Uniquement sur cet ordinateur"),
                                               _("Pour tous les ordinateurs")],
                                       values=[0, 1, 3] , value=3)
-        propriete.SetHelpString(_("Mémoriser les paramètres"))
+        propriete.SetHelpString(_("MÃ©moriser les paramÃ¨tres"))
         self.Append(propriete)
 
-        # Répertoire de sauvegarde
-        propriete = wxpg.DirProperty(label=_("Répertoire pour copie unique"), name="repertoire_copie", value="")
-        propriete.SetHelpString(_("Enregistrer une copie unique de chaque document dans le répertoire sélectionné"))
+        # RÃ©pertoire de sauvegarde
+        propriete = wxpg.DirProperty(label=_("RÃ©pertoire pour copie unique"), name="repertoire_copie", value="")
+        propriete.SetHelpString(_("Enregistrer une copie unique de chaque document dans le rÃ©pertoire sÃ©lectionnÃ©"))
         self.Append(propriete)
 
-        # Catégorie 
-        self.Append( wxpg.PropertyCategory(_("Eléments à afficher")) )
+        # CatÃ©gorie 
+        self.Append( wxpg.PropertyCategory(_("ElÃ©ments Ã  afficher")) )
         
-        # Afficher les coupons-réponse
-        propriete = wxpg.BoolProperty(label=_("Afficher le coupon-réponse"), name="coupon_reponse", value=True)
-        propriete.SetHelpString(_("Cochez cette case si vous souhaitez afficher un coupon-réponse dans le document"))
+        # Afficher les coupons-rÃ©ponse
+        propriete = wxpg.BoolProperty(label=_("Afficher le coupon-rÃ©ponse"), name="coupon_reponse", value=True)
+        propriete.SetHelpString(_("Cochez cette case si vous souhaitez afficher un coupon-rÃ©ponse dans le document"))
         propriete.SetAttribute("UseCheckbox", True)
         self.Append(propriete)
         
@@ -539,9 +539,9 @@ class CTRL_TEST(CTRL) :
         propriete.SetAttribute("UseCheckbox", True)
         self.Append(propriete)
 
-        # Afficher le rappel des impayés
-        propriete = wxpg.BoolProperty(label=_("Afficher le rappel des impayés"), name="impayes", value=True)
-        propriete.SetHelpString(_("Cochez cette case si vous souhaitez afficher le rappel des impayés dans le document"))
+        # Afficher le rappel des impayÃ©s
+        propriete = wxpg.BoolProperty(label=_("Afficher le rappel des impayÃ©s"), name="impayes", value=True)
+        propriete.SetHelpString(_("Cochez cette case si vous souhaitez afficher le rappel des impayÃ©s dans le document"))
         propriete.SetAttribute("UseCheckbox", True)
         self.Append(propriete)
 
@@ -551,13 +551,13 @@ class CTRL_TEST(CTRL) :
         propriete.SetAttribute("UseCheckbox", True)
         self.Append(propriete)
         
-        # Afficher les avis de prélèvements
-        propriete = wxpg.BoolProperty(label=_("Afficher les avis de prélèvements"), name="avis_prelevements", value=True)
-        propriete.SetHelpString(_("Cochez cette case si vous souhaitez afficher les avis de prélèvements dans le document"))
+        # Afficher les avis de prÃ©lÃ¨vements
+        propriete = wxpg.BoolProperty(label=_("Afficher les avis de prÃ©lÃ¨vements"), name="avis_prelevements", value=True)
+        propriete.SetHelpString(_("Cochez cette case si vous souhaitez afficher les avis de prÃ©lÃ¨vements dans le document"))
         propriete.SetAttribute("UseCheckbox", True)
         self.Append(propriete)
         
-        # Catégorie 
+        # CatÃ©gorie 
         self.Append( wxpg.PropertyCategory(_("Titre")) )
 
         # Afficher le titre
@@ -567,135 +567,135 @@ class CTRL_TEST(CTRL) :
         self.Append(propriete)
 
         propriete = wxpg.StringProperty(label=_("Titre du document"), name="titre_document", value=_("Facture"))
-        propriete.SetHelpString(_("Saisissez le titre du document (Par défaut 'Facture')"))
+        propriete.SetHelpString(_("Saisissez le titre du document (Par dÃ©faut 'Facture')"))
         self.Append(propriete)
 
         propriete = wxpg.IntProperty(label=_("Taille de texte du titre"), name="taille_texte_titre", value=19)
-        propriete.SetHelpString(_("Saisissez la taille de texte du titre (29 par défaut)"))
+        propriete.SetHelpString(_("Saisissez la taille de texte du titre (29 par dÃ©faut)"))
         self.Append(propriete)
         self.SetPropertyEditor("taille_texte_titre", "SpinCtrl")
         
-        propriete = wxpg.BoolProperty(label=_("Afficher la période de facturation"), name="afficher_periode", value=True)
-        propriete.SetHelpString(_("Cochez cette case si vous souhaitez afficher la période de facturation dans le document"))
+        propriete = wxpg.BoolProperty(label=_("Afficher la pÃ©riode de facturation"), name="afficher_periode", value=True)
+        propriete.SetHelpString(_("Cochez cette case si vous souhaitez afficher la pÃ©riode de facturation dans le document"))
         propriete.SetAttribute("UseCheckbox", True)
         self.Append(propriete)
         
-        propriete = wxpg.IntProperty(label=_("Taille de texte de la période"), name="taille_texte_periode", value=8)
-        propriete.SetHelpString(_("Saisissez la taille de texte de la période (8 par défaut)"))
+        propriete = wxpg.IntProperty(label=_("Taille de texte de la pÃ©riode"), name="taille_texte_periode", value=8)
+        propriete.SetHelpString(_("Saisissez la taille de texte de la pÃ©riode (8 par dÃ©faut)"))
         self.Append(propriete)
         self.SetPropertyEditor("taille_texte_periode", "SpinCtrl")
 
-        # Catégorie 
+        # CatÃ©gorie 
         self.Append( wxpg.PropertyCategory(_("Tableau des prestations")) )
 
-        # Affichage condensé ou détaillé
-        propriete = wxpg.EnumProperty(label=_("Affichage des prestations"), name="affichage_prestations", labels=[_("Détaillé"), _("Condensé")], values=[0, 1] , value=0)
-        propriete.SetHelpString(_("Sélectionnez un type d'affichage"))
+        # Affichage condensÃ© ou dÃ©taillÃ©
+        propriete = wxpg.EnumProperty(label=_("Affichage des prestations"), name="affichage_prestations", labels=[_("DÃ©taillÃ©"), _("CondensÃ©")], values=[0, 1] , value=0)
+        propriete.SetHelpString(_("SÃ©lectionnez un type d'affichage"))
         self.Append(propriete)
 
-        # Intitulés des prestations
-        labels = [_("Intitulé original"), _("Intitulé original + état 'Absence injustifiée'"), _("Nom du tarif"), _("Nom de l'activité")]
-        propriete = wxpg.EnumProperty(label=_("Intitulés des prestations"), name="intitules", labels=labels, values=[0, 1, 2, 3] , value=0)
-        propriete.SetHelpString(_("Sélectionnez le type d'intitulé à afficher pour les prestations"))
+        # IntitulÃ©s des prestations
+        labels = [_("IntitulÃ© original"), _("IntitulÃ© original + Ã©tat 'Absence injustifiÃ©e'"), _("Nom du tarif"), _("Nom de l'activitÃ©")]
+        propriete = wxpg.EnumProperty(label=_("IntitulÃ©s des prestations"), name="intitules", labels=labels, values=[0, 1, 2, 3] , value=0)
+        propriete.SetHelpString(_("SÃ©lectionnez le type d'intitulÃ© Ã  afficher pour les prestations"))
         self.Append(propriete)
         
         # Couleur 1
         propriete = wxpg.ColourProperty(label=_("Couleur de fond 1"), name="couleur_fond_1", value=wx.Colour(255, 0, 0) )
-        propriete.SetHelpString(_("Sélectionnez la couleur 1"))
+        propriete.SetHelpString(_("SÃ©lectionnez la couleur 1"))
         self.Append(propriete)
         
         # Couleur 2
         propriete = wxpg.ColourProperty(label=_("Couleur de fond 2"), name="couleur_fond_2", value=wx.Colour(255, 0, 0) )
-        propriete.SetHelpString(_("Sélectionnez la couleur 2"))
+        propriete.SetHelpString(_("SÃ©lectionnez la couleur 2"))
         self.Append(propriete)
         
         # Largeur colonne Date
-        propriete = wxpg.IntProperty(label=_("Largeur de la colonne Date (ou Qté)"), name="largeur_colonne_date", value=50)
-        propriete.SetHelpString(_("Saisissez la largeur de la colonne Date (50 par défaut)"))
+        propriete = wxpg.IntProperty(label=_("Largeur de la colonne Date (ou QtÃ©)"), name="largeur_colonne_date", value=50)
+        propriete.SetHelpString(_("Saisissez la largeur de la colonne Date (50 par dÃ©faut)"))
         self.Append(propriete)
         self.SetPropertyEditor("largeur_colonne_date", "SpinCtrl")
         
         # Largeur colonne Montant HT
         propriete = wxpg.IntProperty(label=_("Largeur de la colonne Montant HT"), name="largeur_colonne_montant_ht", value=50)
-        propriete.SetHelpString(_("Saisissez la largeur de la colonne Montant HT (50 par défaut)"))
+        propriete.SetHelpString(_("Saisissez la largeur de la colonne Montant HT (50 par dÃ©faut)"))
         self.Append(propriete)
         self.SetPropertyEditor("largeur_colonne_montant_ht", "SpinCtrl")
 
         # Largeur colonne Montant TVA
         propriete = wxpg.IntProperty(label=_("Largeur de la colonne Montant TVA"), name="largeur_colonne_montant_tva", value=50)
-        propriete.SetHelpString(_("Saisissez la largeur de la colonne Montant TVA (50 par défaut)"))
+        propriete.SetHelpString(_("Saisissez la largeur de la colonne Montant TVA (50 par dÃ©faut)"))
         self.Append(propriete)
         self.SetPropertyEditor("largeur_colonne_montant_tva", "SpinCtrl")
 
         # Largeur colonne Montant TTC
         propriete = wxpg.IntProperty(label=_("Largeur de la colonne Montant TTC"), name="largeur_colonne_montant_ttc", value=70)
-        propriete.SetHelpString(_("Saisissez la largeur de la colonne Montant TTC (70 par défaut)"))
+        propriete.SetHelpString(_("Saisissez la largeur de la colonne Montant TTC (70 par dÃ©faut)"))
         self.Append(propriete)
         self.SetPropertyEditor("largeur_colonne_montant_ttc", "SpinCtrl")
         
         # Taille de texte du nom de l'individu
         propriete = wxpg.IntProperty(label=_("Taille de texte de l'individu"), name="taille_texte_individu", value=9)
-        propriete.SetHelpString(_("Saisissez la taille de texte de l'individu (9 par défaut)"))
+        propriete.SetHelpString(_("Saisissez la taille de texte de l'individu (9 par dÃ©faut)"))
         self.Append(propriete)
         self.SetPropertyEditor("taille_texte_individu", "SpinCtrl")
 
-        # Taille de texte du nom de l'activité
-        propriete = wxpg.IntProperty(label=_("Taille de texte de l'activité"), name="taille_texte_activite", value=6)
-        propriete.SetHelpString(_("Saisissez la taille de texte de l'activité (6 par défaut)"))
+        # Taille de texte du nom de l'activitÃ©
+        propriete = wxpg.IntProperty(label=_("Taille de texte de l'activitÃ©"), name="taille_texte_activite", value=6)
+        propriete.SetHelpString(_("Saisissez la taille de texte de l'activitÃ© (6 par dÃ©faut)"))
         self.Append(propriete)
         self.SetPropertyEditor("taille_texte_activite", "SpinCtrl")
 
         # Taille de texte des noms de colonnes
         propriete = wxpg.IntProperty(label=_("Taille de texte des noms de colonnes"), name="taille_texte_noms_colonnes", value=5)
-        propriete.SetHelpString(_("Saisissez la taille de texte des noms de colonnes (5 par défaut)"))
+        propriete.SetHelpString(_("Saisissez la taille de texte des noms de colonnes (5 par dÃ©faut)"))
         self.Append(propriete)
         self.SetPropertyEditor("taille_texte_noms_colonnes", "SpinCtrl")
 
         # Taille de texte des prestations
         propriete = wxpg.IntProperty(label=_("Taille de texte de des prestations"), name="taille_texte_prestation", value=7)
-        propriete.SetHelpString(_("Saisissez la taille de texte des prestations (7 par défaut)"))
+        propriete.SetHelpString(_("Saisissez la taille de texte des prestations (7 par dÃ©faut)"))
         self.Append(propriete)
         self.SetPropertyEditor("taille_texte_prestation", "SpinCtrl")
         
-        # Catégorie 
+        # CatÃ©gorie 
         self.Append( wxpg.PropertyCategory(_("Autres textes")) )
 
         propriete = wxpg.LongStringProperty(label=_("Texte d'introduction"), name="texte_introduction", value=u"")
-        propriete.SetHelpString(_("Saisissez un texte d'introduction (Aucun par défaut)"))
+        propriete.SetHelpString(_("Saisissez un texte d'introduction (Aucun par dÃ©faut)"))
         self.Append(propriete)
 
         propriete = wxpg.IntProperty(label=_("Taille de texte d'introduction"), name="taille_texte_introduction", value=9)
-        propriete.SetHelpString(_("Saisissez la taille de texte d'introduction (9 par défaut)"))
+        propriete.SetHelpString(_("Saisissez la taille de texte d'introduction (9 par dÃ©faut)"))
         self.Append(propriete)
         self.SetPropertyEditor("taille_texte_introduction", "SpinCtrl")
 
         propriete = wxpg.LongStringProperty(label=_("Texte de conclusion"), name="texte_conclusion", value=u"")
-        propriete.SetHelpString(_("Saisissez un texte de conclusion (Aucun par défaut)"))
+        propriete.SetHelpString(_("Saisissez un texte de conclusion (Aucun par dÃ©faut)"))
         self.Append(propriete)
 
         propriete = wxpg.IntProperty(label=_("Taille de texte de conclusion"), name="taille_texte_conclusion", value=9)
-        propriete.SetHelpString(_("Saisissez la taille de texte de conclusion (9 par défaut)"))
+        propriete.SetHelpString(_("Saisissez la taille de texte de conclusion (9 par dÃ©faut)"))
         self.Append(propriete)
         self.SetPropertyEditor("taille_texte_conclusion", "SpinCtrl")
         
     def Importation(self):
-        """ Importation des valeurs dans le contrôle """
-        # Récupération des noms et valeurs par défaut du contrôle
+        """ Importation des valeurs dans le contrÃ´le """
+        # RÃ©cupÃ©ration des noms et valeurs par dÃ©faut du contrÃ´le
         dictValeurs = copy.deepcopy(self.GetPropertyValues())
 
-        # Recherche les paramètres mémorisés
+        # Recherche les paramÃ¨tres mÃ©morisÃ©s
         dictParametres = UTILS_Parametres.ParametresCategorie(mode="get",
                                                               categorie="impression_facture",
                                                               dictParametres=dictValeurs)
-        # Envoie les paramètres dans le contrôle
+        # Envoie les paramÃ¨tres dans le contrÃ´le
         for nom, valeur in dictParametres.items() :
             propriete = self.GetPropertyByName(nom)
             # propriete
             propriete.SetValue(valeur)
     
     def Sauvegarde(self):
-        """ Mémorisation des valeurs du contrôle """
-        # Récupération des noms et valeurs par défaut du contrôle
+        """ MÃ©morisation des valeurs du contrÃ´le """
+        # RÃ©cupÃ©ration des noms et valeurs par dÃ©faut du contrÃ´le
         dictValeurs = copy.deepcopy(self.GetPropertyValues())
         # Sauvegarde des valeurs
         UTILS_Parametres.ParametresCategorie(mode="set", categorie="impression_facture", dictParametres=dictValeurs)

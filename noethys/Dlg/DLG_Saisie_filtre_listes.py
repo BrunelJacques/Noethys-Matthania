@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #-----------------------------------------------------------
 # Application :    Noethys branche Matthania
 # Site internet :  www.noethys.com
@@ -29,9 +29,9 @@ class CTRL_Page_texte(wx.Panel):
         wx.Panel.__init__(self, parent, id=-1, style=wx.TAB_TRAVERSAL)
         self.parent = parent
         self.code = None
-        self.radio_egal = wx.RadioButton(self, -1, _("Est égal à"), style=wx.RB_GROUP)
+        self.radio_egal = wx.RadioButton(self, -1, _("Est Ã©gal Ã "), style=wx.RB_GROUP)
         self.ctrl_egal = wx.TextCtrl(self, -1, "", size=(200, -1))
-        self.radio_different = wx.RadioButton(self, -1, _("Est différent de"))
+        self.radio_different = wx.RadioButton(self, -1, _("Est diffÃ©rent de"))
         self.ctrl_different = wx.TextCtrl(self, -1, "", size=(200, -1))
         self.radio_contient = wx.RadioButton(self, -1, _("Contient"))
         self.ctrl_contient = wx.TextCtrl(self, -1, "", size=(200, -1))
@@ -59,13 +59,13 @@ class CTRL_Page_texte(wx.Panel):
         self.Bind(wx.EVT_RADIOBUTTON, self.OnRadio, self.radio_pasvide)
         self.Bind(wx.EVT_RADIOBUTTON, self.OnRadio, self.radio_dans)
         self.Bind(wx.EVT_BUTTON, self.OnParmi, self.btn_dans)
-        self.btn_dans.SetToolTip(_("Composition d'une série par cases à cocher"))
-        self.ctrl_dans.SetToolTip(_("Séparez les valeurs de la série par ';'\nVous pouvez gérer la série des possibles par le bouton '...'"))
+        self.btn_dans.SetToolTip(_("Composition d'une sÃ©rie par cases Ã  cocher"))
+        self.ctrl_dans.SetToolTip(_("SÃ©parez les valeurs de la sÃ©rie par ';'\nVous pouvez gÃ©rer la sÃ©rie des possibles par le bouton '...'"))
 
         self.Bind(wx.EVT_RADIOBUTTON, self.OnRadio, self.radio_nondans)
         self.Bind(wx.EVT_BUTTON, self.OnNonParmi, self.btn_nondans)
-        self.btn_nondans.SetToolTip(_("Composition d'une série par cases à cocher"))
-        self.ctrl_nondans.SetToolTip(_("Séparez les valeurs de la série par ';'\nVous pouvez gérer la série des possibles par le bouton '...'"))
+        self.btn_nondans.SetToolTip(_("Composition d'une sÃ©rie par cases Ã  cocher"))
+        self.ctrl_nondans.SetToolTip(_("SÃ©parez les valeurs de la sÃ©rie par ';'\nVous pouvez gÃ©rer la sÃ©rie des possibles par le bouton '...'"))
 
         self.OnRadio(None) 
         
@@ -213,7 +213,7 @@ class CTRL_Page_texte(wx.Panel):
         return True
 
     def Reinit(self):
-        # self.code est le nom de la colonne à filtrer
+        # self.code est le nom de la colonne Ã  filtrer
         self.radio_egal.SetValue(True)
         self.ctrl_egal.SetValue("")
         self.ctrl_different.SetValue("")
@@ -265,17 +265,17 @@ class CTRL_Page_bool(wx.Panel):
 class CTRL_Page_entier(wx.Panel):
     def __init__(self, parent):
         wx.Panel.__init__(self, parent, id=-1, style=wx.TAB_TRAVERSAL) 
-        self.radio_egal = wx.RadioButton(self, -1, _("Est égal à"), style=wx.RB_GROUP)
+        self.radio_egal = wx.RadioButton(self, -1, _("Est Ã©gal Ã "), style=wx.RB_GROUP)
         self.ctrl_egal = wx.SpinCtrl(self, -1, "", min=0, max=999999)
-        self.radio_different = wx.RadioButton(self, -1, _("Est différent de"))
+        self.radio_different = wx.RadioButton(self, -1, _("Est diffÃ©rent de"))
         self.ctrl_different = wx.SpinCtrl(self, -1, "", min=0, max=999999)
-        self.radio_sup = wx.RadioButton(self, -1, _("Est supérieur à"))
+        self.radio_sup = wx.RadioButton(self, -1, _("Est supÃ©rieur Ã "))
         self.ctrl_sup = wx.SpinCtrl(self, -1, "", min=0, max=999999)
-        self.radio_supegal = wx.RadioButton(self, -1, _("Est supérieur ou égal à"))
+        self.radio_supegal = wx.RadioButton(self, -1, _("Est supÃ©rieur ou Ã©gal Ã "))
         self.ctrl_supegal = wx.SpinCtrl(self, -1, "", min=0, max=999999)
-        self.radio_inf = wx.RadioButton(self, -1, _("Est inférieur à"))
+        self.radio_inf = wx.RadioButton(self, -1, _("Est infÃ©rieur Ã "))
         self.ctrl_inf = wx.SpinCtrl(self, -1, "", min=0, max=999999)
-        self.radio_infegal = wx.RadioButton(self, -1, _("Est inférieur ou égal à"))
+        self.radio_infegal = wx.RadioButton(self, -1, _("Est infÃ©rieur ou Ã©gal Ã "))
         self.ctrl_infegal = wx.SpinCtrl(self, -1, "", min=0, max=999999)
         self.radio_compris = wx.RadioButton(self, -1, _("Est compris entre"))
         self.ctrl_min = wx.SpinCtrl(self, -1, "", min=0, max=999999)
@@ -435,17 +435,17 @@ class CTRL_Page_entier(wx.Panel):
 class CTRL_Page_montant(wx.Panel):
     def __init__(self, parent):
         wx.Panel.__init__(self, parent, id=-1, style=wx.TAB_TRAVERSAL) 
-        self.radio_egal = wx.RadioButton(self, -1, _("Est égal à"), style=wx.RB_GROUP)
+        self.radio_egal = wx.RadioButton(self, -1, _("Est Ã©gal Ã "), style=wx.RB_GROUP)
         self.ctrl_egal = CTRL_Saisie_euros.CTRL(self)
-        self.radio_different = wx.RadioButton(self, -1, _("Est différent de"))
+        self.radio_different = wx.RadioButton(self, -1, _("Est diffÃ©rent de"))
         self.ctrl_different = CTRL_Saisie_euros.CTRL(self)
-        self.radio_sup = wx.RadioButton(self, -1, _("Est supérieur à"))
+        self.radio_sup = wx.RadioButton(self, -1, _("Est supÃ©rieur Ã "))
         self.ctrl_sup = CTRL_Saisie_euros.CTRL(self)
-        self.radio_supegal = wx.RadioButton(self, -1, _("Est supérieur ou égal à"))
+        self.radio_supegal = wx.RadioButton(self, -1, _("Est supÃ©rieur ou Ã©gal Ã "))
         self.ctrl_supegal = CTRL_Saisie_euros.CTRL(self)
-        self.radio_inf = wx.RadioButton(self, -1, _("Est inférieur à"))
+        self.radio_inf = wx.RadioButton(self, -1, _("Est infÃ©rieur Ã "))
         self.ctrl_inf = CTRL_Saisie_euros.CTRL(self)
-        self.radio_infegal = wx.RadioButton(self, -1, _("Est inférieur ou égal à"))
+        self.radio_infegal = wx.RadioButton(self, -1, _("Est infÃ©rieur ou Ã©gal Ã "))
         self.ctrl_infegal = CTRL_Saisie_euros.CTRL(self)
         self.radio_compris = wx.RadioButton(self, -1, _("Est compris entre"))
         self.ctrl_min = CTRL_Saisie_euros.CTRL(self)
@@ -607,17 +607,17 @@ class CTRL_Page_date(wx.Panel):
     def __init__(self, parent, heure=False):
         wx.Panel.__init__(self, parent, id=-1, style=wx.TAB_TRAVERSAL)
         self.heure = heure
-        self.radio_egal = wx.RadioButton(self, -1, _("Est égal à"), style=wx.RB_GROUP)
+        self.radio_egal = wx.RadioButton(self, -1, _("Est Ã©gal Ã "), style=wx.RB_GROUP)
         self.ctrl_egal = CTRL_Saisie_date.Date2(self, heure=heure)
-        self.radio_different = wx.RadioButton(self, -1, _("Est différent de"))
+        self.radio_different = wx.RadioButton(self, -1, _("Est diffÃ©rent de"))
         self.ctrl_different = CTRL_Saisie_date.Date2(self, heure=heure)
-        self.radio_sup = wx.RadioButton(self, -1, _("Est supérieur à"))
+        self.radio_sup = wx.RadioButton(self, -1, _("Est supÃ©rieur Ã "))
         self.ctrl_sup = CTRL_Saisie_date.Date2(self, heure=heure)
-        self.radio_supegal = wx.RadioButton(self, -1, _("Est supérieur ou égal à"))
+        self.radio_supegal = wx.RadioButton(self, -1, _("Est supÃ©rieur ou Ã©gal Ã "))
         self.ctrl_supegal = CTRL_Saisie_date.Date2(self, heure=heure)
-        self.radio_inf = wx.RadioButton(self, -1, _("Est inférieur à"))
+        self.radio_inf = wx.RadioButton(self, -1, _("Est infÃ©rieur Ã "))
         self.ctrl_inf = CTRL_Saisie_date.Date2(self, heure=heure)
-        self.radio_infegal = wx.RadioButton(self, -1, _("Est inférieur ou égal à"))
+        self.radio_infegal = wx.RadioButton(self, -1, _("Est infÃ©rieur ou Ã©gal Ã "))
         self.ctrl_infegal = CTRL_Saisie_date.Date2(self, heure=heure)
         self.radio_compris = wx.RadioButton(self, -1, _("Est compris entre"))
         self.ctrl_min = CTRL_Saisie_date.Date2(self, heure=heure)
@@ -772,19 +772,19 @@ class CTRL_Page_inscrits(wx.Panel):
     def __init__(self, parent):
         wx.Panel.__init__(self, parent, id=-1, style=wx.TAB_TRAVERSAL) 
 
-        # Activités
-        self.label_intro = wx.StaticText(self, -1, _("Uniquement les individus inscrits aux activités suivantes :"))
+        # ActivitÃ©s
+        self.label_intro = wx.StaticText(self, -1, _("Uniquement les individus inscrits aux activitÃ©s suivantes :"))
         self.ctrl_activites = CTRL_Selection_activites_groupes.CTRL(self, modeGroupes=True)
 
-        # Présents
-        self.check_presents = wx.CheckBox(self, -1, _("Et présents du"))
+        # PrÃ©sents
+        self.check_presents = wx.CheckBox(self, -1, _("Et prÃ©sents du"))
         self.ctrl_date_debut = CTRL_Saisie_date.Date2(self)
         self.label_au = wx.StaticText(self, -1, _("au"))
         self.ctrl_date_fin = CTRL_Saisie_date.Date2(self)
 
-        self.check_presents.SetToolTip(wx.ToolTip(_("Cochez cette case pour saisir une période de présence")))
-        self.ctrl_date_debut.SetToolTip(wx.ToolTip(_("Saisissez ici la date de début de période")))
-        self.ctrl_date_fin.SetToolTip(wx.ToolTip(_("Saisissez ici la date de fin de période")))
+        self.check_presents.SetToolTip(wx.ToolTip(_("Cochez cette case pour saisir une pÃ©riode de prÃ©sence")))
+        self.ctrl_date_debut.SetToolTip(wx.ToolTip(_("Saisissez ici la date de dÃ©but de pÃ©riode")))
+        self.ctrl_date_fin.SetToolTip(wx.ToolTip(_("Saisissez ici la date de fin de pÃ©riode")))
 
         # Date d'inscription
         self.check_inscription = wx.CheckBox(self, -1, _("Et inscrits entre le"))
@@ -792,17 +792,17 @@ class CTRL_Page_inscrits(wx.Panel):
         self.label_au_inscription = wx.StaticText(self, -1, _(" et le"))
         self.ctrl_date_fin_inscription = CTRL_Saisie_date.Date2(self)
 
-        self.check_inscription.SetToolTip(wx.ToolTip(_("Cochez cette case pour sélectionner les individus suivant leur date d'inscription à l'activité")))
-        self.ctrl_date_debut_inscription.SetToolTip(wx.ToolTip(_("Saisissez ici la date de début d'inscription")))
+        self.check_inscription.SetToolTip(wx.ToolTip(_("Cochez cette case pour sÃ©lectionner les individus suivant leur date d'inscription Ã  l'activitÃ©")))
+        self.ctrl_date_debut_inscription.SetToolTip(wx.ToolTip(_("Saisissez ici la date de dÃ©but d'inscription")))
         self.ctrl_date_fin_inscription.SetToolTip(wx.ToolTip(_("Saisissez ici la date de fin d'inscription")))
 
         # Date de naissance
-        self.check_naissance = wx.CheckBox(self, -1, _("Et nés entre le"))
+        self.check_naissance = wx.CheckBox(self, -1, _("Et nÃ©s entre le"))
         self.ctrl_date_debut_naissance = CTRL_Saisie_date.Date2(self)
         self.label_au_naissance = wx.StaticText(self, -1, _(" et le"))
         self.ctrl_date_fin_naissance = CTRL_Saisie_date.Date2(self)
 
-        self.check_naissance.SetToolTip(wx.ToolTip(_("Cochez cette case pour sélectionner les individus suivant leur date de naissance")))
+        self.check_naissance.SetToolTip(wx.ToolTip(_("Cochez cette case pour sÃ©lectionner les individus suivant leur date de naissance")))
         self.ctrl_date_debut_naissance.SetToolTip(wx.ToolTip(_("Saisissez ici une date minimale")))
         self.ctrl_date_fin_naissance.SetToolTip(wx.ToolTip(_("Saisissez ici la date maximale")))
 
@@ -926,22 +926,22 @@ class CTRL_Page_inscrits(wx.Panel):
         if self.ctrl_activites.Validation() == False :
             return False
         
-        # Les présents
+        # Les prÃ©sents
         if self.check_presents.GetValue() == True :
             if self.ctrl_date_debut.GetDate() == None or self.ctrl_date_debut.Validation() == False :
-                dlg = wx.MessageDialog(self, _("Vous n'avez saisi aucune date de début de période !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
+                dlg = wx.MessageDialog(self, _("Vous n'avez saisi aucune date de dÃ©but de pÃ©riode !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
                 dlg.ShowModal()
                 dlg.Destroy()
                 return False
             
             if self.ctrl_date_fin.GetDate() == None or self.ctrl_date_fin.Validation() == False :
-                dlg = wx.MessageDialog(self, _("Vous n'avez saisi aucune date de fin de période !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
+                dlg = wx.MessageDialog(self, _("Vous n'avez saisi aucune date de fin de pÃ©riode !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
                 dlg.ShowModal()
                 dlg.Destroy()
                 return False
 
             if self.ctrl_date_debut.GetDate() > self.ctrl_date_fin.GetDate() :
-                dlg = wx.MessageDialog(self, _("La date de début est supérieure à la date de fin !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
+                dlg = wx.MessageDialog(self, _("La date de dÃ©but est supÃ©rieure Ã  la date de fin !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
                 dlg.ShowModal()
                 dlg.Destroy()
                 return False
@@ -949,7 +949,7 @@ class CTRL_Page_inscrits(wx.Panel):
         # Date d'inscription
         if self.check_inscription.GetValue() == True:
             if self.ctrl_date_debut_inscription.GetDate() == None or self.ctrl_date_debut_inscription.Validation() == False:
-                dlg = wx.MessageDialog(self, _("Vous n'avez saisi aucune date de début d'inscription !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
+                dlg = wx.MessageDialog(self, _("Vous n'avez saisi aucune date de dÃ©but d'inscription !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
                 dlg.ShowModal()
                 dlg.Destroy()
                 return False
@@ -961,7 +961,7 @@ class CTRL_Page_inscrits(wx.Panel):
                 return False
 
             if self.ctrl_date_debut_inscription.GetDate() > self.ctrl_date_fin_inscription.GetDate():
-                dlg = wx.MessageDialog(self, _("La date de début est supérieure à la date de fin d'inscription!"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
+                dlg = wx.MessageDialog(self, _("La date de dÃ©but est supÃ©rieure Ã  la date de fin d'inscription!"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
                 dlg.ShowModal()
                 dlg.Destroy()
                 return False
@@ -981,7 +981,7 @@ class CTRL_Page_inscrits(wx.Panel):
                 return False
 
             if self.ctrl_date_debut_naissance.GetDate() > self.ctrl_date_fin_naissance.GetDate():
-                dlg = wx.MessageDialog(self, _("La date de minimale est supérieure à la date maximale de naissance!"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
+                dlg = wx.MessageDialog(self, _("La date de minimale est supÃ©rieure Ã  la date maximale de naissance!"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
                 dlg.ShowModal()
                 dlg.Destroy()
                 return False
@@ -1055,7 +1055,7 @@ class CTRL_Page_cotisations(wx.Panel):
         wx.Panel.__init__(self, parent, id=-1, style=wx.TAB_TRAVERSAL)
 
         # Cotisations
-        self.check_cotisations = wx.CheckBox(self, -1, _("Uniquement si au moins une des cotisations cochées est à jour :"))
+        self.check_cotisations = wx.CheckBox(self, -1, _("Uniquement si au moins une des cotisations cochÃ©es est Ã  jour :"))
         self.ctrl_cotisations = CTRL_Cotisations(self)
         self.ctrl_cotisations.SetMinSize((150, 50))
 
@@ -1122,7 +1122,7 @@ class CTRL_Page_vide(wx.Panel):
         return None
 
     def Validation(self):
-        dlg = wx.MessageDialog(self, _("Vous n'avez sélectionné aucun champ à filtrer !"), _("Erreur"), wx.OK | wx.ICON_EXCLAMATION)
+        dlg = wx.MessageDialog(self, _("Vous n'avez sÃ©lectionnÃ© aucun champ Ã  filtrer !"), _("Erreur"), wx.OK | wx.ICON_EXCLAMATION)
         dlg.ShowModal()
         dlg.Destroy()
         return False
@@ -1194,7 +1194,7 @@ class CTRL_Page(wx.Panel):
         elif typeDonnee == "cotisations" :
             self.ctrl_contenu = CTRL_Page_cotisations(self)
         else :
-            self.ctrl_contenu = CTRL_Page_vide(self, texte=_("Veuillez sélectionner un champ disponible dans la liste !"))
+            self.ctrl_contenu = CTRL_Page_vide(self, texte=_("Veuillez sÃ©lectionner un champ disponible dans la liste !"))
 
         grid_sizer = wx.FlexGridSizer(rows=2, cols=1, vgap=5, hgap=5)
         grid_sizer.Add(self.ctrl_titre, 1, wx.ALL|wx.EXPAND, 5)
@@ -1238,7 +1238,7 @@ class CTRL_Filtres_archive(wx.Treebook):
         from Utils import UTILS_Linux
         UTILS_Linux.AdaptePolice(self)
 
-        # Création de l'ImageList
+        # CrÃ©ation de l'ImageList
         liste_images = [
             ("colonnes", "Tableaux.png"),
             ("texte", "Texte_ligne.png"),
@@ -1267,12 +1267,12 @@ class CTRL_Filtres_archive(wx.Treebook):
         # Remplissage
         index = 0
         
-        # Création de la page COLONNES
-        panel = CTRL_Page_vide(self, texte=_("Veuillez sélectionner un champ dans la liste !"))
+        # CrÃ©ation de la page COLONNES
+        panel = CTRL_Page_vide(self, texte=_("Veuillez sÃ©lectionner un champ dans la liste !"))
         self.AddPage(panel, _("Champs disponibles"), imageId=self.dictImages["colonnes"]["ID"])
         index += 1
         
-        # Création des pages CHAMPS
+        # CrÃ©ation des pages CHAMPS
         if self.ctrl_listview != None :
             for colonne in self.ctrl_listview.listeColonnes :
                 code = colonne.valueGetter
@@ -1286,8 +1286,8 @@ class CTRL_Filtres_archive(wx.Treebook):
 ##        for type in self.listeTypes :
 ##            if len(self.dictQuestions[type]) > 0 :
 ##                
-##                # Création de la page TYPE (famille ou individu)
-##                panel = CTRL_Page_vide(self, texte=_("Veuillez sélectionner une question dans la liste !"))
+##                # CrÃ©ation de la page TYPE (famille ou individu)
+##                panel = CTRL_Page_vide(self, texte=_("Veuillez sÃ©lectionner une question dans la liste !"))
 ##                if type == "famille" :
 ##                    label = _("Questions familiales")
 ##                else :
@@ -1296,7 +1296,7 @@ class CTRL_Filtres_archive(wx.Treebook):
 ##                indexType = int(index)
 ##                index += 1
 ##                
-##                # Création des pages QUESTIONS
+##                # CrÃ©ation des pages QUESTIONS
 ##                for dictQuestion in self.dictQuestions[type] :
 ##                    IDquestion = dictQuestion["IDquestion"]
 ##                    titre = dictQuestion["label"]
@@ -1390,15 +1390,15 @@ class Dialog_archive(wx.Dialog):
         UTILS_Aide.Aide("")
 
     def OnBoutonOk(self, event):
-        # Vérification des données saisies
+        # VÃ©rification des donnÃ©es saisies
         if self.ctrl_filtres.Validation() == False :
             return
         
-        # Fermeture de la fenêtre
+        # Fermeture de la fenÃªtre
         self.EndModal(wx.ID_OK)
     
     def GetValeur(self):
-        # Récupération des valeurs
+        # RÃ©cupÃ©ration des valeurs
         return self.ctrl_filtres.GetValeur() 
     
     def SetValeur(self, choix="", criteres=""):
@@ -1428,7 +1428,7 @@ class CTRL_Champs(wx.TreeCtrl):
         from Utils import UTILS_Linux
         UTILS_Linux.AdaptePolice(self)
                 
-        # Création de l'ImageList
+        # CrÃ©ation de l'ImageList
         il = wx.ImageList(16, 16)
         self.dictImages = {}
         
@@ -1447,12 +1447,12 @@ class CTRL_Champs(wx.TreeCtrl):
             self.dictImages[typeDonnee] = self.il.Add(wx.Bitmap(Chemins.GetStaticPath("Images/32x32/%s" % image), wx.BITMAP_TYPE_ANY))
         self.AssignImageList(self.il)
 
-        # Création de la racine
+        # CrÃ©ation de la racine
         self.root = self.AddRoot("Racine")
 
-        # Récupération des champs disponibles
+        # RÃ©cupÃ©ration des champs disponibles
         self.listeCategories = [
-            ("speciaux", _("Filtres spéciaux")),
+            ("speciaux", _("Filtres spÃ©ciaux")),
             ("colonnes", _("Filtres de colonnes")),
             ]
             
@@ -1460,9 +1460,9 @@ class CTRL_Champs(wx.TreeCtrl):
         for codeCategorie, labelCategorie in self.listeCategories :
             self.dictChamps[codeCategorie] = []
         
-        # -------- Champs spéciaux -----------
+        # -------- Champs spÃ©ciaux -----------
         
-        # Champ Inscrits/Présents
+        # Champ Inscrits/PrÃ©sents
         code = None
         if self.ctrl_listview != None :
             for colonne in self.ctrl_listview.listeColonnes :
@@ -1473,7 +1473,7 @@ class CTRL_Champs(wx.TreeCtrl):
                     code = "individu"
                     break
         if code != None :
-            titre = _("Inscrits/Présents")
+            titre = _("Inscrits/PrÃ©sents")
             self.dictChamps["speciaux"].append({"code" : code, "typeDonnee" : "inscrits", "titre" : titre})
 
         # Champ Cotisations
@@ -1509,12 +1509,12 @@ class CTRL_Champs(wx.TreeCtrl):
         for codeCategorie, labelCategorie in self.listeCategories :
             if len(self.dictChamps[codeCategorie]) > 0 :
                 
-                # Création de la branche Catégorie
+                # CrÃ©ation de la branche CatÃ©gorie
                 categorie = self.AppendItem(self.root, labelCategorie)
                 self.SetItemImage(categorie, self.dictImages["categorie"], which=wx.TreeItemIcon_Normal)
                 self.SetItemBold(categorie, True)
                 
-                # Création des branches champs
+                # CrÃ©ation des branches champs
                 for dictChamp in self.dictChamps[codeCategorie] :
                     item = self.AppendItem(categorie, dictChamp["titre"])
                     self.SetItemData(item, dictChamp)
@@ -1562,7 +1562,7 @@ class CTRL_Champs_archive(wx.ListBox):
         self.listeChamps = []
         self.listeLabels = []
 
-        # Champs spéciaux
+        # Champs spÃ©ciaux
         code = ""
         if self.ctrl_listview != None :
             for colonne in self.ctrl_listview.listeColonnes :
@@ -1574,7 +1574,7 @@ class CTRL_Champs_archive(wx.ListBox):
                     break
 
         if code != None :
-            titre = _("Inscrits/Présents")
+            titre = _("Inscrits/PrÃ©sents")
             self.listeChamps.append({"code" : code, "typeDonnee" : "inscrits", "titre" : titre})
             self.listeLabels.append(titre)
 
@@ -1615,7 +1615,7 @@ class CTRL_Filtres(wx.Panel):
         
         self.listeTypesDonnees = ["vide", "texte", "bool", "entier", "montant", "date", "inscrits"]
         
-        # Création des pages
+        # CrÃ©ation des pages
         sizer = wx.BoxSizer(wx.VERTICAL)
         self.listePages = []
         for typeDonnee in self.listeTypesDonnees :
@@ -1722,11 +1722,11 @@ class Dialog(wx.Dialog):
         UTILS_Aide.Aide("")
 
     def OnBoutonOk(self, event):
-        # Vérification des données saisies
+        # VÃ©rification des donnÃ©es saisies
         if self.ctrl_filtres.Validation() == False :
             return
         
-        # Fermeture de la fenêtre
+        # Fermeture de la fenÃªtre
         self.EndModal(wx.ID_OK)
     
     def OnChoixChamp(self, event):
@@ -1742,7 +1742,7 @@ class Dialog(wx.Dialog):
         self.ctrl_filtres.SetSelection(code=code, typeDonnee=typeDonnee, titre=titre)
         
     def GetValeur(self):
-        # Récupération des valeurs
+        # RÃ©cupÃ©ration des valeurs
         return self.ctrl_filtres.GetValeur() 
     
     def SetValeur(self, choix="", criteres=""):

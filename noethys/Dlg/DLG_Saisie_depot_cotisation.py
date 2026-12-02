@@ -1,7 +1,7 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
-# Application :    Noethys, gestion multi-activités
+# Application :    Noethys, gestion multi-activitÃ©s
 # Site internet :  www.noethys.com
 # Auteur:           Ivan LUCAS
 # Copyright:       (c) 2010-11 Ivan LUCAS
@@ -113,18 +113,18 @@ class Track(object):
         else:
             self.typeStr = _("Cotisation individuelle")
         
-        # Validité
+        # ValiditÃ©
         dateDuJour = datetime.date.today() 
         if dateDuJour >= self.date_debut and dateDuJour <= self.date_fin :
             self.valide = True
         else:
             self.valide = False
         
-        # Dépôt
+        # DÃ©pÃ´t
         if self.IDdepot_cotisation == None :
-            self.depotStr = _("Non déposée")
+            self.depotStr = _("Non dÃ©posÃ©e")
         else:
-            self.depotStr = _("Dépôt n°%d") % self.IDdepot_cotisation
+            self.depotStr = _("DÃ©pÃ´t nÂ°%d") % self.IDdepot_cotisation
         
         # Etat
         if self.IDdepot_cotisation == None or self.IDdepot_cotisation == 0 :
@@ -142,7 +142,7 @@ class Dialog(wx.Dialog):
         self.parent = parent
         self.IDdepot_cotisation = IDdepot_cotisation
 
-        # Importation des activités
+        # Importation des activitÃ©s
         DB = GestionDB.DB()
         req = """SELECT IDactivite, nom, abrege
         FROM activites
@@ -155,11 +155,11 @@ class Dialog(wx.Dialog):
             dictTemp = {"IDactivite":IDactivite, "nom":nom, "abrege":abrege}
             self.dictActivites[IDactivite] = dictTemp
 
-        # Paramètres
-        self.stbParams = wx.StaticBox(self, -1, _("Paramètres"))
-        self.label_nom = wx.StaticText(self.stbParams, -1, _("Nom du dépôt :"))
+        # ParamÃ¨tres
+        self.stbParams = wx.StaticBox(self, -1, _("ParamÃ¨tres"))
+        self.label_nom = wx.StaticText(self.stbParams, -1, _("Nom du dÃ©pÃ´t :"))
         self.ctrl_nom = wx.TextCtrl(self.stbParams, -1, "", size=(300, -1))
-        self.label_date = wx.StaticText(self.stbParams, -1, _("Date du dépôt :"))
+        self.label_date = wx.StaticText(self.stbParams, -1, _("Date du dÃ©pÃ´t :"))
         self.ctrl_date = CTRL_Saisie_date.Date2(self.stbParams)
         self.label_verrouillage = wx.StaticText(self.stbParams, -1, _("Verrouillage :"))
         self.ctrl_verrouillage = wx.CheckBox(self.stbParams, -1, "")
@@ -189,14 +189,14 @@ class Dialog(wx.Dialog):
         
         # Importation lors d'une modification
         if self.IDdepot_cotisation != None :
-            self.SetTitle(_("Modification d'un dépôt de cotisations"))
+            self.SetTitle(_("Modification d'un dÃ©pÃ´t de cotisations"))
             self.Importation() 
             self.OnCheckVerrouillage(None)
         else:
-            self.SetTitle(_("Saisie d'un dépôt de cotisations"))
+            self.SetTitle(_("Saisie d'un dÃ©pÃ´t de cotisations"))
             self.ctrl_date.SetDate(datetime.date.today())
         
-        # Importation des règlements
+        # Importation des rÃ¨glements
         self.tracks = self.GetTracks()
         self.ctrl_cotisations.MAJ(tracks=self.tracks, labelParametres=self.GetLabelParametres()) 
         self.MAJinfos() 
@@ -204,11 +204,11 @@ class Dialog(wx.Dialog):
 
     def __set_properties(self):
         self.ctrl_nom.SetToolTip(wx.ToolTip(_("Saisissez ici un nom")))
-        self.ctrl_date.SetToolTip(wx.ToolTip(_("Saisissez la date de dépôt")))
-        self.bouton_imprimer.SetToolTip(wx.ToolTip(_("Cliquez ici pour imprimer la liste des cotisations du dépôt")))
-        self.ctrl_verrouillage.SetToolTip(wx.ToolTip(_("Cochez cette case si le dépôt doit être verrouillé. Dans ce cas, il devient impossible de modifier la liste des cotisations qui le contient !")))
+        self.ctrl_date.SetToolTip(wx.ToolTip(_("Saisissez la date de dÃ©pÃ´t")))
+        self.bouton_imprimer.SetToolTip(wx.ToolTip(_("Cliquez ici pour imprimer la liste des cotisations du dÃ©pÃ´t")))
+        self.ctrl_verrouillage.SetToolTip(wx.ToolTip(_("Cochez cette case si le dÃ©pÃ´t doit Ãªtre verrouillÃ©. Dans ce cas, il devient impossible de modifier la liste des cotisations qui le contient !")))
         self.ctrl_observations.SetToolTip(wx.ToolTip(_("[Optionnel] Saisissez des commentaires")))
-        self.bouton_ajouter.SetToolTip(wx.ToolTip(_("Cliquez ici pour ajouter ou retirer des cotisations de ce dépôt")))
+        self.bouton_ajouter.SetToolTip(wx.ToolTip(_("Cliquez ici pour ajouter ou retirer des cotisations de ce dÃ©pÃ´t")))
         self.bouton_aide.SetToolTip(wx.ToolTip(_("Cliquez ici obtenir de l'aide")))
         self.bouton_ok.SetToolTip(wx.ToolTip(_("Cliquez ici pour valider")))
         self.bouton_annuler.SetToolTip(wx.ToolTip(_("Cliquez ici pour annuler")))
@@ -273,7 +273,7 @@ class Dialog(wx.Dialog):
         self.CenterOnScreen() 
 
     def GetTracks(self):
-        """ Récupération des données """
+        """ RÃ©cupÃ©ration des donnÃ©es """
         self.titulaires = UTILS_Titulaires.GetTitulaires() 
         if self.IDdepot_cotisation == None : 
             IDdepot_cotisation = 0
@@ -308,7 +308,7 @@ class Dialog(wx.Dialog):
 
 
     def Importation(self):
-        """ Importation des données """
+        """ Importation des donnÃ©es """
         DB = GestionDB.DB()
         req = """SELECT IDdepot_cotisation, date, nom, verrouillage, observations
         FROM depots_cotisations
@@ -349,11 +349,11 @@ class Dialog(wx.Dialog):
         UTILS_Aide.Aide("Gestiondesdptsdecotisations")
 
     def OnBoutonOk(self, event): 
-        # Sauvegarde des paramètres
+        # Sauvegarde des paramÃ¨tres
         etat = self.Sauvegarde_depot() 
         if etat == False :
             return
-        # Sauvegarde des règlements
+        # Sauvegarde des rÃ¨glements
         self.Sauvegarde_cotisations()
         # Fermeture
         self.EndModal(wx.ID_OK)
@@ -371,7 +371,7 @@ class Dialog(wx.Dialog):
         # Date
         date = self.ctrl_date.GetDate()
         if date == None :
-            dlg = wx.MessageDialog(self, _("Etes-vous sûr de ne pas vouloir saisir de date de dépôt ?"), _("Confirmation"), wx.YES_NO|wx.NO_DEFAULT|wx.CANCEL|wx.ICON_INFORMATION)
+            dlg = wx.MessageDialog(self, _("Etes-vous sÃ»r de ne pas vouloir saisir de date de dÃ©pÃ´t ?"), _("Confirmation"), wx.YES_NO|wx.NO_DEFAULT|wx.CANCEL|wx.ICON_INFORMATION)
             reponse = dlg.ShowModal()
             dlg.Destroy()
             if reponse !=  wx.ID_YES :
@@ -417,8 +417,8 @@ class Dialog(wx.Dialog):
         return self.IDdepot_cotisation
     
     def MAJinfos(self):
-        """ Créé le texte infos avec les stats du dépôt """
-        # Récupération des chiffres
+        """ CrÃ©Ã© le texte infos avec les stats du dÃ©pÃ´t """
+        # RÃ©cupÃ©ration des chiffres
         nbreTotal = 0
         for track in self.tracks :
             if track.inclus == True :
@@ -432,11 +432,11 @@ class Dialog(wx.Dialog):
         self.ctrl_infos.SetLabel(texte)
     
     def OnBoutonImprimer(self, event):               
-        # Création du menu contextuel
+        # CrÃ©ation du menu contextuel
         menuPop = UTILS_Adaptations.Menu()
         
         # Item Apercu avant impression
-        item = wx.MenuItem(menuPop, 20, _("Aperçu avant impression"))
+        item = wx.MenuItem(menuPop, 20, _("AperÃ§u avant impression"))
         bmp = wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Apercu.png"), wx.BITMAP_TYPE_PNG)
         item.SetBitmap(bmp)
         menuPop.AppendItem(item)
@@ -464,19 +464,19 @@ class Dialog(wx.Dialog):
         listeParametres = []
 
         nom = self.ctrl_nom.GetValue()
-        listeParametres.append(_("Nom du dépôt : %s") % nom)
+        listeParametres.append(_("Nom du dÃ©pÃ´t : %s") % nom)
         
         date = self.ctrl_date.GetDate() 
         if date == None : 
-            date = _("Non spécifiée")
+            date = _("Non spÃ©cifiÃ©e")
         else :
             date = DateEngFr(str(date))
         listeParametres.append(_("Date : %s") % date)
         
         if self.ctrl_verrouillage.GetValue() == True :
-            listeParametres.append(_("Dépôt verrouillé"))
+            listeParametres.append(_("DÃ©pÃ´t verrouillÃ©"))
         else :
-            listeParametres.append(_("Dépôt déverrouillé"))
+            listeParametres.append(_("DÃ©pÃ´t dÃ©verrouillÃ©"))
         
         labelParametres = " | ".join(listeParametres)
         return labelParametres

@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #-----------------------------------------------------------
 # Application :    Noethys branche Matthania
 # Site internet :  www.noethys.com, Matthania
@@ -43,7 +43,7 @@ LISTE_CATEGORIES = [
     ("famille", _("Familles")),
     ("famille_actif", _("Familles actives")),
     ("isole", _("Ajouter les sans famille")),
-    ("benevole_actif", _("Bénévoles actifs")),
+    ("benevole_actif", _("BÃ©nÃ©voles actifs")),
 ]
 
 class CTRL_Categorie(wx.Choice):
@@ -114,11 +114,11 @@ class CTRL_Apercu(wx.Panel):
         grid_sizer_base.AddGrowableCol(0)
         self.Layout()
         
-        # Init Modèle
+        # Init ModÃ¨le
         self.SetModele(IDmodele)
     
     def SetModele(self, IDmodele=None):
-        # Initialisation du modèle de document
+        # Initialisation du modÃ¨le de document
         if IDmodele == None :
             self.largeurEtiquette = 0
             self.hauteurEtiquette = 0
@@ -173,7 +173,7 @@ class CTRL_Apercu(wx.Panel):
         else:
             nbreColonnes = (self.largeurPage - self.margeGauche - self.margeDroite + self.espaceHorizontal) / (self.largeurEtiquette + self.espaceHorizontal)
             nbreLignes = (self.hauteurPage - self.margeHaut - self.margeBas + self.espaceVertical) / (self.hauteurEtiquette + self.espaceVertical)
-        # Dessin des étiquettes
+        # Dessin des Ã©tiquettes
         numColonne = 0
         numLigne = 0
         y = self.hauteurPage - self.margeHaut- self.hauteurEtiquette
@@ -190,7 +190,7 @@ class CTRL_Apercu(wx.Panel):
 class CTRL_Donnees(wx.Panel):
     def __init__(self, parent, categorie="", IDindividu=None, IDfamille=None):
         wx.Panel.__init__(self, parent, id=-1)
-        # Contrôles
+        # ContrÃ´les
         self.parent = parent
 
         self.listview = OL_Etiquettes.ListView(self, id=-1, categorie=categorie,
@@ -247,7 +247,7 @@ class Panel_Donnees(wx.Panel):
         nomPage = categorie
         if nomPage == "isole": nomPage = "famille"
         # DLG Attente
-        dlgAttente = PBI.PyBusyInfo(_("Veuillez patienter durant l'initialisation de l'éditeur..."), parent=None, title=_("Patientez"), icon=wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Logo.png"), wx.BITMAP_TYPE_ANY))
+        dlgAttente = PBI.PyBusyInfo(_("Veuillez patienter durant l'initialisation de l'Ã©diteur..."), parent=None, title=_("Patientez"), icon=wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Logo.png"), wx.BITMAP_TYPE_ANY))
         wx.Yield()
         for categoriePage, page in self.listePages :
             if categoriePage == nomPage :
@@ -274,7 +274,7 @@ class Dialog(wx.Dialog):
     def __init__(self, parent, categorie=[], IDindividu=None, IDfamille=None):
         wx.Dialog.__init__(self, parent, -1, style=wx.DEFAULT_DIALOG_STYLE|wx.RESIZE_BORDER|wx.MAXIMIZE_BOX|wx.MINIMIZE_BOX)
         self.parent = parent
-        # Si on vient d'une fiche famille ou d'une fiche individuelle, force la catégorie
+        # Si on vient d'une fiche famille ou d'une fiche individuelle, force la catÃ©gorie
         if IDindividu != None : categorie = "individu"
         if IDfamille != None : categorie = "famille"
         self.categorie_liste = categorie
@@ -287,19 +287,19 @@ class Dialog(wx.Dialog):
 
 
         # Bandeau
-        titre = _("Impression d'étiquettes ou de badges")
-        intro = _("Vous pouvez ici imprimer rapidement des planches d'étiquettes ou de badges au format PDF. Commencez par sélectionner la catégorie de données et un modèle, puis définissez le gabarit de la page avant de cocher les données à afficher.")
+        titre = _("Impression d'Ã©tiquettes ou de badges")
+        intro = _("Vous pouvez ici imprimer rapidement des planches d'Ã©tiquettes ou de badges au format PDF. Commencez par sÃ©lectionner la catÃ©gorie de donnÃ©es et un modÃ¨le, puis dÃ©finissez le gabarit de la page avant de cocher les donnÃ©es Ã  afficher.")
         self.SetTitle("DLG_Impression_etiquettes")
         self.ctrl_bandeau = CTRL_Bandeau.Bandeau(self, titre=titre, texte=intro, hauteurHtml=30, nomImage="Images/22x22/Smiley_nul.png")
         
-        # Modèle
-        self.box_modele_staticbox = wx.StaticBox(self, -1, _("Sélection liste et modèle"))
+        # ModÃ¨le
+        self.box_modele_staticbox = wx.StaticBox(self, -1, _("SÃ©lection liste et modÃ¨le"))
         self.label_categorie = wx.StaticText(self, -1, _("Liste :"))
         self.ctrl_categorie = CTRL_Categorie(self)
         self.label_actif = wx.StaticText(self, -1, _("Depuis :"))
         self.ctrl_actif = wx.TextCtrl(self,style=wx.TE_PROCESS_ENTER)
         self.bouton_actif = wx.BitmapButton(self, -1, wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Actualiser2.png"), wx.BITMAP_TYPE_ANY))
-        self.label_modele = wx.StaticText(self, -1, _("Modèle :"))
+        self.label_modele = wx.StaticText(self, -1, _("ModÃ¨le :"))
         self.ctrl_modele = CTRL_Choix_modele.CTRL_Choice(self, categorie=self.categorie_liste)
         self.bouton_modele = wx.BitmapButton(self, -1, wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Mecanisme.png"), wx.BITMAP_TYPE_ANY))
         
@@ -322,21 +322,21 @@ class Dialog(wx.Dialog):
         self.label_marge_droite = wx.StaticText(self, -1, _("Marge droite :"))
         self.ctrl_marge_droite = wx.SpinCtrl(self, -1, "", min=0, max=1000)
         
-        # Aperçu
-        self.box_apercu_staticbox = wx.StaticBox(self, -1, _("Aperçu du gabarit"))
+        # AperÃ§u
+        self.box_apercu_staticbox = wx.StaticBox(self, -1, _("AperÃ§u du gabarit"))
         self.ctrl_apercu = CTRL_Apercu(self)
 
         # Options
         self.box_options_staticbox = wx.StaticBox(self, -1, _("Options"))
-        self.check_contour = wx.CheckBox(self, -1, _("Contour des étiquettes"))
-        self.check_reperes = wx.CheckBox(self, -1, _("Repères de découpe"))
+        self.check_contour = wx.CheckBox(self, -1, _("Contour des Ã©tiquettes"))
+        self.check_reperes = wx.CheckBox(self, -1, _("RepÃ¨res de dÃ©coupe"))
         
-        # Données
-        self.box_donnees_staticbox = wx.StaticBox(self, -1, _("Liste des étiquettes"))
+        # DonnÃ©es
+        self.box_donnees_staticbox = wx.StaticBox(self, -1, _("Liste des Ã©tiquettes"))
         self.ctrl_donnees = Panel_Donnees(self, IDindividu=IDindividu, IDfamille=IDfamille)
         
-        # Mémorisation des paramètres
-        self.ctrl_memoriser = wx.CheckBox(self, -1, _("Mémoriser les paramètres"))
+        # MÃ©morisation des paramÃ¨tres
+        self.ctrl_memoriser = wx.CheckBox(self, -1, _("MÃ©moriser les paramÃ¨tres"))
         self.ctrl_questions = wx.CheckBox(self, -1, _("Avec colonnes questionnaires"))
         self.ctrl_diffusions = wx.CheckBox(self, -1, _("Avec colonnes listes de diffusion"))
         self.ctrl_forcerPub = wx.CheckBox(self, -1, _("Ignorer refus pub_papier"))
@@ -382,7 +382,7 @@ class Dialog(wx.Dialog):
         self.Bind(wx.EVT_BUTTON, self.OnBoutonOk, self.bouton_ok)
         self.Bind(wx.EVT_BUTTON, self.OnBoutonAnnuler, self.bouton_annuler)
         
-        # Init contrôles
+        # Init contrÃ´les
         largeurPage = UTILS_Config.GetParametre("impression_etiquettes_largeurpage", defaut=210)
         hauteurPage = UTILS_Config.GetParametre("impression_etiquettes_hauteurpage", defaut=297)
         margeHaut = UTILS_Config.GetParametre("impression_etiquettes_margehaut", defaut=10)
@@ -421,7 +421,7 @@ class Dialog(wx.Dialog):
         self.ctrl_actif.SetValue(str(datetime.date.today().year))
         self.OnChoixCategorie(None)
 
-        # Init Aperçu
+        # Init AperÃ§u
         self.ctrl_apercu.SetTaillePage((largeurPage, hauteurPage))
         self.ctrl_apercu.SetMargeHaut(margeHaut)
         self.ctrl_apercu.SetMargeGauche(margeGauche)
@@ -439,12 +439,12 @@ class Dialog(wx.Dialog):
         #02-2023 self.ctrl_donnees.SetSelection(categorie=self.categorie_liste)
 
     def __set_properties(self):
-        self.ctrl_categorie.SetToolTip(_("Sélectionnez ici une catégorie de liste"))
-        self.ctrl_actif.SetToolTip(_("Pour critère 'actif' sélectionnez ici l'année d'antériorité possible d'activité"))
+        self.ctrl_categorie.SetToolTip(_("SÃ©lectionnez ici une catÃ©gorie de liste"))
+        self.ctrl_actif.SetToolTip(_("Pour critÃ¨re 'actif' sÃ©lectionnez ici l'annÃ©e d'antÃ©rioritÃ© possible d'activitÃ©"))
         self.bouton_actif.SetToolTip(_("Validation et Constitution de la liste"))
         self.bouton_actual.SetToolTip(_("Validation et Constitution de la liste"))
-        self.ctrl_modele.SetToolTip(_("Sélectionnez ici un modèle"))
-        self.bouton_modele.SetToolTip(_("Cliquez ici pour accéder au paramétrage des modèles"))
+        self.ctrl_modele.SetToolTip(_("SÃ©lectionnez ici un modÃ¨le"))
+        self.bouton_modele.SetToolTip(_("Cliquez ici pour accÃ©der au paramÃ©trage des modÃ¨les"))
         self.ctrl_largeur_page.SetMinSize((60, -1))
         self.ctrl_largeur_page.SetToolTip(_("Saisissez ici la largeur de la page (en mm)"))
         self.ctrl_marge_haut.SetMinSize((60, -1))
@@ -454,22 +454,22 @@ class Dialog(wx.Dialog):
         self.ctrl_marge_bas.SetMinSize((60, -1))
         self.ctrl_marge_bas.SetToolTip(_("Saisissez ici la marge de bas de page (en mm)"))
         self.ctrl_espace_vertic.SetMinSize((60, -1))
-        self.ctrl_espace_vertic.SetToolTip(_("Saisissez ici l'espace vertical entre 2 étiquettes (en mm)"))
+        self.ctrl_espace_vertic.SetToolTip(_("Saisissez ici l'espace vertical entre 2 Ã©tiquettes (en mm)"))
         self.ctrl_marge_gauche.SetMinSize((60, -1))
         self.ctrl_marge_gauche.SetToolTip(_("Saisissez ici la marge gauche de la page (en mm)"))
         self.ctrl_espace_horiz.SetMinSize((60, -1))
-        self.ctrl_espace_horiz.SetToolTip(_("Saisissez ici l'espace horizontal entre 2 étiquettes de la page (en mm)"))
+        self.ctrl_espace_horiz.SetToolTip(_("Saisissez ici l'espace horizontal entre 2 Ã©tiquettes de la page (en mm)"))
         self.ctrl_marge_droite.SetMinSize((60, -1))
         self.ctrl_marge_droite.SetToolTip(_("Saisissez ici la marge droite de la page (en mm)"))
-        self.check_contour.SetToolTip(_("Cochez ici pour afficher un cadre noir autour de chaque étiquette"))
-        self.check_reperes.SetToolTip(_("Cochez cette case pour afficher les repères de découpe sur chaque page"))
+        self.check_contour.SetToolTip(_("Cochez ici pour afficher un cadre noir autour de chaque Ã©tiquette"))
+        self.check_reperes.SetToolTip(_("Cochez cette case pour afficher les repÃ¨res de dÃ©coupe sur chaque page"))
         self.bouton_aide.SetToolTip(_("Cliquez ici pour obtenir de l'aide"))
-        self.bouton_ok.SetToolTip(_("Cliquez ici pour afficher un aperçu du PDF"))
+        self.bouton_ok.SetToolTip(_("Cliquez ici pour afficher un aperÃ§u du PDF"))
         self.bouton_annuler.SetToolTip(_("Cliquez ici pour annuler"))
-        self.ctrl_memoriser.SetToolTip(_("Cochez cette case pour mémoriser les paramètres pour la prochaine édition"))
-        self.ctrl_questions.SetToolTip(_("Cochez cette case pour faire apparaître les réponses aux questionnaires"))
-        self.ctrl_diffusions.SetToolTip(_("Cochez cette case pour faire apparaître les listes de diffusions dans les colonnes"))
-        self.ctrl_forcerPub.SetToolTip(_("Pour faire apparaître les lignes dont le client refus la pub ou sans code postal"))
+        self.ctrl_memoriser.SetToolTip(_("Cochez cette case pour mÃ©moriser les paramÃ¨tres pour la prochaine Ã©dition"))
+        self.ctrl_questions.SetToolTip(_("Cochez cette case pour faire apparaÃ®tre les rÃ©ponses aux questionnaires"))
+        self.ctrl_diffusions.SetToolTip(_("Cochez cette case pour faire apparaÃ®tre les listes de diffusions dans les colonnes"))
+        self.ctrl_forcerPub.SetToolTip(_("Pour faire apparaÃ®tre les lignes dont le client refus la pub ou sans code postal"))
         self.SetMinSize((1200, 770))
 
     def __do_layout(self):
@@ -479,7 +479,7 @@ class Dialog(wx.Dialog):
         grid_sizer_contenu = wx.FlexGridSizer(rows=1, cols=2, vgap=10, hgap=10)
         grid_sizer_gauche = wx.FlexGridSizer(rows=4, cols=1, vgap=5, hgap=5)
 
-        # Modèle
+        # ModÃ¨le
         box_modele = wx.StaticBoxSizer(self.box_modele_staticbox, wx.VERTICAL)
 
         grid_sizer_modele0 = wx.FlexGridSizer(rows=1, cols=5, vgap=3, hgap=5)
@@ -531,7 +531,7 @@ class Dialog(wx.Dialog):
         box_options.Add(grid_sizer_options, 1, wx.ALL|wx.EXPAND, 5)
         grid_sizer_gauche.Add(box_options, 1, wx.EXPAND, 0)
 
-        # Aperçu
+        # AperÃ§u
         box_apercu = wx.StaticBoxSizer(self.box_apercu_staticbox, wx.VERTICAL)
         box_apercu.Add(self.ctrl_apercu, 1, wx.ALL|wx.EXPAND, 5)
         grid_sizer_gauche.Add(box_apercu, 1, wx.EXPAND, 0)
@@ -540,7 +540,7 @@ class Dialog(wx.Dialog):
         grid_sizer_gauche.AddGrowableCol(0)
         grid_sizer_contenu.Add(grid_sizer_gauche, 1, wx.EXPAND, 0)
 
-        # Données
+        # DonnÃ©es
         box_donnees = wx.StaticBoxSizer(self.box_donnees_staticbox, wx.VERTICAL)
         grid_sizer_donnees = wx.FlexGridSizer(rows=2, cols=1, vgap=5, hgap=5)
         grid_sizer_donnees.Add(self.ctrl_donnees, 1, wx.EXPAND, 0)
@@ -554,7 +554,7 @@ class Dialog(wx.Dialog):
         grid_sizer_contenu.AddGrowableCol(1)
         grid_sizer_base.Add(grid_sizer_contenu, 1, wx.LEFT|wx.RIGHT|wx.EXPAND, 10)
 
-        # Check Mémoriser
+        # Check MÃ©moriser
         grid_sizer_cases = wx.FlexGridSizer(rows=1, cols=4, vgap=5, hgap=5)
         grid_sizer_cases.Add(self.ctrl_memoriser, 1, wx.LEFT|wx.RIGHT|wx.EXPAND, 10)
         grid_sizer_cases.Add(self.ctrl_questions, 1, wx.LEFT|wx.RIGHT|wx.EXPAND, 10)
@@ -598,14 +598,14 @@ class Dialog(wx.Dialog):
         if self.oldCategorie and self.categorie_liste == "isole":
             if self.oldCategorie != "famille":
                 self.oldCategorie = None
-                ret = wx.MessageBox("Les 'sans famille' ne peuvent s'ajouter qu'à la liste 'Familles',\n"+
-                              "Vous pouvez demander à nouveau pour avoir les 'sans famille' seuls")
+                ret = wx.MessageBox("Les 'sans famille' ne peuvent s'ajouter qu'Ã  la liste 'Familles',\n"+
+                              "Vous pouvez demander Ã  nouveau pour avoir les 'sans famille' seuls")
         if 'actif' in self.categorie_liste :
             self.ctrl_actif.Enable(True)
             self.label_actif.Enable(True)
             annee = str(self.ctrl_actif.GetValue())
             if (not annee) or int(annee)< 2000:
-                wx.MessageBox("Veuillez resaisir une année nombre entier supérieur à 2000")
+                wx.MessageBox("Veuillez resaisir une annÃ©e nombre entier supÃ©rieur Ã  2000")
                 return 'ko'
             self.actif = annee
         else:
@@ -699,10 +699,10 @@ class Dialog(wx.Dialog):
             UTILS_Config.SetParametre("impression_etiquettes_categorie", self.ctrl_categorie.GetCategorie())
 
     def Validation(self):
-        # Récupère les paramètres,
+        # RÃ©cupÃ¨re les paramÃ¨tres,
         IDmodele = self.ctrl_modele.GetID()
         if IDmodele == None :
-            dlg = wx.MessageDialog(self, _("Vous devez obligatoirement sélectionner une liste et modèle !"), _("Erreur"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Vous devez obligatoirement sÃ©lectionner une liste et modÃ¨le !"), _("Erreur"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return
@@ -713,7 +713,7 @@ class Dialog(wx.Dialog):
         ret = self.Validation()
         if not ret : return
         if not self.ctrl_donnees.GetPage():
-            wx.MessageBox("Liste vide\n\nvalidez la liste et l'année en haut de l'écran pour afficher la liste")
+            wx.MessageBox("Liste vide\n\nvalidez la liste et l'annÃ©e en haut de l'Ã©cran pour afficher la liste")
             return
         # DLG Attente
         IDmodele = self.ctrl_modele.GetID()
@@ -727,7 +727,7 @@ class Dialog(wx.Dialog):
         AfficherContourEtiquette = self.check_contour.GetValue()
         AfficherReperesDecoupe = self.check_reperes.GetValue()
         
-        # Récupération des valeurs
+        # RÃ©cupÃ©ration des valeurs
         listeValeurs = self.ctrl_donnees.GetInfosCoches()
         j=0
         i = 0
@@ -738,15 +738,15 @@ class Dialog(wx.Dialog):
                 j+= 1
             elif track.cp[:2] == "0 ":
                 i += 1
-        if i>0 : mess = "Des étiquettes auront des codes postaux à blanc !\n Vous pouviez les décocher avant en triant la colonne."
-        if j>0 : mess = "Des étiquettes auront des codes postaux commençant par '00'!\n Vous pouviez les filtrer en décochant 'Avec code postal 00'."
+        if i>0 : mess = "Des Ã©tiquettes auront des codes postaux Ã  blanc !\n Vous pouviez les dÃ©cocher avant en triant la colonne."
+        if j>0 : mess = "Des Ã©tiquettes auront des codes postaux commenÃ§ant par '00'!\n Vous pouviez les filtrer en dÃ©cochant 'Avec code postal 00'."
         if i+j > 0 :
             dlg = wx.MessageDialog(self, _(mess), _("Remarque"), wx.OK | wx.ICON_INFORMATION)
             dlg.ShowModal()
             dlg.Destroy()
 
         if len(listeValeurs) == 0 :
-            dlg = wx.MessageDialog(self, _("Il n'y a aucune donnée à imprimer !"), _("Erreur"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Il n'y a aucune donnÃ©e Ã  imprimer !"), _("Erreur"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return

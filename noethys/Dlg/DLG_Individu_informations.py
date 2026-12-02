@@ -1,7 +1,7 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
-# Application :    Noethys, gestion multi-activités
+# Application :    Noethys, gestion multi-activitÃ©s
 # Site internet :  www.noethys.com
 # Auteur:           Ivan LUCAS
 # Copyright:       (c) 2010-11 Ivan LUCAS
@@ -45,10 +45,10 @@ class Panel(wx.Panel):
         self.Bind(wx.EVT_BUTTON, self.ctrl_contrats.Modifier, self.bouton_modifier_contrat)
         self.Bind(wx.EVT_BUTTON, self.ctrl_contrats.Supprimer, self.bouton_supprimer_contrat)
 
-        # Propriétés
-        self.bouton_ajouter_contrat.SetToolTip(wx.ToolTip(_("Cliquez ici pour créer un contrat pour cet individu")))
-        self.bouton_modifier_contrat.SetToolTip(wx.ToolTip(_("Cliquez ici pour modifier le contrat sélectionné")))
-        self.bouton_supprimer_contrat.SetToolTip(wx.ToolTip(_("Cliquez ici pour supprimer le contrat sélectionné")))
+        # PropriÃ©tÃ©s
+        self.bouton_ajouter_contrat.SetToolTip(wx.ToolTip(_("Cliquez ici pour crÃ©er un contrat pour cet individu")))
+        self.bouton_modifier_contrat.SetToolTip(wx.ToolTip(_("Cliquez ici pour modifier le contrat sÃ©lectionnÃ©")))
+        self.bouton_supprimer_contrat.SetToolTip(wx.ToolTip(_("Cliquez ici pour supprimer le contrat sÃ©lectionnÃ©")))
 
 
         # Contrats layout

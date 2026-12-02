@@ -1,7 +1,7 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
-# Application :    Noethys, gestion multi-activités
+# Application :    Noethys, gestion multi-activitÃ©s
 # Site internet :  www.noethys.com
 # Auteur:           Ivan LUCAS
 # Copyright:       (c) 2010-14 Ivan LUCAS
@@ -19,7 +19,7 @@ from Dlg import DLG_Saisie_virement
 import datetime
 
 from Utils import UTILS_Config
-SYMBOLE = UTILS_Config.GetParametre("monnaie_symbole", "¤")
+SYMBOLE = UTILS_Config.GetParametre("monnaie_symbole", "â‚¬")
 
 
 from Utils import UTILS_Interface
@@ -59,7 +59,7 @@ class Track(object):
     
 class ListView(FastObjectListView):
     def __init__(self, *args, **kwds):
-        # Récupération des paramètres perso
+        # RÃ©cupÃ©ration des paramÃ¨tres perso
         self.IDcompte_bancaire = kwds.pop("IDcompte_bancaire", None)
         self.ctrl_soldes = None
         # Initialisation du listCtrl
@@ -79,7 +79,7 @@ class ListView(FastObjectListView):
         self.donnees = self.GetTracks()
 
     def GetTracks(self):
-        """ Récupération des données """
+        """ RÃ©cupÃ©ration des donnÃ©es """
         if self.IDcompte_bancaire != None :
             conditions = "WHERE compta_operations.IDcompte_bancaire=%d" % self.IDcompte_bancaire
         else :
@@ -123,7 +123,7 @@ class ListView(FastObjectListView):
             listeListeView.append(track)
         
         self.ctrl_soldes.label_solde_jour.SetLabel(_("Solde du jour : %.2f %s") % (soldeJour, SYMBOLE))
-        self.ctrl_soldes.label_solde_pointe.SetLabel(_("Solde pointé : %.2f %s") % (soldePointe, SYMBOLE))
+        self.ctrl_soldes.label_solde_pointe.SetLabel(_("Solde pointÃ© : %.2f %s") % (soldePointe, SYMBOLE))
         self.ctrl_soldes.label_solde.SetLabel(_("Solde final : %.2f %s") % (solde, SYMBOLE))
         self.ctrl_soldes.Layout() 
         
@@ -149,20 +149,20 @@ class ListView(FastObjectListView):
         liste_Colonnes = [
             ColumnDefn(u"", "left", 0, "IDoperation", typeDonnee="entier"),
             ColumnDefn(_("Date"), 'left', 80, "date", typeDonnee="date", stringConverter=FormateDate),
-            ColumnDefn(_("Libellé"), 'left', 180, "libelle", typeDonnee="texte", isSpaceFilling=True),
+            ColumnDefn(_("LibellÃ©"), 'left', 180, "libelle", typeDonnee="texte", isSpaceFilling=True),
             ColumnDefn(_("Tiers"), 'left', 130, "nomTiers", typeDonnee="texte"),
             ColumnDefn(_("Mode"), 'left', 90, "nomMode", typeDonnee="texte"),
-            ColumnDefn(_("N° Chèque"), 'left', 80, "num_piece", typeDonnee="texte"),
+            ColumnDefn(_("NÂ° ChÃ¨que"), 'left', 80, "num_piece", typeDonnee="texte"),
 ##            ColumnDefn(_("Compte bancaire"), 'left', 120, "nomCompte"),
-            ColumnDefn(_("Relevé"), 'left', 90, "nomReleve", typeDonnee="texte"),
-            ColumnDefn(_("Débit"), "right", 80, "debit", typeDonnee="montant", stringConverter=FormateMontant),
-            ColumnDefn(_("Crédit"), "right", 80, "credit", typeDonnee="montant", stringConverter=FormateMontant),
+            ColumnDefn(_("RelevÃ©"), 'left', 90, "nomReleve", typeDonnee="texte"),
+            ColumnDefn(_("DÃ©bit"), "right", 80, "debit", typeDonnee="montant", stringConverter=FormateMontant),
+            ColumnDefn(_("CrÃ©dit"), "right", 80, "credit", typeDonnee="montant", stringConverter=FormateMontant),
             ColumnDefn(_("Solde"), "right", 80, "solde", typeDonnee="montant", stringConverter=FormateMontant),
             ]
 
         self.rowFormatter = rowFormatter
         self.SetColumns(liste_Colonnes)
-        self.SetEmptyListMsg(_("Aucune opération de trésorerie"))
+        self.SetEmptyListMsg(_("Aucune opÃ©ration de trÃ©sorerie"))
         self.SetEmptyListMsgFont(wx.FFont(11, wx.DEFAULT, False, "Tekton"))
         self.SetSortColumn(self.columns[1])
         self.SetObjects(self.donnees)
@@ -171,7 +171,7 @@ class ListView(FastObjectListView):
         self.Freeze()
         self.InitModel()
         self.InitObjectListView()
-        # Sélection d'un item
+        # SÃ©lection d'un item
         if track != None :
             self.SelectObject(track, deselectOthers=True, ensureVisible=True)
         if IDoperation != None :
@@ -199,17 +199,17 @@ class ListView(FastObjectListView):
             noSelection = False
             ID = self.Selection()[0].IDoperation
                 
-        # Création du menu contextuel
+        # CrÃ©ation du menu contextuel
         menuPop = UTILS_Adaptations.Menu()
 
         # Item Ajouter
-        item = wx.MenuItem(menuPop, 10, _("Ajouter une opération au débit"))
+        item = wx.MenuItem(menuPop, 10, _("Ajouter une opÃ©ration au dÃ©bit"))
         bmp = wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Addition.png"), wx.BITMAP_TYPE_PNG)
         item.SetBitmap(bmp)
         menuPop.AppendItem(item)
         self.Bind(wx.EVT_MENU, self.AjouterDebit, id=10)
 
-        item = wx.MenuItem(menuPop, 11, _("Ajouter une opération au crédit"))
+        item = wx.MenuItem(menuPop, 11, _("Ajouter une opÃ©ration au crÃ©dit"))
         bmp = wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Addition.png"), wx.BITMAP_TYPE_PNG)
         item.SetBitmap(bmp)
         menuPop.AppendItem(item)
@@ -242,7 +242,7 @@ class ListView(FastObjectListView):
         menuPop.AppendSeparator()
     
         # Item Apercu avant impression
-        item = wx.MenuItem(menuPop, 40, _("Aperçu avant impression"))
+        item = wx.MenuItem(menuPop, 40, _("AperÃ§u avant impression"))
         bmp = wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Apercu.png"), wx.BITMAP_TYPE_PNG)
         item.SetBitmap(bmp)
         menuPop.AppendItem(item)
@@ -276,21 +276,21 @@ class ListView(FastObjectListView):
 
     def Apercu(self, event):
         from Utils import UTILS_Printer
-        prt = UTILS_Printer.ObjectListViewPrinter(self, titre=_("Liste des opérations"), format="A", orientation=wx.LANDSCAPE)
+        prt = UTILS_Printer.ObjectListViewPrinter(self, titre=_("Liste des opÃ©rations"), format="A", orientation=wx.LANDSCAPE)
         prt.Preview()
 
     def Imprimer(self, event):
         from Utils import UTILS_Printer
-        prt = UTILS_Printer.ObjectListViewPrinter(self, titre=_("Liste des opérations"), format="A", orientation=wx.LANDSCAPE)
+        prt = UTILS_Printer.ObjectListViewPrinter(self, titre=_("Liste des opÃ©rations"), format="A", orientation=wx.LANDSCAPE)
         prt.Print()
 
     def ExportTexte(self, event):
         from Utils import UTILS_Export
-        UTILS_Export.ExportTexte(self, titre=_("Liste des opérations"))
+        UTILS_Export.ExportTexte(self, titre=_("Liste des opÃ©rations"))
         
     def ExportExcel(self, event):
         from Utils import UTILS_Export
-        UTILS_Export.ExportExcel(self, titre=_("Liste des opérations"))
+        UTILS_Export.ExportExcel(self, titre=_("Liste des opÃ©rations"))
 
     def AjouterDebit(self, event):
         self.Ajouter("debit")
@@ -313,7 +313,7 @@ class ListView(FastObjectListView):
     def Modifier(self, event):
 ##        if UTILS_Utilisateurs.VerificationDroitsUtilisateurActuel("parametrage_categories_comptables", "modifier") == False : return
         if len(self.Selection()) == 0 :
-            dlg = wx.MessageDialog(self, _("Vous n'avez sélectionné aucune opération à modifier dans la liste !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Vous n'avez sÃ©lectionnÃ© aucune opÃ©ration Ã  modifier dans la liste !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return
@@ -332,20 +332,20 @@ class ListView(FastObjectListView):
     def Supprimer(self, event):
 ##        if UTILS_Utilisateurs.VerificationDroitsUtilisateurActuel("parametrage_categories_comptables", "supprimer") == False : return
         if len(self.Selection()) == 0 :
-            dlg = wx.MessageDialog(self, _("Vous n'avez sélectionné aucune opération à supprimer dans la liste !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Vous n'avez sÃ©lectionnÃ© aucune opÃ©ration Ã  supprimer dans la liste !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return
         track = self.Selection()[0]
         
         if track.IDvirement == None and track.IDreleve != None :
-            dlg = wx.MessageDialog(self, _("Vous ne pouvez pas supprimer une opération pointée sur un relevé bancaire !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Vous ne pouvez pas supprimer une opÃ©ration pointÃ©e sur un relevÃ© bancaire !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return
         
         if track.IDvirement != None :
-            # Vérifie que les 2 opérations du virement ne sont pas sur un relevé
+            # VÃ©rifie que les 2 opÃ©rations du virement ne sont pas sur un relevÃ©
             DB = GestionDB.DB()
             req = """SELECT IDoperation, compta_operations.IDreleve, compta_releves.nom, comptes_bancaires.nom
             FROM compta_operations 
@@ -358,13 +358,13 @@ class ListView(FastObjectListView):
             DB.Close()
             for IDoperation, IDreleve, nomReleve, nomCompte in listeDonnees :
                 if IDreleve != None :
-                    dlg = wx.MessageDialog(self, _("Vous ne pouvez pas supprimer ce virement car il a déjà été pointé sur le relevé '%s' du compte '%s' !") % (nomReleve, nomCompte), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
+                    dlg = wx.MessageDialog(self, _("Vous ne pouvez pas supprimer ce virement car il a dÃ©jÃ  Ã©tÃ© pointÃ© sur le relevÃ© '%s' du compte '%s' !") % (nomReleve, nomCompte), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
                     dlg.ShowModal()
                     dlg.Destroy()
                     return
             
         # Suppression
-        dlg = wx.MessageDialog(self, _("Souhaitez-vous vraiment supprimer cette opération ?"), _("Suppression"), wx.YES_NO|wx.NO_DEFAULT|wx.CANCEL|wx.ICON_INFORMATION)
+        dlg = wx.MessageDialog(self, _("Souhaitez-vous vraiment supprimer cette opÃ©ration ?"), _("Suppression"), wx.YES_NO|wx.NO_DEFAULT|wx.CANCEL|wx.ICON_INFORMATION)
         if dlg.ShowModal() == wx.ID_YES :
             DB = GestionDB.DB()
             if track.IDvirement == None :
@@ -425,8 +425,8 @@ class BarreRecherche(wx.SearchCtrl):
 ##class ListviewAvecFooter(PanelAvecFooter):
 ##    def __init__(self, parent, kwargs={}):
 ##        dictColonnes = {
-##            "nomTiers" : {"mode" : "nombre", "singulier" : _("opération"), "pluriel" : _("opérations"), "alignement" : wx.ALIGN_CENTER},
-##            "libelle" : {"mode" : "texte", "texte" : _("Solde du jour : 10000.00 ¤"), "alignement" : wx.ALIGN_CENTER},
+##            "nomTiers" : {"mode" : "nombre", "singulier" : _("opÃ©ration"), "pluriel" : _("opÃ©rations"), "alignement" : wx.ALIGN_CENTER},
+##            "libelle" : {"mode" : "texte", "texte" : _("Solde du jour : 10000.00 â‚¬"), "alignement" : wx.ALIGN_CENTER},
 ##            "solde" : {"mode" : "total"},
 ##            }
 ##        PanelAvecFooter.__init__(self, parent, ListView, kwargs, dictColonnes)
@@ -438,9 +438,9 @@ class BarreSoldes(wx.Panel):
         wx.Panel.__init__(self, parent, -1, style=wx.TAB_TRAVERSAL)
         self.barreRecherche = CTRL_Outils(self, listview) # BarreRecherche(self, listview)
         self.barreRecherche.SetMinSize((350, -1))
-        self.label_solde_jour = wx.StaticText(self, wx.ID_ANY, _("Solde du jour : 0.00 ¤"))
-        self.label_solde_pointe = wx.StaticText(self, wx.ID_ANY, _("Solde pointé : 0.00 ¤"))
-        self.label_solde = wx.StaticText(self, wx.ID_ANY, _("Solde final : 0.00 ¤"))
+        self.label_solde_jour = wx.StaticText(self, wx.ID_ANY, _("Solde du jour : 0.00 â‚¬"))
+        self.label_solde_pointe = wx.StaticText(self, wx.ID_ANY, _("Solde pointÃ© : 0.00 â‚¬"))
+        self.label_solde = wx.StaticText(self, wx.ID_ANY, _("Solde final : 0.00 â‚¬"))
 
         grid_sizer_1 = wx.FlexGridSizer(1, 5, 0, 0)
         grid_sizer_1.Add(self.barreRecherche, 0, wx.EXPAND, 0)

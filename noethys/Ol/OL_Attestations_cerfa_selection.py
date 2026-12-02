@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
 # Application :    Noethys, Matthania
 # Site internet :  www.noethys.com
@@ -20,7 +20,7 @@ from Utils import UTILS_Config
 from Utils.UTILS_Decimal import FloatToDecimal as FloatToDecimal
 from Utils import UTILS_Titulaires
 
-SYMBOLE = UTILS_Config.GetParametre("monnaie_symbole", "¤")
+SYMBOLE = UTILS_Config.GetParametre("monnaie_symbole", "â‚¬")
 
 def DictToUnicode(dic):
     texte = "{"
@@ -106,7 +106,7 @@ class ListView(FastObjectListView):
         self.donnees = self.GetTracks()
 
     def GetTracks(self):
-        # Récupération des données
+        # RÃ©cupÃ©ration des donnÃ©es
         listeTracksDons = self.listeTracksDons
         dictComptes = {}
         self.listeFamilles = []
@@ -129,14 +129,14 @@ class ListView(FastObjectListView):
             dfinRegl = track.fin
             regul = track.montantDonHors
             if track.montantRegle < montantDon :
-                #don limité au règlement, le reste est forcé en régul
+                #don limitÃ© au rÃ¨glement, le reste est forcÃ© en rÃ©gul
                 regul += montantDon - track.montantRegle
                 montantDon = track.montantRegle
             else:
-                #règlement limité à la partie don de la prestation
+                #rÃ¨glement limitÃ© Ã  la partie don de la prestation
                 track.montantRegle = montantDon
 
-            # ajustement des dates  pour entrer dans la période
+            # ajustement des dates  pour entrer dans la pÃ©riode
             if ddeb < periodeDeb :
                 if ddebRegl > periodeDeb and ddebRegl < periodeFin:
                     ddeb = ddebRegl
@@ -163,7 +163,7 @@ class ListView(FastObjectListView):
 
             dictInfosTitulaires = dictInfoFamilles[IDfamille]
             if (IDfamille in dictComptes) == False :
-                # Récupération des infos sur la famille
+                # RÃ©cupÃ©ration des infos sur la famille
                 rue_resid = track.rue_resid
                 if rue_resid == None : rue_resid = ""
                 cp_resid = track.cp_resid
@@ -207,13 +207,13 @@ class ListView(FastObjectListView):
                         "listeIDlignes":track.listeIDlignes
                         }
             dict["lstDons"].append(dictDon)
-            # recomposition des listes mode et montant des règlements ventilés
+            # recomposition des listes mode et montant des rÃ¨glements ventilÃ©s
             if dict["debut"] > ddeb:
                 dict["debut"] = ddeb
             if dict["fin"] < dfin:
                 dict["fin"] = dfin
 
-            # recomposition du label reglements cumulé sur tous les dons regroupés
+            # recomposition du label reglements cumulÃ© sur tous les dons regroupÃ©s
             if not track.labelModeRegl in dict["labelModeRegl"]:
                 dict["labelModeRegl"] += track.labelModeRegl
 
@@ -255,7 +255,7 @@ class ListView(FastObjectListView):
             ]
         self.SetColumns(liste_Colonnes)
         self.CreateCheckStateColumn(0)
-        self.SetEmptyListMsg(_("Aucune donnée"))
+        self.SetEmptyListMsg(_("Aucune donnÃ©e"))
         self.SetEmptyListMsgFont(wx.FFont(11, wx.DEFAULT, faceName="Tekton"))
         self.SetSortColumn(self.columns[2])
         self.SetObjects(self.donnees)
@@ -264,7 +264,7 @@ class ListView(FastObjectListView):
     def MAJ(self, listeTracksDons=[],periode = (None,None)):
         self.listeTracksDons = listeTracksDons
         self.periodeDeb, self.periodeFin = periode
-        #le millesime détermine la plage de numéros des Cerfas sur 9 chiffres
+        #le millesime dÃ©termine la plage de numÃ©ros des Cerfas sur 9 chiffres
         self.millesime = self.periodeDeb.year
         self.noMax = ((self.millesime + 1) * 100000)-1
         self.noMin = self.millesime * 100000
@@ -290,7 +290,7 @@ class ListView(FastObjectListView):
     
     def MAJLabelListe(self):
         if self.GetParent().GetName() == "DLG_Attestations_cerfa_selection" :
-            self.GetParent().staticbox_attestations_staticbox.SetLabel(_("Attestations à générer (%d)") % len(self.GetTracksCoches()))
+            self.GetParent().staticbox_attestations_staticbox.SetLabel(_("Attestations Ã  gÃ©nÃ©rer (%d)") % len(self.GetTracksCoches()))
         
     def GetTracksCoches(self):
         return self.GetCheckedObjects()
@@ -306,23 +306,23 @@ class ListView(FastObjectListView):
 
     def OnContextMenu(self, event):
         """Ouverture du menu contextuel """            
-        # Création du menu contextuel
+        # CrÃ©ation du menu contextuel
         menuPop = wx.Menu()
 
-        # Tout sélectionner
+        # Tout sÃ©lectionner
         item = wx.MenuItem(menuPop, 20, _("Tout cocher"))
         menuPop.Append(item)
         self.Bind(wx.EVT_MENU, self.CocherTout, id=20)
 
-        # Tout dé-sélectionner
-        item = wx.MenuItem(menuPop, 30, _("Tout décocher"))
+        # Tout dÃ©-sÃ©lectionner
+        item = wx.MenuItem(menuPop, 30, _("Tout dÃ©cocher"))
         menuPop.Append(item)
         self.Bind(wx.EVT_MENU, self.CocherRien, id=30)
         
         menuPop.AppendSeparator()
         
         # Apercu avant impression
-        item = wx.MenuItem(menuPop, 40, _("Aperçu avant impression"))
+        item = wx.MenuItem(menuPop, 40, _("AperÃ§u avant impression"))
         bmp = wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Apercu.png"), wx.BITMAP_TYPE_PNG)
         item.SetBitmap(bmp)
         menuPop.Append(item)
@@ -357,7 +357,7 @@ class ListView(FastObjectListView):
     def Generation(self):
         self.listeCerfasGeneres = []
         DB = GestionDB.DB()
-        # recherche du numéro cerfa
+        # recherche du numÃ©ro cerfa
         req =   """
                 SELECT Max(matCerfas.crfIDcerfa)
                 FROM matCerfas
@@ -370,7 +370,7 @@ class ListView(FastObjectListView):
             if numMax != None:
                 IDcerfa = numMax +1
         user = DB.IDutilisateurActuel()
-        # Alimentation de la table matCerfas des cotisations sélectionnées
+        # Alimentation de la table matCerfas des cotisations sÃ©lectionnÃ©es
         for track in self.GetTracksCoches() :
             track.dateJour = datetime.date.today()
             track.cerfa = DictToUnicode(track.__dict__)
@@ -386,7 +386,7 @@ class ListView(FastObjectListView):
                             ]
             DB.ReqInsert(nomTable = 'matCerfas', listeDonnees = listeDonnees, MsgBox = 'OL_Attestations_cerfa_selection_insertCerfa')
             track.IDcerfa = IDcerfa
-            # géstion des lignes de dons portées par le Cerfas
+            # gÃ©stion des lignes de dons portÃ©es par le Cerfas
             for don in track.lstDons:
                 for IDligne,mttLigne in don["listeIDlignes"]:
                     listeDonnees=[
@@ -402,14 +402,14 @@ class ListView(FastObjectListView):
             IDcerfa +=1
         DB.Close()
         if len(self.listeCerfasGeneres) != 1:
-            mess = "%d cerfas ont été générés,\n\nvous pouvez les imprimer pour voir les numéros"%len(self.listeCerfasGeneres)
-        else: mess = "%d cerfa a été généré,\n\nvous pouvez l'imprimer pour voir son numéro"%len(self.listeCerfasGeneres)
+            mess = "%d cerfas ont Ã©tÃ© gÃ©nÃ©rÃ©s,\n\nvous pouvez les imprimer pour voir les numÃ©ros"%len(self.listeCerfasGeneres)
+        else: mess = "%d cerfa a Ã©tÃ© gÃ©nÃ©rÃ©,\n\nvous pouvez l'imprimer pour voir son numÃ©ro"%len(self.listeCerfasGeneres)
         wx.MessageBox(mess)
         return True
 
     def Impression(self, mode="preview"):
         if self.donnees == None or len(self.donnees) == 0 :
-            dlg = wx.MessageDialog(self, _("Il n'y a aucune donnée à imprimer !"), _("Erreur"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Il n'y a aucune donnÃ©e Ã  imprimer !"), _("Erreur"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return

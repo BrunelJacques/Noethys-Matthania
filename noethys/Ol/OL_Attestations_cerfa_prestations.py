@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
 # Application :    Noethys, Matthania
 # Site internet :  www.noethys.com
@@ -19,7 +19,7 @@ from Utils.UTILS_Dates import DateEngFr
 from Utils.UTILS_Decimal import FloatToDecimal as FloatToDecimal
 from Utils import UTILS_Config
 
-SYMBOLE = UTILS_Config.GetParametre("monnaie_symbole", "¤")
+SYMBOLE = UTILS_Config.GetParametre("monnaie_symbole", "â‚¬")
 
 
 def FmtEnt(montant):
@@ -79,9 +79,9 @@ class ListView(ObjectListView):
         self.Bind(wx.EVT_LIST_ITEM_ACTIVATED, self.OuvrirFicheFamille)
 
     def GetTracks(self):
-        """ Récupération des données """
+        """ RÃ©cupÃ©ration des donnÃ©es """
 
-        # Récupération des conditions
+        # RÃ©cupÃ©ration des conditions
         if len(self.listeModes) == 0 : conditionModes = "()"
         elif len(self.listeModes) == 1 : conditionModes = "(%d)" % self.listeModes[0]
         else : conditionModes = str(tuple(self.listeModes))
@@ -93,8 +93,8 @@ class ListView(ObjectListView):
         dtDebSql = "%s"%str(self.date_debut)
         dtFinSql = "%s"%str(self.date_fin)
         if self.prestations:
-            # Recherche des prestations et de leur règlement ventilé
-            # IF(cond,val-oui,val-non) remplacé par CASE (colonne) THEN cond THEN val-oui ELSE val-non END
+            # Recherche des prestations et de leur rÃ¨glement ventilÃ©
+            # IF(cond,val-oui,val-non) remplacÃ© par CASE (colonne) THEN cond THEN val-oui ELSE val-non END
             reqPrest = """
                 SELECT prestations.IDprestation,0,prestations.label,prestations.IDcompte_payeur,
                         prestations.date, prestations.montant,'PREST'
@@ -120,7 +120,7 @@ class ListView(ObjectListView):
             lstPrestations = DB.ResultatReq()
 
         if self.factures:
-            # Recherche des lignes de pièce de type don... et leur réglement
+            # Recherche des lignes de piÃ¨ce de type don... et leur rÃ©glement
             reqFact = """
                 SELECT prestations.IDprestation, matPiecesLignes.ligIDnumLigne, matPiecesLignes.ligLibelle, 
                         prestations.IDcompte_payeur, matPieces.pieDateFacturation, matPiecesLignes.ligMontant,'FAC'
@@ -152,7 +152,7 @@ class ListView(ObjectListView):
         # Fusion des deux origines
         lstDons += lstPrestations
 
-        # appel des règlements
+        # appel des rÃ¨glements
         lstIdPrest = [ x[0] for x in lstDons]
         reqRegl = """
             SELECT prestations.IDprestation,SUM(reglements.montant), modes_reglements.label,
@@ -170,13 +170,13 @@ class ListView(ObjectListView):
                     reglements.IDreglement
             ;""" % (str(lstIdPrest)[1:-1], conditionModes)
 
-        ret = DB.ExecuterReq(reqRegl, MsgBox="OL_Attestations_cerfa_lignesRèglements")
+        ret = DB.ExecuterReq(reqRegl, MsgBox="OL_Attestations_cerfa_lignesRÃ¨glements")
         lstReglements = DB.ResultatReq()
 
         dictDons = {}
         lstIDfamilles = []        
 
-        # Déroulé des lignes de don, constitution d'un dictionnaire de dons avec clé IDprestation
+        # DÃ©roulÃ© des lignes de don, constitution d'un dictionnaire de dons avec clÃ© IDprestation
         for IDprestation, IDligne, labelDon, IDfamille, dateDon, montantDon, origine in lstDons:
             if IDfamille not in lstIDfamilles :
                 lstIDfamilles.append(IDfamille) 
@@ -214,7 +214,7 @@ class ListView(ObjectListView):
             dictDons[IDprestation]["listeIDlignes"].append((int(IDligne),
                                                             FloatToDecimal(montantDon)))
 
-        # enrichissement des informations de règlement
+        # enrichissement des informations de rÃ¨glement
         for  IDprestation, montantRegl,labelModeRegl,nomPayeur,dateRegl,IDreglement in lstReglements :
             dic = dictDons[IDprestation]
             if montantRegl == None :
@@ -225,10 +225,10 @@ class ListView(ObjectListView):
                 dic["montantRegleHors"] += FloatToDecimal(montantRegl)
                 montantRegl = FloatToDecimal(0.0)
 
-            # Mémorisation du don en regroupant les ventilations, payeurs et mode de règlement
+            # MÃ©morisation du don en regroupant les ventilations, payeurs et mode de rÃ¨glement
             dic["montantRegle"] = min((dic["montantDon"]+dic["montantDonHors"]), dic["montantRegle"]+FloatToDecimal(montantRegl))
 
-            # le mot nature dans le label est prioritaire sur le préfixe
+            # le mot nature dans le label est prioritaire sur le prÃ©fixe
             if "nature" in labelModeRegl.lower():
                 labelModeRegl = "Nature"
 
@@ -266,7 +266,7 @@ class ListView(ObjectListView):
         DB.Close()
         dictFamilles = {}
 
-        # gestion de l'adresse de la famille avec son nom commun de désignation
+        # gestion de l'adresse de la famille avec son nom commun de dÃ©signation
         for IDfamille, designation, mail_famille, nom, prenom, rue_resid, cp_resid, ville_resid, adresse_auto, rue_resid_1, \
             cp_resid_1, ville_resid_1 in listeFamilles:
             dictFamilles[IDfamille] = {}
@@ -292,7 +292,7 @@ class ListView(ObjectListView):
             dictValeurs["rue_resid"] = dictFamilles[dictValeurs["IDfamille"]]["rue_resid"]
             dictValeurs["cp_resid"] = dictFamilles[dictValeurs["IDfamille"]]["cp_resid"]
             dictValeurs["ville_resid"] = dictFamilles[dictValeurs["IDfamille"]]["ville_resid"]
-            # composition du non réglé
+            # composition du non rÃ©glÃ©
             dictValeurs["regul"]= dictValeurs["montantDonHors"] + dictValeurs["montantRegleHors"]
             if dictValeurs["regul"] < 0.0 : dictValeurs["regul"] = 0.0
 
@@ -331,7 +331,7 @@ class ListView(ObjectListView):
         self.useExpansionColumn = True
         #lst ["IDdon","IDfamille","labelDon","labelModeRegl","payeurs","montantDon","montantRegleHors","montantRegle","debut","fin", "nomPrenom",]
 
-        # Définition des colonnes
+        # DÃ©finition des colonnes
         liste_Colonnes = [
             ColumnDefn(_("Prestation"), 'right', 0, "IDprestation", typeDonnee="entier"),
             ColumnDefn(_("IDfamille"), 'right',40, "IDfamille", typeDonnee="entier"),
@@ -342,8 +342,8 @@ class ListView(ObjectListView):
             ColumnDefn(_("Description"), "left", 120, "labelDon", typeDonnee="texte"),
             ColumnDefn(_("Montant"), "right", 70, "montantDon", typeDonnee="montant", stringConverter=FormateMontant),
             ColumnDefn(_("DateDon"), "left", 80, "dateDon", typeDonnee="date",stringConverter=FormateDateDD),
-            ColumnDefn(_("HorsPériode"), "right", 60, "regul", typeDonnee="montant",stringConverter=FormateMontant),
-            ColumnDefn(_("Réglé"), "right", 60, "montantRegle", typeDonnee="montant",stringConverter=FormateMontant),
+            ColumnDefn(_("HorsPÃ©riode"), "right", 60, "regul", typeDonnee="montant",stringConverter=FormateMontant),
+            ColumnDefn(_("RÃ©glÃ©"), "right", 60, "montantRegle", typeDonnee="montant",stringConverter=FormateMontant),
             ColumnDefn(_("du"), "centre", 80, "debut", typeDonnee="date", stringConverter=FormateDateDD),
             ColumnDefn(_("au"), "centre", 80, "fin", typeDonnee="date", stringConverter=FormateDateDD),
             ColumnDefn(_("ModeRegl."), "left", 50, "labelModeRegl", typeDonnee="texte"),
@@ -356,7 +356,7 @@ class ListView(ObjectListView):
         self.CreateCheckStateColumn(0)
         self.rowFormatter = rowFormatter
 
-        self.SetEmptyListMsg(_("Aucun don sur la période"))
+        self.SetEmptyListMsg(_("Aucun don sur la pÃ©riode"))
         self.SetEmptyListMsgFont(wx.FFont(11, wx.DEFAULT, faceName="Tekton"))
         self.SetSortColumn(self.columns[4])
         self.SetObjects(self.donnees)
@@ -382,28 +382,28 @@ class ListView(ObjectListView):
 
     def OnContextMenu(self, event):
         """Ouverture du menu contextuel """            
-        # Création du menu contextuel
+        # CrÃ©ation du menu contextuel
         menuPop = wx.Menu()
                 
-        # Tout sélectionner
+        # Tout sÃ©lectionner
         item = wx.MenuItem(menuPop, 20, _("Tout cocher"))
         menuPop.Append(item)
         self.Bind(wx.EVT_MENU, self.CocheListeTout, id=20)
 
-        # Tout dé-sélectionner
-        item = wx.MenuItem(menuPop, 21, _("Tout décocher"))
+        # Tout dÃ©-sÃ©lectionner
+        item = wx.MenuItem(menuPop, 21, _("Tout dÃ©cocher"))
         menuPop.Append(item)
         self.Bind(wx.EVT_MENU, self.CocheListeRien, id=21)
 
         # Inverser
-        item = wx.MenuItem(menuPop, 22, _("Inverser jusqu'à sélection"))
+        item = wx.MenuItem(menuPop, 22, _("Inverser jusqu'Ã  sÃ©lection"))
         menuPop.Append(item)
         self.Bind(wx.EVT_MENU, self.CocheJusqua, id=22)
 
         menuPop.AppendSeparator()
 
         # Appel de la famille
-        item = wx.MenuItem(menuPop, 30, _("Accéder à la famille"))
+        item = wx.MenuItem(menuPop, 30, _("AccÃ©der Ã  la famille"))
         bmp = wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Famille.png"), wx.BITMAP_TYPE_PNG)
         item.SetBitmap(bmp)
         menuPop.Append(item)
@@ -412,7 +412,7 @@ class ListView(ObjectListView):
         menuPop.AppendSeparator()
 
         # Apercu avant impression
-        item = wx.MenuItem(menuPop, 40, _("Aperçu avant impression"))
+        item = wx.MenuItem(menuPop, 40, _("AperÃ§u avant impression"))
         bmp = wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Apercu.png"), wx.BITMAP_TYPE_PNG)
         item.SetBitmap(bmp)
         menuPop.Append(item)
@@ -446,7 +446,7 @@ class ListView(ObjectListView):
 
     def Impression(self, mode="preview"):
         if self.donnees == None or len(self.donnees) == 0 :
-            dlg = wx.MessageDialog(self, _("Il n'y a aucune donnée à imprimer !"), _("Erreur"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Il n'y a aucune donnÃ©e Ã  imprimer !"), _("Erreur"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return
@@ -466,7 +466,7 @@ class ListView(ObjectListView):
     def OuvrirFicheFamille(self,event):
         # Ouverture de la fiche famille
         if len(self.Selection()) == 0 :
-            dlg = wx.MessageDialog(self, _("Vous n'avez sélectionné aucune fiche famille à ouvrir !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Vous n'avez sÃ©lectionnÃ© aucune fiche famille Ã  ouvrir !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return

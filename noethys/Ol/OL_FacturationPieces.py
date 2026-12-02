@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
 # Application :    Noethys branche Matthania
 # Site internet :  www.noethys.com
@@ -24,9 +24,9 @@ import wx.lib.agw.pybusyinfo as PBI
 from Utils import UTILS_Facturation
 from Utils import UTILS_Config
 from Utils.UTILS_Decimal import FloatToDecimal as FloatToDecimal
-from Ctrl.CTRL_ObjectListView import ObjectListView, ColumnDefn, Filter, CTRL_Outils, PanelAvecFooter # CTRL_Outils appelé by parent
+from Ctrl.CTRL_ObjectListView import ObjectListView, ColumnDefn, Filter, CTRL_Outils, PanelAvecFooter # CTRL_Outils appelÃ© by parent
 
-SYMBOLE = UTILS_Config.GetParametre("monnaie_symbole", "¤")
+SYMBOLE = UTILS_Config.GetParametre("monnaie_symbole", "â‚¬")
 
 def DateEngFr(textDate):
     if textDate == None: return ""
@@ -38,9 +38,9 @@ def Decod(valeur):
     return GestionDB.Decod(valeur)
 
 def DateComplete(dateDD):
-    """ Transforme une date DD en date complète : Ex : lundi 15 janvier 2008 """
+    """ Transforme une date DD en date complÃ¨te : Ex : lundi 15 janvier 2008 """
     listeJours = (_("Lundi"), _("Mardi"), _("Mercredi"), _("Jeudi"), _("Vendredi"), _("Samedi"), _("Dimanche"))
-    listeMois = (_("janvier"), _("février"), _("mars"), _("avril"), _("mai"), _("juin"), _("juillet"), _("août"), _("septembre"), _("octobre"), _("novembre"), _("décembre"))
+    listeMois = (_("janvier"), _("fÃ©vrier"), _("mars"), _("avril"), _("mai"), _("juin"), _("juillet"), _("aoÃ»t"), _("septembre"), _("octobre"), _("novembre"), _("dÃ©cembre"))
     dateComplete = listeJours[dateDD.weekday()] + " " + str(dateDD.day) + " " + listeMois[dateDD.month-1] + " " + str(dateDD.year)
     return dateComplete
 
@@ -137,14 +137,14 @@ class ListView(ObjectListView):
         self.oddRowsBackColor = wx.Colour(255, 255, 255) #"#EEF4FB" # Bleu
         self.evenRowsBackColor = "#F0FBED" # Vert
 
-        # Paramètres ListView
+        # ParamÃ¨tres ListView
         self.useExpansionColumn = True
         if self.multi :
             listeColonnes = ["IDnumPiece", "payeur", "activite", "piece", "label", "montant", "mttRegle", "duGlobal", "dateCreation", "utilisateurModif"]
         else:
             listeColonnes = ["IDnumPiece", "dateCreation", "payeur", "famille", "activite", "label", "montant", "mttRegle", "piece", "utilisateurModif"]
         if self.factures :
-            libPiece = "N° Facture"
+            libPiece = "NÂ° Facture"
             valPiece = "numeros"
             datePiece = "dateFacturation"
         else:
@@ -157,11 +157,11 @@ class ListView(ObjectListView):
             "dateCreation" : ColumnDefn(_("Date"), "left", 90, datePiece, typeDonnee="date", stringConverter=FormateDate),
             "payeur" : ColumnDefn(_("Payeur"), "left", 100, "payeur", typeDonnee="texte"),
             "famille" : ColumnDefn(_("Famille "), "left", 100, "famille", typeDonnee="texte"),
-            "activite" : ColumnDefn(_("Activité"), "left", 60, "activite", typeDonnee="texte"),
+            "activite" : ColumnDefn(_("ActivitÃ©"), "left", 60, "activite", typeDonnee="texte"),
             "label" : ColumnDefn(_("Ref. Inscription"), "left", 200, "label", typeDonnee="texte",isSpaceFilling = True),
             "montant" : ColumnDefn(_("Montant"), "right", 90, "montant", typeDonnee="montant", stringConverter=FormateMontant),
-            "mttRegle" : ColumnDefn(_("Réglé"), "right", 90, "mttRegle", typeDonnee="montant", stringConverter=FormateMontant, imageGetter=GetImageVentilation),
-            "duGlobal" : ColumnDefn(_("Dû Global"), "right", 90, "duGlobal", typeDonnee="montant", stringConverter=FormateMontant, imageGetter=GetImageVentilation),
+            "mttRegle" : ColumnDefn(_("RÃ©glÃ©"), "right", 90, "mttRegle", typeDonnee="montant", stringConverter=FormateMontant, imageGetter=GetImageVentilation),
+            "duGlobal" : ColumnDefn(_("DÃ» Global"), "right", 90, "duGlobal", typeDonnee="montant", stringConverter=FormateMontant, imageGetter=GetImageVentilation),
             "piece" : ColumnDefn(_(libPiece), "left", 60, valPiece, typeDonnee="texte"),
             "utilisateurModif" : ColumnDefn(_("User"), "left", 50, "utilisateurModif", typeDonnee="texte"),}
 
@@ -171,15 +171,15 @@ class ListView(ObjectListView):
         #self.SetShowItemCounts(False)
         if self.factures:
             self.SetEmptyListMsg(_("Aucune facture"))
-        else : self.SetEmptyListMsg(_("Aucune piece non facturée"))
+        else : self.SetEmptyListMsg(_("Aucune piece non facturÃ©e"))
         self.SetEmptyListMsgFont(wx.FFont(11, wx.DEFAULT, faceName="Tekton"))
         self.SetObjects(self.donnees)
         #fin initObjectListView
 
     def GetListePieces(self, IDpayeur=1):
-        # alimentation des données pour l'initialisation du listCtrl
+        # alimentation des donnÃ©es pour l'initialisation du listCtrl
         if self.multi :
-            dlgAttente = PBI.PyBusyInfo(_("Appel des données en cours..."), parent=None, title=_("Veuillez patienter..."), icon=wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Logo.png"), wx.BITMAP_TYPE_ANY))
+            dlgAttente = PBI.PyBusyInfo(_("Appel des donnÃ©es en cours..."), parent=None, title=_("Veuillez patienter..."), icon=wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Logo.png"), wx.BITMAP_TYPE_ANY))
             wx.Yield()
             activites = fp.ListeToStr(self.listeActivites)
             conditions = "(matPiecesLignes.ligMontant <> 0) AND (matPieces.pieIDactivite IN ( %s )) AND (matPieces.pieNature NOT IN ('FAC', 'AVO'))" % activites
@@ -208,7 +208,7 @@ class ListView(ObjectListView):
         champsGroupBy += "activite,prestations.label, mttPrest"
         self.listeChamps = self.listeChampsPiece + listeChampsAutres
 
-        #récupération des éléments principaux des pièces
+        #rÃ©cupÃ©ration des Ã©lÃ©ments principaux des piÃ¨ces
         req = """
         SELECT %s
         FROM matPieces
@@ -229,8 +229,8 @@ class ListView(ObjectListView):
         listePayeurs = []
         iPayeur = listeChamps.index("pieIDcompte_payeur")
         iNumPiece = listeChamps.index("pieIDnumPiece")
-        #constitution de la listePiece première partie
-        # et liste payeurs pour compléter en ajout des pièces activité 0 (niveau famille)
+        #constitution de la listePiece premiÃ¨re partie
+        # et liste payeurs pour complÃ©ter en ajout des piÃ¨ces activitÃ© 0 (niveau famille)
         for record in recordset:
             if not record[iPayeur] in listePayeurs:
                 listePayeurs.append(record[iPayeur])
@@ -239,7 +239,7 @@ class ListView(ObjectListView):
         payeurs = fp.ListeToStr(listePayeurs)
 
         if self.multi:
-            #récupération des pièces d'activité 0
+            #rÃ©cupÃ©ration des piÃ¨ces d'activitÃ© 0
             if payeurs == "*":
                 conditions = " ( pieIDactivite = 0  AND (matPieces.pieNature NOT IN ('FAC', 'AVO')))"
             else:
@@ -264,14 +264,14 @@ class ListView(ObjectListView):
                 listeRecords.append(record)
                 listePieces.append(record[iNumPiece])
 
-        #tri sur IDnumPiece première position de Records
+        #tri sur IDnumPiece premiÃ¨re position de Records
         listeRecords.sort()
         listePieces.sort()
 
         if len(listeRecords)>0:
             pieces = fp.ListeToStr(listePieces)
 
-            #récupération des règlements ventilés
+            #rÃ©cupÃ©ration des rÃ¨glements ventilÃ©s
             conditions = " ( pieIDnumPiece IN ( %s ))" % pieces
             req = """
             SELECT matPieces.pieIDnumPiece, Sum(ventilation.montant) AS mttRegle
@@ -287,7 +287,7 @@ class ListView(ObjectListView):
                 return None
             listeReglements = self.DB.ResultatReq()
 
-            #récupération montant des prestations
+            #rÃ©cupÃ©ration montant des prestations
             req = """
             SELECT matPieces.pieIDnumPiece, SUM(prestations.montant)
             FROM matPieces
@@ -302,7 +302,7 @@ class ListView(ObjectListView):
                 return None
             listeMttPrestations = self.DB.ResultatReq()
 
-            #récupération mtt total règlements
+            #rÃ©cupÃ©ration mtt total rÃ¨glements
             req = """
             SELECT matPieces.pieIDnumPiece, SUM(reglements.montant)
             FROM matPieces
@@ -317,8 +317,8 @@ class ListView(ObjectListView):
                 return None
             listeMttReglements = self.DB.ResultatReq()
 
-        #constitution de la listePiece deuxième partie
-        # agrégation des données sur IDnumPiece
+        #constitution de la listePiece deuxiÃ¨me partie
+        # agrÃ©gation des donnÃ©es sur IDnumPiece
         listeDonnees = []
         self.dictComptes = {}
         i = 0
@@ -369,11 +369,11 @@ class ListView(ObjectListView):
                 ligne.montant += ligne.prixTranspAller
             if ligne.prixTranspRetour != None:
                 ligne.montant += ligne.prixTranspRetour
-            #La pièce devenue avoir compte pour zéro
+            #La piÃ¨ce devenue avoir compte pour zÃ©ro
             if ligne.nature=="AVO":
                 if ligne.noFacture != None :
                     ligne.montant = 0
-                    label = "Annulé: "
+                    label = "AnnulÃ©: "
                 else :
                     #sauf si c'est un avoir sans facture
                     ligne.montant = -ligne.montant
@@ -422,7 +422,7 @@ class ListView(ObjectListView):
         if len(self.GetSelectedObjects()) > 0 :
             ID = self.GetSelectedObjects()[0].IDprestation
         
-        # Création du menu contextuel
+        # CrÃ©ation du menu contextuel
         menuPop = wx.Menu()
 
         # Item Monter
@@ -458,8 +458,8 @@ class ListView(ObjectListView):
         menuPop.Append(item)
         self.Bind(wx.EVT_MENU, self.CocheTout, id=70)
 
-        # Item Tout décocher
-        item = wx.MenuItem(menuPop, 80, _("Tout décocher"))
+        # Item Tout dÃ©cocher
+        item = wx.MenuItem(menuPop, 80, _("Tout dÃ©cocher"))
         bmp = wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Decocher.png"), wx.BITMAP_TYPE_PNG)
         item.SetBitmap(bmp)
         menuPop.Append(item)
@@ -467,15 +467,15 @@ class ListView(ObjectListView):
 
         menuPop.AppendSeparator()
 
-        # Item Imprimer la sélection (ex Apercu avant impression)
-        item = wx.MenuItem(menuPop, 40, _("Imprimer la pièce"))
+        # Item Imprimer la sÃ©lection (ex Apercu avant impression)
+        item = wx.MenuItem(menuPop, 40, _("Imprimer la piÃ¨ce"))
         bmp = wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Apercu.png"), wx.BITMAP_TYPE_PNG)
         item.SetBitmap(bmp)
         menuPop.Append(item)
         self.Bind(wx.EVT_MENU, self.ImprimerPieces, id=40)
 
         # Item Envoyer la facture par Email
-        item = wx.MenuItem(menuPop, 90, _("Envoyer la pièce par Email"))
+        item = wx.MenuItem(menuPop, 90, _("Envoyer la piÃ¨ce par Email"))
         bmp = wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Emails_exp.png"), wx.BITMAP_TYPE_PNG)
         item.SetBitmap(bmp)
         menuPop.Append(item)
@@ -534,7 +534,7 @@ class ListView(ObjectListView):
                                                  IDmodel=IDmodel)
 
     def CreationPDF(self, nomDoc="", afficherDoc=True,repertoireTemp=True):
-        """ Création du PDF pour Email """
+        """ CrÃ©ation du PDF pour Email """
         listePieces = self.GetListeIDpieces()
         if listePieces:
             dictOptions = self.dictOptions
@@ -564,8 +564,8 @@ class ListView(ObjectListView):
 
     def GetOptions(self,mail=True):
         dlg = DLG_Apercu_facture.Dialog(self,
-                                        titre="Sélection des paramètres pour factures",
-                                        intro="Sélectionnez ici les paramètres d'affichage des factures.",
+                                        titre="SÃ©lection des paramÃ¨tres pour factures",
+                                        intro="SÃ©lectionnez ici les paramÃ¨tres d'affichage des factures.",
                                         mail=mail)
         if dlg.ShowModal() == wx.ID_OK:
             dictOptions = dlg.GetParametres()
@@ -600,7 +600,7 @@ class ListView(ObjectListView):
 
     def Imprimer(self, event):
         from Utils import UTILS_Printer
-        prt = UTILS_Printer.ObjectListViewPrinter(self, titre=_("Liste des Pièces"), format="A", orientation=wx.PORTRAIT)
+        prt = UTILS_Printer.ObjectListViewPrinter(self, titre=_("Liste des PiÃ¨ces"), format="A", orientation=wx.PORTRAIT)
         prt.Preview()
 
     def ExportTexte(self, event):
@@ -613,7 +613,7 @@ class ListView(ObjectListView):
 
     def Monter(self, event):
         if len(self.GetSelectedObjects()) == 0 :
-            dlg = wx.MessageDialog(self, _("Vous n'avez sélectionné aucune ligne !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Vous n'avez sÃ©lectionnÃ© aucune ligne !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
         else:
@@ -631,7 +631,7 @@ class ListView(ObjectListView):
 
     def Descendre(self, event):
         if len(self.GetSelectedObjects()) == 0 :
-            dlg = wx.MessageDialog(self, _("Vous n'avez sélectionné aucune ligne !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Vous n'avez sÃ©lectionnÃ© aucune ligne !"), _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
         else:
@@ -658,23 +658,23 @@ class ListView(ObjectListView):
                 label = dictDonnees["label"]
             if dictDonnees["nature"] in ["AVO","FAC"]:
                 if dictDonnees['nature'] != nature :
-                    GestionDB.MessageBox(self,"Les pièces facturées sont de natures différentes : %s et %s !\nFaire un choix homogènes par les natures de pièces" %(nature,dictDonnees["nature"]), titre="Traitement impossible")
+                    GestionDB.MessageBox(self,"Les piÃ¨ces facturÃ©es sont de natures diffÃ©rentes : %s et %s !\nFaire un choix homogÃ¨nes par les natures de piÃ¨ces" %(nature,dictDonnees["nature"]), titre="Traitement impossible")
                     return
         nbSel = len(objects)
         if nbSel == 1:
-            txtNbPiece = "la pièce '%s '%s'" %(nature,label)
-        else: txtNbPiece = "les %d pièces '%s' cochées " % (nbSel,nature)
+            txtNbPiece = "la piÃ¨ce '%s '%s'" %(nature,label)
+        else: txtNbPiece = "les %d piÃ¨ces '%s' cochÃ©es " % (nbSel,nature)
 
         if nature == 'FAC':
-            texte = "Oui je veux rétrograder " + txtNbPiece + " en Commande"
+            texte = "Oui je veux rÃ©trograder " + txtNbPiece + " en Commande"
         elif nature == 'AVO':
-            texte = "Oui je veux rétrograder " + txtNbPiece + " en Facture"
+            texte = "Oui je veux rÃ©trograder " + txtNbPiece + " en Facture"
         else:
             texte = "Oui je veux supprimer " + txtNbPiece
-        retour = GestionDB.Messages().Choix(listeTuples=[(1,texte),(2,"J'abandonne"),], titre = ("La pièce cochée va être supprimée "), intro = "Suppression demandée")
+        retour = GestionDB.Messages().Choix(listeTuples=[(1,texte),(2,"J'abandonne"),], titre = ("La piÃ¨ce cochÃ©e va Ãªtre supprimÃ©e "), intro = "Suppression demandÃ©e")
         if retour[0] != 1 :
             return
-        #pour chaque ligne sélectionnée
+        #pour chaque ligne sÃ©lectionnÃ©e
         for obj in objects:
             dictDonnees =  obj.__dict__
             fGest = GestionInscription.Forfaits(self,self.DB)
@@ -754,7 +754,7 @@ class BarreRecherche(wx.SearchCtrl):
 class ListviewAvecFooter(PanelAvecFooter):
     def __init__(self, parent, kwargs={}):
         dictColonnes = {
-            "label" : {"mode" : "nombre", "singulier" : _("pièce :"), "pluriel" : _("pièces :"), "alignement" : wx.ALIGN_RIGHT},
+            "label" : {"mode" : "nombre", "singulier" : _("piÃ¨ce :"), "pluriel" : _("piÃ¨ces :"), "alignement" : wx.ALIGN_RIGHT},
             "montant" : {"mode" : "total"},
             "mttRegle" : {"mode" : "total"},
             }
@@ -787,7 +787,7 @@ class MyFrame(wx.Frame):
 
 if __name__ == '__main__':
     app = wx.App(0)
-    # Paramétres MyFrame (footer,factures, parent, id, titre)
+    # ParamÃ©tres MyFrame (footer,factures, parent, id, titre)
     frame_1 = MyFrame("sans", False, None, -1,"OL TEST")
     app.SetTopWindow(frame_1)
     frame_1.Show()

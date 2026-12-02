@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
 # Application :    Noethys, Matthania
 # Auteur:           Ivan LUCAS, JB
@@ -23,9 +23,9 @@ class DB(GestionDB.DB):
         self.nb = 0
 
     def TransposeChamp(self,typeChamp):
-        # Adaptation à Sqlite
+        # Adaptation Ã  Sqlite
         if self.typeDB == 'sqlite' and typeChamp == "LONGBLOB": typeChamp = "BLOB"
-        # Adaptation à MySQL :
+        # Adaptation Ã  MySQL :
         if self.isNetwork == True and typeChamp == "INTEGER PRIMARY KEY AUTOINCREMENT":
             typeChamp = "INTEGER PRIMARY KEY AUTO_INCREMENT"
         if self.isNetwork == True and typeChamp == "FLOAT": typeChamp = "REAL"
@@ -71,7 +71,7 @@ class DB(GestionDB.DB):
             varChamps = varChamps[:-2]
             varNomsChamps = varNomsChamps[:-2]
 
-            # Procédure de mise à jour de la table
+            # ProcÃ©dure de mise Ã  jour de la table
             req = ""
             req += "BEGIN TRANSACTION;"
             req += "CREATE TEMPORARY TABLE %s_backup(%s);" % (nomTable, varChamps)
@@ -108,7 +108,7 @@ class DB(GestionDB.DB):
     def ModifNomChamp(self, nomTable="", nomChampOld="", nomChampNew=""):
         """ Pour renommer un champ - Ne fonctionne qu'avec MySQL """
 
-        ret = "Champ %s non trouvé dans table %s"%(nomChampOld,nomTable)
+        ret = "Champ %s non trouvÃ© dans table %s"%(nomChampOld,nomTable)
         typeChamp = None
         for champ,tip in self.GetListeChamps2(nomTable):
             if champ == nomChampOld:
@@ -127,9 +127,9 @@ class DB(GestionDB.DB):
             return ret
 
     def ReparationTable(self, nomTable="", dicoDB=DATA_Tables.DB_DATA):
-        """ Réparation d'une table (re-création de la table) """
+        """ RÃ©paration d'une table (re-crÃ©ation de la table) """
         if self.isNetwork == False:
-            # Récupération des noms et types de champs
+            # RÃ©cupÃ©ration des noms et types de champs
             listeChamps = []
             listeNomsChamps = []
             for descr in dicoDB[nomTable]:
@@ -142,7 +142,7 @@ class DB(GestionDB.DB):
             varChamps = ", ".join(listeChamps)
             ##            varNomsChamps = ", ".join(listeNomsChamps)
 
-            # Procédure de mise à jour de la table
+            # ProcÃ©dure de mise Ã  jour de la table
             ##            req = "BEGIN TRANSACTION;"
             ##            req += "CREATE TEMPORARY TABLE %s_backup(%s);" % (nomTable, varChamps)
             ##            req += "INSERT INTO %s_backup SELECT %s FROM %s;" % (nomTable, ", ".join(listeNomsChamps[1:]), nomTable)
@@ -152,7 +152,7 @@ class DB(GestionDB.DB):
             ##            req += "DROP TABLE %s_backup;" % nomTable
             ##            req += "COMMIT;"
 
-            # Création de la table temporaire
+            # CrÃ©ation de la table temporaire
             req = "BEGIN TRANSACTION;"
             req += "CREATE TEMPORARY TABLE %s_backup(%s);" % (
             nomTable, varChamps.replace(" PRIMARY KEY AUTOINCREMENT", ""))
@@ -163,7 +163,7 @@ class DB(GestionDB.DB):
             req += "COMMIT;"
             self.cursor.executescript(req)
 
-            # Copie des données dans la table temporaire
+            # Copie des donnÃ©es dans la table temporaire
             req = "SELECT %s FROM %s_backup;" % (
             ", ".join(listeNomsChamps[1:]), nomTable)
             self.cursor.execute(req)
@@ -205,9 +205,9 @@ class DB(GestionDB.DB):
             mess = "Manque table %s, " %(nomTable)
             print(mess)
         if self and retour == 'KO':
-            mess = "Des tables manquent dans cette base de donnée\n\n"
-            mess += "Identifiez-vous en tant qu'admin pour pouvoir les créer, ou changez de base"
-            wx.MessageBox(mess,"Création de tables nécessaires")
+            mess = "Des tables manquent dans cette base de donnÃ©e\n\n"
+            mess += "Identifiez-vous en tant qu'admin pour pouvoir les crÃ©er, ou changez de base"
+            wx.MessageBox(mess,"CrÃ©ation de tables nÃ©cessaires")
 
     def CreationUneTable(self, dicTables={},nomTable=None):
         if nomTable == None : return "Absence de nom de table!!!"
@@ -229,7 +229,7 @@ class DB(GestionDB.DB):
             if self.IsTableExists(nomTable):
                 continue
             ret = self.CreationUneTable(dicTables=dicTables,nomTable=nomTable)
-            mess = "Création de la table de données %s: %s" %(nomTable,ret)
+            mess = "CrÃ©ation de la table de donnÃ©es %s: %s" %(nomTable,ret)
             print(mess)
             if ret == 'ok': nb +=1
             # Affichage dans la StatusBar
@@ -237,16 +237,16 @@ class DB(GestionDB.DB):
                 parent.mess += "%s %s, "%(nomTable,ret)
                 parent.SetStatusText(parent.mess[-200:])
         if parent:
-            parent.mess += "- Creation %d tables Terminé, "%nb
+            parent.mess += "- Creation %d tables TerminÃ©, "%nb
             parent.SetStatusText(parent.mess[-200:])
 
     def CreationIndex(self,nomIndex=None,dicIndex=None):
         try:
-            """ Création d'un index """
+            """ CrÃ©ation d'un index """
             nomTable = dicIndex[nomIndex]["table"]
             nomChamp = dicIndex[nomIndex]["champ"]
         except Exception as err:
-            return "Création index: %s"%str(err)
+            return "CrÃ©ation index: %s"%str(err)
 
         retour = "Absence de table: %s"%nomTable
         if self.IsTableExists(nomTable) :
@@ -266,7 +266,7 @@ class DB(GestionDB.DB):
         return retour
 
     def CreationTousIndex(self,parent,dicIndex,tables=None,tip=None):
-        """ Création de tous les index """
+        """ CrÃ©ation de tous les index """
         if not dicIndex or dicIndex=={}:
             dicIndex =DATA_Tables.DB_INDEX
         if not tables:
@@ -282,7 +282,7 @@ class DB(GestionDB.DB):
 
             if nomIndex[:7] == "PRIMARY" and self.typeDB != 'sqlite':
                 nomIndex = "PRIMARY"
-                # test de présence car non détecté par la liste des index
+                # test de prÃ©sence car non dÃ©tectÃ© par la liste des index
                 req = """
                     SELECT constraint_name
                     FROM information_schema.table_constraints
@@ -304,21 +304,21 @@ class DB(GestionDB.DB):
                     parent.mess += "%s %s, " % (nomIndex, ret)
                     parent.SetStatusText(parent.mess[-200:])
                 else:
-                    print("Création de l'index %s: %s" % (nomIndex, ret))
+                    print("CrÃ©ation de l'index %s: %s" % (nomIndex, ret))
 
         if rapport:
             if tip == "IX":
-                parent.mess += "- %d Index alt Créés"%self.nb
+                parent.mess += "- %d Index alt CrÃ©Ã©s"%self.nb
             elif tip == "PK":
-                parent.mess += "- %d Index PK Terminés"%self.nb
+                parent.mess += "- %d Index PK TerminÃ©s"%self.nb
             parent.SetStatusText(parent.mess[-200:])
 
 
     def Importation_table(self, nomTable="",
                           nomFichierdefault=Chemins.GetStaticPath(
                               "Databases/Defaut.dat")):
-        """ Importe toutes les données d'une table donnée """
-        # Ouverture de la base par défaut
+        """ Importe toutes les donnÃ©es d'une table donnÃ©e """
+        # Ouverture de la base par dÃ©faut
 
         if not self.isNetwork:
             import sqlite3
@@ -363,7 +363,7 @@ class DB(GestionDB.DB):
         for fieldDesc in cursor.description:
             listeNomsChamps.append(fieldDesc[0])
 
-        # Préparation des noms de champs pour le transfert
+        # PrÃ©paration des noms de champs pour le transfert
         listeChamps = []
         listeMarks = []
         dictTypesChamps = GetChamps_DATA_Tables(nomTable)
@@ -377,12 +377,12 @@ class DB(GestionDB.DB):
                     # Version Sqlite
                     listeMarks.append("?")
 
-        # Récupération des données
+        # RÃ©cupÃ©ration des donnÃ©es
         req = "SELECT %s FROM %s" % (", ".join(listeChamps), nomTable)
         cursor.execute(req)
         listeDonnees = cursor.fetchall()
 
-        # Importation des données vers la nouvelle table
+        # Importation des donnÃ©es vers la nouvelle table
         req = "INSERT INTO %s (%s) VALUES (%s)" % (
         nomTable, ", ".join(listeChamps), ", ".join(listeMarks))
         try:
@@ -397,8 +397,8 @@ class DB(GestionDB.DB):
         return (True, None)
 
     def Importation_table_reseau(self, nomTable="",nomFichier="",**kwd):
-        """ Importe toutes les données de réseau à local """
-        # Ouverture de la base réseau 'nomFichier'
+        """ Importe toutes les donnÃ©es de rÃ©seau Ã  local """
+        # Ouverture de la base rÃ©seau 'nomFichier'
         try:
             connexionDefaut, nomFichier = GestionDB.GetConnexionReseau(nomFichier)
             cursor = connexionDefaut.cursor()
@@ -417,20 +417,20 @@ class DB(GestionDB.DB):
         req = "SHOW COLUMNS FROM %s;" % nomTable
         cursor.execute(req)
         listeTmpChamps = cursor.fetchall()
-        # champs dans le modèle
+        # champs dans le modÃ¨le
         lstChampsDATA = GetChamps_DATA_Tables(nomTable)
         for valeurs in listeTmpChamps:
             if not valeurs[0] in lstChampsDATA:
                 continue
             listeChamps.append((valeurs[0], valeurs[1]))
 
-        # Préparation des noms de champs pour le transfert
+        # PrÃ©paration des noms de champs pour le transfert
         txtChamps = "(" + ", ".join(
             [nomChamp for nomChamp, typeChamp in listeChamps]) + ")"
         txtQMarks = "(" + ", ".join(
             ["?" for nomChamp, typeChamp in listeChamps]) + ")"
 
-        # Récupération des données déclarées dans DATA_Tables
+        # RÃ©cupÃ©ration des donnÃ©es dÃ©clarÃ©es dans DATA_Tables
         req = "SELECT %s FROM %s" %(txtChamps[1:-1], nomTable)
         cursor.execute(req)
         listeDonneesTmp = cursor.fetchall()
@@ -438,7 +438,7 @@ class DB(GestionDB.DB):
         listeDonnees = []
         import sqlite3
         for donnees in listeDonneesTmp:
-            # Analyse des données pour trouver les champs BLOB
+            # Analyse des donnÃ©es pour trouver les champs BLOB
             numColonne = 0
             listeValeurs = []
             for donnee in donnees[0:]:
@@ -450,7 +450,7 @@ class DB(GestionDB.DB):
                 numColonne += 1
             listeDonnees.append(tuple(listeValeurs))
 
-        # Importation des données vers la nouvelle table
+        # Importation des donnÃ©es vers la nouvelle table
         req = "INSERT OR IGNORE INTO %s %s VALUES %s" % (nomTable, txtChamps, txtQMarks)
         self.cursor.executemany(req, listeDonnees)
         self.connexion.commit()
@@ -458,16 +458,16 @@ class DB(GestionDB.DB):
         return (True, None)
 
     def Importation_valeurs_defaut(self, listeDonnees=[]):
-        # Récupération du dictionnaire des tables Optionnelles pour l'importation
+        # RÃ©cupÃ©ration du dictionnaire des tables Optionnelles pour l'importation
         lstTables = DATA_Tables.GetLstTablesOptions(lstOptions=listeDonnees)
-        # importation des tables et valeurs par défaut
+        # importation des tables et valeurs par dÃ©faut
         for nomTable in lstTables:
             if self.IsTableExists(nomTable):
                 self.Importation_table(nomTable)
         return True
 
     def CtrlTables(self, parent, dicTables, tables):
-        # création de table ou ajout|modif des champs selon description fournie
+        # crÃ©ation de table ou ajout|modif des champs selon description fournie
         if not tables or tables == []:
             tables = dicTables.keys()
         messFix = ""
@@ -476,17 +476,17 @@ class DB(GestionDB.DB):
             messFix = parent.mess
             parent.SetStatusText(messFix)
         for nomTable in tables:
-            # les possibles vues sont préfixées v_ donc ignorées
+            # les possibles vues sont prÃ©fixÃ©es v_ donc ignorÃ©es
             ret = ""
             if nomTable[:2] == "v_":
                 continue
             print(nomTable,end=": ")
             if not self.IsTableExists(nomTable):
                 ret = self.CreationUneTable(dicTables=dicTables,nomTable=nomTable)
-                mess = "Création table '%s': %s" %(nomTable,ret)
+                mess = "CrÃ©ation table '%s': %s" %(nomTable,ret)
                 messFix += mess
                 
-            # controle des champs à modifier
+            # controle des champs Ã  modifier
             else:
                 tableModel = dicTables[nomTable]
                 lstChampsBD = self.GetListeChamps(nomTable)
@@ -499,7 +499,7 @@ class DB(GestionDB.DB):
                     if not nomChampModel.lower() in lstNomsChampsBD:
                         ret = self.AjoutChamp(nomTable,nomChampModel,typeChampModel)
                         if ret == "ok":
-                            ret = "ajouté"
+                            ret = "ajoutÃ©"
                     else:
                         # modif du type de champ
                         typeChampBD = lstTypesChampsBD[lstNomsChampsBD.index(nomChampModel.lower())]
@@ -524,8 +524,8 @@ class DB(GestionDB.DB):
             messFix += "Table fournie: %s"%nomTable
             fin =  False
         elif nomTable != tables[-1]:
-            # traitement inachevé
-            messFix += "Traitement seulement jusqu'à table : %s"%nomTable
+            # traitement inachevÃ©
+            messFix += "Traitement seulement jusqu'Ã  table : %s"%nomTable
             fin =  False
         if parent:
             messFix += "- Fin CtrlTables = %s"%str(fin)
@@ -536,9 +536,9 @@ class DB(GestionDB.DB):
         return fin
 
     def UpdateDB(self,parent, versionData=(0, 0, 0, 0) ) :
-        """ Adapte un fichier obsolète à la version actuelle du logiciel """
+        """ Adapte un fichier obsolÃ¨te Ã  la version actuelle du logiciel """
 
-        # exemples passé ==================================================
+        # exemples passÃ© ==================================================
         """
                 versionFiltre = (1, 1, 2, 3)
         if False and versionData < versionFiltre:
@@ -645,27 +645,27 @@ def ConversionLocalReseau(nomFichier="", nouveauFichier="", fenetreParente=None)
         nouveauNom = nouveauFichier[nouveauFichier.index("[RESEAU]"):].replace("[RESEAU]", "")
 
         dictResultats = GestionDB.TestConnexionMySQL(typeTest="fichier", nomFichier=u"%s_%s" % (nouveauNom, suffixe) )
-        # Vérifie la connexion au réseau
+        # VÃ©rifie la connexion au rÃ©seau
         if dictResultats["connexion"][0] == False :
             erreur = dictResultats["connexion"][1]
             print("connexion reseau MySQL impossible.")
-            return (False, "La connexion au réseau MySQL est impossible")
+            return (False, "La connexion au rÃ©seau MySQL est impossible")
 
-        # Vérifie que le fichier n'est pas déjà utilisé
+        # VÃ©rifie que le fichier n'est pas dÃ©jÃ  utilisÃ©
         if dictResultats["fichier"][0] == True :
             print("le nom existe deja.")
-            return (False, "Le fichier existe déjà")
+            return (False, "Le fichier existe dÃ©jÃ ")
 
-        # Création de la base de données
-        if fenetreParente != None : fenetreParente.SetStatusText(u"Conversion du fichier en cours... Création du fichier réseau...")
+        # CrÃ©ation de la base de donnÃ©es
+        if fenetreParente != None : fenetreParente.SetStatusText(u"Conversion du fichier en cours... CrÃ©ation du fichier rÃ©seau...")
         db = DB(suffixe=suffixe, nomFichier=nouveauFichier, modeCreation=True)
         if db.echec == 1 :
-            message = "Erreur dans la création du fichier.\n\nErreur : %s" % db.erreur
+            message = "Erreur dans la crÃ©ation du fichier.\n\nErreur : %s" % db.erreur
             return (False, message)
         print("  > Nouveau fichier reseau %s cree..." % suffixe)
 
-        # Création des tables
-        if fenetreParente != None : fenetreParente.SetStatusText(u"Conversion du fichier en cours... Création des tables de données %s..." % suffixe)
+        # CrÃ©ation des tables
+        if fenetreParente != None : fenetreParente.SetStatusText(u"Conversion du fichier en cours... CrÃ©ation des tables de donnÃ©es %s..." % suffixe)
         db.CreationTables(dictTables)
         print("  > Nouvelles tables %s creees..." % suffixe)
 
@@ -692,40 +692,40 @@ def ConversionReseauLocal(nomFichier="", nouveauFichier="", fenetreParente=None)
     """ Convertit une DB RESEAU MySQL en version LOCALE SQLITE """
     print("Lancement de la procedure de conversion reseau->local :")
 
-    # Vérifie que le fichier n'est pas déjà utilisé
+    # VÃ©rifie que le fichier n'est pas dÃ©jÃ  utilisÃ©
     nouveauNom = UTILS_Fichiers.GetRepData(
         u"%s_%s.dat" % (nouveauFichier, "DATA"))
     if os.path.isfile(nouveauNom) == True:
-        mess = "Le fichier '%s' existe déjà\n\n" % nouveauNom
-        mess += "Complète-t-on le fichier existant?"
+        mess = "Le fichier '%s' existe dÃ©jÃ \n\n" % nouveauNom
+        mess += "ComplÃ¨te-t-on le fichier existant?"
         ret = wx.MessageBox(mess, "Confirmez...",
                             wx.YES_NO | wx.CANCEL | wx.ICON_INFORMATION,
                             fenetreParente)
         if ret != wx.YES:
-            return (False, "Abandon de l'opération")
+            return (False, "Abandon de l'opÃ©ration")
 
-    # déroule les trois types de base de donnée
-    attente = fp.GetAttente(None,"Conversion des données, suivi en bas de l'écran")
+    # dÃ©roule les trois types de base de donnÃ©e
+    attente = fp.GetAttente(None,"Conversion des donnÃ©es, suivi en bas de l'Ã©cran")
     for suffixe, dictTables in ( ("DATA", DATA_Tables.DB_DATA), ("PHOTOS", DATA_Tables.DB_PHOTOS), ("DOCUMENTS", DATA_Tables.DB_DOCUMENTS) ) :
         nouveauNom = UTILS_Fichiers.GetRepData(u"%s_%s.dat" % (nouveauFichier, suffixe))
 
-        # Création de la base de données
-        if fenetreParente != None : fenetreParente.SetStatusText("Création du fichier local...")
+        # CrÃ©ation de la base de donnÃ©es
+        if fenetreParente != None : fenetreParente.SetStatusText("CrÃ©ation du fichier local...")
         db = DB(suffixe=suffixe, nomFichier=nouveauFichier, modeCreation=True)
         if db.echec == 1 :
             erreur = db.erreur
-            dlg = wx.MessageDialog(None, "Erreur dans la création du fichier.\n\nErreur : %s" % erreur, "Erreur de création de fichier", wx.OK | wx.ICON_ERROR)
+            dlg = wx.MessageDialog(None, "Erreur dans la crÃ©ation du fichier.\n\nErreur : %s" % erreur, "Erreur de crÃ©ation de fichier", wx.OK | wx.ICON_ERROR)
             dlg.ShowModal()
             dlg.Destroy()
-            return (False, "Abandon de l'opération")
+            return (False, "Abandon de l'opÃ©ration")
         print("  > Nouveau fichier local %s cree..." % suffixe)
 
-        # Création des tables
-        if fenetreParente != None : fenetreParente.SetStatusText("Conversion du fichier en cours... Création des tables de données %s..." % suffixe)
+        # CrÃ©ation des tables
+        if fenetreParente != None : fenetreParente.SetStatusText("Conversion du fichier en cours... CrÃ©ation des tables de donnÃ©es %s..." % suffixe)
         db.CreationTables(dictTables)
         print("  > Nouvelles tables %s creees..." % suffixe)
 
-        # Importation des valeurs sur les seules tables présentes
+        # Importation des valeurs sur les seules tables prÃ©sentes
         dbOrigine = DB(suffixe=suffixe,nomFichier=nomFichier)
         lstTablesOrigine = dbOrigine.GetListeTables()
         dbOrigine.Close()
@@ -763,7 +763,7 @@ def GetChamps_DATA_Tables(nomTable=""):
         return []
 
 class Ajout_IndexMat(wx.Frame):
-    # lançé à la mano ou dans les releases cf exemple anciennes releases
+    # lanÃ§Ã© Ã  la mano ou dans les releases cf exemple anciennes releases
     def __init__(self,parent=None):
         """Constructor"""
         wx.Frame.__init__(self, parent=parent, size=(550, 400))
@@ -777,15 +777,15 @@ class Ajout_IndexMat(wx.Frame):
         DB1 = DB(suffixe="DATA", modeCreation=False)
         DB1.CreationTousIndex(frame,DATA_Tables.DB_PK,tip="PK")
         if DB1.retourReq != "ok" :
-            dlg = wx.MessageDialog(self, "Erreur base de données.\n\nErreur : %s" % DB1.retourReq,
-                                   "Erreur de création d'index PK", wx.OK | wx.ICON_ERROR)
+            dlg = wx.MessageDialog(self, "Erreur base de donnÃ©es.\n\nErreur : %s" % DB1.retourReq,
+                                   "Erreur de crÃ©ation d'index PK", wx.OK | wx.ICON_ERROR)
             dlg.ShowModal()
             dlg.Destroy()
         nb += DB1.nb
         DB1.CreationTousIndex(frame,DATA_Tables.DB_INDEX,tip="IX")
         if DB1.retourReq != "ok" :
-            dlg = wx.MessageDialog(self, "Erreur base de données.\n\nErreur : %s" % DB1.retourReq,
-                                   "Erreur de création d'index IX", wx.OK | wx.ICON_ERROR)
+            dlg = wx.MessageDialog(self, "Erreur base de donnÃ©es.\n\nErreur : %s" % DB1.retourReq,
+                                   "Erreur de crÃ©ation d'index IX", wx.OK | wx.ICON_ERROR)
             dlg.ShowModal()
             dlg.Destroy()
         nb += DB1.nb
@@ -798,7 +798,7 @@ class Ajout_IndexMat(wx.Frame):
 
 def Init_tables(parent=None, mode='creation',tables=[],
                 db_tables=None,db_ix=None,db_pk=None,suffixe="DATA"):
-    # actualise ou vérifie la structure des tables : test, creation, ctrl
+    # actualise ou vÃ©rifie la structure des tables : test, creation, ctrl
     db = DB(suffixe=suffixe)
     if db.echec: return False
 
@@ -811,11 +811,11 @@ def Init_tables(parent=None, mode='creation',tables=[],
         parent.mess += " >> "
         parent.SetStatusText(parent.mess[-200:])
 
-    # ne fait que la création de nouvelles tables et les indexe
+    # ne fait que la crÃ©ation de nouvelles tables et les indexe
     if mode == "creation":
         ret = db.CreationTables(db_tables,tables,fenetreParente=parent)
 
-        # réinit complet de db pour prendre en compte les nouvelles tables
+        # rÃ©init complet de db pour prendre en compte les nouvelles tables
         del db.cursor
         db.Close()
         db = DB()
@@ -826,17 +826,17 @@ def Init_tables(parent=None, mode='creation',tables=[],
             db_pk = DATA_Tables.DB_PK
         db.CreationTousIndex(parent,db_pk, tables,tip="PK")
 
-    # Crée les tables et ajoute les champs manquants dans les présentes
+    # CrÃ©e les tables et ajoute les champs manquants dans les prÃ©sentes
     elif mode == "ctrl":
         ret = db.CtrlTables(parent,db_tables,tables)
 
-    db.Close() # fermeture pour prise en compte de la création
+    db.Close() # fermeture pour prise en compte de la crÃ©ation
     return ret
 
 def MAJ_TablesEtChamps(parent=None, mode='ctrl',lstTables=[]):
     if not UTILS_Utilisateurs.IsAdmin(afficheMessage=True):
         return
-    # Complète une bd spécifique pour fonctionner avec cette version Noethys
+    # ComplÃ¨te une bd spÃ©cifique pour fonctionner avec cette version Noethys
     from Data.DATA_Tables import DB_DATA,DB_INDEX,DB_DOCUMENTS,DB_PHOTOS
     tblOptionnelles = []
     allTables = False
@@ -859,15 +859,15 @@ def MAJ_TablesEtChamps(parent=None, mode='ctrl',lstTables=[]):
             db_ix[nomIndex] = dicIndex
     if len(db_ix.keys()) == 0:
         db_ix = None
-    libModes = {'creation': "Création",
-                "test": "Vérification sans modif",
-                "ctrl": "Création ou correction"}
+    libModes = {'creation': "CrÃ©ation",
+                "test": "VÃ©rification sans modif",
+                "ctrl": "CrÃ©ation ou correction"}
     if not lstTables or lstTables == []:
         if mode in ('creation', 'test'):
-            txt = "de toutes les tables manquantes à l'appli mère"
+            txt = "de toutes les tables manquantes Ã  l'appli mÃ¨re"
         else: txt = "de toutes les tables et de leurs champs"
 
-        infoVersions = "lancement direct sur base de donnée par défaut"
+        infoVersions = "lancement direct sur base de donnÃ©e par dÃ©faut"
         if parent:
             infoVersions = "%s"%parent.infoVersions
         md = wx.MessageDialog(
@@ -875,12 +875,12 @@ def MAJ_TablesEtChamps(parent=None, mode='ctrl',lstTables=[]):
                 "%s %s:\n\n'%s...'\n\nConfirmez qu'il s'agit d'un upgrade normal de Noethys!"%(libModes[mode],
                                                   txt,
                                                   infoVersions,),
-                "Confirmation nécessaire",
+                "Confirmation nÃ©cessaire",
                 style=wx.YES_NO|wx.ICON_EXCLAMATION)
         if md.ShowModal() != wx.ID_YES:
             return False
-    mess = "Traitement Ctrl des tables de données "
-    mess += "\n\n Suivi en bas de l'écran et fenêtre DOS"
+    mess = "Traitement Ctrl des tables de donnÃ©es "
+    mess += "\n\n Suivi en bas de l'Ã©cran et fenÃªtre DOS"
     attente = fp.GetAttente(parent,mess)
 
     if parent:
@@ -903,7 +903,7 @@ def MAJ_TablesEtChamps(parent=None, mode='ctrl',lstTables=[]):
                           db_tables=db_tables, suffixe=suffixe)
     del attente
 
-    wx.MessageBox("Fin du contrôle tables et champs"," ",style=wx.OK)
+    wx.MessageBox("Fin du contrÃ´le tables et champs"," ",style=wx.OK)
     return True
 
 if __name__ == "__main__":
@@ -915,12 +915,12 @@ if __name__ == "__main__":
     #retour = DB1.UtilisateurActuel()
     #DB1.Close()
 
-    #MessageBox(None,retour,titre="Résultat Test")
+    #MessageBox(None,retour,titre="RÃ©sultat Test")
     #db = DB()
     #ret = db.DropTable('v_clients')
 
     #gdb = GestionBase()#nomFichier=u'3306;192.168.1.43;root;motdepasse[RESEAU]information_schema',suffixe=None
     #print(gdb.GetOccupations())
 
-    # Update de la base de données : def ConversionDB(self, versionData=(0, 0, 0, 0) )
+    # Update de la base de donnÃ©es : def ConversionDB(self, versionData=(0, 0, 0, 0) )
     MAJ_TablesEtChamps(None,mode='ctrl',lstTables=["documents"])

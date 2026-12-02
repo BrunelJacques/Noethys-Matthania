@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 # -----------------------------------------------------------
 # Application :    Noethys branche Matthania
 # Site internet :  www.noethys.com
@@ -28,13 +28,13 @@ from Utils import UTILS_Utilisateurs
 # ----------Classes d'affichage des compositions -----------------------------------------
 
 class CadreIndividu():
-    # Spécifique pour affichage graphique
+    # SpÃ©cifique pour affichage graphique
     def __init__(self, parent, dc, IDindividu=None, listeTextes=[], genre="M", photo=None,
                  xCentre=None, yCentre=None,
                  largeur=None, hauteur=None, numCol=None, titulaire=0, correspondant=0,
                  calendrierActif=False):
 
-        # pour récupérer un exemple de kwd
+        # pour rÃ©cupÃ©rer un exemple de kwd
         dicTest = {
         "IDindividu":IDindividu, "listeTextes":listeTextes, "genre":genre, "photo":photo,
         "xCentre":xCentre, "yCentre":yCentre,
@@ -73,7 +73,7 @@ class CadreIndividu():
         largeur = self.largeur
         hauteur = self.hauteur
 
-        # Création de l'ID pour le dictionnaire d'objets
+        # CrÃ©ation de l'ID pour le dictionnaire d'objets
         if self.IDobjet in self.parent.dictIDs:
             self.dc.RemoveId(self.IDobjet)
         self.dc.SetId(self.IDobjet)
@@ -88,7 +88,7 @@ class CadreIndividu():
         else:
             self.zoomContenuRatio = 1
 
-        # Paramètres du cadre
+        # ParamÃ¨tres du cadre
         x, y = int(self.xCentre - (largeur / 2)), int(self.yCentre - (hauteur / 2))
         self.x, self.y = x, y
         if self.genre == "M":
@@ -102,7 +102,7 @@ class CadreIndividu():
         paddingCadre = 8 * self.zoomContenuRatio
         taillePhoto = (self.hauteur - (paddingCadre * 2)) * self.zoomContenuRatio
 
-        # Dessin du cadre de sélection
+        # Dessin du cadre de sÃ©lection
         if self.selectionCadre == True:
             ecart = 5
             self.dc.SetBrush(wx.Brush((0, 0, 0), style=wx.TRANSPARENT))
@@ -133,7 +133,7 @@ class CadreIndividu():
             self.dc.SetPen(wx.Pen(couleurFondBasCadre, 1))
             self.dc.DrawSpline(coordsSpline)
 
-        # Intégration de la photo
+        # IntÃ©gration de la photo
         if self.photo != None:
             try:
                 img = self.photo.ConvertToImage()
@@ -167,7 +167,7 @@ class CadreIndividu():
                 self.dc.DrawText(texte, int(posXtexte), int(posYtexte))
                 posYtexte += hauteurTexte + 1
 
-        # Dessin du cadre Accès aux consommations
+        # Dessin du cadre AccÃ¨s aux consommations
         if self.calendrierActif == True and self.zoom > 1:
             # Image de calendrier
             if self.survolCalendrier == True:
@@ -196,7 +196,7 @@ class CadreIndividu():
             self.dc.DrawBitmap(bmp, int(xSymbole), int(ySymbole))
             xSymbole += 16
 
-        # Mémorisation dans le dictionnaire d'objets
+        # MÃ©morisation dans le dictionnaire d'objets
         self.dc.SetIdBounds(self.IDobjet,
                             wx.Rect(int(x), int(y), int(largeur), int(hauteur)))
         self.parent.dictIDs[self.IDobjet] = ("individu", self.IDindividu)
@@ -211,7 +211,7 @@ class CadreIndividu():
             return False
 
     def AdapteLargeurTexte(self, dc, texte, tailleMaxi):
-        """ Raccourcit le texte en fonction de la taille donnée """
+        """ Raccourcit le texte en fonction de la taille donnÃ©e """
         tailleTexte = self.parent.GetTextExtent(texte)[0]
         texteTemp, texteTemp2 = "", ""
         for lettre in texte:
@@ -268,13 +268,13 @@ class CTRL_Graphique(wx.ScrolledWindow, GestCompo):
         self.selectionCadre = None
         self.init_ok = False
 
-        # Paramètres
+        # ParamÃ¨tres
         self.zoomActif = True  # Active ou non le zoom sur une case
         self.espaceVerticalDefaut = 22  # Hauteur entre 2 cases
-        self.espaceHorizontalDefautCol1 = 40  # Espace après col 1
-        self.espaceHorizontalDefautCol2 = 80  # Espace après col 2
-        self.hauteurCaseDefaut = 75  # 70 # Hauteur par défaut d'une case
-        self.largeurCaseDefaut = 210  # Largeur par défaut d'une case
+        self.espaceHorizontalDefautCol1 = 40  # Espace aprÃ¨s col 1
+        self.espaceHorizontalDefautCol2 = 80  # Espace aprÃ¨s col 2
+        self.hauteurCaseDefaut = 75  # 70 # Hauteur par dÃ©faut d'une case
+        self.largeurCaseDefaut = 210  # Largeur par dÃ©faut d'une case
 
         self.couleurFondCol1 = UTILS_Interface.GetValeur("couleur_tres_claire",
                                                          wx.Colour(238, 253, 252))
@@ -312,7 +312,7 @@ class CTRL_Graphique(wx.ScrolledWindow, GestCompo):
         event.Skip()
 
     def MAJ(self):
-        # Récupération des self.getVal
+        # RÃ©cupÃ©ration des self.getVal
         self.MAJ_common()
 
         # Actualisation du graphique
@@ -367,7 +367,7 @@ class CTRL_Graphique(wx.ScrolledWindow, GestCompo):
         self.posSeparationCol1 = posSeparationCol1
         self.posSeparationCol2 = posSeparationCol2
 
-        # Création des colonnes
+        # CrÃ©ation des colonnes
         dictColonnes = {1: [], 2: [], 3: []}
         for IDindividu, valeurs in self.dictCadres.items():
             if valeurs["categorie"] == 1: dictColonnes[1].append(IDindividu)
@@ -382,7 +382,7 @@ class CTRL_Graphique(wx.ScrolledWindow, GestCompo):
             espaceVertical = self.espaceVerticalDefaut
             dc.SetId(numCol)
 
-            # Diminue la hauteur des cases si la fenêtre est trop petite
+            # Diminue la hauteur des cases si la fenÃªtre est trop petite
             hauteurBloc = (nbreCases * self.hauteurCaseDefaut) + (
                         nbreCases - 1) * espaceVertical
             coef = (tailleDC[1] - 60) * 1.0 / hauteurBloc
@@ -419,7 +419,7 @@ class CTRL_Graphique(wx.ScrolledWindow, GestCompo):
                 bmp = paramFond[numCol]["bmp"]
                 dc.DrawBitmap(bmp, int(xCentre - (bmp.GetSize()[0] / 2.0)), 10)
 
-            # Création des cases
+            # CrÃ©ation des cases
             yCentre = yBloc1
             for IDindividu in dictColonnes[numCol]:
                 listeTextes = self.dictCadres[IDindividu]["textes"]
@@ -449,7 +449,7 @@ class CTRL_Graphique(wx.ScrolledWindow, GestCompo):
         for IDindividu1, IDindividu2 in listeLiensCouple:
             if IDindividu1 in self.dictCadres and IDindividu2 in self.dictCadres:
                 dc.SetId(wx.Window.NewControlId())
-                decalage = 20  # Décalage de la ligne de lien par rapport au bord du cadre
+                decalage = 20  # DÃ©calage de la ligne de lien par rapport au bord du cadre
                 listePoints = []
                 for IDindividu in (IDindividu1, IDindividu2):
                     xCentre = int(self.dictCadres[IDindividu]["ctrl"].xCentre)
@@ -555,7 +555,7 @@ class CTRL_Graphique(wx.ScrolledWindow, GestCompo):
                                 max(listeYparents))
                 centreYparents = sum(listeYparents) / len(listeYparents)
 
-                # Relie la barre ENFANTS à la barre PARENTS
+                # Relie la barre ENFANTS Ã  la barre PARENTS
                 hauteurBarreHorizontale = centreYenfants
                 dc.DrawLine(int(posXLigneParents), int(hauteurBarreHorizontale),
                             int(posXLigneEnfants), int(hauteurBarreHorizontale))
@@ -569,7 +569,7 @@ class CTRL_Graphique(wx.ScrolledWindow, GestCompo):
                 index += 1
 
     def RechercheCadre(self, x, y):
-        """ Recherche le cadre présent sur x, y """
+        """ Recherche le cadre prÃ©sent sur x, y """
         listeObjets = self.pdc.FindObjectsByBBox(x, y)
         if len(listeObjets) != 0:
             IDobjet = listeObjets[0]
@@ -580,7 +580,7 @@ class CTRL_Graphique(wx.ScrolledWindow, GestCompo):
         return None
 
     def DeselectionneTout(self, ExcepteIDindividu=None):
-        """ Désélectionne tous les cadres du dc """
+        """ DÃ©sÃ©lectionne tous les cadres du dc """
         for IDindividuTmp, valeurs in self.dictCadres.items():
             if ExcepteIDindividu != IDindividuTmp:
                 cadre = self.dictCadres[IDindividuTmp]["ctrl"]
@@ -588,7 +588,7 @@ class CTRL_Graphique(wx.ScrolledWindow, GestCompo):
                     cadre.Selectionne(False)
 
     def DezoomTout(self, ExcepteIDindividu=None):
-        """ Désélectionne tous les cadres du dc """
+        """ DÃ©sÃ©lectionne tous les cadres du dc """
         for IDindividuTmp, valeurs in self.dictCadres.items():
             if ExcepteIDindividu != IDindividuTmp:
                 cadre = self.dictCadres[IDindividuTmp]["ctrl"]
@@ -596,17 +596,17 @@ class CTRL_Graphique(wx.ScrolledWindow, GestCompo):
                     cadre.ZoomArriere(vitesse=0.1)
 
     def OnLeftDown(self, event):
-        """ Sélection d'un cadre """
+        """ SÃ©lection d'un cadre """
         x, y = event.GetPosition()
         IDindividu = self.RechercheCadre(x, y)
         self.ActiveTooltip(False)
         if IDindividu != None:
             cadre = self.dictCadres[IDindividu]["ctrl"]
-            # Si le calendrier est pointé, on l'ouvre
+            # Si le calendrier est pointÃ©, on l'ouvre
             if cadre.survolCalendrier == True:
                 self.OuvrirCalendrier(IDindividu)
             else:
-                # Sélectionne le cadre pointé
+                # SÃ©lectionne le cadre pointÃ©
                 self.DeselectionneTout(ExcepteIDindividu=IDindividu)
                 if cadre.selectionCadre == False:
                     cadre.Selectionne(True)
@@ -615,12 +615,12 @@ class CTRL_Graphique(wx.ScrolledWindow, GestCompo):
                     cadre.Selectionne(False)
                     self.selectionCadre = None
         else:
-            # On désélectionne tout si on clique à côté
+            # On dÃ©sÃ©lectionne tout si on clique Ã  cÃ´tÃ©
             self.selectionCadre = None
             self.DeselectionneTout()
 
     def OnDLeftDown(self, event):
-        """ Un double-clic ouvre la fiche pointée """
+        """ Un double-clic ouvre la fiche pointÃ©e """
         x, y = event.GetPosition()
         IDindividu = self.RechercheCadre(x, y)
         self.ActiveTooltip(False)
@@ -630,7 +630,7 @@ class CTRL_Graphique(wx.ScrolledWindow, GestCompo):
     def OnMotion(self, event):
         x, y = event.GetPosition()
         IDindividu = self.RechercheCadre(x, y)
-        #print("On Motion: pointé cadre: ",IDindividu)
+        #print("On Motion: pointÃ© cadre: ",IDindividu)
         if IDindividu:
             cadre = self.dictCadres[IDindividu]["ctrl"]
             # On met le tooltip
@@ -640,7 +640,7 @@ class CTRL_Graphique(wx.ScrolledWindow, GestCompo):
             if self.zoomActif == True:
                 self.DezoomTout(ExcepteIDindividu=IDindividu)
                 cadre.ZoomAvant(coef=1.1, vitesse=0.5)
-                # Recherche si l'image calendrier est survolée
+                # Recherche si l'image calendrier est survolÃ©e
                 if cadre.calendrierActif == True:
                     survolCalendrier = cadre.SurvolCalendrier(x, y)
                     if survolCalendrier == True:
@@ -654,16 +654,16 @@ class CTRL_Graphique(wx.ScrolledWindow, GestCompo):
                     # Change le curseur de la souris
                     self.SetCursor(wx.Cursor(wx.CURSOR_HAND))
         else:
-            # Désactivation du toolTip précédent
+            # DÃ©sactivation du toolTip prÃ©cÃ©dent
             self.DesactiveTooltip()
 
             # Change le curseur de la souris
             self.SetCursor(wx.Cursor(wx.CURSOR_DEFAULT))
-            # Dézoom tous les cadres
+            # DÃ©zoom tous les cadres
             self.DezoomTout()
 
     def OnLeaveWindow(self, event):
-        """ Rétablit le zoom normal pour tous les cadres si le focus quitte la fenêtre """
+        """ RÃ©tablit le zoom normal pour tous les cadres si le focus quitte la fenÃªtre """
         self.SetCursor(wx.Cursor(wx.CURSOR_DEFAULT))
         self.DezoomTout()
         self.DesactiveTooltip()
@@ -673,7 +673,7 @@ class CTRL_Graphique(wx.ScrolledWindow, GestCompo):
 
         if IDindividu == None:
             dlg = wx.MessageDialog(self,
-                                   _("Vous devez d'abord sélectionner un individu dans le cadre Composition !"),
+                                   _("Vous devez d'abord sÃ©lectionner un individu dans le cadre Composition !"),
                                    _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
@@ -681,7 +681,7 @@ class CTRL_Graphique(wx.ScrolledWindow, GestCompo):
 
         if self.getVal.dictIndividus[IDindividu]["inscriptions"] == False:
             dlg = wx.MessageDialog(self,
-                                   _("L'individu sélectionné n'est inscrit à aucune activité !"),
+                                   _("L'individu sÃ©lectionnÃ© n'est inscrit Ã  aucune activitÃ© !"),
                                    _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
@@ -693,14 +693,14 @@ class CTRL_Graphique(wx.ScrolledWindow, GestCompo):
         x, y = event.GetPosition()
         #self.ActiveTooltip(False)
 
-        # Recherche si un cadre est survolé
+        # Recherche si un cadre est survolÃ©
         IDindividu = self.RechercheCadre(x, y)
         self.IDindividu_menu = IDindividu
 
-        # Désélectionne tous les cadres déjà sélectionnés
+        # DÃ©sÃ©lectionne tous les cadres dÃ©jÃ  sÃ©lectionnÃ©s
         self.DeselectionneTout()
 
-        # Création du menu
+        # CrÃ©ation du menu
         self.CreateMenu(self)
 
 
@@ -717,7 +717,7 @@ class CTRL_Liste(HTL.HyperTreeList, GestCompo):
         self.tip = SuperToolTip("ici HyperTreeList")
         self.tip.SetTarget(self)
 
-        # Création de l'ImageList (Récupère les images attribuées aux civilités)
+        # CrÃ©ation de l'ImageList (RÃ©cupÃ¨re les images attribuÃ©es aux civilitÃ©s)
         il = wx.ImageList(16, 16)
         index = 0
         self.dictImages = {}
@@ -746,10 +746,10 @@ class CTRL_Liste(HTL.HyperTreeList, GestCompo):
         self.AddColumn(_("Adresse"))
         self.SetColumnWidth(3, 200)
 
-        self.AddColumn(_("Téléphones"))
+        self.AddColumn(_("TÃ©lÃ©phones"))
         self.SetColumnWidth(4, 180)
 
-        # Création des branches
+        # CrÃ©ation des branches
         self.SetMainColumn(0)
         self.root = self.AddRoot(_("Composition"))
 
@@ -772,22 +772,22 @@ class CTRL_Liste(HTL.HyperTreeList, GestCompo):
     def MAJ(self):
         self.MAJ_common()
 
-        """ Met à jour (redessine) tout le contrôle """
+        """ Met Ã  jour (redessine) tout le contrÃ´le """
         nbreBranches = self.GetChildrenCount(self.root)
         if nbreBranches > 1:
             self.DeleteChildren(self.root)
         self.CreationBranches()
 
     def CreationBranches(self):
-        """ Création des branches """
+        """ CrÃ©ation des branches """
         dictCategories = {1: [], 2: [], 3: []}
         for IDindividu, dictIndividu in self.getVal.dictIndividus.items():
             dictCategories[dictIndividu["categorie"]].append((IDindividu, dictIndividu))
 
-        # Création des branche CATEGORIES
+        # CrÃ©ation des branche CATEGORIES
         for IDcategorie in (1, 2, 3):
             label = ""
-            if IDcategorie == 1: label = _("Représentants")
+            if IDcategorie == 1: label = _("ReprÃ©sentants")
             if IDcategorie == 2: label = _("Enfants")
             if IDcategorie == 3: label = _("Contacts")
             brancheCategorie = self.AppendItem(self.root, label)
@@ -796,7 +796,7 @@ class CTRL_Liste(HTL.HyperTreeList, GestCompo):
             self.SetItemBold(brancheCategorie, True)
             self.SetItemBackgroundColour(brancheCategorie, wx.Colour(227, 227, 227))
 
-            # Création des branche INDIVIDUS
+            # CrÃ©ation des branche INDIVIDUS
             for IDindividu, dictIndividu in dictCategories[IDcategorie]:
 
                 nom = dictIndividu["nom"]
@@ -839,7 +839,7 @@ class CTRL_Liste(HTL.HyperTreeList, GestCompo):
                 ligne2 = dictIndividu["adresse_ligne2"]
                 self.SetItemText(brancheIndividu, "%s\n%s" % (ligne1, ligne2), 3)
 
-                # Téléphones
+                # TÃ©lÃ©phones
                 lstTelephones = []
                 if dictIndividu["tel_domicile_complet"] != None: lstTelephones.append(
                     dictIndividu["tel_domicile_complet"])
@@ -885,8 +885,8 @@ class CTRL_Liste(HTL.HyperTreeList, GestCompo):
         IDrattachement = self.getVal.dictIndividus[IDindividu]["IDrattachement"]
         if IDcategorie != self.getVal.dictIndividus[IDindividu]["categorie"]:
             dlg = wx.MessageDialog(None,
-                                   _("Souhaitez-vous vraiment modifier la catégorie de rattachement de cet individu ?"),
-                                   _("Changement de catégorie"),
+                                   _("Souhaitez-vous vraiment modifier la catÃ©gorie de rattachement de cet individu ?"),
+                                   _("Changement de catÃ©gorie"),
                                    wx.YES_NO | wx.NO_DEFAULT | wx.CANCEL | wx.ICON_QUESTION)
             if dlg.ShowModal() == wx.ID_YES:
                 DB = GestionDB.DB()
@@ -943,7 +943,7 @@ class CTRL_Liste(HTL.HyperTreeList, GestCompo):
             self.tip.IDindividu = IDindividu
             self.ActiveTooltip(IDindividu=IDindividu)
         else:
-            # Désactivation du toolTip
+            # DÃ©sactivation du toolTip
             self.DesactiveTooltip()
         event.Skip()
 
@@ -954,7 +954,7 @@ class CTRL_Liste(HTL.HyperTreeList, GestCompo):
         dictItem = self.GetMainWindow().GetItemPyData(item)
         if dictItem == None:
             dlg = wx.MessageDialog(self,
-                                   _("Vous devez d'abord sélectionner un individu dans la liste !"),
+                                   _("Vous devez d'abord sÃ©lectionner un individu dans la liste !"),
                                    _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
@@ -965,7 +965,7 @@ class CTRL_Liste(HTL.HyperTreeList, GestCompo):
         IDindividu = dictItem["IDindividu"]
         if IDindividu == None:
             dlg = wx.MessageDialog(self,
-                                   _("Vous devez d'abord sélectionner un individu dans la liste !"),
+                                   _("Vous devez d'abord sÃ©lectionner un individu dans la liste !"),
                                    _("Erreur de saisie"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
@@ -1004,7 +1004,7 @@ class Notebook(wx.Notebook):
                 index += 1
         self.AssignImageList(il)
 
-        # Création des pages
+        # CrÃ©ation des pages
         index = 0
         for codePage, labelPage, ctrlPage, imgPage in listePages:
             setattr(self, "page%s" % index, eval(ctrlPage))
@@ -1029,7 +1029,7 @@ class Notebook(wx.Notebook):
         self.SetSelection(indexPage)
 
     def OnPageChanged(self, event):
-        """ Quand une page du notebook est sélectionnée """
+        """ Quand une page du notebook est sÃ©lectionnÃ©e """
         indexPage = event.GetSelection()
         page = self.GetPage(indexPage)
         page.MAJ()
@@ -1050,7 +1050,7 @@ class Notebook(wx.Notebook):
     def SupprimerFicheFamille(self):
         self.parent.SupprimerFicheFamille()
 
-    # -------- relais pour le ctrl composition affiché (graphique ou liste) ---------
+    # -------- relais pour le ctrl composition affichÃ© (graphique ou liste) ---------
 
     def Ajouter(self, event=None):
         page = self.GetPage(self.GetSelection())
@@ -1102,7 +1102,7 @@ class MyFrameTest(wx.Frame):
         self.Layout()
         self.CentreOnScreen()
         def sauvegarde():
-            return print("Lancé: MyFrameTest.Sauvegarde() : return None en test")
+            return print("LancÃ©: MyFrameTest.Sauvegarde() : return None en test")
         panel_test.Sauvegarde = sauvegarde
 
 if __name__ == '__main__':

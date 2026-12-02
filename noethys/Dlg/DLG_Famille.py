@@ -1,9 +1,9 @@
 #!/usr/bin/env python
-# -*- coding: iso-8859-15 -*-
+
 #------------------------------------------------------------------------
-# Application :    Noethys, Matthania gestion multi-activités
+# Application :    Noethys, Matthania gestion multi-activitÃ©s
 # Auteur:          Ivan LUCAS, JB
-# Modifs: ajout bouton facturation et chaînage dérouté
+# Modifs: ajout bouton facturation et chaÃ®nage dÃ©routÃ©
 # Copyright:       (c) 2010-11 Ivan LUCAS, JB
 # Licence:         Licence GNU GPL
 #------------------------------------------------------------------------
@@ -37,7 +37,7 @@ from Dlg import DLG_LettrageVentil
 from Dlg import DLG_PrixFamille
 
 def CreateIDfamille(DB):
-    """ Crée la fiche famille dans la base de données afin d'obtenir un IDfamille et un IDcompte_payeur """
+    """ CrÃ©e la fiche famille dans la base de donnÃ©es afin d'obtenir un IDfamille et un IDcompte_payeur """
     from Utils import UTILS_Internet
     date_creation = str(datetime.date.today())
     mess = "DLG_Familles.CreateIDfamille Insert"
@@ -50,14 +50,14 @@ def CreateIDfamille(DB):
     DB.ReqInsert("familles", [("IDfamille",IDfamille),
                               ("date_creation", date_creation),], MsgBox=mess)
     try:
-        # Création du compte payeur
+        # CrÃ©ation du compte payeur
         DB.ReqInsert("comptes_payeurs", [("IDfamille", IDfamille),
                                         ("IDcompte_payeur", IDfamille)])
     except: pass
-    # Création des codes internet
+    # CrÃ©ation des codes internet
     internet_identifiant= UTILS_Internet.CreationIdentifiant(IDfamille=IDfamille)
     internet_mdp = UTILS_Internet.CreationMDP()
-    # Sauvegarde des données
+    # Sauvegarde des donnÃ©es
     listeDonnees = [
         ("IDcompte_payeur", IDfamille),
         ("internet_actif", 1),
@@ -77,13 +77,13 @@ class Notebook(wx.Notebook):
         self.listePages = [
             ("informations", _("Informations"), "DLG_Famille_informations.Panel(self, IDfamille=IDfamille)", "Information.png"),
             ("questionnaire", _("Questionnaire"), "DLG_Famille_questionnaire.Panel(self, IDfamille=IDfamille)", "Questionnaire.png"),
-            ("pieces", _("Pièces"), "DLG_Famille_pieces.Panel(self, IDfamille=IDfamille)", "Dupliquer.png"),
+            ("pieces", _("PiÃ¨ces"), "DLG_Famille_pieces.Panel(self, IDfamille=IDfamille)", "Dupliquer.png"),
             #("cotisations", _("Cotisations"), "DLG_Famille_cotisations.Panel(self, IDfamille=IDfamille)", "Cotisation.png"),
             ("caisse", _("Caisse"), "DLG_Famille_caisse.Panel(self, IDfamille=IDfamille)", "Mecanisme.png"),
             #("quotients", _("Quotients familiaux"), "DLG_Famille_quotients.Panel(self, IDfamille=IDfamille)", "Calculatrice.png"),
             ("prestations", _("Prestations"), "DLG_Famille_prestations.Panel(self, IDfamille=IDfamille)", "Etiquette.png"),
             ("factures", _("Factures"), "DLG_Famille_factures.Panel(self, IDfamille=IDfamille)", "Facture.png"),
-            ("reglements", _("Règlements"), "DLG_Famille_reglements.Panel(self, IDfamille=IDfamille)", "Reglement.png"),
+            ("reglements", _("RÃ¨glements"), "DLG_Famille_reglements.Panel(self, IDfamille=IDfamille)", "Reglement.png"),
             #("divers", _("Divers"), "DLG_Famille_divers.Panel(self, IDfamille=IDfamille)", "Planete.png"),
             ]
             
@@ -97,7 +97,7 @@ class Notebook(wx.Notebook):
             index += 1
         self.AssignImageList(il)
 
-        # Création des pages
+        # CrÃ©ation des pages
         dictParametres = self.GetParametres()
 
         index = 0
@@ -119,7 +119,7 @@ class Notebook(wx.Notebook):
         self.SetSelection(indexPage)
 
     def OnPageChanged(self, event):
-        """ Quand une page du notebook est sélectionnée """
+        """ Quand une page du notebook est sÃ©lectionnÃ©e """
         indexAnciennePage = event.GetOldSelection()
         codePage = self.listePages[indexAnciennePage][0]
         # Sauvegarde ancienne page si besoin
@@ -161,7 +161,7 @@ class Notebook(wx.Notebook):
         return dictParametres
 
     def SelectionParametresPages(self):
-        # Préparation de l'affichage des pages
+        # PrÃ©paration de l'affichage des pages
         dictParametres = self.GetParametres()
         listeLabels = []
         listeSelections = []
@@ -176,8 +176,8 @@ class Notebook(wx.Notebook):
                 listeCodes.append(codePage)
                 index += 1
 
-        # Demande la sélection des pages
-        dlg = wx.MultiChoiceDialog( self, _(u"Cochez ou décochez les onglets à afficher ou à masquer :"), _(u"Afficher/masquer des onglets"), listeLabels)
+        # Demande la sÃ©lection des pages
+        dlg = wx.MultiChoiceDialog( self, _(u"Cochez ou dÃ©cochez les onglets Ã  afficher ou Ã  masquer :"), _(u"Afficher/masquer des onglets"), listeLabels)
         dlg.SetSelections(listeSelections)
         dlg.SetSize((300, 350))
         dlg.CenterOnScreen()
@@ -187,7 +187,7 @@ class Notebook(wx.Notebook):
         if reponse != wx.ID_OK :
             return False
 
-        # Mémorisation des pages cochées
+        # MÃ©morisation des pages cochÃ©es
         dictParametres = {}
         index = 0
         for codePage in listeCodes:
@@ -199,14 +199,14 @@ class Notebook(wx.Notebook):
         UTILS_Config.SetParametre("fiche_famille_pages", dictParametres)
 
         # Info
-        dlg = wx.MessageDialog(self, _(u"Fermez cette fiche pour appliquer les modifications demandées !"), _(u"Information"), wx.OK | wx.ICON_INFORMATION)
+        dlg = wx.MessageDialog(self, _(u"Fermez cette fiche pour appliquer les modifications demandÃ©es !"), _(u"Information"), wx.OK | wx.ICON_INFORMATION)
         dlg.ShowModal()
         dlg.Destroy()
 
 class Dialog(wx.Dialog):
     def __init__(self, parent, IDfamille=None, dictRattach=None, AfficherMessagesOuverture=True):
         wx.Dialog.__init__(self, parent, id=-1, name="fiche_famille", style=wx.DEFAULT_DIALOG_STYLE|wx.RESIZE_BORDER|wx.MAXIMIZE_BOX|wx.MINIMIZE_BOX)
-        print("lancé famille",IDfamille)
+        print("lancÃ© famille",IDfamille)
 
         self.parent = parent
         self.dictRattach = dictRattach
@@ -246,7 +246,7 @@ class Dialog(wx.Dialog):
         #JB ajout bouton facturation
         self.bouton_famille = CTRL_Bouton_image.CTRL(self, texte=_("Famille"), cheminImage=Chemins.GetStaticPath("Images/32x32/Calculatrice.png"))
         self.bouton_facturation = CTRL_Bouton_image.CTRL(self, texte=_("Facturation"), cheminImage=Chemins.GetStaticPath("Images/32x32/Calculatrice.png"))
-        self.bouton_saisie_reglement = CTRL_Bouton_image.CTRL(self, texte=_("Saisir un règlement"), cheminImage=Chemins.GetStaticPath("Images/32x32/Reglement.png"))
+        self.bouton_saisie_reglement = CTRL_Bouton_image.CTRL(self, texte=_("Saisir un rÃ¨glement"), cheminImage=Chemins.GetStaticPath("Images/32x32/Reglement.png"))
         self.bouton_ok = CTRL_Bouton_image.CTRL(self, texte=_("Ok"), cheminImage=Chemins.GetStaticPath("Images/32x32/Valider.png"))
         self.bouton_annuler = CTRL_Bouton_image.CTRL(self, texte=_("Annuler"), cheminImage=Chemins.GetStaticPath("Images/32x32/Annuler.png"))
 
@@ -270,11 +270,11 @@ class Dialog(wx.Dialog):
         
         self.notebook.SetFocus() 
         
-        # Si c'est une nouvelle fiche, on propose immédiatement la création d'un individu
+        # Si c'est une nouvelle fiche, on propose immÃ©diatement la crÃ©ation d'un individu
         if self.nouvelleFiche == True :
             wx.CallAfter(self.CreerPremierIndividu)
 
-        # Cache le bouton de saisie d'un règlement si l'onglet Règlements est caché
+        # Cache le bouton de saisie d'un rÃ¨glement si l'onglet RÃ¨glements est cachÃ©
         if ("reglements" in self.notebook.dictPages) == False :
             self.bouton_saisie_reglement.Show(False)
 
@@ -284,22 +284,22 @@ class Dialog(wx.Dialog):
         # MAJ CTRL composition
         self.ctrl_composition.MAJ()
 
-        # Affiche les messages à l'ouverture de la fiche famille
+        # Affiche les messages Ã  l'ouverture de la fiche famille
         if AfficherMessagesOuverture == True :
             self.AfficheMessagesOuverture()
 
     def __set_properties(self):
-        self.SetTitle(_("Fiche familiale n°%d") % self.IDfamille)
-        self.bouton_ajouter.SetToolTip(_("Cliquez ici pour ajouter ou créer un nouvel individu"))
-        self.bouton_modifier.SetToolTip(_("Cliquez ici pour modifier l'individu sélectionné"))
-        self.bouton_supprimer.SetToolTip(_("Cliquez ici pour supprimer ou détacher l'individu sélectionné"))
+        self.SetTitle(_("Fiche familiale nÂ°%d") % self.IDfamille)
+        self.bouton_ajouter.SetToolTip(_("Cliquez ici pour ajouter ou crÃ©er un nouvel individu"))
+        self.bouton_modifier.SetToolTip(_("Cliquez ici pour modifier l'individu sÃ©lectionnÃ©"))
+        self.bouton_supprimer.SetToolTip(_("Cliquez ici pour supprimer ou dÃ©tacher l'individu sÃ©lectionnÃ©"))
         self.bouton_liens_famille.SetToolTip(_("Cliquez ici pour visualiser l'ensemble des liens de la famille"))
-        self.bouton_calendrier.SetToolTip(_("Cliquez ici pour ouvrir la grille des consommations de l'individu sélectionné"))
-        self.bouton_outils.SetToolTip(_("Cliquez ici pour accéder aux outils"))
+        self.bouton_calendrier.SetToolTip(_("Cliquez ici pour ouvrir la grille des consommations de l'individu sÃ©lectionnÃ©"))
+        self.bouton_outils.SetToolTip(_("Cliquez ici pour accÃ©der aux outils"))
         self.bouton_consommations.SetToolTip(_("Cliquez ici pour consulter ou modifier les consommations d'un membre de la famille"))
-        self.bouton_famille.SetToolTip(_("Cliquez ici pour accéder à la facturation niveau famille"))
-        self.bouton_facturation.SetToolTip(_("Cliquez ici pour accéder à la facturation"))
-        self.bouton_saisie_reglement.SetToolTip(_("Cliquez ici pour saisir rapidement un règlement"))
+        self.bouton_famille.SetToolTip(_("Cliquez ici pour accÃ©der Ã  la facturation niveau famille"))
+        self.bouton_facturation.SetToolTip(_("Cliquez ici pour accÃ©der Ã  la facturation"))
+        self.bouton_saisie_reglement.SetToolTip(_("Cliquez ici pour saisir rapidement un rÃ¨glement"))
         self.bouton_ok.SetToolTip(_("Cliquez ici pour valider et fermer"))
         self.bouton_annuler.SetToolTip(_("Cliquez ici pour annuler et fermer"))
 
@@ -356,7 +356,7 @@ class Dialog(wx.Dialog):
 ##        grid_sizer_base.Fit(self)
         self.Layout()
         
-        # Détermine la taille de la fenêtre
+        # DÃ©termine la taille de la fenÃªtre
         taille_fenetre = UTILS_Config.GetParametre("taille_fenetre_famille")
         if taille_fenetre == None :
             self.SetSize((840, 700))
@@ -402,12 +402,12 @@ class Dialog(wx.Dialog):
         UTILS_Aide.Aide("Lafichefamiliale")
     
     def OnBoutonOutils(self, event):
-        # Création du menu contextuel
+        # CrÃ©ation du menu contextuel
         menuPop = wx.Menu()
 
         """
-        # Item Régler une facture
-        item = wx.MenuItem(menuPop, 40, _("Régler une facture"))
+        # Item RÃ©gler une facture
+        item = wx.MenuItem(menuPop, 40, _("RÃ©gler une facture"))
         bmp = wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Codebarre.png"), wx.BITMAP_TYPE_PNG)
         item.SetBitmap(bmp)
         menuPop.Append(item)
@@ -415,22 +415,22 @@ class Dialog(wx.Dialog):
         
         menuPop.AppendSeparator() """
 
-        # Item Editer un revelé de compte
-        item = wx.MenuItem(menuPop, 90, _("Editer un relevé des prestations"))
+        # Item Editer un revelÃ© de compte
+        item = wx.MenuItem(menuPop, 90, _("Editer un relevÃ© des prestations"))
         bmp = wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Euro.png"), wx.BITMAP_TYPE_PNG)
         item.SetBitmap(bmp)
         menuPop.Append(item)
         self.Bind(wx.EVT_MENU, self.MenuImprimerReleve, id=90)
 
-        # Item gérer les lettrages
-        item = wx.MenuItem(menuPop, 91, _("Gérer la ventilation des règlements"))
+        # Item gÃ©rer les lettrages
+        item = wx.MenuItem(menuPop, 91, _("GÃ©rer la ventilation des rÃ¨glements"))
         bmp = wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Depannage.png"), wx.BITMAP_TYPE_PNG)
         item.SetBitmap(bmp)
         menuPop.Append(item)
         self.Bind(wx.EVT_MENU, self.AppelLettrage, id=91)
 
-        # Item cohérences
-        item = wx.MenuItem(menuPop, 93, _("Vérifier la cohérence des écritures"))
+        # Item cohÃ©rences
+        item = wx.MenuItem(menuPop, 93, _("VÃ©rifier la cohÃ©rence des Ã©critures"))
         bmp = wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Depannage.png"), wx.BITMAP_TYPE_PNG)
         item.SetBitmap(bmp)
         menuPop.Append(item)
@@ -439,7 +439,7 @@ class Dialog(wx.Dialog):
         menuPop.AppendSeparator()
 
         # Item suivi des parrainages
-        item = wx.MenuItem(menuPop, 92, _("Suivre et gérer les parrainages"))
+        item = wx.MenuItem(menuPop, 92, _("Suivre et gÃ©rer les parrainages"))
         bmp = wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Personnes.png"), wx.BITMAP_TYPE_PNG)
         item.SetBitmap(bmp)
         menuPop.Append(item)
@@ -447,15 +447,15 @@ class Dialog(wx.Dialog):
 
         menuPop.AppendSeparator()
 
-        # Item Editer Attestation de présence
-        item = wx.MenuItem(menuPop, 10, _("Générer une attestation de présence"))
+        # Item Editer Attestation de prÃ©sence
+        item = wx.MenuItem(menuPop, 10, _("GÃ©nÃ©rer une attestation de prÃ©sence"))
         bmp = wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Generation.png"), wx.BITMAP_TYPE_PNG)
         item.SetBitmap(bmp)
         menuPop.Append(item)
         self.Bind(wx.EVT_MENU, self.MenuGenererAttestation, id=10)
         
-        # Item Liste Attestation de présence
-        item = wx.MenuItem(menuPop, 20, _("Liste des attestations de présences générées"))
+        # Item Liste Attestation de prÃ©sence
+        item = wx.MenuItem(menuPop, 20, _("Liste des attestations de prÃ©sences gÃ©nÃ©rÃ©es"))
         bmp = wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Facture.png"), wx.BITMAP_TYPE_PNG)
         item.SetBitmap(bmp)
         menuPop.Append(item)
@@ -464,14 +464,14 @@ class Dialog(wx.Dialog):
         menuPop.AppendSeparator() 
 
         # Item Editer Lettre de rappel
-        item = wx.MenuItem(menuPop, 110, _("Générer une lettre de rappel"))
+        item = wx.MenuItem(menuPop, 110, _("GÃ©nÃ©rer une lettre de rappel"))
         bmp = wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Generation.png"), wx.BITMAP_TYPE_PNG)
         item.SetBitmap(bmp)
         menuPop.Append(item)
         self.Bind(wx.EVT_MENU, self.MenuGenererRappel, id=110)
         
         # Item Liste Lettres de rappel
-        item = wx.MenuItem(menuPop, 120, _("Liste des lettres de rappel générées"))
+        item = wx.MenuItem(menuPop, 120, _("Liste des lettres de rappel gÃ©nÃ©rÃ©es"))
         bmp = wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Facture.png"), wx.BITMAP_TYPE_PNG)
         item.SetBitmap(bmp)
         menuPop.Append(item)
@@ -479,21 +479,21 @@ class Dialog(wx.Dialog):
 
         menuPop.AppendSeparator() 
 
-        # Item Liste des reçus édités
-        item = wx.MenuItem(menuPop, 300, _("Liste des reçus de règlements édités"))
+        # Item Liste des reÃ§us Ã©ditÃ©s
+        item = wx.MenuItem(menuPop, 300, _("Liste des reÃ§us de rÃ¨glements Ã©ditÃ©s"))
         item.SetBitmap(wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Note.png"), wx.BITMAP_TYPE_PNG))
         menuPop.Append(item)
         self.Bind(wx.EVT_MENU, self.MenuListeRecus, id=300)
 
-        item = wx.MenuItem(menuPop, 301, _("Répartition de la ventilation par règlement"))
+        item = wx.MenuItem(menuPop, 301, _("RÃ©partition de la ventilation par rÃ¨glement"))
         item.SetBitmap(wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Repartition.png"), wx.BITMAP_TYPE_PNG))
         menuPop.Append(item)
         self.Bind(wx.EVT_MENU, self.MenuRepartitionVentilation, id=301)
 
         menuPop.AppendSeparator()
         
-        # Item Edition d'étiquettes et de badges
-        item = wx.MenuItem(menuPop, 80, _("Edition d'étiquettes et de badges"))
+        # Item Edition d'Ã©tiquettes et de badges
+        item = wx.MenuItem(menuPop, 80, _("Edition d'Ã©tiquettes et de badges"))
         bmp = wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Etiquette2.png"), wx.BITMAP_TYPE_PNG)
         item.SetBitmap(bmp)
         menuPop.Append(item)
@@ -520,7 +520,7 @@ class Dialog(wx.Dialog):
         menuPop.AppendSeparator()
 
         item = wx.MenuItem(menuPop, 200,
-                           _(u"Envoyer un Email avec l'éditeur d'Emails de Noethys"))
+                           _(u"Envoyer un Email avec l'Ã©diteur d'Emails de Noethys"))
         item.SetBitmap(
             wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Editeur_email.png"),
                       wx.BITMAP_TYPE_PNG))
@@ -528,7 +528,7 @@ class Dialog(wx.Dialog):
         self.Bind(wx.EVT_MENU, self.MenuEnvoyerMail, id=200)
 
         item = wx.MenuItem(menuPop, 210,
-                           _(u"Envoyer un Email avec le client de messagerie par défaut"))
+                           _(u"Envoyer un Email avec le client de messagerie par dÃ©faut"))
         item.SetBitmap(
             wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Editeur_email.png"),
                       wx.BITMAP_TYPE_PNG))
@@ -563,29 +563,29 @@ class Dialog(wx.Dialog):
             IDcompte_payeur = listeDonnees[0][0]
         except:
             mess = GestionDB.Messages()
-            ret = mess.Box(message="Pas de compte, vérifier connection à la base")
+            ret = mess.Box(message="Pas de compte, vÃ©rifier connection Ã  la base")
         return IDcompte_payeur
 
     def MenuImprimerReleve(self, event):
         if UTILS_Utilisateurs.VerificationDroitsUtilisateurActuel("familles_releve_prestations", "creer") == False : return
-        # Récupération du IDcompte_payeur
+        # RÃ©cupÃ©ration du IDcompte_payeur
         IDcompte_payeur = self.GetIDcomptePayeur()
-        # Vérification de la ventilation
+        # VÃ©rification de la ventilation
         from Dlg import DLG_Verification_ventilation
         tracks = DLG_Verification_ventilation.Verification(IDcompte_payeur)
         if len(tracks) > 0 :
-            dlg = wx.MessageDialog(self, _("Un ou plusieurs règlements sont encore à ventiler.\n\nIl est conseillé de le faire avant d'éditer un relevé des prestations..."), _("Ventilation"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Un ou plusieurs rÃ¨glements sont encore Ã  ventiler.\n\nIl est conseillÃ© de le faire avant d'Ã©diter un relevÃ© des prestations..."), _("Ventilation"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
         # Ouverture de la facturation
-        #JB dérouté pour une relevé reprenant ant les règlements non affectés
+        #JB dÃ©routÃ© pour une relevÃ© reprenant ant les rÃ¨glements non affectÃ©s
         dlg = DLG_Releve_prestations.Dialog(self, IDfamille=self.IDfamille)
         dlg.ShowModal()
         dlg.Destroy()
 
     def MenuParrainages(self, event):
         if UTILS_Utilisateurs.VerificationDroitsUtilisateurActuel("famille_factures", "creer") == False : return
-        # Vérification de la ventilation
+        # VÃ©rification de la ventilation
         from Gest import GestionPieces
         pGest = GestionPieces.Forfaits(self,self.DB)
         ret = pGest.CoherenceParrainages(IDfamille=self.IDfamille,forcerGestion=True,DB=self.DB)
@@ -593,12 +593,12 @@ class Dialog(wx.Dialog):
 
     def MenuGenererAttestation(self, event):
         if UTILS_Utilisateurs.VerificationDroitsUtilisateurActuel("familles_attestation_presence", "creer") == False : return
-        # Vérification de la ventilation
+        # VÃ©rification de la ventilation
         from Dlg import DLG_Verification_ventilation
         IDcompte_payeur = self.GetIDcomptePayeur()
         tracks = DLG_Verification_ventilation.Verification(IDcompte_payeur)
         if len(tracks) > 0 :
-            dlg = wx.MessageDialog(self, _("Un ou plusieurs règlements sont encore à ventiler.\n\nVous devez obligatoirement effectuer cela avant d'éditer une attestation..."), _("Ventilation"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Un ou plusieurs rÃ¨glements sont encore Ã  ventiler.\n\nVous devez obligatoirement effectuer cela avant d'Ã©diter une attestation..."), _("Ventilation"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return
@@ -616,13 +616,13 @@ class Dialog(wx.Dialog):
 
     def MenuGenererRappel(self, event):
         if UTILS_Utilisateurs.VerificationDroitsUtilisateurActuel("familles_lettre_rappel", "creer") == False : return
-        # Récupération du IDcompte_payeur
+        # RÃ©cupÃ©ration du IDcompte_payeur
         IDcompte_payeur = self.GetIDcomptePayeur()
-        # Vérification de la ventilation
+        # VÃ©rification de la ventilation
         from Dlg import DLG_Verification_ventilation
         tracks = DLG_Verification_ventilation.Verification(IDcompte_payeur)
         if len(tracks) > 0 :
-            dlg = wx.MessageDialog(self, _("Un ou plusieurs règlements sont encore à ventiler.\n\nVous devez obligatoirement effectuer cela avant d'éditer une attestation..."), _("Ventilation"), wx.OK | wx.ICON_EXCLAMATION)
+            dlg = wx.MessageDialog(self, _("Un ou plusieurs rÃ¨glements sont encore Ã  ventiler.\n\nVous devez obligatoirement effectuer cela avant d'Ã©diter une attestation..."), _("Ventilation"), wx.OK | wx.ICON_EXCLAMATION)
             dlg.ShowModal()
             dlg.Destroy()
             return
@@ -736,7 +736,7 @@ class Dialog(wx.Dialog):
         self.Annuler()
         
     def MemoriseTailleFenetre(self):
-        # Mémorisation du paramètre de la taille d'écran
+        # MÃ©morisation du paramÃ¨tre de la taille d'Ã©cran
         if self.IsMaximized() == True :
             taille_fenetre = (0, 0)
         else:
@@ -744,7 +744,7 @@ class Dialog(wx.Dialog):
         UTILS_Config.SetParametre("taille_fenetre_famille", taille_fenetre)
 
     def Sauvegarde(self):
-        # Vérification titulaire, correspondant
+        # VÃ©rification titulaire, correspondant
         mess = "DLG_Familles.Sauvegardes"
         req = """
         SELECT rattachements.titulaire, individus.IDindividu, familles.adresse_intitule,
@@ -766,17 +766,17 @@ class Dialog(wx.Dialog):
         if not okCorres: mess += "pas de correspondant, "
         if not okAdress: mess +=  "pas d'adresse de correspondance"
         if not (okTit and okCorres and okAdress):
-            mess = "Famille mal paramétrée\n\nvoici le problème:\n" + mess
+            mess = "Famille mal paramÃ©trÃ©e\n\nvoici le problÃ¨me:\n" + mess
             wx.MessageBox(mess,"Validation impossible!",wx.ICON_ERROR)
             return False
-        # Validation des données avant sauvegarde
+        # Validation des donnÃ©es avant sauvegarde
         listePages = ("questionnaire", "caisse",)
         for codePage in listePages :
             page = self.notebook.GetPageAvecCode(codePage)
             if page.majEffectuee == True and page.ValidationData() == False : 
                 self.notebook.AffichePage(codePage)
                 return False
-        # Sauvegarde des données
+        # Sauvegarde des donnÃ©es
         for codePage in listePages :
             page = self.notebook.GetPageAvecCode(codePage)
             if page.majEffectuee == True :
@@ -788,7 +788,7 @@ class Dialog(wx.Dialog):
         etat = self.Sauvegarde() 
         if etat == False :
             return
-        # Mémorise taille fenêtre
+        # MÃ©morise taille fenÃªtre
         self.MemoriseTailleFenetre()
         self.Final(wx.ID_OK)
 
@@ -802,7 +802,7 @@ class Dialog(wx.Dialog):
         self.Final()
 
     def Final(self,ok = wx.ID_NONE):
-        # Fermeture de la fenêtre
+        # Fermeture de la fenÃªtre
         self.DB.Close()
         try :
             if not self.parent:
@@ -813,9 +813,9 @@ class Dialog(wx.Dialog):
             self.EndModal(wx.ID_NONE)
 
     def CreateIDfamille(self,DB=None,lblIndividu = ""):
-        """ Crée la fiche famille dans la base de données afin d'obtenir un IDfamille et un IDcompte_payeur """
+        """ CrÃ©e la fiche famille dans la base de donnÃ©es afin d'obtenir un IDfamille et un IDcompte_payeur """
         self.IDfamille = CreateIDfamille(DB)
-        # Mémorise l'action dans l'historique
+        # MÃ©morise l'action dans l'historique
         lstLblIndividu = lblIndividu.split('-')
         individu = lstLblIndividu[0]
         try:
@@ -826,18 +826,18 @@ class Dialog(wx.Dialog):
                 "IDfamille" : self.IDfamille,
                 "IDindividu": IDindividu,
                 "IDcategorie" : 12,
-                "action" : f"Création de la famille {self.IDfamille} pour : {lblIndividu}",
+                "action" : f"CrÃ©ation de la famille {self.IDfamille} pour : {lblIndividu}",
                 },])
     
     def SupprimerFicheFamille(self,IDfamille=None):
-        # si l'ID famille est envoyé, c'est pour confirmation de la juste navigation
+        # si l'ID famille est envoyÃ©, c'est pour confirmation de la juste navigation
         if IDfamille and IDfamille != self.IDfamille:
             wx.MessageBox(
-                "Problème de programmation\n\n incohérence IDfamille en DLG_Famille.SupprimerFamille",
+                "ProblÃ¨me de programmation\n\n incohÃ©rence IDfamille en DLG_Famille.SupprimerFamille",
                 "Impossible")
             return False
 
-        # Récupération du IDcompte_payeur
+        # RÃ©cupÃ©ration du IDcompte_payeur
         req = """SELECT IDcompte_payeur FROM comptes_payeurs WHERE IDfamille=%d""" % self.IDfamille
         self.DB.ExecuterReq(req, MsgBox="DLG_Famille.SupprimerFicheFamille recherche payeur")
         listeDonnees = self.DB.ResultatReq()
@@ -846,9 +846,9 @@ class Dialog(wx.Dialog):
         else:
             IDcompte_payeur = listeDonnees[0][0]
 
-        # Récupération de la désignation famille pour historique
+        # RÃ©cupÃ©ration de la dÃ©signation famille pour historique
         req = """SELECT adresse_intitule FROM familles WHERE IDfamille=%d""" % self.IDfamille
-        self.DB.ExecuterReq(req, MsgBox="DLG_Famille.SupprimerFicheFamille recherche désignation")
+        self.DB.ExecuterReq(req, MsgBox="DLG_Famille.SupprimerFicheFamille recherche dÃ©signation")
         listeDonnees = self.DB.ResultatReq()
         name = "no_name"
         if listeDonnees: name = listeDonnees[0][0]
@@ -864,7 +864,7 @@ class Dialog(wx.Dialog):
                 nblignes += len(recordset)
             if nblignes == 0:
                 """ Suppression de la fiche famille """
-                # Suppression des tables rattachées
+                # Suppression des tables rattachÃ©es
                 self.DB.ReqDEL("payeurs", "IDcompte_payeur",
                                IDcompte_payeur,MsgBox='del payeurs')
                 self.DB.ReqDEL("aides", "IDfamille",
@@ -883,9 +883,9 @@ class Dialog(wx.Dialog):
                                self.IDfamille,MsgBox='del comptes_payeurs')
                 self.DB.ReqDEL("familles", "IDfamille",
                                self.IDfamille,MsgBox='del familles')
-                mess = f"La fiche famille {intitule} a été supprimée."
+                mess = f"La fiche famille {intitule} a Ã©tÃ© supprimÃ©e."
             else:
-                mess = f"La fiche famille {intitule} a été conservée car a fait l'objet de règlements, inscriptions ou prestations."
+                mess = f"La fiche famille {intitule} a Ã©tÃ© conservÃ©e car a fait l'objet de rÃ¨glements, inscriptions ou prestations."
         except Exception as err:
             mess = f"Echec lors de la purge de la famille {intitule}: {err}"
 
@@ -928,7 +928,7 @@ class Dialog(wx.Dialog):
         if len(listeAdresses) == 0 :
             return
         
-        # Depuis l'éditeur d'Emails de Noethys
+        # Depuis l'Ã©diteur d'Emails de Noethys
         if event.GetId() == 200 :
             from Dlg import DLG_Mailer
             dlg = DLG_Mailer.Dialog(self)
@@ -939,12 +939,12 @@ class Dialog(wx.Dialog):
             dlg.ShowModal() 
             dlg.Destroy()
         
-        # Depuis le client de messagerie par défaut
+        # Depuis le client de messagerie par dÃ©faut
         if event.GetId() == 210 :
             FonctionsPerso.EnvoyerMail(adresses=listeAdresses, sujet="", message="")
 
     def AfficheMessagesOuverture(self):
-        """ Affiche les messages à l'ouverture de la fiche famille """
+        """ Affiche les messages Ã  l'ouverture de la fiche famille """
         listeMessages = self.notebook.GetPageAvecCode("informations").GetListeMessages()
         for track in listeMessages :
             if track.rappel_famille == 1 :
@@ -956,7 +956,7 @@ class Dialog(wx.Dialog):
                 self.AfficheToaster(titre="Message", texte=texteToaster, couleurFond=couleurFond)
 
     def AfficheToaster(self, titre=u"", texte=u"", taille=(200, 100), couleurFond="#F0FBED"):
-        """ Affiche une boîte de dialogue temporaire """
+        """ Affiche une boÃ®te de dialogue temporaire """
         largeur, hauteur = taille
         tb = Toaster.ToasterBox(wx.GetApp().GetTopWindow(), Toaster.TB_SIMPLE, Toaster.TB_DEFAULT_STYLE, Toaster.TB_ONTIME)  # TB_CAPTION
         tb.SetTitle(titre)
