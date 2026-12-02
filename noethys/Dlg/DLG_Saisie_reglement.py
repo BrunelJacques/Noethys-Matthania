@@ -1,13 +1,13 @@
 #!/usr/bin/env python
 
-#------------------------------------------------------------------------
+#----------------------------------------------------------------------------
 # Application :    Noethys branche Matthania,
 # Module : Matthania possibilité de nul et négatif, désactivation frais gestion
 # Site internet :  www.noethys.com
 # Auteur:           Ivan LUCAS, JB, Jacques Brunel
 # Copyright:       (c) 2010-11 Ivan LUCAS, JB
 # Licence:         Licence GNU GPL
-#------------------------------------------------------------------------
+#-----------------------------------------------------------------------------
 
 
 from Utils.UTILS_Traduction import _

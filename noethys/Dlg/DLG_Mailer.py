@@ -1,12 +1,12 @@
 #!/usr/bin/env python
 
-#------------------------------------------------------------------------
+#-----------------------------------------------------------------------
 # Application :    Noethys, gestion multi-activités
 # Site internet :  www.noethys.com
 # Auteur:           Ivan LUCAS
 # Copyright:       (c) 2010-11 Ivan LUCAS
 # Licence:         Licence GNU GPL
-#------------------------------------------------------------------------
+#-----------------------------------------------------------------------
 
 import Chemins
 from Utils import UTILS_Adaptations

@@ -1,12 +1,12 @@
 #!/usr/bin/env python
 
-#------------------------------------------------------------------------
+#----------------------------------------------------------------------
 # Application :    Noethys, gestion multi-activités
 # Site internet :  www.noethys.com
 # Auteur:          Ivan LUCAS, JB, Gemini
 # Copyright:       (c) 2010-11 Ivan LUCAS
 # Licence:         Licence GNU GPL
-#------------------------------------------------------------------------
+#----------------------------------------------------------------------
 
 
 from Utils.UTILS_Traduction import _

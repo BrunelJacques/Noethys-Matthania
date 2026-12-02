@@ -1,9 +1,9 @@
-#------------------------------------------------------------------------
+#-------------------------------------------------------------------------
 # Application :    Outil de transposiion d'encodage des modules en utf-8
-# Permet de réencoder les fichiers du sous-répertoire du path désigné
+# Permet de réencoder les fichiers du sous-répertoire du path désigné,
 # Auteur:           Gemini
 # Demandeur:       J Brunel 2026-12
-#------------------------------------------------------------------------
+#-------------------------------------------------------------------------
 
 
 from pathlib import Path
