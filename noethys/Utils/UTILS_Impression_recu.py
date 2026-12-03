@@ -167,7 +167,7 @@ def construire_reglement_unique(dictReglement, styles):
 
     montant = dictReglement.get("montant", 0)
     montantEnLettres = UTILS_Conversion.trad(montant, MONNAIE_SINGULIER, MONNAIE_DIVISION).strip()
-    montantEnLettres += f" ({dictReglement.get("montantStr", "")})"
+    montantEnLettres += f" ({dictReglement.get('montantStr', '')})"
     dataTableau.append(("Montant du règlement :", Paragraph(montantEnLettres.capitalize(), paraStyle)))
 
     mode = dictReglement.get("nomMode")

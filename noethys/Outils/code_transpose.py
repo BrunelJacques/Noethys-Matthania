@@ -11,9 +11,24 @@ import re
 
 EXTENSIONS = {".py", ".txt", ".md", ".csv", ".json", ".ini", ".cfg"}
 IGNORED_DIRS = {".git", ".venv", "venv", "__pycache__", "node_modules", ".idea", ".vscode"}
+
 CODING_LINE_RE = re.compile(r"^\s*#.*coding[:=]\s*[-\w.]+\s*", re.IGNORECASE)
-
-
+# Description de CODING_LINE_RE
+"""
+    # Version simple non compilée, équivalent à  x = txt.startswith("Hello"): 
+    x = bool(re.match(r"^hello", txt, re.IGNORECASE))
+    # Parémétrage du pattern de match
+    ^ : ancre le début de la ligne (ou de la chaîne).
+    \s* : zéro ou plusieurs espaces/tabulations en début de ligne.
+    # : le caractère dièse qui introduit un commentaire (en Python, shell, etc.).
+    .* : n'importe quel caractère (sauf saut de ligne), zéro ou plusieurs fois — capture par exemple -*-  ou des espaces supplémentaires avant coding.
+    coding : le mot littéral coding (insensible à la casse avec re.IGNORECASE).
+    [:=] : soit deux-points :, soit signe égal = (deux syntaxes courantes pour déclarer un encodage).
+    \s* : zéro ou plusieurs espaces après : ou =.
+    [-\w.]+ : un ou plusieurs caractères parmi tiret -, caractères de mot ([a-zA-Z0-9_]) et point . — couvre des noms d'encodage comme utf-8, iso-8859-15, cp1252 ou latin_1.
+    \s* : zéro ou plusieurs espaces en fin de ligne.
+    $ : ancre la fin de la ligne (attention aux caractères de fin de ligne non visibles)
+"""
 
 def detect_and_decode(raw: bytes) -> tuple[str, str] | None:
     for enc in ("utf-8-sig", "utf-8", "iso-8859-15", "cp1252"):
