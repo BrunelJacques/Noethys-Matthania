@@ -253,6 +253,7 @@ if __name__ == "__main__":
 
     # Répertoire utilisateur
     print(GetRepUtilisateur())
+    print(GetRepTemp())
 
     # Répertoire des données
     chemin = GetRepData()

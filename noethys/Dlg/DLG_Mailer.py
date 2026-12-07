@@ -610,17 +610,19 @@ class Dialog(wx.Dialog):
 if __name__ == "__main__":
     app = wx.App(0)
     dlg = Dialog(None)
+    from Utils import UTILS_Fichiers
+    repTemp = UTILS_Fichiers.GetRepTemp()
     champs= {"UTILISATEUR_NOM":"user Test"}
     ldDonnees = [
         {"adresse" : "test@gmail.com",
-         "pieces" : ["c:\\temp\\pour_test1_1.pdf",
-                     "c:\\temp\\pour_test1_2.pdf"],
+         "pieces" : [f"{repTemp}\\pour_test1_1.pdf",
+                     f"{repTemp}\\pour_test1_2.pdf"],
          "champs" : champs },
         {"adresse": "test2@gmail.com",
-         "pieces": ["c:\\temp\\pour_test2.pdf",],
+         "pieces": [f"{repTemp}\\pour_test2.pdf",],
          "champs": champs},
         ]
-    lstPieces = ["c:\\temp\\PourTous.pdf",]
+    lstPieces = [f"{repTemp}\\PourTous.pdf",]
     dlg.SetDonnees(ldDonnees, modificationAutorisee=True)
     dlg.SetPiecesJointes(lstPieces)
     dlg.ctrl_editeur.EcritTexte("-Ceci est un texte test de {UTILISATEUR_NOM}-")

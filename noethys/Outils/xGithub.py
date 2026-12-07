@@ -345,7 +345,6 @@ if __name__ == "__main__":
     import datetime
 
     path = os.getcwd()
-    #path= "D:\\temp\\zztest\\NoeXpy"
 
     debut = datetime.datetime.now()
     ret = IsPullNeeded(path,withPull=True)

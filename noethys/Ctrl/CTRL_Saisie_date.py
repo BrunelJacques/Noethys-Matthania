@@ -167,7 +167,10 @@ class Date(wx.TextCtrl):
         wx.TextCtrl.__init__(self, parent, -1, "",
                              style=wx.TE_CENTRE | wx.TE_PROCESS_ENTER,
                              size=size, pos=pos)
-        self.parent = parent
+        if parent and isinstance(parent, wx.StaticBox):
+            self.parent = parent.Parent
+        else:
+            self.parent = parent
         self.date_min = date_min
         self.date_max = date_max
         self.oldValue = ""
@@ -256,7 +259,7 @@ class Date(wx.TextCtrl):
                 dateDD = date
 
             # Transformation en date française
-            dateFR = self.DateEngFr(str(dateDD))
+            dateFR = UTILS_Dates.DateEngFr(str(dateDD))
             self.SetValue(dateFR)
             self.oldValue = dateFR
         except:
@@ -272,29 +275,21 @@ class Date(wx.TextCtrl):
             return None
         dateDD = datetime.date(year=int(dateFR[6:10]), month=int(dateFR[3:5]),
                                day=int(dateFR[:2]))
-        dateFR = self.DateEngFr(str(dateDD))
+        dateFR = UTILS_Dates.DateEngFr(str(dateDD))
         if FR:
             return dateFR
         else:
             return dateDD
 
-    def DateEngFr(self, textDate):
-        text = str(textDate[8:10]) + "/" + str(textDate[5:7]) + "/" + str(textDate[:4])
-        return text
-
-    def DateFrEng(self, textDate):
-        text = str(textDate[6:10]) + "/" + str(textDate[3:5]) + "/" + str(textDate[:2])
-        return text
-
-    def OnKillFocus(self, event):
+    def OnKillFocus(self, evt):
         # Vérification de la date
         self.FonctionValiderDate()
         # Envoi un signal de changement de date au panel parent
         try:
-            self.parent.OnChoixDate()
+            self.parent.OnChoixDate(evt)
         except:
             pass
-        event.Skip()
+        evt.Skip()
 
     def FonctionValiderDate(self):
         # Parser de la date en cas de format libre
@@ -320,12 +315,6 @@ class Date(wx.TextCtrl):
         age = (datedujour.year - bday.year) - int(
             (datedujour.month, datedujour.day) < (bday.month, bday.day))
         return age
-
-    def GetPanelParent(self):
-        if self.parent.GetName() == "panel_date2":
-            return self.parent.parent
-        else:
-            return self.parent
 
     def OnContextMenu(self, event):
         """Ouverture du menu contextuel """
@@ -475,7 +464,10 @@ class Date2(wx.Panel):
                  activeCallback=True, size=(-1, -1), heure=False, pos=wx.DefaultPosition):
         wx.Panel.__init__(self, parent, id=-1, name="panel_date2", size=size, pos=pos,
                           style=wx.TAB_TRAVERSAL)
-        self.parent = parent
+        if parent and isinstance(parent, wx.StaticBox):
+            self.parent = parent.Parent
+        else:
+            self.parent = parent
         self.activeCallback = activeCallback
         self.heure = heure
 
@@ -506,19 +498,19 @@ class Date2(wx.Panel):
     def SetToolTip(self, tip=None):
         self.ctrl_date.SetToolTip(tip)
 
-    def OnBoutonCalendrier(self, event):
+    def OnBoutonCalendrier(self, evt):
         from Dlg import DLG_calendrier_simple
         dlg = DLG_calendrier_simple.Dialog(self)
         if dlg.ShowModal() == wx.ID_OK:
             date = dlg.GetDate()
             self.ctrl_date.SetDate(date)
-            self.OnChoixDate()
+            self.OnChoixDate(evt)
         dlg.Destroy()
 
-    def OnChoixDate(self,event=None):
+    def OnChoixDate(self,evt=None):
         # Envoi un signal de changement de date au panel parent
         if self.activeCallback == True and hasattr(self.parent, "OnChoixDate"):
-            self.parent.OnChoixDate()
+            self.parent.OnChoixDate(evt)
 
     def SetDate(self, date):
         testdatetime = isinstance(date, (datetime.datetime, datetime.date))
@@ -592,7 +584,11 @@ class Periode(wx.Panel):
         wx.Panel.__init__(self, parent, id=-1, name="periode", size=size, pos=pos)
         if not periode:
             periode = PeriodeMois(datetime.date.today())
-        self.parent = parent
+
+        if parent and isinstance(parent, wx.StaticBox):
+            self.parent = parent.Parent
+        else:
+            self.parent = parent
         self.periode = periode
         self.flexGridParams = flexGridParams
         # Période
@@ -634,7 +630,7 @@ class Periode(wx.Panel):
     def GetPeriode(self):
         return self.periode
 
-    def OnChoixDate(self):
+    def OnChoixDate(self,evt=None):
         debut, fin = self.GetDateDebut(), self.GetDateFin()
         # incohérences dates saisies
         if fin < debut:
@@ -654,7 +650,7 @@ class Periode(wx.Panel):
             self.periode = (debut, fin)
         self.SetPeriode(self.periode)
         if hasattr(self.parent, 'OnChoixDate'):
-            self.parent.OnChoixDate()
+            self.parent.OnChoixDate(evt)
 
     def GetDateDebut(self):
         return self.ctrl_date_debut.GetDate()
@@ -667,6 +663,7 @@ class MyFrame(wx.Frame):
     def __init__(self, *args, **kwds):
         wx.Frame.__init__(self, *args, **kwds)
         panel = wx.Panel(self, -1, name="panel_test")
+        panel.OnChoixDate = self.OnChoixDate
         sizer_1 = wx.BoxSizer(wx.VERTICAL)
         sizer_1.Add(panel, 1, wx.ALL | wx.EXPAND)
         self.SetSizer(sizer_1)
@@ -685,10 +682,11 @@ class MyFrame(wx.Frame):
         self.CentreOnScreen()
         self.Bind(wx.EVT_BUTTON, self.OnBouton1, self.bouton1)
 
-
     def OnBouton1(self, event):
         print(self.ctrl1.Validation())
 
+    def OnChoixDate(self, evt=None):
+        print("Event Saisie nouvelle date", )
 
 if __name__ == '__main__':
     app = wx.App(0)

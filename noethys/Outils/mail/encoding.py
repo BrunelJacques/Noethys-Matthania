@@ -71,12 +71,6 @@ def force_text(s, encoding='utf-8', strings_only=False, errors='strict'):
     try:
         if not issubclass(type(s), str):
             s = str(s)
-            if isinstance(s, bytes):
-                    s = str(s, encoding, errors)
-            elif hasattr(s, '__unicode__'):
-                s = str(s)
-            else:
-                s = str(bytes(s), encoding, errors)
         else:
             # Note: We use .decode() here, instead of str(s, encoding,
             # errors), so that if s is a SafeBytes, it ends up being a

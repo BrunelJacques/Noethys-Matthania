@@ -2003,6 +2003,7 @@ if __name__ == '__main__':
     app = wx.App(0)
     listePieces = [26059,]
     listeIDfactures = []
+    repTemp = UTILS_Fichiers.GetRepTemp()
     dictOptions =  {'inversion_solde': True, 'largeur_colonne_date': 50, 'texte_conclusion': '',
                     'image_signature': '', 'taille_texte_prestation': 7,
                     'afficher_avis_prelevements': True, 'taille_texte_messages': 7, 'afficher_qf_dates': True,
@@ -2022,7 +2023,7 @@ if __name__ == '__main__':
                     'largeur_colonne_montant_ht': 50, 'messages': [],
                     'memoriser_parametres': True, 'afficher_messages': True, 'largeur_colonne_montant_ttc': 70,
                     'taille_texte_montants_totaux': 10, 'alignement_texte_conclusion': 0,
-                    'style_texte_introduction': 0, 'style_texte_conclusion': 0, 'repertoire_copie': 'c:\\temp\\',
+                    'style_texte_introduction': 0, 'style_texte_conclusion': 0, 'repertoire_copie': repTemp,
                     'largeur_colonne_montant_tva': 50}
     facturation = Facturation()
     retour = facturation.Impression(listePieces=listePieces,
