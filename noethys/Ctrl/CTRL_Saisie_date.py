@@ -507,7 +507,7 @@ class Date2(wx.Panel):
             self.OnChoixDate(evt)
         dlg.Destroy()
 
-    def OnChoixDate(self,evt=None):
+    def OnChoixDate(self, evt=None):
         # Envoi un signal de changement de date au panel parent
         if self.activeCallback == True and hasattr(self.parent, "OnChoixDate"):
             self.parent.OnChoixDate(evt)
@@ -630,7 +630,7 @@ class Periode(wx.Panel):
     def GetPeriode(self):
         return self.periode
 
-    def OnChoixDate(self,evt=None):
+    def OnChoixDate(self, evt=None):
         debut, fin = self.GetDateDebut(), self.GetDateFin()
         # incohérences dates saisies
         if fin < debut:

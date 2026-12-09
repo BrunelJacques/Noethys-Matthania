@@ -50,7 +50,7 @@ class CTRL_date(wx.Panel):
         self.SetSizer(grid_sizer_dates)
         grid_sizer_dates.Fit(self)
 
-    def OnChoixDate(self,event):
+    def OnChoixDate(self, event):
         self.parent.OnchoixDate(event)
 
     def SetFocus(self):

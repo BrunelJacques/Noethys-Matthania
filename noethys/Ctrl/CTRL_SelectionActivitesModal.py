@@ -373,7 +373,7 @@ class CTRL(wx.Panel):
         self.ctrl_activites.SetGroupes(groupes)
         self.ctrl_activites.MAJ()
 
-    def OnChoixDate(self,evt=None):
+    def OnChoixDate(self, evt=None):
         self.SetPeriode(self.ctrl_periode.GetPeriode())
         
     # fonctions appelées par le parent

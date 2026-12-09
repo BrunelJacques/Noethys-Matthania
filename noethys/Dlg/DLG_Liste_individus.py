@@ -83,7 +83,7 @@ class Options(wx.Panel):
         grid_sizer_base.Fit(self)
         grid_sizer_base.AddGrowableCol(0)
 
-    def OnChoixDate(self,event=None):
+    def OnChoixDate(self, event=None):
         self.periode = (self.ctrl_date_debut.GetDate(),self.ctrl_date_fin.GetDate())
         self.parent.OnDatesOptions(self.periode)
 

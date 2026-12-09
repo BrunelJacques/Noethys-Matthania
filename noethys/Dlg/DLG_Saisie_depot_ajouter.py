@@ -352,7 +352,7 @@ class Dialog(wx.Dialog):
     def GetTracks(self):
         return self.tracks
 
-    def OnChoixDate(self):
+    def OnChoixDate(self, evt):
         self.MAJListes()
 
     def OnChoixCompte(self, event):

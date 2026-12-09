@@ -697,6 +697,7 @@ class MainFrame(wx.Frame):
 
         # Vérification de la liste
         listeDerniersFichiers = []
+        self.dictDerniersFichiers = {}
         for nomFichier in listeDerniersFichiersTmp:
             if "[RESEAU]" in nomFichier:
                 # Version RESEAU
@@ -723,9 +724,13 @@ class MainFrame(wx.Frame):
                                    "%d. %s" % (index + 1, nomFichier),
                                    _("Ouvrir le fichier : '%s'") % nomFichier)
                 menu_fichier.Append(item)
+                self.dictDerniersFichiers[ID_DERNIER_FICHIER + index] = \
+                    listeDerniersFichiers[index]
                 index += 1
+
             self.Bind(wx.EVT_MENU_RANGE, self.On_fichier_DerniersFichiers,
-                      id=ID_DERNIER_FICHIER, id2=ID_DERNIER_FICHIER + index)
+                      id=ID_DERNIER_FICHIER,
+                      id2=ID_DERNIER_FICHIER + index - 1)
 
         # -------------------------- AJOUT DES PERSPECTIVES dans le menu AFFICHAGE -----------------------------
         if self.perspective_active == None:
@@ -1091,11 +1096,51 @@ class MainFrame(wx.Frame):
         self.SetStatusText("")
 
     def On_fichier_DerniersFichiers(self, event):
-        """ Ouvre un des derniers fichiers ouverts """
+        """ Ouvre ou supprime un des derniers fichiers ouverts """
+
         idMenu = event.GetId()
-        nomFichier = self.userConfig["derniersFichiers"][
-            idMenu - ID_DERNIER_FICHIER]
-        self.OuvrirFichier(nomFichier)
+        nomFichier = self.dictDerniersFichiers[idMenu]
+
+        choix = wx.SingleChoiceDialog(
+            self,
+            _("Que souhaitez-vous faire avec ce fichier ?\n\n%s") % nomFichier,
+            _("Derniers fichiers ouverts"),
+            [_("Ouvrir"), _("Supprimer de la liste")]
+        )
+
+        if choix.ShowModal() == wx.ID_OK:
+            selection = choix.GetSelection()
+
+            if selection == 0:
+                # Ouvrir le fichier
+                self.OuvrirFichier(nomFichier)
+
+            elif selection == 1:
+                # Confirmation de suppression
+                reponse = wx.MessageBox(
+                    _("Voulez-vous vraiment supprimer ce fichier de la liste "
+                      "des derniers fichiers ouverts ?\n\n%s") % nomFichier,
+                    _("Confirmation de suppression"),
+                    wx.YES_NO | wx.NO_DEFAULT | wx.ICON_QUESTION,
+                    self
+                )
+
+                if reponse == wx.YES:
+                    # Suppression de la configuration
+                    listeDerniersFichiers = self.userConfig["derniersFichiers"]
+                    listeDerniersFichiers.remove(nomFichier)
+                    self.userConfig["derniersFichiers"] = listeDerniersFichiers
+                    # Suppression du dictionnaire
+                    del self.dictDerniersFichiers[idMenu]
+                    # Suppression de l'item du menu
+                    menu_fichier = self.dictInfosMenu["menu_fichier"]["ctrl"]
+                    item = menu_fichier.Remove(idMenu)
+                    if item:
+                        item.Destroy()
+                    # Sauvegarde de la configuration
+                    self.SaveFichierConfig()
+
+        choix.Destroy()
 
     def On_fichier_Ouvrir(self, event):
         """ Ouvrir un fichier """

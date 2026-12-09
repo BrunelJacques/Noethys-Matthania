@@ -108,7 +108,7 @@ class CTRL(wx.Panel):
     def OnCheckActivites(self):
         pass
 
-    def OnChoixDate(self,evt=None):
+    def OnChoixDate(self, evt=None):
         self.ctrl_activites.SetPeriode(self.ctrl_periode.GetPeriode())
 
     def GetPeriode(self):
