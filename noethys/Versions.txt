@@ -1,4 +1,4 @@
-version 1.3.4.19 (09/12/2026)
+version 1.3.4.20 (09/12/2026)
 - Bug sur saisie de date en calendrier sur dépôts
 - Suppression possible des anciennes connexions
 
