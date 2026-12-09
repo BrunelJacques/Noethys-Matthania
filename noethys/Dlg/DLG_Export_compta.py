@@ -176,7 +176,7 @@ dataTypesQuadra = {
             "div1": [DataType(str, 21, ">"), "F"],
             "sens": [DataType(str, 1, "<"), "G"],
             "signe": [DataType(str, 1, "<"), "H"],
-            "valeur": [DataType(float, 12, ">",), "I"],
+            "valeur": [DataType(float, 12, ">",precision=0), "I"],
             "div2": [DataType(str, 44, ">"), "J"],
             "noPiece": [DataType(str, 8, "<"), "K"],
             "devise": [DataType(str, 3, "<"), "L"],
@@ -1160,6 +1160,8 @@ class Donnees():
                 montant = Nz(montant)
                 prixTranspAller = Nz(prixTranspAller)
                 prixTranspRetour = Nz(prixTranspRetour)
+                if montant == 0:
+                    print("<>")
                 if codeArticle == None:
                     codeArticle = "noArt."
                 date = str(date)
@@ -1180,7 +1182,8 @@ class Donnees():
                 libVte = nomIndividu[:10] + " " + (prenom + "               ")[:16-lgNom] + " " + codeArticle
                 if abrege == None :
                     abrege = ""
-                else : abrege = " - " + abrege[:8]
+                else :
+                    abrege = " - " + abrege[:8]
                 analytique = ("00" + actAnalytique)[-2:]
                 if analytique != None : analytique += analytique
                 reference = ("00000" + str(IDfamille))[-4:]
