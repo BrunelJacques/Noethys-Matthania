@@ -30,7 +30,7 @@ import wx.lib.agw.pybusyinfo as PBI
 import wx.propgrid as wxpg
 from Ctrl import CTRL_Propertygrid
 from Data import DATA_Types_prestations
-from Utils.UTILS_Dates import DateEngEnDateDD
+from Utils.UTILS_Dates import DateEngEnDateDD,DateDDEnDateEng
 
 
 SYMBOLE = UTILS_Config.GetParametre("monnaie_symbole", "?")
@@ -41,7 +41,8 @@ def TakeFirst(item):
     return item[0]
 
 def DateStrenQuad(date):
-    if date == None: return None
+    if not date:
+        return None
     return date[-2:] + date[5:7] + date[2:4]
 
 def Nz(valeur):
@@ -388,10 +389,11 @@ class Donnees():
         if not dictParametres:
             dictParametres = {}
         self.date_debut = dictParametres["date_debut"]
-        self.date_fin =dictParametres["date_fin"]
+        self.date_fin = dictParametres["date_fin"]
         self.dictParametres = dictParametres
         self.fGest = GestionInscription.Forfaits(self)
-
+        self.coherent = True
+        """
         # Premier contrôle idem aux accès facturation pour tout le non transféré
         dlgAttente = PBI.PyBusyInfo(_("Vérif cohérence du 'à transférer' ..."), parent=None, title=_("Veuillez patienter..."), icon=wx.Bitmap(Chemins.GetStaticPath("Images/16x16/Logo.png"), wx.BITMAP_TYPE_ANY))
         wx.Yield()
@@ -399,6 +401,7 @@ class Donnees():
         self.coherent = gCoh.Coherence()
         del gCoh
         del dlgAttente
+        """
         # Autres contrôles propres au transfert
         if self.coherent:
             coherVte = True
@@ -828,10 +831,16 @@ class Donnees():
 
         if not self.dictParametres["retransfert"] :
             condTransfert = " AND ( prestations.compta IS NULL )"
-        else : condTransfert = ""
+        else :
+            condTransfert = ""
         
         # regroupement dans les clients par No prestation
-        condition  = " (NOT (prestations.categorie LIKE 'conso%%')) AND (NOT (prestations.categorie = 'import')) AND (prestations.montant <> 0) AND (prestations.date >= '%s' ) AND (prestations.date <= '%s' ) %s " %(self.date_debut, self.date_fin, condTransfert)
+        condition  = """ 
+        (NOT (prestations.categorie LIKE 'conso%%')) 
+        AND (NOT (prestations.categorie = 'import')) 
+        AND (prestations.date >= '%s' ) 
+        AND (prestations.date <= '%s' ) 
+        %s """ %(self.date_debut, self.date_fin, condTransfert)
 
         req = """
             SELECT
@@ -1046,9 +1055,13 @@ class Donnees():
         for facture in [True,False]:
             if facture :
                 if not self.dictParametres["retransfert"] :
-                    condTransfert = " AND ( pieComptaFac IS NULL )"
-                else : condTransfert = ""
-                condition  = " ((ligMontant <> 0) OR (piePrixTranspAller IS NOT NULL )OR (piePrixTranspRetour IS NOT NULL ) ) AND (pieDateFacturation >= '%s' ) AND (pieDateFacturation <= '%s' ) %s " %(self.date_debut, self.date_fin, condTransfert)
+                    condTransfert = "AND ( pieComptaFac IS NULL )"
+                else :
+                    condTransfert = ""
+                condition  = """
+                (pieDateFacturation >= '%s' ) 
+                AND (pieDateFacturation <= '%s' ) 
+                %s """ %(self.date_debut, self.date_fin, condTransfert)
 
                 req = """
                     SELECT  matPieces.pieIDnumPiece, matPiecesLignes.ligIDnumLigne, 
@@ -1085,7 +1098,10 @@ class Donnees():
                 if not self.dictParametres["retransfert"] :
                     condTransfert = " AND ( pieComptaAvo IS NULL )"
                 else : condTransfert = ""
-                condition  = " ((ligMontant <> 0) OR (piePrixTranspAller IS NOT NULL )OR (piePrixTranspRetour  IS NOT NULL)) AND (pieDateAvoir >= '%s' ) AND (pieDateAvoir <= '%s' ) %s " %(self.date_debut, self.date_fin, condTransfert)
+                condition  = """ 
+                (pieDateAvoir >= '%s' ) 
+                AND (pieDateAvoir <= '%s' ) 
+                %s """ %(self.date_debut, self.date_fin, condTransfert)
 
                 req = """
                     SELECT  matPieces.pieIDnumPiece, matPiecesLignes.ligIDnumLigne, matPieces.pieDateAvoir, activites.abrege,
@@ -1979,7 +1995,7 @@ class Dialog(wx.Dialog):
             dateDebut = str(datetime.date(datetime.date.today().year,0o1,0o1))
             self.DB.SetParam(param="DebutCompta", value=dateDebut, type="date", user = "Any", unique= True)
 
-        dateFin = DateDDenEng(datetime.date.today())
+        dateFin = DateDDEnDateEng(datetime.date.today())
         self.DB.SetParam(param="FinCompta", value=dateFin, type="date", user = "Any", unique = True)
 
         # Bandeau

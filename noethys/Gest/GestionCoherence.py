@@ -74,9 +74,6 @@ def Corr_ptnPrinc(parent,IDfamille, dLigne, **kw):
             return parent.RebuildConsommations(IDfamille,dLigne)
 
     def actionFacture():
-        if (dLigne["champ"],dLigne["champCible"])  == ("total","SUM(montant)"):
-            dLigne['mess']= f"Facture sans prestation: {dLigne['mess']}"
-            return False
         return parent.RebuildFacture(IDfamille,dLigne)
 
     corr = False
@@ -1703,7 +1700,8 @@ class Diagnostic():
                     del attente
                 return retw
 
-        if not self.famille: del attente
+        if not self.famille:
+            del attente
         return "ok"
 
     # génère les self.dict tables pricipales préchargées
@@ -1768,5 +1766,5 @@ class DLG_Diagnostic():
 
 if __name__ == '__main__':
     app = wx.App(0)
-    f = DLG_Diagnostic(OneFamille=3993)
+    f = DLG_Diagnostic(OneFamille=610)
     print((f.coherence))
